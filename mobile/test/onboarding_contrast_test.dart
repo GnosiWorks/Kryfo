@@ -24,7 +24,6 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         useEngineForTest,
         AppStateRoute,
-        AppStateProfile,
         AppStateBridges,
         AppStateDelivery;
 import 'package:kryfo/screens/handle_screen.dart'
@@ -236,7 +235,7 @@ void main() {
             build(t, play: play, google: google);
             final pages = await open(t);
             final count = onboardingSteps().length;
-            expect(count, 6);
+            expect(count, 5);
             for (var i = 0; i < count; i++) {
               await step(t, pages, i);
               bad.addAll(_misfits(t, '$name, step ${i + 1}'));
@@ -248,7 +247,7 @@ void main() {
           build(t, play: true, google: true);
           appState.bridgeSetupForTest = const BridgeSetup(skipDirect: true);
           var pages = await open(t);
-          await step(t, pages, 3);
+          await step(t, pages, 2);
           expect(find.text(l10n.onboardingRouteBlockedLead), findsOneWidget);
           bad.addAll(_misfits(t, 'route, blocked'));
           await close(t);
@@ -258,7 +257,7 @@ void main() {
           // not pickable
           appState.sendModeForTest = 'balanced';
           pages = await open(t);
-          await step(t, pages, 4);
+          await step(t, pages, 3);
           expect(
             find.text(l10n.gettingMessagesHelperOnionOnly),
             findsOneWidget,
@@ -267,21 +266,14 @@ void main() {
           await close(t);
           appState.sendModeForTest = 'private';
 
-          // a claimed @name, back on its step
-          await appState.setMyHandle('wren');
-          pages = await open(t);
-          await step(t, pages, 2);
-          bad.addAll(_misfits(t, 'claimed @name'));
-          await close(t);
-          await appState.setMyHandle(null);
-
-          // the @name answers as the step shows them
+          // the @name answers as the handle page shows them
           for (final (s, slow) in [
             ('checking', false),
             ('checking', true),
             ('free', false),
             ('taken', false),
             ('shape', false),
+            ('back', false),
             ('failed', false),
           ]) {
             await t.pumpWidget(

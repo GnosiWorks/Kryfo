@@ -63,7 +63,8 @@ class HandleClaimer extends ChangeNotifier {
   final TextEditingController ctrl;
   HandleClaimer(this.ctrl);
 
-  /// '', 'shape', 'checking', 'free', 'taken', or the registry's error
+  /// '', 'shape', 'checking', 'free', 'taken', 'back' (one this phone let
+  /// go and alone can take back), or the registry's error
   String state = '';
 
   /// a name the registry said is free, offered while the typed one is
@@ -82,7 +83,7 @@ class HandleClaimer extends ChangeNotifier {
   bool _gone = false;
 
   String get typed => ctrl.text.trim().toLowerCase();
-  bool get free => state == 'free';
+  bool get free => state == 'free' || state == 'back';
 
   void _changed() {
     if (!_gone) notifyListeners();
@@ -131,7 +132,9 @@ class HandleClaimer extends ChangeNotifier {
       // its lookups do, or answers as an unreachable registry would. its
       // claim never goes
       asking(true);
-      final r = await _check(h);
+      var r = await _check(h);
+      // taken, and let go by this phone lately: it alone takes it back
+      if (r == 'taken' && appState.releasedHandle == h) r = 'back';
       if (_gone) return;
       // typed on since: the answer is for a name no longer in the field
       if (typed != h) return;
@@ -216,7 +219,8 @@ class HandleClaimer extends ChangeNotifier {
   Future<String?> claim({String bio = ''}) async {
     final h = typed;
     // a handle is the phone's: a linked device claims none
-    if (h.isEmpty || state != 'free' || busy || linkedRole) return null;
+    if (h.isEmpty || !free || busy || linkedRole) return null;
+    final back = state == 'back';
     busy = true;
     claimsInFlight.value++;
     asking(true);
@@ -237,12 +241,15 @@ class HandleClaimer extends ChangeNotifier {
           : await claimSeen(
               h,
               uri,
-              await engine.handleClaim(h, uri, bio),
+              back
+                  ? await engine.handleReclaim(h, uri, bio)
+                  : await engine.handleClaim(h, uri, bio),
               lookup: engine.ownHandleGetJson,
               myKey: engine.myEdPubkey,
             );
       // kept even when the page is gone: the registry already holds it
       if (r == 'ok') await appState.setMyHandle(h, bio: bio, invite: uri);
+      if (r == 'ok' && back) await appState.forgetReleased();
       return r;
     } finally {
       claimsInFlight.value--;

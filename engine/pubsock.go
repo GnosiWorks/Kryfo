@@ -277,7 +277,7 @@ again:
 		base, bcancel = onRoute(base, route)
 	}
 	dctx, dcancel := relayDialCtx(base, key.url)
-	err = r.ConnectWithClient(dctx, client)
+	err = r.ConnectWithClient(asPubStream(dctx), client)
 	noteRelayDialResult(key.url, err)
 	dcancel()
 	bcancel()

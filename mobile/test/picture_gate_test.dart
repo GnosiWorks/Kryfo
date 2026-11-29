@@ -299,6 +299,58 @@ void main() {
       expect(find.byType(RawImage), findsOneWidget);
     });
 
+    // a jpeg's head and nothing a codec can draw after it
+    final broken = [..._jpeg.take(20), ...List.filled(400, 0x5a)];
+    for (final (what, ext, bytes) in [
+      ('a jpeg that does not decode', 'jpg', broken),
+      (
+        'a bmp named as a jpeg',
+        _refused['a bmp named as a jpeg']!.$1,
+        _refused['a bmp named as a jpeg']!.$2,
+      ),
+    ]) {
+      testWidgets('the viewer says "photo unavailable" for $what', (t) async {
+        final at = theirs(ext, bytes);
+        await t.pumpWidget(
+          MaterialApp(
+            home: PhotoViewer(
+              image: mediaImage(at, 400),
+              media: (path: at, px: 400),
+              route: const AlwaysStoppedAnimation(1),
+            ),
+          ),
+        );
+        for (var i = 0; i < 20; i++) {
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await t.pump();
+        }
+        expect(find.text(l10n.chatPhotoUnavailable), findsOneWidget);
+      });
+    }
+
+    testWidgets('the viewer draws a png of theirs as before', (t) async {
+      final at = theirs('png', _png);
+      await t.pumpWidget(
+        MaterialApp(
+          home: PhotoViewer(
+            image: mediaImage(at, 400),
+            media: (path: at, px: 400),
+            route: const AlwaysStoppedAnimation(1),
+          ),
+        ),
+      );
+      for (var i = 0; i < 20; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await t.pump();
+      }
+      expect(find.text(l10n.chatPhotoUnavailable), findsNothing);
+      expect(find.byType(RawImage), findsOneWidget);
+    });
+
     testWidgets('a tap on one refused offers another app, never the viewer', (
       t,
     ) async {

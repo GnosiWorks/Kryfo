@@ -996,6 +996,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'A frase-senha precisa ter pelo menos 12 caracteres';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Pelo menos $countString caracteres';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'As frases-senha não são iguais';
 
   @override
@@ -1421,6 +1429,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chatCouldNotReadThat => 'Não foi possível ler esse arquivo';
 
   @override
+  String get chatFileEmpty => 'Esse arquivo está vazio';
+
+  @override
   String get chatCouldNotCleanThat => 'Não foi possível limpar esse vídeo';
 
   @override
@@ -1601,6 +1612,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chatWaitsToSend => 'Aguardando envio';
 
   @override
+  String get chatSendsWhenAccepted => 'Será enviada quando a pessoa aceitar';
+
+  @override
   String get chatTheyMayNotKnow => 'A pessoa pode não saber que você aceitou';
 
   @override
@@ -1675,6 +1689,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Dê um oi.';
+
+  @override
+  String get chatTheirWordsComing => 'As mensagens estão a caminho…';
 
   @override
   String get chatJustTheTwoOf => 'Só vocês dois, com criptografia de ponta a ponta.';
@@ -2785,9 +2802,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Nome de usuário excluído · a página saiu do ar';
-
-  @override
   String get handlePublicHandle => 'Nome de usuário público';
 
   @override
@@ -2812,21 +2826,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get handleLinkCopied => 'Link copiado';
 
   @override
-  String get handleDeleteThisHandle => 'Excluir este nome de usuário';
+  String get handleDeleteThisHandle => 'Remover meu @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return 'Excluir @$handle?';
+    return 'Remover @$handle?';
   }
 
   @override
-  String get handleDeleteLine => 'Sua página pública sai do ar e qualquer pessoa pode ficar com o nome. Suas conversas continuam como estão.';
+  String get handleDeleteLine => 'O Kryfo para de enviá-lo. Seus contatos veem o nome que deram a você, ou suas três palavras, quando o celular deles verificar.';
 
   @override
-  String get handleDeleteYes => 'Excluir nome de usuário';
+  String get handleDeleteYes => 'Remover meu @name';
 
   @override
-  String get handleDeleting => 'Excluindo…';
+  String get handleDeleting => 'Removendo…';
 
   @override
   String get handleChecking => 'Verificando…';
@@ -3987,9 +4001,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pairCodeUnreached => 'Não foi possível falar com os retransmissores. Tente de novo em instantes.';
 
   @override
-  String get fastRoomsWaitForTor => 'Salas e códigos de pareamento sempre passam pelo Tor, também no Rápido. Funcionam assim que o Tor conecta.';
-
-  @override
   String get pairCodeFailed => 'Não deu certo. Tente de novo.';
 
   @override
@@ -4405,6 +4416,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'Aceito';
+
+  @override
+  String get requestsDeclinedNotKept => 'Recusado. As novas mensagens dessa pessoa não serão guardadas.';
 
   @override
   String requestsBlock(Object id) {
@@ -7364,9 +7378,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get handleShowInSearch => 'Mostrar-me na pesquisa';
 
   @override
-  String get handleShowInSearchLine => 'Qualquer pessoa pode encontrar este nome de usuário e te mandar mensagem.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Aparece como $name';
   }
@@ -7650,10 +7661,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get flowVaultDigits => 'Dê também seis dígitos ou mais ao seu PIN, porque quem estiver olhando pode contar os pontos.';
 
   @override
-  String get flowVaultReplace => 'Isto substitui qualquer conversa oculta que este celular já tenha.';
+  String get flowVaultReplace => 'Já configurou? Abra o Kryfo com o PIN das conversas ocultas e escolha Ocultar conversa no menu de qualquer conversa. Isto substitui qualquer conversa oculta que este celular já tenha.';
 
   @override
-  String get flowVaultReplaceDesk => 'Isto substitui qualquer conversa oculta que este computador já tenha.';
+  String get flowVaultReplaceDesk => 'Já configurou? Abra o Kryfo com o PIN das conversas ocultas e escolha Ocultar conversa no menu de qualquer conversa. Isto substitui qualquer conversa oculta que este computador já tenha.';
 
   @override
   String get flowVaultChoose => 'Escolha um PIN das conversas ocultas';
@@ -7716,7 +7727,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get flowVaultDone => 'Conversas ocultas configuradas';
 
   @override
-  String get flowVaultDoneLine => 'Digite seu PIN das conversas ocultas na tela de bloqueio para vê-las. Troque de app e elas ficam fora de vista de novo.';
+  String get flowVaultDoneLine => 'Digite seu PIN das conversas ocultas na tela de bloqueio para vê-las. Troque de app e elas ficam fora de vista de novo. Para ocultar outra conversa depois, abra o Kryfo com esse PIN e escolha Ocultar conversa no menu dela.';
 
   @override
   String get flowVaultChanged => 'PIN das conversas ocultas alterado';
@@ -7725,10 +7736,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get flowVaultChangedLine => 'Suas conversas ocultas abrem com o novo. O antigo não abre mais nada.';
 
   @override
-  String get howVault => 'Seu PIN das conversas ocultas abre o Kryfo com as conversas ocultas; seu PIN e sua digital, sem elas. Configurar as conversas ocultas de novo substitui as que este celular tem. Esqueça o PIN das conversas ocultas e elas somem para sempre.';
+  String get howVault => 'Seu PIN das conversas ocultas abre o Kryfo com as conversas ocultas; seu PIN e sua digital, sem elas. Para ocultar mais conversas, abra o Kryfo com ele e escolha Ocultar conversa. Configurar as conversas ocultas de novo substitui as que este celular tem. Esqueça o PIN das conversas ocultas e elas somem para sempre.';
 
   @override
-  String get howVaultDesk => 'Seu PIN das conversas ocultas abre o Kryfo com as conversas ocultas; seu PIN, sem elas. Configurar as conversas ocultas de novo substitui as que este computador tem. Esqueça o PIN das conversas ocultas e elas somem para sempre.';
+  String get howVaultDesk => 'Seu PIN das conversas ocultas abre o Kryfo com as conversas ocultas; seu PIN, sem elas. Para ocultar mais conversas, abra o Kryfo com ele e escolha Ocultar conversa. Configurar as conversas ocultas de novo substitui as que este computador tem. Esqueça o PIN das conversas ocultas e elas somem para sempre.';
 
   @override
   String get chatHide => 'Ocultar conversa';
@@ -9362,6 +9373,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'Nesta conversa os arquivos podem ter até $max até que todos atualizem o Kryfo. Este é maior.';
+  }
+
+  @override
   String get fileDayLimit => 'Você já enviou muitos arquivos grandes hoje. Tente de novo amanhã.';
 
   @override
@@ -10047,20 +10063,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Convidar um amigo para o Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Um *@nome* público, se quiser.';
-
-  @override
-  String get onboardingNameLine => 'Um @nome público permite que as pessoas encontrem você.\nPular dá mais privacidade.\nVocê pode adicionar um depois.';
-
-  @override
-  String get onboardingNameSkip => 'Pular por enquanto →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Ficar com @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Agora, *convide alguém*.';
@@ -11642,6 +11644,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Cerca de $n min pelo Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Menos de um minuto';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Cerca de $n min';
+  }
+
+  @override
+  String get torNeedsTrying => 'Precisa de uma conexão Tor, tentando…';
 
   @override
   String trayMost(String size) {
@@ -13288,4 +13301,38 @@ class AppLocalizationsPt extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Baixe primeiro · cerca de $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Pegue um @name';
+
+  @override
+  String get nameOfferLine => 'Para adicionarem você pelo nome';
+
+  @override
+  String get nameOfferYours => 'Seu @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Ninguém pode reservar @$handle por 30 dias.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle removido';
+  }
+
+  @override
+  String get handleListOff => 'Desligado: ainda podem adicionar você digitando seu @name exato.';
+
+  @override
+  String get handleListOn => 'Ligado: seu @name aparece quando alguém digita parte dele na busca.';
+
+  @override
+  String get handleTakeBack => 'Você liberou há pouco. Só você pode pegar de volta.';
+
+  @override
+  String get contactWhoTheyAre => 'Quem é';
+
+  @override
+  String get contactWordsAreTheirs => 'As três palavras dessa pessoa. O número de segurança comprova que é ela.';
 }

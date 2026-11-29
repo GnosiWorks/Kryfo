@@ -601,6 +601,7 @@ const containerKeys = {
   'my_handle_listed',
   'my_handle_name',
   'my_handle_claimed',
+  'my_handle_released',
   'handle_restore_check',
   'invite_reset_owed',
   'my_avatar',

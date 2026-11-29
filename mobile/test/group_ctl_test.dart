@@ -59,7 +59,19 @@ class _Rows extends HaloDb {
 class _Io extends ArrivalIo {
   final noSession = <String>{};
   final cut = <String>{};
+  // an onion that does not answer
+  final onionDown = <String>{};
   void Function(String to, String plain)? onSend;
+
+  @override
+  Future<String> onionSend(
+    String onion,
+    String cipher, {
+    bool rest = false,
+  }) async {
+    if (onionDown.contains(onion)) return 'error: down';
+    return super.onionSend(onion, cipher, rest: rest);
+  }
 
   @override
   Future<bool> hasSession(String peer) async => !noSession.contains(peer);
@@ -204,6 +216,198 @@ void main() {
   tearDown(() {
     haloWiping = false;
     docs.deleteSync(recursive: true);
+  });
+
+  group('the roster on an admin text', () {
+    // the list on the text bob got with [uid]
+    List<String>? rosterOn(String uid) {
+      final m = io.to('bob').where((e) => e.msgUid == uid).single;
+      expect(m.rosterParticipants == null, m.roster == null, reason: uid);
+      return m.roster;
+    }
+
+    test(
+      'rides once, then only when the members or their cards change',
+      () async {
+        final g = await app.createGroupAndAnnounce('Trip', ['bob', 'carol']);
+        await app.ctlPassForTest;
+        await app.sendToGroup(g, 't1', msgUid: 't1');
+        await app.sendToGroup(g, 't2', msgUid: 't2');
+        expect(rosterOn('t1'), ['me', 'bob', 'carol']);
+        expect(rosterOn('t2'), isNull);
+
+        await app.addMembersToGroup(g, ['dave']);
+        await app.ctlPassForTest;
+        await app.sendToGroup(g, 't3', msgUid: 't3');
+        await app.sendToGroup(g, 't4', msgUid: 't4');
+        expect(rosterOn('t3'), ['me', 'bob', 'carol', 'dave']);
+        expect(rosterOn('t4'), isNull);
+
+        await app.removeMembersFromGroup(g, ['carol']);
+        await app.ctlPassForTest;
+        await app.sendToGroup(g, 't5', msgUid: 't5');
+        await app.sendToGroup(g, 't6', msgUid: 't6');
+        expect(rosterOn('t5'), ['me', 'bob', 'dave']);
+        expect(rosterOn('t6'), isNull);
+
+        // a member's card changed: their new onion goes on the next one
+        await mem.update(
+          'contacts',
+          {'onion': 'o-dave-new'},
+          where: 'halo_id = ?',
+          whereArgs: ['dave'],
+        );
+        await app.sendToGroup(g, 't7', msgUid: 't7');
+        await app.sendToGroup(g, 't8', msgUid: 't8');
+        expect(rosterOn('t7'), ['me', 'bob', 'dave']);
+        final m7 = io.to('bob').where((e) => e.msgUid == 't7').single;
+        expect(
+          m7.rosterParticipants!.firstWhere((p) => p['h'] == 'dave')['o'],
+          'o-dave-new',
+        );
+        expect(rosterOn('t8'), isNull);
+      },
+    );
+
+    test('a member whose session came up again gets it on the next', () async {
+      final g = await app.createGroupAndAnnounce('Trip', ['bob', 'carol']);
+      await app.ctlPassForTest;
+      await app.sendToGroup(g, 't1', msgUid: 't1');
+      await app.owedDueForTest('bob');
+      await app.sendToGroup(g, 't2', msgUid: 't2');
+      await app.sendToGroup(g, 't3', msgUid: 't3');
+      expect(rosterOn('t2'), ['me', 'bob', 'carol']);
+      expect(rosterOn('t3'), isNull);
+    });
+
+    test('one that reached nobody leaves it for the next', () async {
+      final g = await app.createGroupAndAnnounce('Trip', ['bob', 'carol']);
+      await app.ctlPassForTest;
+      io.down = true;
+      await app.sendToGroup(g, 't1', msgUid: 't1');
+      io.down = false;
+      await app.sendToGroup(g, 't2', msgUid: 't2');
+      expect(rosterOn('t2'), ['me', 'bob', 'carol']);
+    });
+
+    test('a plain member sends none', () async {
+      await _theirGroup(mem, 'g-theirs', ['someone-else', 'me', 'bob']);
+      await app.sendToGroup('g-theirs', 't1', msgUid: 't1');
+      expect(rosterOn('t1'), isNull);
+    });
+  });
+
+  group('a member who has not added me back', () {
+    // erin has my card on the relay only: what goes to her pair address is
+    // parked there until she adds me. fay too, and her onion is down
+    Future<void> notBack() async {
+      for (final (p, onion) in [('erin', ''), ('fay', 'o-fay')]) {
+        await mem.insert('contacts', {
+          'halo_id': p,
+          'onion': onion,
+          'xpub': 'x-$p',
+          'first_seen': 1,
+          'last_seen': 1,
+          'accepted': 1,
+          'back_paired': 0,
+        });
+      }
+      io.onionDown.add('o-fay');
+    }
+
+    int creates(String m) => io.got(m).where((x) => x == 'ctl:create').length;
+
+    test('gets the create once, and the sends after it bring no more '
+        'copies', () async {
+      await notBack();
+      final g = await app.createGroupAndAnnounce('Trip', [
+        'bob',
+        'erin',
+        'fay',
+      ]);
+      await app.ctlPassForTest;
+      expect(creates('bob'), 1);
+      expect(creates('erin'), 1);
+      expect(creates('fay'), 1);
+      // still owed: she is not in the group until it opens there
+      expect(queued('erin'), hasLength(1));
+      expect(queued('fay'), hasLength(1));
+      for (var i = 0; i < 10; i++) {
+        await app.sendToGroup(g, 'm$i', msgUid: 'm$i');
+      }
+      await due(controls: false);
+      await tick(app);
+      await due(controls: false);
+      await tick(app);
+      expect(creates('erin'), 1);
+      expect(creates('fay'), 1);
+      expect(io.got('bob'), contains('m9'));
+    });
+
+    test(
+      'its own schedule waits days for the next copy, not minutes',
+      () async {
+        await notBack();
+        await app.createGroupAndAnnounce('Trip', ['bob', 'erin']);
+        await app.ctlPassForTest;
+        final row = mem.rows('group_ctl_out').single;
+        expect(
+          row['next_at'] as int,
+          greaterThan(
+            DateTime.now().millisecondsSinceEpoch +
+                const Duration(days: 1).inMilliseconds,
+          ),
+        );
+        // a tick before then sends nothing
+        await tick(app);
+        expect(creates('erin'), 1);
+      },
+    );
+
+    test('a route that is down is tried again on its schedule', () async {
+      await notBack();
+      io.cut.add('erin');
+      final g = await app.createGroupAndAnnounce('Trip', ['bob', 'erin']);
+      await app.ctlPassForTest;
+      expect(creates('erin'), 0);
+      final row = mem.rows('group_ctl_out').single;
+      expect(
+        row['next_at'] as int,
+        lessThan(
+          DateTime.now().millisecondsSinceEpoch +
+              const Duration(hours: 1).inMilliseconds,
+        ),
+      );
+      // the route is back: the next try takes the create, once
+      io.cut.clear();
+      await app.sendToGroup(g, 'm1', msgUid: 'm1');
+      expect(creates('erin'), 0);
+      await due();
+      await tick(app);
+      await app.sendToGroup(g, 'm2', msgUid: 'm2');
+      await due(controls: false);
+      await tick(app);
+      expect(creates('erin'), 1);
+    });
+
+    test('once she adds me back the create goes at once, then what she '
+        'missed', () async {
+      await notBack();
+      final g = await app.createGroupAndAnnounce('Trip', ['bob', 'erin']);
+      await app.ctlPassForTest;
+      await app.sendToGroup(g, 'early', msgUid: 'e1');
+      expect(io.got('erin'), ['ctl:create']);
+      // her first frame: she has added me
+      final hi = await wrapMessage('', sender: asSender('erin'));
+      io.opens['c-hi'] = ('erin', hi);
+      await app.receiveOnion(['c-hi']);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await app.ctlPassForTest;
+      await tick(app);
+      expect(io.got('erin').where((x) => x == 'ctl:create'), hasLength(2));
+      expect(io.got('erin'), contains('early'));
+      expect(queued('erin'), isEmpty);
+    });
   });
 
   group('a control', () {

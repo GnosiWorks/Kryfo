@@ -38,6 +38,15 @@ Future<void> _contact(MemDb mem, String id, String caps) =>
       'caps_at': 1000,
     });
 
+// an engine that counts the asks for tor off the private route
+class _TorSpy implements HaloEngine {
+  int wants = 0;
+  @override
+  void wantTor() => wants++;
+  @override
+  dynamic noSuchMethod(Invocation i) => null;
+}
+
 class _Db extends DevTestDb {
   _Db(super.mem);
   @override
@@ -112,8 +121,11 @@ void main() {
   });
 
   group('the wait for the files service', () {
-    test('off the private route a big file waits, then says tor', () async {
-      appState.sendModeForTest = 'balanced';
+    // no native engine here: the asks for tor go to a counter
+    setUp(() => useEngineForTest(_TorSpy()));
+
+    test('private: a big file waits for tor, then says tor', () async {
+      appState.sendModeForTest = 'private';
       expect(appState.servicesReady, isFalse);
       final t = Stopwatch()..start();
       expect(
@@ -124,8 +136,22 @@ void main() {
       expect(dropNeedsTor('error: drop tor'), isTrue);
     });
 
-    test('a stop on the bubble ends the wait at once', () async {
+    // fast is direct: a big file goes straight to the
+    // files service at once, tor or not, and asks nothing of tor
+    test('fast: a big file goes at once, with tor down', () async {
+      final spy = _TorSpy();
+      useEngineForTest(spy);
       appState.sendModeForTest = 'balanced';
+      expect(appState.servicesReady, isFalse);
+      expect(
+        await appState.filesLaneUp('wf', wait: const Duration(seconds: 1)),
+        isTrue,
+      );
+      expect(spy.wants, 0);
+    });
+
+    test('a stop on the bubble ends the wait at once', () async {
+      appState.sendModeForTest = 'private';
       mediaCancelled.add('w2');
       addTearDown(mediaCancelled.clear);
       final t = Stopwatch()..start();

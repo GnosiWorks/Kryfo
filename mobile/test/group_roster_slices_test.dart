@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// an admin's group file carries the member list on each slice, read as
-// that slice goes: someone removed while the file is still going out is
-// not on the slices after the remove, so no other phone takes them back.
+// an admin's group file carries the member list on its first slice, and
+// only while the list is new to the group, read as that slice goes: no
+// slice after a remove takes the one removed back to the other phones.
 // once the admin has left, the slices carry no list at all, and the ids
 // and cards on a slice are always of the same list. the databases and the
 // engine are stand-ins
@@ -140,18 +140,43 @@ void main() {
     );
     expect(r, 'ok');
 
-    final toB = <int, List<String>?>{};
-    for (final (to, cipher) in io.sent) {
-      if (to != 'relay x-$_b') continue;
-      final env = unwrapMessage(cipher.substring('to $_b '.length));
-      toB[env.chunkIndex!] = env.roster;
-      final ids = {for (final p in env.rosterParticipants!) p['h']};
-      expect(ids, env.roster!.toSet(), reason: 'slice ${env.chunkIndex}');
+    final toB = _slicesTo(io, _b);
+    expect([for (final s in toB) s.$1], [0, 1, 2]);
+    expect(toB[0].$2, ['me', _b, _c]);
+    expect(toB[0].$3, {'me', _b, _c});
+    for (final (i, ids, cards) in toB.skip(1)) {
+      expect(ids, isNull, reason: 'slice $i');
+      expect(cards, isNull, reason: 'slice $i');
     }
-    expect(toB.keys, [0, 1, 2]);
-    expect(toB[0], ['me', _b, _c]);
-    expect(toB[1], ['me', _b]);
-    expect(toB[2], ['me', _b]);
+
+    // the list that changed rides the next file's first slice
+    io.sent.clear();
+    io.onSend = null;
+    expect(
+      await app.sendMediaToGroup(
+        _g,
+        path,
+        msgUid: 'file1b',
+        fileName: 'notes.bin',
+      ),
+      'ok',
+    );
+    expect(_slicesTo(io, _b).first.$2, ['me', _b]);
+
+    // and no list on the one after
+    io.sent.clear();
+    expect(
+      await app.sendMediaToGroup(
+        _g,
+        path,
+        msgUid: 'file1c',
+        fileName: 'notes.bin',
+      ),
+      'ok',
+    );
+    for (final (i, ids, _) in _slicesTo(io, _b)) {
+      expect(ids, isNull, reason: 'slice $i');
+    }
   });
 
   test('the admin leaving mid-file sends no list after', () async {
@@ -223,7 +248,8 @@ void main() {
       final got = _slicesTo(io, who);
       expect({for (final s in got) s.$1}, {0, 1, 2}, reason: who);
       for (final (i, ids, cards) in got) {
-        expect(cards, ids!.toSet(), reason: '$who slice $i');
+        expect(cards, ids?.toSet(), reason: '$who slice $i');
+        if (i > 0) expect(ids, isNull, reason: '$who slice $i');
       }
       // the slice caught up on is of the list after the remove
       final late = got.lastWhere((s) => s.$1 == 0);

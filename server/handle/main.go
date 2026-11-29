@@ -85,16 +85,21 @@ type store struct {
 	// restart (goneFile). past the clock window no such claim is taken
 	// anyway, so a time lives about that long and goes
 	gone map[string]int64
+	// handles released in the last lockDays: nobody but the key that let go
+	// takes one back meanwhile (lockFile)
+	locks map[string]lockMark
 	// one more with every change
 	gen uint64
-	// the change that last touched gone
+	// the change that last touched gone, and locks
 	goneGen uint64
+	lockGen uint64
 
 	// one file write at a time, the last change it holds, and the last
 	// change of gone its file holds
 	wmu       sync.Mutex
 	saved     uint64
 	goneSaved uint64
+	lockSaved uint64
 
 	// the file still has the claim times older registries wrote
 	legacy bool
@@ -104,13 +109,23 @@ type store struct {
 // empty: one that cannot be read or parsed stops the registry, or the next
 // write would replace every handle with what is left in memory
 func loadStore(path string) (*store, error) {
-	s := &store{path: path, m: map[string]entry{}, gone: map[string]int64{}}
-	if b, err := os.ReadFile(goneFile(path)); err == nil {
-		if err := json.Unmarshal(b, &s.gone); err != nil {
-			return nil, fmt.Errorf("%s: %w", goneFile(path), err)
+	s := &store{path: path, m: map[string]entry{}, gone: map[string]int64{}, locks: map[string]lockMark{}}
+	for f, v := range map[string]any{goneFile(path): &s.gone, lockFile(path): &s.locks} {
+		if b, err := os.ReadFile(f); err == nil {
+			if err := json.Unmarshal(b, v); err != nil {
+				return nil, fmt.Errorf("%s: %w", f, err)
+			}
+		} else if !errors.Is(err, os.ErrNotExist) {
+			return nil, err
 		}
-	} else if !errors.Is(err, os.ErrNotExist) {
-		return nil, err
+	}
+	// a file of null reads as no marks: a nil map would panic on the next
+	// release with the store's lock held
+	if s.gone == nil {
+		s.gone = map[string]int64{}
+	}
+	if s.locks == nil {
+		s.locks = map[string]lockMark{}
 	}
 	b, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {
@@ -129,6 +144,73 @@ func loadStore(path string) (*store, error) {
 // the released handles and their release times, beside the store. its own
 // file, so an older registry still reads the store
 func goneFile(path string) string { return path + ".gone" }
+
+// the registry's clock, moved in tests
+var clock = time.Now
+
+// how long a released handle stays with the key that let it go
+const lockDays = 30
+
+// a released handle's lock: the hash of the old key's signature on the
+// name (lockMsg), which only that key can make again, and the day it was let
+// go. nothing else: no key, no invite, no time of day. an older app's release
+// brings no hash, and then nobody takes the name back for the 30 days
+type lockMark struct {
+	Key string `json:"k"`
+	Day int64  `json:"d"`
+}
+
+// the locks beside the store, like the release times
+func lockFile(path string) string { return path + ".locked" }
+
+// what the app signs for its lock (engine/handle.go, handleLockMsg). ed25519
+// signs it the same every time, so the app makes it again for a reclaim
+func lockMsg(h string) string { return "kryfo-handle-lock-v1:" + h }
+
+// a release that brings a lock signs it with the rest
+func releaseMsgV3(h string, ts int64, lock string) string {
+	return fmt.Sprintf("kryfo-handle-release-v3:%s:%d:%s", h, ts, lock)
+}
+
+var lockHex = regexp.MustCompile(`^[0-9a-f]{64}$`)
+
+// whether unlock, shown with a claim by pub, is the signature whose hash
+// the lock on h keeps
+func (m lockMark) opens(h, pub, unlock string) bool {
+	if m.Key == "" || unlock == "" {
+		return false
+	}
+	sig, err := hex.DecodeString(unlock)
+	if err != nil {
+		return false
+	}
+	sum := sha256.Sum256(sig)
+	if hex.EncodeToString(sum[:]) != m.Key {
+		return false
+	}
+	return verifyMsg(pub, unlock, lockMsg(h))
+}
+
+func dayOf(now int64) int64 { return now - now%86400 }
+
+// whether the lock on h, if any, is still on at now. the day is the start
+// of the release's utc day, so one more day keeps every lock 30 full days
+func (s *store) lockedAt(h string, now int64) (lockMark, bool) {
+	m, ok := s.locks[h]
+	return m, ok && now < m.Day+(lockDays+1)*86400
+}
+
+// takes out the locks past their days. true when any went
+func (s *store) pruneLocks(now int64) bool {
+	pruned := false
+	for k := range s.locks {
+		if _, on := s.lockedAt(k, now); !on {
+			delete(s.locks, k)
+			pruned = true
+		}
+	}
+	return pruned
+}
 
 // takes out the release times past twice the clock window. true when any
 // went. under the write lock
@@ -172,11 +254,15 @@ func (s *store) settle(now int64) bool {
 		}
 	}
 	pruned := s.pruneGone(now)
-	if changed || pruned || s.legacy {
+	unlocked := s.pruneLocks(now)
+	if changed || pruned || unlocked || s.legacy {
 		s.legacy = false
 		s.gen++
 		if pruned {
 			s.goneGen = s.gen
+		}
+		if unlocked {
+			s.lockGen = s.gen
 		}
 		return true
 	}
@@ -193,6 +279,15 @@ func (s *store) tidy(now time.Time) error {
 	return s.save(gen)
 }
 
+// whether h was let go in the last lockDays. the check cannot tell whose
+// key asks, so it reads taken to everyone
+func (s *store) locked(h string) bool {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	_, on := s.lockedAt(h, clock().Unix())
+	return on
+}
+
 func (s *store) get(h string) (entry, bool) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -206,6 +301,8 @@ type tx struct {
 	h       string
 	changed bool
 	gone    bool
+	// a lock came or went in this change
+	marked bool
 }
 
 func (t *tx) get() (entry, bool) {
@@ -216,7 +313,30 @@ func (t *tx) get() (entry, bool) {
 // the time on the handle's release in the last while, or 0
 func (t *tx) goneAt() int64 { return t.s.gone[t.h] }
 
-func (t *tx) count() int { return len(t.s.m) }
+// whether the handle was let go in the last lockDays and this claim does
+// not show the old key's signature on it
+func (t *tx) lockedFrom(pub, unlock string) bool {
+	m, on := t.s.lockedAt(t.h, clock().Unix())
+	return on && !m.opens(t.h, pub, unlock)
+}
+
+// whether the handle is locked at all, for a claim that cannot show its key
+func (t *tx) locked() bool {
+	_, on := t.s.lockedAt(t.h, clock().Unix())
+	return on
+}
+
+// held names and names locked for nobody else: claiming and releasing
+// cannot keep more names from people than holding them
+func (t *tx) count() int {
+	n := len(t.s.m)
+	for h := range t.s.locks {
+		if _, held := t.s.m[h]; !held {
+			n++
+		}
+	}
+	return n
+}
 
 func (t *tx) put(e entry) {
 	e.Handle = t.h
@@ -224,11 +344,21 @@ func (t *tx) put(e entry) {
 	t.changed = true
 }
 
-// takes the handle out, remembering the time on the release
-func (t *tx) del(ts int64) {
+// takes the handle out, remembering the time on the release, and locks it
+// to the key that held it
+func (t *tx) del(ts int64, lock string) {
 	delete(t.s.m, t.h)
-	t.s.pruneGone(time.Now().Unix())
+	now := clock().Unix()
+	t.s.pruneGone(now)
+	if t.s.pruneLocks(now) {
+		t.marked = true
+	}
 	t.s.gone[t.h] = ts
+	// a short or reserved name goes to nobody: no lock to keep
+	if newNameOK(t.h) {
+		t.s.locks[t.h] = lockMark{Key: lock, Day: dayOf(now)}
+		t.marked = true
+	}
 	t.changed = true
 	t.gone = true
 }
@@ -244,6 +374,9 @@ func (s *store) update(h string, f func(t *tx) error) error {
 	}
 	if t.gone {
 		s.goneGen = s.gen
+	}
+	if t.marked {
+		s.lockGen = s.gen
 	}
 	gen := s.gen
 	s.mu.Unlock()
@@ -270,12 +403,23 @@ func (s *store) save(gen uint64) error {
 	snap := maps.Clone(s.m)
 	at := s.gen
 	var gone map[string]int64
+	var locks map[string]lockMark
 	if s.goneGen > s.goneSaved {
 		gone = maps.Clone(s.gone)
 	}
+	// the lock file only when a lock came or went
+	if s.lockGen > s.lockSaved {
+		locks = maps.Clone(s.locks)
+	}
 	s.mu.RUnlock()
-	// the release's mark first: a crash between the two leaves the handle
-	// held and marked, never gone and unmarked
+	// the release's marks first: a crash between them and the store leaves
+	// the handle held and marked, never gone and unmarked
+	if locks != nil {
+		if err := writeJSONFile(lockFile(s.path), locks); err != nil {
+			return err
+		}
+		s.lockSaved = at
+	}
 	if gone != nil {
 		if err := writeJSONFile(goneFile(s.path), gone); err != nil {
 			return err
@@ -386,7 +530,7 @@ func checkSig(raw map[string]string, h string, msgV2 func(int64) string) (ts int
 		if _, err := fmt.Sscan(raw["ts"], &ts); err != nil {
 			return 0, true, "bad request"
 		}
-		now := time.Now().Unix()
+		now := clock().Unix()
 		if ts < now-signSkew || ts > now+signSkew {
 			return 0, true, "check the phone's clock"
 		}
@@ -674,6 +818,9 @@ func routes(st *store, lim *limiter) http.Handler {
 			return
 		}
 		_, taken := st.get(h)
+		if !taken {
+			taken = st.locked(h)
+		}
 		writeJSON(w, http.StatusOK, map[string]any{"free": !taken})
 	})
 
@@ -756,10 +903,17 @@ func routes(st *store, lim *limiter) http.Handler {
 				if !newNameOK(in.Handle) {
 					return refusal{http.StatusOK, takenMsg}
 				}
+				// released in the last 30 days: only the key that let it
+				// go takes it back, signed with its time
+				if (v2 && t.lockedFrom(in.Pubkey, raw["unlock"])) || (!v2 && t.locked()) {
+					return refusal{http.StatusOK, takenMsg}
+				}
 				if gone := t.goneAt(); gone > 0 && (!v2 || ts <= gone) {
 					return refusal{http.StatusOK, "an older change"}
 				}
-				if t.count() >= maxHandles {
+				// a locked name is counted already: its owner taking it
+				// back adds nothing
+				if !t.locked() && t.count() >= maxHandles {
 					return refusal{http.StatusServiceUnavailable, "the registry is full"}
 				}
 				if !newNameLim.allow() {
@@ -793,9 +947,23 @@ func routes(st *store, lim *limiter) http.Handler {
 			return
 		}
 		h := strings.ToLower(strings.TrimSpace(raw["handle"]))
-		ts, v2, why := checkSig(raw, h, func(ts int64) string { return releaseMsgV2(h, ts) })
+		// a lock rides signed with the release, or there is none
+		lock := raw["lock"]
+		if lock != "" && !lockHex.MatchString(lock) {
+			refuse(w, "bad request")
+			return
+		}
+		ts, v2, why := checkSig(raw, h, func(ts int64) string {
+			if lock != "" {
+				return releaseMsgV3(h, ts, lock)
+			}
+			return releaseMsgV2(h, ts)
+		})
 		if !v2 {
-			ts = time.Now().Unix()
+			lock = ""
+		}
+		if !v2 {
+			ts = clock().Unix()
 		}
 		err := st.update(h, func(t *tx) error {
 			e, ok := t.get()
@@ -811,7 +979,7 @@ func routes(st *store, lim *limiter) http.Handler {
 			case v2 && ts < e.SignedAt:
 				return refusal{http.StatusOK, "an older change"}
 			}
-			t.del(ts)
+			t.del(ts, lock)
 			return nil
 		})
 		if refused(w, err) {
@@ -1215,7 +1383,7 @@ func listingHandler(st *store) http.HandlerFunc {
 		h := strings.ToLower(strings.TrimSpace(raw["handle"]))
 		var ts int64
 		_, tsErr := fmt.Sscan(raw["ts"], &ts)
-		now := time.Now().Unix()
+		now := clock().Unix()
 		listed := raw["listed"] == "1"
 		name := raw["name"]
 		signed := verifyMsg(raw["pubkey"], raw["sig"], listingMsg(h, listed, ts, name))

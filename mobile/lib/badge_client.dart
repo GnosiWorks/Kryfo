@@ -8,7 +8,7 @@ import 'dart:typed_data';
 import 'package:ed25519_edwards/ed25519_edwards.dart' as ed;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
-import 'main.dart' show engine, sessionQuiet;
+import 'main.dart' show appState, engine, sessionQuiet, AppStateRoute;
 
 // changing the key invalidates existing receipts
 const String kBadgeOnion =
@@ -74,6 +74,8 @@ Future<InvoiceAsk> createInvoice(
   if (!kBadgeTiersShown || sessionQuiet) {
     return const InvoiceAsk.failed(InvoiceFailure.service);
   }
+  // the service is an onion, through tor on every route
+  appState.torWanted();
   final took = Stopwatch()..start();
   final first = await _askInvoice(tier, again);
   // past a minute the person has waited enough: the address is there
@@ -143,6 +145,7 @@ Future<({InvoiceAsk ask, bool again})> _askInvoice(
 /// its public key, answer ignored. nothing is made on the server
 Future<void> warmBadgeService() async {
   if (!kBadgeTiersShown || sessionQuiet) return;
+  appState.torWanted();
   try {
     await engine.torGetJson('$kBadgeOnion/pubkey');
   } catch (_) {
@@ -160,6 +163,7 @@ void useBadgeKeyForTest(String? b64) => _pinnedKey = b64 ?? kBadgePubKeyB64;
 /// unsigned or badly signed "paid" is an error
 Future<BadgeReceipt> fetchReceipt(String invoiceId) async {
   if (sessionQuiet) return const BadgeReceipt(ReceiptState.error);
+  appState.torWanted();
   final raw = await engine.torGetJson('$kBadgeOnion/receipt?id=$invoiceId');
   if (raw.startsWith('error:')) return const BadgeReceipt(ReceiptState.error);
   try {

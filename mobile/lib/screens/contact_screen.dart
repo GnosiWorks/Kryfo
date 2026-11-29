@@ -687,8 +687,8 @@ class _ContactScreenState extends State<ContactScreen> {
                         ],
                       ),
                     ),
-                    // the names rule: their @name and their three words
-                    // both, whatever the first line says
+                    // the names rule: their @name under a name you gave.
+                    // the words sit with the safety number, below
                     if (_nickname != null &&
                         handleFor(widget.haloId) != null) ...[
                       const SizedBox(height: 4),
@@ -701,17 +701,7 @@ class _ContactScreenState extends State<ContactScreen> {
                         ),
                       ),
                     ],
-                    if (_nickname != null ||
-                        handleFor(widget.haloId) != null) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        widget.haloId,
-                        style: HaloType.mono(
-                          size: 12.5,
-                          color: HaloColors.amberText,
-                        ),
-                      ),
-                    ],
+
                     EaseSize(
                       child: badge != null
                           ? Padding(
@@ -798,6 +788,25 @@ class _ContactScreenState extends State<ContactScreen> {
                       ),
               ),
             ),
+            // who they are: the only place the words show besides the
+            // first line of one with no other name. the safety number is
+            // behind verify keys
+            if (!widget.support && !isDevChat(widget.haloId)) ...[
+              HaloSection(l10n.contactWhoTheyAre),
+              HaloGroup(
+                children: [
+                  HaloRow(
+                    icon: Icons.verified_user_outlined,
+                    label: widget.haloId,
+                    labelStyle: HaloType.mono(
+                      size: 13.5,
+                      color: HaloColors.amberText,
+                    ),
+                    hint: l10n.contactWordsAreTheirs,
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: 22),
             // the cards ease in once there is something to put on them
             EaseSize(

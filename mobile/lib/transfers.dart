@@ -10,6 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'container.dart';
 import 'desktop/desktop_mode.dart' show onDesktop;
+import 'lock_state.dart' show lockState;
+import 'main.dart' show appState, AppStateRoute;
 import 'voice_format.dart' show isVoiceName;
 import 'l10n/l10n.dart';
 import 'l10n/numbers.dart';
@@ -83,13 +85,21 @@ const kTorBytesPerSecond = 64 * 1024;
 /// a send this big is asked about first; anything smaller just goes
 const kBigSendBytes = 512 * 1024;
 
-/// the one guess before a send of how long [bytes] take over tor, the same
-/// words in the sending sheet and in the question before a big send:
-/// "Under a minute over Tor", "About 3 min over Tor"
+/// a careful pace straight to the files service, as fast sends: 50 MB took
+/// a little under two minutes on a real phone
+const kDirectBytesPerSecond = 256 * 1024;
+
+/// the one guess before a send of how long [bytes] take, the same words in
+/// the sending sheet and in the question before a big send. private, and a
+/// hidden chat's on fast, go over tor: "About 3 min over Tor". fast goes
+/// straight: "About 1 min"
 String torTimeLine(int bytes) {
-  final secs = (bytes / kTorBytesPerSecond).ceil();
-  if (secs < 60) return l10n.trayTimeSoon;
-  return l10n.trayTimeMinutes(whole((secs / 60).ceil()));
+  final tor = appState.sendMode == 'private' || lockState.inVault;
+  final secs = (bytes / (tor ? kTorBytesPerSecond : kDirectBytesPerSecond))
+      .ceil();
+  if (secs < 60) return tor ? l10n.trayTimeSoon : l10n.trayTimeSoonDirect;
+  final n = whole((secs / 60).ceil());
+  return tor ? l10n.trayTimeMinutes(n) : l10n.trayTimeMinutesDirect(n);
 }
 
 /// how long is left, as a part of a line: under a minute, whole minutes

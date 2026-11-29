@@ -4,6 +4,7 @@
 // is told this phone has it. a file that is gone shows the message with a
 // line saying so, a fetch that fails waits for its next try, and a take
 // back stops a fetch. the databases, signal and the engine are stand-ins
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -25,6 +26,7 @@ import 'package:kryfo/main.dart'
         AppStateBoot,
         AppStateFiles,
         AppStateReceive,
+        AppStateRoute,
         HaloEngine,
         useDatabasesForTest,
         useEngineForTest;
@@ -34,6 +36,7 @@ import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/transfers.dart';
+import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
@@ -92,6 +95,8 @@ class _Engine implements HaloEngine {
   List<int>? sealedBytes;
   String blindAnswer = 'held';
   final fetched = <String>[];
+  // the job of the fetch that came in last
+  String job = '';
   final gots = <(String, String)>[];
   final cancels = <String>[];
   final sends = <String>[];
@@ -105,6 +110,7 @@ class _Engine implements HaloEngine {
   Future<String> fileFetch(String job) async {
     final path = RegExp(r'"path":"([^"]+)"').firstMatch(job)!.group(1)!;
     fetched.add(path);
+    this.job = job;
     await during?.call();
     if (job.contains('"blind":true')) {
       final b = sealedBytes;
@@ -153,15 +159,16 @@ class _Engine implements HaloEngine {
       throw UnimplementedError('the engine was asked for ${i.memberName}');
 }
 
-DropFrame _frame([String id = 'ab', String sum = '12']) => DropFrame(
-  host: kDropHost,
-  id: id * 16,
-  key: 'cd' * 32,
-  size: 3,
-  chunks: 1,
-  sum: sum.length == 64 ? sum : sum * 32,
-  token: _tok,
-);
+DropFrame _frame([String id = 'ab', String sum = '12', int size = 3]) =>
+    DropFrame(
+      host: kDropHost,
+      id: id * 16,
+      key: 'cd' * 32,
+      size: size,
+      chunks: dropPadChunks((size + kDropChunk - 1) ~/ kDropChunk),
+      sum: sum.length == 64 ? sum : sum * 32,
+      token: _tok,
+    );
 
 // the hash of what the fake engine writes: the file the sender sent
 final _sum7 = sha256.convert([7, 7, 7]).toString();
@@ -189,11 +196,12 @@ void main() {
     String id = 'ab',
     String sum = '12',
     String name = 'video_ab12cd34.mp4',
+    int size = 3,
   }) => wrapMessage(
     'the plan',
     msgUid: uid,
     fileName: name,
-    drop: _frame(id, sum),
+    drop: _frame(id, sum, size),
     sender: asSender(_x),
   );
 
@@ -775,6 +783,59 @@ void main() {
     await app.fetchDropsInForTest(live);
     expect(eng.fetched, hasLength(1));
     expect(live.msgs.where((m) => m['msg_uid'] == 'f1'), hasLength(1));
+  });
+
+  // small files first: a photo never waits behind a big download
+  test(
+    'a small file comes beside a big one on its way, not after it',
+    () async {
+      app
+        ..setTorStatusForTest(TorStatus.bootstrapped)
+        ..setRouteOKForTest(true);
+      final big = Completer<void>();
+      eng.during = () async {
+        if (eng.job.contains('b1' * 16)) await big.future;
+      };
+      await from(_x, await drop('big', id: 'b1', size: 45 << 20));
+      expect(eng.fetched, hasLength(1));
+      await from(_x, await drop('small', id: 'c1', size: 212 << 10));
+      for (var i = 0; i < 100 && live.msg('small') == null; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      expect(live.msg('small'), isNotNull, reason: 'not behind the big one');
+      expect(live.msg('big'), isNull);
+      big.complete();
+      for (var i = 0; i < 100 && live.msg('big') == null; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      expect(live.msg('big'), isNotNull);
+      // each once, and never two big ones side by side
+      expect(eng.fetched, hasLength(2));
+    },
+  );
+
+  // both due at a start, the big one first: the pass leaves the small one
+  // to its lane and never fetches it twice
+  test('a start with a big and a small file due fetches each once', () async {
+    await from(_x, await drop('big2', id: 'b2', size: 45 << 20));
+    await from(_x, await drop('small2', id: 'c2', size: 212 << 10));
+    expect(eng.fetched, isEmpty);
+    final big = Completer<void>();
+    eng.during = () async {
+      if (eng.job.contains('b2' * 16)) await big.future;
+    };
+    app
+      ..setTorStatusForTest(TorStatus.bootstrapped)
+      ..setRouteOKForTest(true);
+    final pass = app.fetchDrops();
+    for (var i = 0; i < 100 && live.msg('small2') == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    expect(live.msg('small2'), isNotNull);
+    big.complete();
+    await pass;
+    expect(live.msg('big2'), isNotNull);
+    expect(eng.fetched, hasLength(2));
   });
 
   test('a file gone from the service shows the message and a line', () async {

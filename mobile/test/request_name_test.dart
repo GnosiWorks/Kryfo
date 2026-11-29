@@ -169,7 +169,9 @@ void main() {
     requestReadWaitForTest = () => Duration.zero;
   });
 
-  tearDown(() => requestReadWaitForTest = null);
+  tearDown(() {
+    requestReadWaitForTest = null;
+  });
 
   group('the title', () {
     test('the name you gave, else the checked @name, else the words', () {

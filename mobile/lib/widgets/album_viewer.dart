@@ -21,7 +21,8 @@ import '../theme.dart';
 import 'album_grid.dart' show albumFlight, albumHeroTag;
 import 'decode_px.dart';
 import 'halo_hero.dart';
-import 'motion.dart' show houseSpring, kHouseCurve, kText2, motionStill;
+import 'motion.dart' show houseSpring, kHouseCurve, motionStill;
+import 'photo_not_shown.dart';
 import 'photo_zoom.dart';
 import 'sealed_picture.dart';
 import 'side_band.dart';
@@ -660,8 +661,7 @@ class _PhotoPageState extends State<_PhotoPage>
         shaped: true,
         decodeWidth: px,
         fit: BoxFit.contain,
-        errorBuilder: (_, _, _) =>
-            Icon(Icons.image_not_supported_outlined, size: 28, color: kText2),
+        errorBuilder: (_, _, _) => const PhotoNotShown(),
       ),
     );
     final hero = widget.hero;

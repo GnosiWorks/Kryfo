@@ -271,9 +271,16 @@ extension AppStateArrivals on AppState {
         reached: reached,
       );
       if (AppState._shown(to)) _typingAnswered(senderHaloId, env);
-      // linked devices: what reached this phone alone goes on to my devices
-      if (linkedDevicesOn && !fromDevice && !fromBackPair) {
-        await _ownPassOn(senderHaloId, env, wire, to);
+      // linked devices: what reached this phone alone goes on to my devices,
+      // a contact's linked computer's too: it may hold no list of mine yet
+      if (linkedDevicesOn && !fromBackPair) {
+        await _ownPassOn(
+          senderHaloId,
+          env,
+          wire,
+          to,
+          fromTheirDevice: fromDevice,
+        );
       }
       // a v4 first contact keeps no onion until they answer: their first
       // frame on the session gives it, and a held one is never replaced
@@ -633,6 +640,8 @@ extension AppStateArrivals on AppState {
         unawaited(forgetPeerFc(senderHaloId));
         // added back: our photo may go to them now
         unawaited(photoSweep());
+        // and the group controls parked for them (kGroupCtlParked)
+        unawaited(_owedDueFor(senderHaloId));
         // the door just opened: rows parked for them go now, not when the
         // backoff runs out
         _outboxTries.clear();
@@ -701,6 +710,8 @@ extension AppStateArrivals on AppState {
         at: arrivedAt,
         opener: fromBackPair,
       );
+      // a member in or out: who my @name goes to moves
+      unawaited(nameSweep());
       changed();
       return to;
     }
@@ -718,6 +729,17 @@ extension AppStateArrivals on AppState {
     // a slice of their profile photo, or its take-back
     if (env.photo != null) {
       await _takePhoto(senderHaloId, env, db);
+      return to;
+    }
+    // their @name, or none any more: kept to be checked
+    if (env.name != null) {
+      await _takeName(
+        senderHaloId,
+        env,
+        db,
+        to: to,
+        aside: fromDevice || into != null,
+      );
       return to;
     }
     // a frame for a message not here yet waits for it, from a contact or a
@@ -1125,13 +1147,14 @@ extension AppStateArrivals on AppState {
     // a sender a friend introduced is not a stranger: no pow, no cap. they
     // still land in requests and still need an accept to get a reply.
     // a stranger's words take one of their two as they are saved, below.
-    // his support chats have no limit: only their proof of work
+    // his support chats have no limit, only their proof of work, but are
+    // counted: one he declines is turned away as any request is
     var stranger = false;
     int? strangerCap;
     if (!isGroup && !await db.isAccepted(senderHaloId)) {
       final vouched = await db.isVouched(senderHaloId);
-      stranger = !support.on;
-      strangerCap = vouched ? null : 2;
+      stranger = true;
+      strangerCap = vouched || support.on ? null : 2;
       // pow: only the back-pair message (true first contact) must carry a
       // valid nonce, the one lane a cold stranger can arrive on. a whisper
       // through an existing session already paid once. dropped silently so
@@ -1901,7 +1924,7 @@ extension AppStateArrivals on AppState {
   }) {
     if (hint == null || to != RouteTo.everyday || isDevChat(id)) return;
     if (sessionQuiet || linkedRole || !_aRequest(row)) return;
-    if (!registryReady || (kRequestNameOnOpenOnly && !opened)) {
+    if (!hintRegistryReady || (kRequestNameOnOpenOnly && !opened)) {
       _requestLookups.wait(id, hint);
       return;
     }
@@ -1910,13 +1933,13 @@ extension AppStateArrivals on AppState {
     unawaited(() async {
       try {
         // the read does not follow the delivery at once (request_name.dart)
-        if (!kRequestNameOnOpenOnly) {
-          await Future<void>.delayed(
-            requestReadWaitForTest?.call() ?? requestReadWait(),
-          );
-        }
+        await _registryPace.turn(
+          kRequestNameOnOpenOnly
+              ? Duration.zero
+              : requestReadWaitForTest?.call() ?? requestReadWait(),
+        );
         bool same() => identical(s, _session) && !sessionQuiet;
-        if (!same() || !registryReady) return;
+        if (!same() || !hintRegistryReady) return;
         final r = await db.getContact(id);
         if (!_aRequest(r)) return;
         // the key their row and their session are bound to, both
@@ -1972,7 +1995,7 @@ extension AppStateArrivals on AppState {
   /// requests screen calls it as it opens
   Future<void> checkWaitingRequestNames() async {
     try {
-      if (sessionQuiet || !registryReady) return;
+      if (sessionQuiet || !hintRegistryReady) return;
       final db = session.primary;
       for (final MapEntry(key: id, value: hint)
           in _requestLookups.drain().entries) {
@@ -2003,6 +2026,11 @@ extension AppStateArrivals on AppState {
     }
     if (!_devIdentity) return (on: false, fresh: false);
     try {
+      // a request he declined, or one that came without the marker, is no
+      // support chat: the marker never opens one for a key he turned away
+      if (!await db.support.has(sender) && await db.countedRequest(sender)) {
+        return (on: false, fresh: false);
+      }
       return await fileSupport(
         db.support,
         sender,

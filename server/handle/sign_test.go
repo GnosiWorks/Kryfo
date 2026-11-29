@@ -2,6 +2,8 @@
 package main
 
 import (
+	"crypto/ed25519"
+	"encoding/hex"
 	"fmt"
 	"testing"
 	"time"
@@ -167,7 +169,7 @@ func TestOlderChangesAreRefused(t *testing.T) {
 	if out := post(t, c, srv.URL, "/handle/release", releaseBody("wrenx", o, now-30)); out["error"] != "an older change" {
 		t.Fatalf("a release from before the last claim: %v", out)
 	}
-	if out := post(t, c, srv.URL, "/handle/release", releaseBody("wrenx", o, now)); out["ok"] != true {
+	if out := post(t, c, srv.URL, "/handle/release", lockedRelease("wrenx", o, now)); out["ok"] != true {
 		t.Fatal(out)
 	}
 	// a claim from before the release does not bring it back
@@ -177,8 +179,10 @@ func TestOlderChangesAreRefused(t *testing.T) {
 	if held(st, "wrenx") {
 		t.Fatal("the handle came back")
 	}
-	// a new one does
-	if out := post(t, c, srv.URL, "/handle/claim", claimBody("wrenx", "again", o, now+1)); out["ok"] != true {
+	// a new one does, showing the lock's signature
+	again := claimBody("wrenx", "again", o, now+1)
+	again["unlock"] = hex.EncodeToString(ed25519.Sign(o.priv, []byte(lockMsg("wrenx"))))
+	if out := post(t, c, srv.URL, "/handle/claim", again); out["ok"] != true {
 		t.Fatalf("claiming it again: %v", out)
 	}
 }

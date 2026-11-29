@@ -249,15 +249,19 @@ DropSent? dropSentOf(String r) {
 }
 
 /// the job the engine sends a file with
+/// [tor]: over tor whatever the mode, a hidden chat's file. otherwise an
+/// upload follows the mode, direct in fast, tor in private
 String dropSendJob({
   required String path,
   required String uid,
   required List<String> members,
+  bool tor = false,
 }) => jsonEncode({
   'path': path,
   'uid': uid,
   'members': members,
   'host': kDropHost,
+  if (tor) 'tor': true,
 });
 
 /// a file goes through the files service when it takes more than one
@@ -485,6 +489,21 @@ class DropFetch {
     tries: tries,
     at: at,
   );
+}
+
+/// files up to this come in a lane of their own, beside a big download:
+/// a photo or a voice note never waits behind one
+const kSmallFetchBytes = 4 << 20;
+
+/// the fetch for [uid] while it is due, or null
+Future<DropFetch?> dueFetchOf(Database db, String uid) async {
+  final r = await db.query(
+    'file_fetches',
+    where: 'msg_uid = ? AND next_at < ?',
+    whereArgs: [uid, DateTime.now().millisecondsSinceEpoch + 1],
+    limit: 1,
+  );
+  return r.isEmpty ? null : DropFetch.fromRow(r.first);
 }
 
 /// the fetch for [uid], or null

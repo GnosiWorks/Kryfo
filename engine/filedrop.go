@@ -3,9 +3,10 @@ package main
 
 // big files go through our files service (server/files) instead of the
 // relay: sealed here with a key of their own, sent up in parts, and fetched
-// by each recipient with the key from the message. over tor on every route,
+// by each recipient with the key from the message. in private over tor,
 // each file on a circuit of its own, so the service never sees an address
-// and cannot tie two files to one circuit.
+// and cannot tie two files to one circuit. in fast straight to the
+// service, as fast's messages go; a hidden chat's file keeps tor there too.
 //
 // the id, the key, the sender's token and each recipient's token come from
 // the identity key, the message id and the file's hash. a send cut off
@@ -146,6 +147,17 @@ func dropClient(lane string) (*http.Client, error) {
 		return nil, err
 	}
 	return dropClientOn(dial), nil
+}
+
+// an upload, or its take back, goes over tor in private and for a hidden
+// chat's file; in fast it goes straight, as fast's relay sockets
+func dropOverTor(tor bool) bool { return tor || currentMode() == modePrivate }
+
+func dropSendClient(lane string, tor bool) (*http.Client, error) {
+	if dropOverTor(tor) {
+		return dropClient(lane)
+	}
+	return dropClientOn(dropDirectDial), nil
 }
 
 func dropClientOn(dial dialFn) *http.Client {
@@ -352,6 +364,9 @@ type dropSendJob struct {
 	// a take back by the values alone, read from the file before it went
 	ID  string `json:"id"`
 	Own string `json:"own"`
+	// over tor whatever the mode: a hidden chat's file. otherwise an
+	// upload follows the mode, direct in fast, tor in private
+	Tor bool `json:"tor"`
 }
 
 type dropSent struct {
@@ -407,11 +422,20 @@ func dropSend(jobJSON string) string {
 	chunks := dropPadChunks(int((size + dropChunk - 1) / dropChunk))
 	sealed := int64(chunks) * dropSealed
 	j.total.Store(sealed)
-	c, err := dropClient("files:" + v.id)
+	// the route it goes on: a switch to private cuts a direct one, and the
+	// next try goes over tor, on from the parts that are in
+	routeC := routeEnded()
+	jobCtx := ctx
+	c, err := dropSendClient("files:"+v.id, job.Tor)
 	if err != nil {
 		return "error: tor"
 	}
 	defer c.CloseIdleConnections()
+	if !dropOverTor(job.Tor) {
+		var cancel context.CancelFunc
+		ctx, cancel = onRoute(ctx, routeC)
+		defer cancel()
+	}
 	out := dropSent{ID: v.id, Key: hex.EncodeToString(v.key), Size: size, Chunks: chunks, Sum: hex.EncodeToString(sum), Tokens: map[string]string{}}
 	got := []string{}
 	for _, m := range job.Members {
@@ -421,6 +445,9 @@ func dropSend(jobJSON string) string {
 	}
 	word, sent := dropUpload(ctx, c, base, job, v, size, chunks, sealed, got, j)
 	out.Sent = sent
+	if word == "cancelled" && routeGone(routeC) && jobCtx.Err() == nil {
+		word = "net"
+	}
 	if word != "" {
 		if word == "cancelled" {
 			// what went up of it goes too
@@ -813,7 +840,7 @@ func dropDrop(jobJSON string) string {
 		}
 	}
 	defer dropLane("files:" + v.id)
-	c, err := dropClient("files:" + v.id)
+	c, err := dropSendClient("files:"+v.id, job.Tor)
 	if err != nil {
 		return "error: tor"
 	}

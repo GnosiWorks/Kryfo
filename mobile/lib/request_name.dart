@@ -66,6 +66,32 @@ Duration requestReadWait([Random? r]) => Duration(
 /// the wait, stood in by the tests
 Duration Function()? requestReadWaitForTest;
 
+/// how one read of an @name leaves the phone
+enum HintLane { fresh, onion, direct }
+
+/// private: a tor circuit made for this read alone, so no two reads (nor a
+/// read and anything else) ever share one, and the registry cannot put the
+/// names one phone asked about side by side. fast: the registry's onion
+/// over tor when it has one, else straight
+HintLane hintLaneFor({required bool private, required String onion}) => private
+    ? HintLane.fresh
+    : onion.isNotEmpty
+    ? HintLane.onion
+    : HintLane.direct;
+
+/// one read of an @name at a time, each after its own random wait,
+/// requests and contacts alike
+class RegistryPace {
+  Future<void> _turn = Future.value();
+
+  /// waits [first] once the reads before it are through
+  Future<void> turn(Duration first) {
+    final mine = _turn.then((_) => Future<void>.delayed(first));
+    _turn = mine.catchError((Object _) {});
+    return mine;
+  }
+}
+
 /// who a run asked about already, answered or not, and the hints still
 /// waiting for a read. every read counts: one per person a run, and
 /// [kRequestLookupsMost] a run, whatever it gave. memory only
@@ -82,6 +108,10 @@ class RequestLookups {
     _waiting.remove(id);
     return true;
   }
+
+  /// whether [id] could still be read this run
+  bool canTake(String id) =>
+      _asked.length < kRequestLookupsMost && !_asked.contains(id);
 
   /// a hint that could not be asked about now (no route, or the switch)
   void wait(String id, String hint) {

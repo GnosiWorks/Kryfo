@@ -499,6 +499,19 @@ class HaloEngine {
     }
   }
 
+  // off the private route something needs tor (the files service): on
+  // automatic tor stays off the network there until this is said
+  late final CStrFnDart _wantTor = _lib.lookupFunction<CStrFn, CStrFnDart>(
+    'HaloWantTor',
+  );
+  void wantTor() {
+    try {
+      _take(_wantTor());
+    } on ArgumentError {
+      // an older engine
+    }
+  }
+
   // a check per line of the last lines handed over, as json
   late final CStrFnDart _lineChecks = _lib.lookupFunction<CStrFn, CStrFnDart>(
     'HaloBridgeLineChecks',
@@ -680,6 +693,10 @@ class HaloEngine {
 
   Future<String> handleClaim(String h, String invite, String bio) =>
       _ffiOnIsolate('HaloHandleClaim', [h, invite, bio], wait: registryWait);
+
+  /// takes back a handle this key let go in the last 30 days
+  Future<String> handleReclaim(String h, String invite, String bio) =>
+      _ffiOnIsolate('HaloHandleReclaim', [h, invite, bio], wait: registryWait);
 
   Future<String> handleRelease(String h) =>
       _ffiOnIsolate('HaloHandleRelease', [h], wait: registryWait);
@@ -1158,6 +1175,15 @@ class HaloEngine {
   // a donation is still unconfirmed. off the ui thread, as above.
   Future<String> torGetJson(String url) => _ffiOnIsolate(
     'HaloTorGetJSON',
+    [url],
+    wait: const Duration(seconds: 80),
+    what: 'tor',
+  );
+
+  // someone's @name by url, over tor on every route, on a circuit made for
+  // this read alone
+  Future<String> freshTorGetJson(String url) => _ffiOnIsolate(
+    'HaloFreshTorGetJSON',
     [url],
     wait: const Duration(seconds: 80),
     what: 'tor',
