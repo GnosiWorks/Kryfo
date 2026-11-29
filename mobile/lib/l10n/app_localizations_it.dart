@@ -1421,6 +1421,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get chatCouldNotReadThat => 'Impossibile leggere il file';
 
   @override
+  String get chatFileEmpty => 'Il file è vuoto';
+
+  @override
   String get chatCouldNotCleanThat => 'Impossibile ripulire il video';
 
   @override
@@ -1675,6 +1678,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Saluta.';
+
+  @override
+  String get chatTheirWordsComing => 'I suoi messaggi stanno arrivando…';
 
   @override
   String get chatJustTheTwoOf => 'Solo voi due, cifrato end-to-end.';
@@ -7652,10 +7658,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get flowVaultDigits => 'Dai anche al tuo PIN sei cifre o più, perché chi guarda può contare i puntini.';
 
   @override
-  String get flowVaultReplace => 'Questo sostituisce tutte le chat nascoste che questo telefono ha già.';
+  String get flowVaultReplace => 'Già configurate? Apri Kryfo con il PIN delle chat nascoste e scegli Nascondi chat nel menu di una chat. Questo sostituisce tutte le chat nascoste che questo telefono ha già.';
 
   @override
-  String get flowVaultReplaceDesk => 'Questo sostituisce tutte le chat nascoste che questo computer ha già.';
+  String get flowVaultReplaceDesk => 'Già configurate? Apri Kryfo con il PIN delle chat nascoste e scegli Nascondi chat nel menu di una chat. Questo sostituisce tutte le chat nascoste che questo computer ha già.';
 
   @override
   String get flowVaultChoose => 'Scegli un PIN delle chat nascoste';
@@ -7718,7 +7724,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get flowVaultDone => 'Chat nascoste configurate';
 
   @override
-  String get flowVaultDoneLine => 'Digita il tuo PIN delle chat nascoste nella schermata di blocco per vederle. Passa a un\'altra app e tornano fuori vista.';
+  String get flowVaultDoneLine => 'Digita il tuo PIN delle chat nascoste nella schermata di blocco per vederle. Passa a un\'altra app e tornano fuori vista. Per nascondere un\'altra chat più avanti, apri Kryfo con quel PIN e scegli Nascondi chat nel suo menu.';
 
   @override
   String get flowVaultChanged => 'PIN delle chat nascoste cambiato';
@@ -7727,10 +7733,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get flowVaultChangedLine => 'Le tue chat nascoste si aprono con il nuovo. Il vecchio ora non apre più nulla.';
 
   @override
-  String get howVault => 'Il tuo PIN delle chat nascoste apre Kryfo con le chat nascoste; il tuo PIN e la tua impronta, senza. Configurare di nuovo le chat nascoste sostituisce quelle che questo telefono ha. Se dimentichi il PIN delle chat nascoste, sono perse per sempre.';
+  String get howVault => 'Il tuo PIN delle chat nascoste apre Kryfo con le chat nascoste; il tuo PIN e la tua impronta, senza. Per nascondere altre chat, apri Kryfo con quel PIN e scegli Nascondi chat. Configurare di nuovo le chat nascoste sostituisce quelle che questo telefono ha. Se dimentichi il PIN delle chat nascoste, sono perse per sempre.';
 
   @override
-  String get howVaultDesk => 'Il tuo PIN delle chat nascoste apre Kryfo con le chat nascoste; il tuo PIN, senza. Configurare di nuovo le chat nascoste sostituisce quelle che questo computer ha. Se dimentichi il PIN delle chat nascoste, sono perse per sempre.';
+  String get howVaultDesk => 'Il tuo PIN delle chat nascoste apre Kryfo con le chat nascoste; il tuo PIN, senza. Per nascondere altre chat, apri Kryfo con quel PIN e scegli Nascondi chat. Configurare di nuovo le chat nascoste sostituisce quelle che questo computer ha. Se dimentichi il PIN delle chat nascoste, sono perse per sempre.';
 
   @override
   String get chatHide => 'Nascondi chat';
@@ -9361,6 +9367,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Questo file pesa $size. In questa chat i file possono arrivare a $max finché tutti non aggiornano Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'In questa chat i file possono arrivare a $max finché tutti non aggiornano Kryfo. Questo è più grande.';
   }
 
   @override

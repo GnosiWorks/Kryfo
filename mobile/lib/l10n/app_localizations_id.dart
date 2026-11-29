@@ -1406,6 +1406,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatCouldNotReadThat => 'Gagal membaca file itu';
 
   @override
+  String get chatFileEmpty => 'File itu kosong';
+
+  @override
   String get chatCouldNotCleanThat => 'Gagal membersihkan video itu';
 
   @override
@@ -1660,6 +1663,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Sapa dia.';
+
+  @override
+  String get chatTheirWordsComing => 'Pesannya sedang dalam perjalanan…';
 
   @override
   String get chatJustTheTwoOf => 'Hanya kalian berdua, terenkripsi ujung ke ujung.';
@@ -7602,10 +7608,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get flowVaultDigits => 'Buat PIN-mu juga enam angka atau lebih, karena siapa pun yang melihat bisa menghitung titiknya.';
 
   @override
-  String get flowVaultReplace => 'Ini menggantikan obrolan tersembunyi yang sudah ada di ponsel ini.';
+  String get flowVaultReplace => 'Sudah diatur? Buka Kryfo dengan PIN obrolan tersembunyi dan pilih Sembunyikan obrolan di menu obrolan mana pun. Ini menggantikan obrolan tersembunyi yang sudah ada di ponsel ini.';
 
   @override
-  String get flowVaultReplaceDesk => 'Ini menggantikan obrolan tersembunyi yang sudah ada di komputer ini.';
+  String get flowVaultReplaceDesk => 'Sudah diatur? Buka Kryfo dengan PIN obrolan tersembunyi dan pilih Sembunyikan obrolan di menu obrolan mana pun. Ini menggantikan obrolan tersembunyi yang sudah ada di komputer ini.';
 
   @override
   String get flowVaultChoose => 'Pilih PIN obrolan tersembunyi';
@@ -7667,7 +7673,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get flowVaultDone => 'Obrolan tersembunyi siap';
 
   @override
-  String get flowVaultDoneLine => 'Ketik PIN obrolan tersembunyi di layar kunci untuk melihatnya. Beralih ke aplikasi lain, dan obrolan itu tersembunyi lagi.';
+  String get flowVaultDoneLine => 'Ketik PIN obrolan tersembunyi di layar kunci untuk melihatnya. Beralih ke aplikasi lain, dan obrolan itu tersembunyi lagi. Untuk menyembunyikan obrolan lain nanti, buka Kryfo dengan PIN itu dan pilih Sembunyikan obrolan di menunya.';
 
   @override
   String get flowVaultChanged => 'PIN obrolan tersembunyi diganti';
@@ -7676,10 +7682,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get flowVaultChangedLine => 'Obrolan tersembunyimu sekarang terbuka dengan yang baru. Yang lama tidak membuka apa pun lagi.';
 
   @override
-  String get howVault => 'PIN obrolan tersembunyi membuka Kryfo beserta obrolan tersembunyimu; PIN-mu dan sidik jarimu membukanya tanpa obrolan itu. Mengatur obrolan tersembunyi lagi menggantikan yang ada di ponsel ini. Kalau PIN obrolan tersembunyi terlupa, obrolan itu hilang untuk selamanya.';
+  String get howVault => 'PIN obrolan tersembunyi membuka Kryfo beserta obrolan tersembunyimu; PIN-mu dan sidik jarimu membukanya tanpa obrolan itu. Untuk menyembunyikan obrolan lain, buka Kryfo dengan PIN itu dan pilih Sembunyikan obrolan. Mengatur obrolan tersembunyi lagi menggantikan yang ada di ponsel ini. Kalau PIN obrolan tersembunyi terlupa, obrolan itu hilang untuk selamanya.';
 
   @override
-  String get howVaultDesk => 'PIN obrolan tersembunyi membuka Kryfo beserta obrolan tersembunyimu; PIN-mu membukanya tanpa obrolan itu. Mengatur obrolan tersembunyi lagi menggantikan yang ada di komputer ini. Kalau PIN obrolan tersembunyi terlupa, obrolan itu hilang untuk selamanya.';
+  String get howVaultDesk => 'PIN obrolan tersembunyi membuka Kryfo beserta obrolan tersembunyimu; PIN-mu membukanya tanpa obrolan itu. Untuk menyembunyikan obrolan lain, buka Kryfo dengan PIN itu dan pilih Sembunyikan obrolan. Mengatur obrolan tersembunyi lagi menggantikan yang ada di komputer ini. Kalau PIN obrolan tersembunyi terlupa, obrolan itu hilang untuk selamanya.';
 
   @override
   String get chatHide => 'Sembunyikan obrolan';
@@ -9306,6 +9312,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'File ini berukuran $size. Di chat ini ukuran file maksimal $max sampai semua orang memperbarui Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'Di chat ini ukuran file maksimal $max sampai semua orang memperbarui Kryfo. Yang ini lebih besar.';
   }
 
   @override

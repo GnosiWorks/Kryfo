@@ -1451,6 +1451,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatCouldNotReadThat => 'Не вдалося прочитати файл';
 
   @override
+  String get chatFileEmpty => 'Файл порожній';
+
+  @override
   String get chatCouldNotCleanThat => 'Не вдалося очистити це відео';
 
   @override
@@ -1707,6 +1710,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Привітайся.';
+
+  @override
+  String get chatTheirWordsComing => 'Повідомлення вже в дорозі…';
 
   @override
   String get chatJustTheTwoOf => 'Лише ви двоє, з наскрізним шифруванням.';
@@ -7753,10 +7759,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get flowVaultDigits => 'Зроби й свій PIN-код не коротшим за шість цифр: будь-хто, хто дивиться, може порахувати крапки.';
 
   @override
-  String get flowVaultReplace => 'Це замінить усі приховані чати, що вже є на цьому телефоні.';
+  String get flowVaultReplace => 'Уже налаштовано? Відкрий Kryfo PIN-кодом прихованих чатів і вибери «Приховати чат» у меню будь-якого чату. Це замінить усі приховані чати, що вже є на цьому телефоні.';
 
   @override
-  String get flowVaultReplaceDesk => 'Це замінить усі приховані чати, що вже є на цьому комп’ютері.';
+  String get flowVaultReplaceDesk => 'Уже налаштовано? Відкрий Kryfo PIN-кодом прихованих чатів і вибери «Приховати чат» у меню будь-якого чату. Це замінить усі приховані чати, що вже є на цьому комп’ютері.';
 
   @override
   String get flowVaultChoose => 'Вибери PIN-код прихованих чатів';
@@ -7821,7 +7827,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get flowVaultDone => 'Приховані чати налаштовано';
 
   @override
-  String get flowVaultDoneLine => 'Введи PIN-код прихованих чатів на екрані блокування, щоб їх побачити. Перемкнися на інший застосунок, і вони знову будуть приховані.';
+  String get flowVaultDoneLine => 'Введи PIN-код прихованих чатів на екрані блокування, щоб їх побачити. Перемкнися на інший застосунок, і вони знову будуть приховані. Щоб згодом приховати ще один чат, відкрий Kryfo цим PIN-кодом і вибери «Приховати чат» у його меню.';
 
   @override
   String get flowVaultChanged => 'PIN-код прихованих чатів змінено';
@@ -7830,10 +7836,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get flowVaultChangedLine => 'Приховані чати тепер відкриваються новим. Старий більше нічого не відкриває.';
 
   @override
-  String get howVault => 'PIN-код прихованих чатів відкриває Kryfo з прихованими чатами, а твій PIN-код і відбиток відкривають його без них. Якщо налаштувати приховані чати заново, вони замінять ті, що є на цьому телефоні. Забудеш PIN-код прихованих чатів, і вони зникнуть назавжди.';
+  String get howVault => 'PIN-код прихованих чатів відкриває Kryfo з прихованими чатами, а твій PIN-код і відбиток відкривають його без них. Щоб приховати більше чатів, відкрий ним Kryfo і вибери «Приховати чат». Якщо налаштувати приховані чати заново, вони замінять ті, що є на цьому телефоні. Забудеш PIN-код прихованих чатів, і вони зникнуть назавжди.';
 
   @override
-  String get howVaultDesk => 'PIN-код прихованих чатів відкриває Kryfo з прихованими чатами, а твій PIN-код відкриває його без них. Якщо налаштувати приховані чати заново, вони замінять ті, що є на цьому комп’ютері. Забудеш PIN-код прихованих чатів, і вони зникнуть назавжди.';
+  String get howVaultDesk => 'PIN-код прихованих чатів відкриває Kryfo з прихованими чатами, а твій PIN-код відкриває його без них. Щоб приховати більше чатів, відкрий ним Kryfo і вибери «Приховати чат». Якщо налаштувати приховані чати заново, вони замінять ті, що є на цьому комп’ютері. Забудеш PIN-код прихованих чатів, і вони зникнуть назавжди.';
 
   @override
   String get chatHide => 'Приховати чат';
@@ -9475,6 +9481,11 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Цей файл важить $size. У цьому чаті можна надсилати файли до $max, доки всі не оновлять Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'У цьому чаті можна надсилати файли до $max, доки всі не оновлять Kryfo. Цей більший.';
   }
 
   @override

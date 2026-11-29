@@ -1406,6 +1406,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatCouldNotReadThat => 'そのファイルを読み込めませんでした';
 
   @override
+  String get chatFileEmpty => 'そのファイルは空です';
+
+  @override
   String get chatCouldNotCleanThat => 'その動画をクリーンにできませんでした';
 
   @override
@@ -1659,6 +1662,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chatSayHi => 'あいさつしましょう。';
+
+  @override
+  String get chatTheirWordsComing => 'メッセージが届くところです…';
 
   @override
   String get chatJustTheTwoOf => '2人だけの、エンドツーエンドで暗号化された会話です。';
@@ -7601,10 +7607,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get flowVaultDigits => '普段のPINも6桁以上にしてください。見ている人は点の数を数えられるためです。';
 
   @override
-  String get flowVaultReplace => 'このスマホに既にある非表示のチャットは置き換えられます。';
+  String get flowVaultReplace => '設定済みですか？非表示のチャットのPINでKryfoを開き、チャットのメニューで「チャットを非表示」を選んでください。このスマホに既にある非表示のチャットは置き換えられます。';
 
   @override
-  String get flowVaultReplaceDesk => 'このパソコンに既にある非表示のチャットは置き換えられます。';
+  String get flowVaultReplaceDesk => '設定済みですか？非表示のチャットのPINでKryfoを開き、チャットのメニューで「チャットを非表示」を選んでください。このパソコンに既にある非表示のチャットは置き換えられます。';
 
   @override
   String get flowVaultChoose => '非表示のチャットのPINを選ぶ';
@@ -7666,7 +7672,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get flowVaultDone => '非表示のチャットを設定しました';
 
   @override
-  String get flowVaultDoneLine => '見るには、ロック画面で非表示のチャットのPINを入力してください。別のアプリに切り替えると、また見えなくなります。';
+  String get flowVaultDoneLine => '見るには、ロック画面で非表示のチャットのPINを入力してください。別のアプリに切り替えると、また見えなくなります。あとでチャットを追加で非表示にするには、そのPINでKryfoを開き、そのチャットのメニューで「チャットを非表示」を選んでください。';
 
   @override
   String get flowVaultChanged => '非表示のチャットのPINを変更しました';
@@ -7675,10 +7681,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get flowVaultChangedLine => '非表示のチャットは新しいPINで開きます。古いPINではもう何も開きません。';
 
   @override
-  String get howVault => '非表示のチャットのPINでは、非表示のチャットのあるKryfoが開き、普段のPINと指紋では、それらのないKryfoが開きます。非表示のチャットを設定し直すと、このスマホにあるものは置き換えられます。非表示のチャットのPINを忘れると、完全に失われます。';
+  String get howVault => '非表示のチャットのPINでは、非表示のチャットのあるKryfoが開き、普段のPINと指紋では、それらのないKryfoが開きます。非表示にするチャットを増やすには、そのPINでKryfoを開き、「チャットを非表示」を選びます。非表示のチャットを設定し直すと、このスマホにあるものは置き換えられます。非表示のチャットのPINを忘れると、完全に失われます。';
 
   @override
-  String get howVaultDesk => '非表示のチャットのPINでは、非表示のチャットのあるKryfoが開き、普段のPINでは、それらのないKryfoが開きます。非表示のチャットを設定し直すと、このパソコンにあるものは置き換えられます。非表示のチャットのPINを忘れると、完全に失われます。';
+  String get howVaultDesk => '非表示のチャットのPINでは、非表示のチャットのあるKryfoが開き、普段のPINでは、それらのないKryfoが開きます。非表示にするチャットを増やすには、そのPINでKryfoを開き、「チャットを非表示」を選びます。非表示のチャットを設定し直すと、このパソコンにあるものは置き換えられます。非表示のチャットのPINを忘れると、完全に失われます。';
 
   @override
   String get chatHide => 'チャットを非表示';
@@ -9305,6 +9311,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'このファイルは$sizeあります。全員がKryfoを更新するまで、このチャットのファイルは$maxまでです。';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return '全員がKryfoを更新するまで、このチャットのファイルは$maxまでです。このファイルはそれより大きいです。';
   }
 
   @override

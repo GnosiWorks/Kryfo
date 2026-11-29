@@ -494,10 +494,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appAddSomeone => 'Add someone';
 
   @override
-  String get appScanTheirCodeOr => 'Scan their code, or paste what they gave you: a link, an @handle, or a room link.';
+  String get appScanTheirCodeOr => 'Scan their code, or paste what they gave you: a link, an @name, or a room link.';
 
   @override
-  String get appScanTheirCodeOrDesk => 'Paste what they gave you: a link, an @handle, or a room link.';
+  String get appScanTheirCodeOrDesk => 'Paste what they gave you: a link, an @name, or a room link.';
 
   @override
   String get appScanTheirCode => 'Scan their code';
@@ -512,7 +512,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appEveryWayToAdd => 'Every way to add someone';
 
   @override
-  String get appShowYourCodeSend => 'Show your code, send a link, claim a handle';
+  String get appShowYourCodeSend => 'Show your code, send a link, claim an @name';
 
   @override
   String get appHelloFromTheOther => 'Hello from the other side';
@@ -1421,6 +1421,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatCouldNotReadThat => 'Could not read that file';
 
   @override
+  String get chatFileEmpty => 'That file is empty';
+
+  @override
   String get chatCouldNotCleanThat => 'Could not clean that video';
 
   @override
@@ -1675,6 +1678,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Say hi.';
+
+  @override
+  String get chatTheirWordsComing => 'Their messages are on the way…';
 
   @override
   String get chatJustTheTwoOf => 'Just the two of you, end-to-end encrypted.';
@@ -2993,10 +2999,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNoKryfosYet => 'Your chats will appear here';
 
   @override
-  String get homeScanTheirCodeSend => 'Scan their code, send them a link, or type the @handle they gave you.';
+  String get homeScanTheirCodeSend => 'Scan their code, send them a link, or type the @name they gave you.';
 
   @override
-  String get homeScanTheirCodeSendDesk => 'Send them a link, or type the @handle they gave you.';
+  String get homeScanTheirCodeSendDesk => 'Send them a link, or type the @name they gave you.';
 
   @override
   String get homeAddSomeone => 'Add someone';
@@ -3634,7 +3640,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myKryfoYourAddressAppearsOnce => 'Your address appears once you are connected';
 
   @override
-  String get myKryfoAPublicHandle => 'A public handle';
+  String get myKryfoAPublicHandle => 'A public @name';
 
   @override
   String get myKryfoPutItInA => 'Put it in a bio. Anyone who knows it can find you.';
@@ -7645,10 +7651,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flowVaultDigits => 'Give your PIN six digits or more too, because anyone watching can count the dots.';
 
   @override
-  String get flowVaultReplace => 'This replaces any hidden chats this phone already holds.';
+  String get flowVaultReplace => 'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces them.';
 
   @override
-  String get flowVaultReplaceDesk => 'This replaces any hidden chats this computer already holds.';
+  String get flowVaultReplaceDesk => 'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces the ones this computer holds.';
 
   @override
   String get flowVaultChoose => 'Choose a hidden chats PIN';
@@ -7711,7 +7717,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flowVaultDone => 'Hidden chats set up';
 
   @override
-  String get flowVaultDoneLine => 'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.';
+  String get flowVaultDoneLine => 'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again. To hide another chat later, open Kryfo with that PIN and choose Hide chat in its menu.';
 
   @override
   String get flowVaultChanged => 'Hidden chats PIN changed';
@@ -7720,10 +7726,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flowVaultChangedLine => 'Your hidden chats open with the new one. The old one opens nothing now.';
 
   @override
-  String get howVault => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.';
+  String get howVault => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.';
 
   @override
-  String get howVaultDesk => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.';
+  String get howVaultDesk => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.';
 
   @override
   String get chatHide => 'Hide chat';
@@ -9354,6 +9360,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'This file is $size. This chat takes files up to $max until everyone in it updates Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'This chat takes files up to $max until everyone in it updates Kryfo. This one is bigger.';
   }
 
   @override

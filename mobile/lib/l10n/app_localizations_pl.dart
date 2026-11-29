@@ -1454,6 +1454,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatCouldNotReadThat => 'Nie udało się odczytać tego pliku';
 
   @override
+  String get chatFileEmpty => 'Ten plik jest pusty';
+
+  @override
   String get chatCouldNotCleanThat => 'Nie udało się wyczyścić tego wideo';
 
   @override
@@ -1710,6 +1713,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Przywitaj się.';
+
+  @override
+  String get chatTheirWordsComing => 'Wiadomości są w drodze…';
 
   @override
   String get chatJustTheTwoOf => 'Tylko wy dwoje, szyfrowane end-to-end.';
@@ -7771,10 +7777,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get flowVaultDigits => 'Daj też swojemu PIN-owi sześć cyfr albo więcej, bo każdy, kto patrzy, może policzyć kropki.';
 
   @override
-  String get flowVaultReplace => 'To zastępuje ukryte czaty, które ten telefon już ma.';
+  String get flowVaultReplace => 'Masz je już? Otwórz Kryfo PIN-em ukrytych czatów i wybierz Ukryj czat w menu dowolnego czatu. To zastępuje ukryte czaty, które ten telefon już ma.';
 
   @override
-  String get flowVaultReplaceDesk => 'To zastępuje ukryte czaty, które ten komputer już ma.';
+  String get flowVaultReplaceDesk => 'Masz je już? Otwórz Kryfo PIN-em ukrytych czatów i wybierz Ukryj czat w menu dowolnego czatu. To zastępuje ukryte czaty, które ten komputer już ma.';
 
   @override
   String get flowVaultChoose => 'Wybierz PIN ukrytych czatów';
@@ -7839,7 +7845,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get flowVaultDone => 'Ukryte czaty ustawione';
 
   @override
-  String get flowVaultDoneLine => 'Wpisz PIN ukrytych czatów na ekranie blokady, żeby je zobaczyć. Przełącz się na coś innego, a znów znikną z widoku.';
+  String get flowVaultDoneLine => 'Wpisz PIN ukrytych czatów na ekranie blokady, żeby je zobaczyć. Przełącz się na coś innego, a znów znikną z widoku. Aby później ukryć kolejny czat, otwórz Kryfo tym PIN-em i wybierz Ukryj czat w jego menu.';
 
   @override
   String get flowVaultChanged => 'PIN ukrytych czatów zmieniony';
@@ -7848,10 +7854,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get flowVaultChangedLine => 'Ukryte czaty otwierają się teraz przy użyciu nowego PIN-u. Stary kod nie daje już dostępu do niczego.';
 
   @override
-  String get howVault => 'Twój PIN do ukrytych czatów uruchamia Kryfo w trybie poufnym; zwykły PIN i biometria otwierają wersję bez nich. Ponowne skonfigurowanie ukrytych czatów nadpisze dotychczasowe dane na telefonie. Zapomnienie tego PIN-u oznacza ich trwałą utratę.';
+  String get howVault => 'Twój PIN do ukrytych czatów uruchamia Kryfo w trybie poufnym; zwykły PIN i biometria otwierają wersję bez nich. Aby ukryć więcej czatów, otwórz nim Kryfo i wybierz Ukryj czat. Ponowne skonfigurowanie ukrytych czatów nadpisze dotychczasowe dane na telefonie. Zapomnienie tego PIN-u oznacza ich trwałą utratę.';
 
   @override
-  String get howVaultDesk => 'Twój PIN do ukrytych czatów uruchamia Kryfo w trybie poufnym; zwykły PIN otwiera wersję bez nich. Ponowne skonfigurowanie ukrytych czatów nadpisze dotychczasowe dane na komputerze. Zapomnienie tego PIN-u oznacza ich trwałą utratę.';
+  String get howVaultDesk => 'Twój PIN do ukrytych czatów uruchamia Kryfo w trybie poufnym; zwykły PIN otwiera wersję bez nich. Aby ukryć więcej czatów, otwórz nim Kryfo i wybierz Ukryj czat. Ponowne skonfigurowanie ukrytych czatów nadpisze dotychczasowe dane na komputerze. Zapomnienie tego PIN-u oznacza ich trwałą utratę.';
 
   @override
   String get chatHide => 'Ukryj czat';
@@ -9494,6 +9500,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Ten plik ma $size. Ten czat przyjmuje pliki do $max, dopóki wszyscy w nim nie zaktualizują Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'Ten czat przyjmuje pliki do $max, dopóki wszyscy w nim nie zaktualizują Kryfo. Ten jest większy.';
   }
 
   @override

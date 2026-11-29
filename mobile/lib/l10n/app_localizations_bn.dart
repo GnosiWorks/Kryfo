@@ -1421,6 +1421,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatCouldNotReadThat => 'ফাইলটি পড়া গেল না';
 
   @override
+  String get chatFileEmpty => 'ফাইলটি খালি';
+
+  @override
   String get chatCouldNotCleanThat => 'ভিডিওটি পরিষ্কার করা গেল না';
 
   @override
@@ -1675,6 +1678,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chatSayHi => 'হ্যালো বলুন।';
+
+  @override
+  String get chatTheirWordsComing => 'তাঁদের মেসেজ আসছে…';
 
   @override
   String get chatJustTheTwoOf => 'শুধু আপনারা দুজন, এন্ড-টু-এন্ড এনক্রিপ্ট করা।';
@@ -7648,10 +7654,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get flowVaultDigits => 'আপনার PIN-ও ছয় বা তার বেশি অঙ্কের দিন, কারণ যে দেখছে সে বিন্দুগুলো গুনতে পারে।';
 
   @override
-  String get flowVaultReplace => 'এই ফোনে আগে থেকে থাকা লুকানো চ্যাটগুলোর জায়গা এটি নেবে।';
+  String get flowVaultReplace => 'আগেই সেট করেছেন? লুকানো চ্যাটের PIN দিয়ে Kryfo খুলুন এবং যেকোনো চ্যাটের মেনুতে চ্যাট লুকান বেছে নিন। এই ফোনে আগে থেকে থাকা লুকানো চ্যাটগুলোর জায়গা এটি নেবে।';
 
   @override
-  String get flowVaultReplaceDesk => 'এই কম্পিউটারে আগে থেকে থাকা লুকানো চ্যাটগুলোর জায়গা এটি নেবে।';
+  String get flowVaultReplaceDesk => 'আগেই সেট করেছেন? লুকানো চ্যাটের PIN দিয়ে Kryfo খুলুন এবং যেকোনো চ্যাটের মেনুতে চ্যাট লুকান বেছে নিন। এই কম্পিউটারে আগে থেকে থাকা লুকানো চ্যাটগুলোর জায়গা এটি নেবে।';
 
   @override
   String get flowVaultChoose => 'লুকানো চ্যাটের PIN বেছে নিন';
@@ -7714,7 +7720,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get flowVaultDone => 'লুকানো চ্যাট সেট হয়েছে';
 
   @override
-  String get flowVaultDoneLine => 'দেখতে লক স্ক্রিনে আপনার লুকানো চ্যাটের PIN দিন। অন্য অ্যাপে গেলে সেগুলো আবার চোখের আড়ালে চলে যায়।';
+  String get flowVaultDoneLine => 'দেখতে লক স্ক্রিনে আপনার লুকানো চ্যাটের PIN দিন। অন্য অ্যাপে গেলে সেগুলো আবার চোখের আড়ালে চলে যায়। পরে আরেকটি চ্যাট লুকাতে সেই PIN দিয়ে Kryfo খুলুন এবং চ্যাটটির মেনুতে চ্যাট লুকান বেছে নিন।';
 
   @override
   String get flowVaultChanged => 'লুকানো চ্যাটের PIN বদলেছে';
@@ -7723,10 +7729,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get flowVaultChangedLine => 'আপনার লুকানো চ্যাট নতুনটি দিয়ে খোলে। পুরোনোটি এখন আর কিছুই খোলে না।';
 
   @override
-  String get howVault => 'আপনার লুকানো চ্যাটের PIN লুকানো চ্যাটসহ Kryfo খোলে, আপনার PIN আর আঙুলের ছাপ সেগুলো ছাড়া। আবার লুকানো চ্যাট সেট করলে এই ফোনে থাকাগুলোর জায়গা নেয়। লুকানো চ্যাটের PIN ভুলে গেলে সেগুলো চিরতরে হারাবে।';
+  String get howVault => 'আপনার লুকানো চ্যাটের PIN লুকানো চ্যাটসহ Kryfo খোলে, আপনার PIN আর আঙুলের ছাপ সেগুলো ছাড়া। আরও চ্যাট লুকাতে সেটি দিয়ে Kryfo খুলুন এবং চ্যাট লুকান বেছে নিন। আবার লুকানো চ্যাট সেট করলে এই ফোনে থাকাগুলোর জায়গা নেয়। লুকানো চ্যাটের PIN ভুলে গেলে সেগুলো চিরতরে হারাবে।';
 
   @override
-  String get howVaultDesk => 'আপনার লুকানো চ্যাটের PIN লুকানো চ্যাটসহ Kryfo খোলে, আপনার PIN সেগুলো ছাড়া। আবার লুকানো চ্যাট সেট করলে এই কম্পিউটারে থাকাগুলোর জায়গা নেয়। লুকানো চ্যাটের PIN ভুলে গেলে সেগুলো চিরতরে হারাবে।';
+  String get howVaultDesk => 'আপনার লুকানো চ্যাটের PIN লুকানো চ্যাটসহ Kryfo খোলে, আপনার PIN সেগুলো ছাড়া। আরও চ্যাট লুকাতে সেটি দিয়ে Kryfo খুলুন এবং চ্যাট লুকান বেছে নিন। আবার লুকানো চ্যাট সেট করলে এই কম্পিউটারে থাকাগুলোর জায়গা নেয়। লুকানো চ্যাটের PIN ভুলে গেলে সেগুলো চিরতরে হারাবে।';
 
   @override
   String get chatHide => 'চ্যাট লুকান';
@@ -9357,6 +9363,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'এই ফাইলটি $size। এই চ্যাটের সবাই Kryfo আপডেট না করা পর্যন্ত এখানে সর্বোচ্চ $max পর্যন্ত ফাইল যায়।';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'এই চ্যাটের সবাই Kryfo আপডেট না করা পর্যন্ত এখানে সর্বোচ্চ $max পর্যন্ত ফাইল যায়। এটি তার চেয়ে বড়।';
   }
 
   @override

@@ -1421,6 +1421,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chatCouldNotReadThat => 'No se pudo leer ese archivo';
 
   @override
+  String get chatFileEmpty => 'Ese archivo está vacío';
+
+  @override
   String get chatCouldNotCleanThat => 'No se pudo limpiar ese video';
 
   @override
@@ -1675,6 +1678,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Saluda.';
+
+  @override
+  String get chatTheirWordsComing => 'Sus mensajes están en camino…';
 
   @override
   String get chatJustTheTwoOf => 'Solo entre los dos, con cifrado de extremo a extremo.';
@@ -7651,10 +7657,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get flowVaultDigits => 'Dale también a tu PIN seis dígitos o más, porque quien mire puede contar los puntos.';
 
   @override
-  String get flowVaultReplace => 'Esto sustituye cualquier chat oculto que ya tenga este teléfono.';
+  String get flowVaultReplace => '¿Ya los configuraste? Abre Kryfo con tu PIN de chats ocultos y elige Ocultar chat en el menú de cualquier chat. Esto sustituye cualquier chat oculto que ya tenga este teléfono.';
 
   @override
-  String get flowVaultReplaceDesk => 'Esto sustituye cualquier chat oculto que ya tenga este ordenador.';
+  String get flowVaultReplaceDesk => '¿Ya los configuraste? Abre Kryfo con tu PIN de chats ocultos y elige Ocultar chat en el menú de cualquier chat. Esto sustituye cualquier chat oculto que ya tenga este ordenador.';
 
   @override
   String get flowVaultChoose => 'Elige un PIN de chats ocultos';
@@ -7717,7 +7723,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get flowVaultDone => 'Chats ocultos listos';
 
   @override
-  String get flowVaultDoneLine => 'Escribe tu PIN de chats ocultos en la pantalla de bloqueo para verlos. Cambia a otra app y vuelven a quedar fuera de la vista.';
+  String get flowVaultDoneLine => 'Escribe tu PIN de chats ocultos en la pantalla de bloqueo para verlos. Cambia a otra app y vuelven a quedar fuera de la vista. Para ocultar otro chat más adelante, abre Kryfo con ese PIN y elige Ocultar chat en su menú.';
 
   @override
   String get flowVaultChanged => 'PIN de chats ocultos cambiado';
@@ -7726,10 +7732,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get flowVaultChangedLine => 'Tus chats ocultos se abren con el nuevo. El antiguo ya no abre nada.';
 
   @override
-  String get howVault => 'Tu PIN de chats ocultos abre Kryfo con tus chats ocultos; tu PIN y tu huella, sin ellos. Configurar de nuevo los chats ocultos sustituye los que tiene este teléfono. Si olvidas el PIN de chats ocultos, se pierden para siempre.';
+  String get howVault => 'Tu PIN de chats ocultos abre Kryfo con tus chats ocultos; tu PIN y tu huella, sin ellos. Para ocultar más chats, abre Kryfo con él y elige Ocultar chat. Configurar de nuevo los chats ocultos sustituye los que tiene este teléfono. Si olvidas el PIN de chats ocultos, se pierden para siempre.';
 
   @override
-  String get howVaultDesk => 'Tu PIN de chats ocultos abre Kryfo con tus chats ocultos; tu PIN, sin ellos. Configurar de nuevo los chats ocultos sustituye los que tiene este ordenador. Si olvidas el PIN de chats ocultos, se pierden para siempre.';
+  String get howVaultDesk => 'Tu PIN de chats ocultos abre Kryfo con tus chats ocultos; tu PIN, sin ellos. Para ocultar más chats, abre Kryfo con él y elige Ocultar chat. Configurar de nuevo los chats ocultos sustituye los que tiene este ordenador. Si olvidas el PIN de chats ocultos, se pierden para siempre.';
 
   @override
   String get chatHide => 'Ocultar chat';
@@ -9360,6 +9366,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Este archivo pesa $size. En este chat se pueden enviar archivos de hasta $max hasta que todos actualicen Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'En este chat se pueden enviar archivos de hasta $max hasta que todos actualicen Kryfo. Este pesa más.';
   }
 
   @override

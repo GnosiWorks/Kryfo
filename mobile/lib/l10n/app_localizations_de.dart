@@ -1421,6 +1421,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatCouldNotReadThat => 'Konnte die Datei nicht lesen';
 
   @override
+  String get chatFileEmpty => 'Die Datei ist leer';
+
+  @override
   String get chatCouldNotCleanThat => 'Konnte das Video nicht bereinigen';
 
   @override
@@ -1675,6 +1678,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Sag hallo.';
+
+  @override
+  String get chatTheirWordsComing => 'Die Nachrichten sind unterwegs…';
 
   @override
   String get chatJustTheTwoOf => 'Nur ihr zwei, Ende-zu-Ende-verschlüsselt.';
@@ -7650,10 +7656,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get flowVaultDigits => 'Gib auch deiner PIN sechs Ziffern oder mehr, denn wer zusieht, kann die Punkte zählen.';
 
   @override
-  String get flowVaultReplace => 'Das ersetzt alle versteckten Chats, die dieses Handy schon hat.';
+  String get flowVaultReplace => 'Schon eingerichtet? Öffne Kryfo mit deiner PIN für versteckte Chats und wähle Chat verstecken im Menü eines Chats. Das ersetzt alle versteckten Chats, die dieses Handy schon hat.';
 
   @override
-  String get flowVaultReplaceDesk => 'Das ersetzt alle versteckten Chats, die dieser Computer schon hat.';
+  String get flowVaultReplaceDesk => 'Schon eingerichtet? Öffne Kryfo mit deiner PIN für versteckte Chats und wähle Chat verstecken im Menü eines Chats. Das ersetzt alle versteckten Chats, die dieser Computer schon hat.';
 
   @override
   String get flowVaultChoose => 'Wähle eine PIN für versteckte Chats';
@@ -7716,7 +7722,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get flowVaultDone => 'Versteckte Chats eingerichtet';
 
   @override
-  String get flowVaultDoneLine => 'Gib deine PIN für versteckte Chats auf dem Sperrbildschirm ein, um sie zu sehen. Wechsle weg, und sie sind wieder außer Sicht.';
+  String get flowVaultDoneLine => 'Gib deine PIN für versteckte Chats auf dem Sperrbildschirm ein, um sie zu sehen. Wechsle weg, und sie sind wieder außer Sicht. Um später einen weiteren Chat zu verstecken, öffne Kryfo mit dieser PIN und wähle Chat verstecken in seinem Menü.';
 
   @override
   String get flowVaultChanged => 'PIN für versteckte Chats geändert';
@@ -7725,10 +7731,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get flowVaultChangedLine => 'Deine versteckten Chats öffnen sich mit der neuen. Die alte öffnet jetzt nichts mehr.';
 
   @override
-  String get howVault => 'Deine PIN für versteckte Chats öffnet Kryfo mit deinen versteckten Chats, deine PIN und dein Fingerabdruck ohne sie. Richtest du versteckte Chats neu ein, ersetzt das die, die dieses Handy hat. Vergisst du die PIN für versteckte Chats, sind sie für immer weg.';
+  String get howVault => 'Deine PIN für versteckte Chats öffnet Kryfo mit deinen versteckten Chats, deine PIN und dein Fingerabdruck ohne sie. Um weitere Chats zu verstecken, öffne Kryfo mit ihr und wähle Chat verstecken. Richtest du versteckte Chats neu ein, ersetzt das die, die dieses Handy hat. Vergisst du die PIN für versteckte Chats, sind sie für immer weg.';
 
   @override
-  String get howVaultDesk => 'Deine PIN für versteckte Chats öffnet Kryfo mit deinen versteckten Chats, deine PIN ohne sie. Richtest du versteckte Chats neu ein, ersetzt das die, die dieser Computer hat. Vergisst du die PIN für versteckte Chats, sind sie für immer weg.';
+  String get howVaultDesk => 'Deine PIN für versteckte Chats öffnet Kryfo mit deinen versteckten Chats, deine PIN ohne sie. Um weitere Chats zu verstecken, öffne Kryfo mit ihr und wähle Chat verstecken. Richtest du versteckte Chats neu ein, ersetzt das die, die dieser Computer hat. Vergisst du die PIN für versteckte Chats, sind sie für immer weg.';
 
   @override
   String get chatHide => 'Chat verstecken';
@@ -9360,6 +9366,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Diese Datei hat $size. In diesem Chat gehen Dateien bis $max, bis alle hier Kryfo aktualisiert haben.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'In diesem Chat gehen Dateien bis $max, bis alle hier Kryfo aktualisiert haben. Diese ist größer.';
   }
 
   @override

@@ -1451,6 +1451,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatCouldNotReadThat => 'Не удалось прочитать файл';
 
   @override
+  String get chatFileEmpty => 'Файл пустой';
+
+  @override
   String get chatCouldNotCleanThat => 'Не удалось очистить видео';
 
   @override
@@ -1707,6 +1710,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Поздоровайся.';
+
+  @override
+  String get chatTheirWordsComing => 'Сообщения уже в пути…';
 
   @override
   String get chatJustTheTwoOf => 'Только вы двое, со сквозным шифрованием.';
@@ -7756,10 +7762,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flowVaultDigits => 'Сделай и свой PIN-код не короче шести цифр: любой, кто смотрит, может посчитать точки.';
 
   @override
-  String get flowVaultReplace => 'Это заменит все скрытые чаты, которые уже есть на этом телефоне.';
+  String get flowVaultReplace => 'Уже настроены? Открой Kryfo PIN-кодом скрытых чатов и выбери «Скрыть чат» в меню любого чата. Это заменит все скрытые чаты, которые уже есть на этом телефоне.';
 
   @override
-  String get flowVaultReplaceDesk => 'Это заменит все скрытые чаты, которые уже есть на этом компьютере.';
+  String get flowVaultReplaceDesk => 'Уже настроены? Открой Kryfo PIN-кодом скрытых чатов и выбери «Скрыть чат» в меню любого чата. Это заменит все скрытые чаты, которые уже есть на этом компьютере.';
 
   @override
   String get flowVaultChoose => 'Выбери PIN-код скрытых чатов';
@@ -7824,7 +7830,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flowVaultDone => 'Скрытые чаты настроены';
 
   @override
-  String get flowVaultDoneLine => 'Введи PIN-код скрытых чатов на экране блокировки, чтобы их увидеть. Переключись на другое приложение, и они снова будут скрыты.';
+  String get flowVaultDoneLine => 'Введи PIN-код скрытых чатов на экране блокировки, чтобы их увидеть. Переключись на другое приложение, и они снова будут скрыты. Чтобы потом скрыть ещё один чат, открой Kryfo этим PIN-кодом и выбери «Скрыть чат» в его меню.';
 
   @override
   String get flowVaultChanged => 'PIN-код скрытых чатов изменён';
@@ -7833,10 +7839,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flowVaultChangedLine => 'Скрытые чаты теперь открываются новым. Старый больше ничего не открывает.';
 
   @override
-  String get howVault => 'PIN-код скрытых чатов открывает Kryfo со скрытыми чатами, а твой PIN-код и отпечаток открывают его без них. Если настроить скрытые чаты заново, они заменят те, что есть на этом телефоне. Забудешь PIN-код скрытых чатов, и они пропадут навсегда.';
+  String get howVault => 'PIN-код скрытых чатов открывает Kryfo со скрытыми чатами, а твой PIN-код и отпечаток открывают его без них. Чтобы скрыть ещё чаты, открой им Kryfo и выбери «Скрыть чат». Если настроить скрытые чаты заново, они заменят те, что есть на этом телефоне. Забудешь PIN-код скрытых чатов, и они пропадут навсегда.';
 
   @override
-  String get howVaultDesk => 'PIN-код скрытых чатов открывает Kryfo со скрытыми чатами, а твой PIN-код открывает его без них. Если настроить скрытые чаты заново, они заменят те, что есть на этом компьютере. Забудешь PIN-код скрытых чатов, и они пропадут навсегда.';
+  String get howVaultDesk => 'PIN-код скрытых чатов открывает Kryfo со скрытыми чатами, а твой PIN-код открывает его без них. Чтобы скрыть ещё чаты, открой им Kryfo и выбери «Скрыть чат». Если настроить скрытые чаты заново, они заменят те, что есть на этом компьютере. Забудешь PIN-код скрытых чатов, и они пропадут навсегда.';
 
   @override
   String get chatHide => 'Скрыть чат';
@@ -9478,6 +9484,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Этот файл весит $size. В этом чате можно отправлять файлы до $max, пока все не обновят Kryfo.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'В этом чате можно отправлять файлы до $max, пока все не обновят Kryfo. Этот больше.';
   }
 
   @override

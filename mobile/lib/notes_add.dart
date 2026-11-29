@@ -69,7 +69,7 @@ Future<NoteReady> readyNoteFile(String src, String picked) async {
   } catch (_) {
     return _say(l10n.chatCouldNotReadThat);
   }
-  if (size == 0) return _say(l10n.chatCouldNotReadThat);
+  if (size == 0) return _say(l10n.chatFileEmpty);
   if (!fileFits(size, kNoteFileMost)) {
     return _say(fileTooBigLine(size, kNoteFileMost));
   }

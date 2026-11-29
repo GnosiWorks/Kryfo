@@ -73,29 +73,44 @@ void main() {
   test('the limit reads as a person would say it', () {
     expect(
       fileTooBigLine(60 * 1024 * 1024),
-      'This file is 60.0 MB. Files can be up to 50.0 MB.',
+      'This file is 60.0 MB. Files can be up to 50 MB.',
     );
-    // just over reads in whole kb, so the two numbers never match
+    // just over reads as the limit itself: it only says it is bigger
     expect(
       fileTooBigLine(50 * 1024 * 1024 + 1),
-      'This file is 51,201 KB. Files can be up to 51,200 KB.',
+      'Files can be up to 50 MB. This one is bigger.',
     );
     expect(
       fileTooBigLine(50 * 1024 * 1024 + 60 * 1024),
-      'This file is 50.1 MB. Files can be up to 50.0 MB.',
+      'This file is 50.1 MB. Files can be up to 50 MB.',
     );
     // a chat with a phone not yet updated says what it waits on
     const old = 15 * 1024 * 1024;
     expect(
       fileTooBigLine(20 * 1024 * 1024, old),
-      'This file is 20.0 MB. This chat takes files up to 15.0 MB until '
+      'This file is 20.0 MB. This chat takes files up to 15 MB until '
       'everyone in it updates Kryfo.',
     );
     expect(
       fileTooBigLine(old + 40 * 1024, old),
-      'This file is 15,400 KB. This chat takes files up to 15,360 KB until '
-      'everyone in it updates Kryfo.',
+      'This chat takes files up to 15 MB until everyone in it updates '
+      'Kryfo. This one is bigger.',
     );
+  });
+
+  test('an empty file says it is empty, not unreadable', () {
+    screens.forEach((file, sig) {
+      final send = bodyOf(sourceOf(file), sig.$2);
+      final at = send.indexOf('if (size == 0) {');
+      expect(at, greaterThan(0), reason: file);
+      final said = send.substring(at, send.indexOf('return', at));
+      expect(said, contains('l10n.chatFileEmpty'), reason: file);
+    });
+    final note = bodyOf(
+      sourceOf('lib/notes_add.dart'),
+      'Future<NoteReady> readyNoteFile(',
+    );
+    expect(note, contains('if (size == 0) return _say(l10n.chatFileEmpty);'));
   });
 
   test('a camera clip has the same limit as a file', () {

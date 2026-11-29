@@ -3605,7 +3605,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     // an empty file would read as sent with nothing gone
     if (size == 0) {
-      if (mounted) showHaloToast(context, l10n.groupChatCouldNotReadThat);
+      if (mounted) showHaloToast(context, l10n.chatFileEmpty);
       return null;
     }
     final most = await appState.fileLimitForGroup(widget.groupId);

@@ -350,7 +350,7 @@ void main() {
     expect(l.appAddSomeone, "Add someone");
     expect(
       l.appScanTheirCodeOr,
-      "Scan their code, or paste what they gave you: a link, an @handle, or a room link.",
+      "Scan their code, or paste what they gave you: a link, an @name, or a room link.",
     );
     expect(l.appScanTheirCode, "Scan their code");
     expect(l.appAKryfoLinkA, "A Kryfo link, a room link or @name");
@@ -358,7 +358,7 @@ void main() {
     expect(l.appEveryWayToAdd, "Every way to add someone");
     expect(
       l.appShowYourCodeSend,
-      "Show your code, send a link, claim a handle",
+      "Show your code, send a link, claim an @name",
     );
     expect(l.appHelloFromTheOther, "Hello from the other side");
     expect(l.appIdentityRestored, "Identity restored");
@@ -1395,7 +1395,7 @@ void main() {
     expect(l.homeNoKryfosYet, "Your chats will appear here");
     expect(
       l.homeScanTheirCodeSend,
-      "Scan their code, send them a link, or type the @handle they gave you.",
+      "Scan their code, send them a link, or type the @name they gave you.",
     );
     expect(l.homeAddSomeone, "Add someone");
     expect(l.homeInviteSomeone, "Invite a friend to Kryfo");
@@ -1757,7 +1757,7 @@ void main() {
       l.myKryfoYourAddressAppearsOnce,
       "Your address appears once you are connected",
     );
-    expect(l.myKryfoAPublicHandle, "A public handle");
+    expect(l.myKryfoAPublicHandle, "A public @name");
     expect(
       l.myKryfoPutItInA,
       "Put it in a bio. Anyone who knows it can find you.",

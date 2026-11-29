@@ -68,6 +68,7 @@ import '../widgets/media_bubbles.dart'
     show
         VoiceBubble,
         humanFileSize,
+        limitSize,
         VoiceMakingBubble,
         fileCard,
         fileTooBigLine,
@@ -5705,7 +5706,7 @@ class _ChatScreenState extends State<ChatScreen>
     }
     // an empty file would read as sent with nothing gone
     if (size == 0) {
-      if (mounted) showHaloToast(context, l10n.chatCouldNotReadThat);
+      if (mounted) showHaloToast(context, l10n.chatFileEmpty);
       return null;
     }
     final most = await appState.fileLimitFor(widget.peerHaloId);
@@ -8460,10 +8461,7 @@ class _ChatScreenState extends State<ChatScreen>
             if (over != null) {
               showHaloToast(
                 context,
-                l10n.sharePhotoOverLimit(
-                  humanFileSize(over),
-                  humanFileSize(most),
-                ),
+                l10n.sharePhotoOverLimit(humanFileSize(over), limitSize(most)),
               );
             }
             if (fit.isEmpty) return Future.value(null);

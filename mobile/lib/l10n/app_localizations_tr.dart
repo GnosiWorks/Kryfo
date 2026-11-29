@@ -1422,6 +1422,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatCouldNotReadThat => 'Bu dosya okunamadı';
 
   @override
+  String get chatFileEmpty => 'Bu dosya boş';
+
+  @override
   String get chatCouldNotCleanThat => 'Bu video temizlenemedi';
 
   @override
@@ -1676,6 +1679,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Selam ver.';
+
+  @override
+  String get chatTheirWordsComing => 'Mesajları yolda…';
 
   @override
   String get chatJustTheTwoOf => 'Yalnızca ikiniz, uçtan uca şifreli.';
@@ -7652,10 +7658,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flowVaultDigits => 'PIN’ine de altı ya da daha fazla rakam ver, çünkü izleyen biri noktaları sayabilir.';
 
   @override
-  String get flowVaultReplace => 'Bu işlem, bu telefonda zaten olan tüm gizli sohbetlerin yerini alır.';
+  String get flowVaultReplace => 'Zaten kurdun mu? Kryfo’yu gizli sohbet PIN’inle aç ve bir sohbetin menüsünden Sohbeti gizle’yi seç. Bu işlem, bu telefonda zaten olan tüm gizli sohbetlerin yerini alır.';
 
   @override
-  String get flowVaultReplaceDesk => 'Bu işlem, bu bilgisayarda zaten olan tüm gizli sohbetlerin yerini alır.';
+  String get flowVaultReplaceDesk => 'Zaten kurdun mu? Kryfo’yu gizli sohbet PIN’inle aç ve bir sohbetin menüsünden Sohbeti gizle’yi seç. Bu işlem, bu bilgisayarda zaten olan tüm gizli sohbetlerin yerini alır.';
 
   @override
   String get flowVaultChoose => 'Bir gizli sohbet PIN’i seç';
@@ -7718,7 +7724,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flowVaultDone => 'Gizli sohbetler kuruldu';
 
   @override
-  String get flowVaultDoneLine => 'Görmek için gizli sohbet PIN’ini kilit ekranında gir. Başka bir uygulamaya geçince yine gözden uzak olurlar.';
+  String get flowVaultDoneLine => 'Görmek için gizli sohbet PIN’ini kilit ekranında gir. Başka bir uygulamaya geçince yine gözden uzak olurlar. Sonradan bir sohbet daha gizlemek için Kryfo’yu bu PIN’le aç ve sohbetin menüsünden Sohbeti gizle’yi seç.';
 
   @override
   String get flowVaultChanged => 'Gizli sohbet PIN’i değişti';
@@ -7727,10 +7733,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flowVaultChangedLine => 'Gizli sohbetlerin artık yenisiyle açılır. Eskisi artık hiçbir şey açmaz.';
 
   @override
-  String get howVault => 'Gizli sohbet PIN’in Kryfo’yu gizli sohbetlerinle açar; PIN’in ve parmak izin ise onlar olmadan. Gizli sohbetleri yeniden kurmak, bu telefondakilerin yerini alır. Gizli sohbet PIN’ini unutursan sonsuza dek giderler.';
+  String get howVault => 'Gizli sohbet PIN’in Kryfo’yu gizli sohbetlerinle açar; PIN’in ve parmak izin ise onlar olmadan. Daha fazla sohbet gizlemek için Kryfo’yu bu PIN’le aç ve Sohbeti gizle’yi seç. Gizli sohbetleri yeniden kurmak, bu telefondakilerin yerini alır. Gizli sohbet PIN’ini unutursan sonsuza dek giderler.';
 
   @override
-  String get howVaultDesk => 'Gizli sohbet PIN’in Kryfo’yu gizli sohbetlerinle açar; PIN’in ise onlar olmadan. Gizli sohbetleri yeniden kurmak, bu bilgisayardakilerin yerini alır. Gizli sohbet PIN’ini unutursan sonsuza dek giderler.';
+  String get howVaultDesk => 'Gizli sohbet PIN’in Kryfo’yu gizli sohbetlerinle açar; PIN’in ise onlar olmadan. Daha fazla sohbet gizlemek için Kryfo’yu bu PIN’le aç ve Sohbeti gizle’yi seç. Gizli sohbetleri yeniden kurmak, bu bilgisayardakilerin yerini alır. Gizli sohbet PIN’ini unutursan sonsuza dek giderler.';
 
   @override
   String get chatHide => 'Sohbeti gizle';
@@ -9361,6 +9367,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'Bu dosya $size. Herkes Kryfo\'yu güncelleyene kadar bu sohbette dosyalar en fazla $max olabilir.';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'Herkes Kryfo\'yu güncelleyene kadar bu sohbette dosyalar en fazla $max olabilir. Bu daha büyük.';
   }
 
   @override

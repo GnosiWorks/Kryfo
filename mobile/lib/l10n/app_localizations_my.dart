@@ -1406,6 +1406,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatCouldNotReadThat => 'ထိုဖိုင်ကို ဖတ်၍မရပါ';
 
   @override
+  String get chatFileEmpty => 'ထိုဖိုင်တွင် ဘာမျှမရှိပါ';
+
+  @override
   String get chatCouldNotCleanThat => 'ထိုဗီဒီယိုကို သန့်စင်၍မရပါ';
 
   @override
@@ -1659,6 +1662,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get chatSayHi => 'နှုတ်ဆက်ပါ။';
+
+  @override
+  String get chatTheirWordsComing => 'သူတို့၏ မက်ဆေ့ချ်များ လာနေပါသည်…';
 
   @override
   String get chatJustTheTwoOf => 'သင်တို့နှစ်ဦးသာ၊ အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။';
@@ -7601,10 +7607,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultDigits => 'ကြည့်နေသူက အစက်များကို ရေတွက်နိုင်သဖြင့် သင့် PIN ကိုလည်း ဂဏန်း ခြောက်လုံး သို့မဟုတ် ပို ထားပါ။';
 
   @override
-  String get flowVaultReplace => 'ဤဖုန်းတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
+  String get flowVaultReplace => 'သတ်မှတ်ပြီးသားလား။ Kryfo ကို ဝှက်ထားသော ချတ်များ PIN ဖြင့် ဖွင့်ပြီး မည်သည့်ချတ်၏ မီနူးတွင်မဆို ချတ် ဝှက်ရန် ကို ရွေးပါ။ ဤဖုန်းတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
 
   @override
-  String get flowVaultReplaceDesk => 'ဤကွန်ပျူတာတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
+  String get flowVaultReplaceDesk => 'သတ်မှတ်ပြီးသားလား။ Kryfo ကို ဝှက်ထားသော ချတ်များ PIN ဖြင့် ဖွင့်ပြီး မည်သည့်ချတ်၏ မီနူးတွင်မဆို ချတ် ဝှက်ရန် ကို ရွေးပါ။ ဤကွန်ပျူတာတွင် ရှိပြီးသား ဝှက်ထားသော ချတ်များကို အစားထိုးမည်။';
 
   @override
   String get flowVaultChoose => 'ဝှက်ထားသော ချတ်များ PIN ရွေးပါ';
@@ -7666,7 +7672,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultDone => 'ဝှက်ထားသော ချတ်များ သတ်မှတ်ပြီး';
 
   @override
-  String get flowVaultDoneLine => '၎င်းတို့ကို မြင်ရန် သော့ခတ်စခရင်တွင် သင့် ဝှက်ထားသော ချတ်များ PIN ကို ရိုက်ပါ။ အခြားအက်ပ်သို့ ပြောင်းလျှင် ပြန်မမြင်ရတော့ပါ။';
+  String get flowVaultDoneLine => '၎င်းတို့ကို မြင်ရန် သော့ခတ်စခရင်တွင် သင့် ဝှက်ထားသော ချတ်များ PIN ကို ရိုက်ပါ။ အခြားအက်ပ်သို့ ပြောင်းလျှင် ပြန်မမြင်ရတော့ပါ။ နောက်ပိုင်း ချတ်နောက်တစ်ခု ဝှက်ရန် ထို PIN ဖြင့် Kryfo ကို ဖွင့်ပြီး ၎င်း၏ မီနူးတွင် ချတ် ဝှက်ရန် ကို ရွေးပါ။';
 
   @override
   String get flowVaultChanged => 'ဝှက်ထားသော ချတ်များ PIN ပြောင်းပြီး';
@@ -7675,10 +7681,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get flowVaultChangedLine => 'သင့်ဝှက်ထားသော ချတ်များ အသစ်ဖြင့် ပွင့်သည်။ အဟောင်းသည် ယခု ဘာမျှ မဖွင့်ပါ။';
 
   @override
-  String get howVault => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN နှင့် လက်ဗွေသည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤဖုန်းတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
+  String get howVault => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN နှင့် လက်ဗွေသည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ချတ်များ ထပ်ဝှက်ရန် ၎င်းဖြင့် Kryfo ကို ဖွင့်ပြီး ချတ် ဝှက်ရန် ကို ရွေးပါ။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤဖုန်းတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
 
   @override
-  String get howVaultDesk => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN သည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤကွန်ပျူတာတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
+  String get howVaultDesk => 'သင့် ဝှက်ထားသော ချတ်များ PIN သည် Kryfo ကို သင့်ဝှက်ထားသော ချတ်များနှင့်အတူ ဖွင့်ပြီး သင့် PIN သည် ၎င်းတို့မပါဘဲ ဖွင့်သည်။ ချတ်များ ထပ်ဝှက်ရန် ၎င်းဖြင့် Kryfo ကို ဖွင့်ပြီး ချတ် ဝှက်ရန် ကို ရွေးပါ။ ဝှက်ထားသော ချတ်များကို ပြန်သတ်မှတ်လျှင် ဤကွန်ပျူတာတွင် ရှိသည်များကို အစားထိုးသည်။ ဝှက်ထားသော ချတ်များ PIN ကို မေ့လျှင် ၎င်းတို့ အပြီးပျောက်မည်။';
 
   @override
   String get chatHide => 'ချတ် ဝှက်ရန်';
@@ -9305,6 +9311,11 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'ဤဖိုင်သည် $size ဖြစ်သည်။ ဤချတ်ရှိ လူတိုင်း Kryfo ကို အပ်ဒိတ်မလုပ်မချင်း $max အထိ ဖိုင်များကိုသာ လက်ခံသည်။';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'ဤချတ်ရှိ လူတိုင်း Kryfo ကို အပ်ဒိတ်မလုပ်မချင်း $max အထိ ဖိုင်များကိုသာ လက်ခံသည်။ ဤဖိုင် ပိုကြီးသည်။';
   }
 
   @override

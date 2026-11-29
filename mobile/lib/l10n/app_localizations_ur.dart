@@ -1421,6 +1421,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatCouldNotReadThat => 'وہ فائل پڑھی نہیں جا سکی';
 
   @override
+  String get chatFileEmpty => 'وہ فائل خالی ہے';
+
+  @override
   String get chatCouldNotCleanThat => 'وہ ویڈیو صاف نہیں ہو سکی';
 
   @override
@@ -1675,6 +1678,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get chatSayHi => 'سلام کہیں۔';
+
+  @override
+  String get chatTheirWordsComing => 'ان کے میسجز راستے میں ہیں…';
 
   @override
   String get chatJustTheTwoOf => 'صرف آپ دونوں، اینڈ ٹو اینڈ انکرپٹڈ۔';
@@ -7648,10 +7654,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get flowVaultDigits => 'اپنا PIN بھی چھ یا زیادہ ہندسوں کا رکھیں، کیونکہ دیکھنے والا نقطے گن سکتا ہے۔';
 
   @override
-  String get flowVaultReplace => 'یہ اس فون پر پہلے سے موجود چھپی چیٹس کی جگہ لے لیتا ہے۔';
+  String get flowVaultReplace => 'پہلے سے سیٹ ہے؟ اپنے چھپی چیٹس PIN سے Kryfo کھولیں اور کسی بھی چیٹ کے مینو میں چیٹ چھپائیں چنیں۔ یہ اس فون پر پہلے سے موجود چھپی چیٹس کی جگہ لے لیتا ہے۔';
 
   @override
-  String get flowVaultReplaceDesk => 'یہ اس کمپیوٹر پر پہلے سے موجود چھپی چیٹس کی جگہ لے لیتا ہے۔';
+  String get flowVaultReplaceDesk => 'پہلے سے سیٹ ہے؟ اپنے چھپی چیٹس PIN سے Kryfo کھولیں اور کسی بھی چیٹ کے مینو میں چیٹ چھپائیں چنیں۔ یہ اس کمپیوٹر پر پہلے سے موجود چھپی چیٹس کی جگہ لے لیتا ہے۔';
 
   @override
   String get flowVaultChoose => 'چھپی چیٹس کا PIN چنیں';
@@ -7714,7 +7720,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get flowVaultDone => 'چھپی چیٹس سیٹ ہو گئیں';
 
   @override
-  String get flowVaultDoneLine => 'انہیں دیکھنے کے لیے لاک اسکرین پر اپنا چھپی چیٹس PIN لکھیں۔ کسی اور ایپ پر جائیں تو یہ پھر نظر سے اوجھل ہو جاتی ہیں۔';
+  String get flowVaultDoneLine => 'انہیں دیکھنے کے لیے لاک اسکرین پر اپنا چھپی چیٹس PIN لکھیں۔ کسی اور ایپ پر جائیں تو یہ پھر نظر سے اوجھل ہو جاتی ہیں۔ بعد میں کوئی اور چیٹ چھپانے کے لیے اسی PIN سے Kryfo کھولیں اور اس چیٹ کے مینو میں چیٹ چھپائیں چنیں۔';
 
   @override
   String get flowVaultChanged => 'چھپی چیٹس کا PIN بدل گیا';
@@ -7723,10 +7729,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get flowVaultChangedLine => 'آپ کی چھپی چیٹس نئے سے کھلتی ہیں۔ پرانا اب کچھ نہیں کھولتا۔';
 
   @override
-  String get howVault => 'آپ کا چھپی چیٹس PIN آپ کی چھپی چیٹس کے ساتھ Kryfo کھولتا ہے، آپ کا PIN اور فنگر پرنٹ ان کے بغیر۔ چھپی چیٹس دوبارہ سیٹ کرنے سے اس فون پر موجود چیٹس کی جگہ نئی آ جاتی ہیں۔ چھپی چیٹس کا PIN بھول جائیں تو یہ ہمیشہ کے لیے ختم۔';
+  String get howVault => 'آپ کا چھپی چیٹس PIN آپ کی چھپی چیٹس کے ساتھ Kryfo کھولتا ہے، آپ کا PIN اور فنگر پرنٹ ان کے بغیر۔ مزید چیٹس چھپانے کے لیے اسی سے Kryfo کھولیں اور چیٹ چھپائیں چنیں۔ چھپی چیٹس دوبارہ سیٹ کرنے سے اس فون پر موجود چیٹس کی جگہ نئی آ جاتی ہیں۔ چھپی چیٹس کا PIN بھول جائیں تو یہ ہمیشہ کے لیے ختم۔';
 
   @override
-  String get howVaultDesk => 'آپ کا چھپی چیٹس PIN آپ کی چھپی چیٹس کے ساتھ Kryfo کھولتا ہے، آپ کا PIN ان کے بغیر۔ چھپی چیٹس دوبارہ سیٹ کرنے سے اس کمپیوٹر پر موجود چیٹس کی جگہ نئی آ جاتی ہیں۔ چھپی چیٹس کا PIN بھول جائیں تو یہ ہمیشہ کے لیے ختم۔';
+  String get howVaultDesk => 'آپ کا چھپی چیٹس PIN آپ کی چھپی چیٹس کے ساتھ Kryfo کھولتا ہے، آپ کا PIN ان کے بغیر۔ مزید چیٹس چھپانے کے لیے اسی سے Kryfo کھولیں اور چیٹ چھپائیں چنیں۔ چھپی چیٹس دوبارہ سیٹ کرنے سے اس کمپیوٹر پر موجود چیٹس کی جگہ نئی آ جاتی ہیں۔ چھپی چیٹس کا PIN بھول جائیں تو یہ ہمیشہ کے لیے ختم۔';
 
   @override
   String get chatHide => 'چیٹ چھپائیں';
@@ -9357,6 +9363,11 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String fileTooBigUntilUpdate(String size, String max) {
     return 'یہ فائل $size کی ہے۔ جب تک اس چیٹ میں سب Kryfo اپ ڈیٹ نہ کریں یہ زیادہ سے زیادہ $max تک کی فائلیں لیتی ہے۔';
+  }
+
+  @override
+  String fileOverUntilUpdate(String max) {
+    return 'جب تک اس چیٹ میں سب Kryfo اپ ڈیٹ نہ کریں یہ زیادہ سے زیادہ $max تک کی فائلیں لیتی ہے۔ یہ اس سے بڑی ہے۔';
   }
 
   @override
