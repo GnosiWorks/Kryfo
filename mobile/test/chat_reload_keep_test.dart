@@ -57,6 +57,8 @@ class _Db extends DevTestDb {
   int olderPages = 0;
   // reads of the newest page, as a chat opens
   int newestPages = 0;
+  // reads of their muted flag alone: only an open chat asks for it
+  int mutedReads = 0;
   // reads of every row held (a full reload), and how many each brought
   int fullReads = 0;
   int lastFull = 0;
@@ -95,10 +97,16 @@ class _Db extends DevTestDb {
       _flag(peerId, 'back_paired');
   @override
   Future<bool> isBlocked(String haloId) async => _flag(haloId, 'blocked');
+
   @override
-  Future<bool> isMuted(String haloId) async => _flag(haloId, 'muted');
+  Future<bool> isMuted(String haloId) async {
+    mutedReads++;
+    return _flag(haloId, 'muted');
+  }
+
   @override
   Future<bool> isVerified(String haloId) async => _flag(haloId, 'verified');
+
   @override
   Future<bool> keyChanged(String haloId) async => false;
   // verified under a key they no longer hold
@@ -470,6 +478,25 @@ void main() {
     expect(seen('note 399'), isTrue);
     await arrive(t, 1);
     expect(seen('new 1'), isTrue);
+    await devClose(t);
+  });
+
+  testWidgets('a chat opening reads their row once, not a flag at a time', (
+    t,
+  ) async {
+    lockState.openForTest();
+    await mem.update(
+      'contacts',
+      {'verified': 1, 'muted': 1},
+      where: 'halo_id = ?',
+      whereArgs: [_peer],
+    );
+    await devOpen(t, chat());
+    await settle(t);
+    // the muted flag came with their row
+    expect(db.mutedReads, 0);
+    // and the thread still shows
+    expect(find.text('note 399', findRichText: true), findsOneWidget);
     await devClose(t);
   });
 

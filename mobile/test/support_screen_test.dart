@@ -731,6 +731,17 @@ void main() {
       expect(find.text(l10n.chatDecline), findsOneWidget);
       await devClose(t);
     });
+
+    testWidgets('a decline in the chat says their new messages won\'t be '
+        'kept', (t) async {
+      await _world();
+      await devOpen(t, chat(support: false));
+      await t.tap(find.text(l10n.chatDecline));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text(l10n.requestsDeclinedNotKept), findsOneWidget);
+      await devClose(t);
+    });
   });
 
   group('a notification\'s tap', () {

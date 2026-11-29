@@ -187,6 +187,6 @@ func torDialCtxAs(d *tor.Dialer, quiet bool) func(ctx context.Context, network, 
 		if err != nil {
 			return c, err
 		}
-		return countStream(c, addr), nil
+		return countStream(c, addr, pubStreamOf(ctx)), nil
 	}
 }

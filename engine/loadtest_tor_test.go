@@ -86,6 +86,8 @@ type ltJamTor struct {
 	names   map[string]time.Time
 	circNew int
 	circSec map[int64]int
+	// new circuits by where
+	circBy map[string]int
 	secs    map[int64]ltChildSec
 }
 
@@ -181,6 +183,10 @@ func (s *ltJamTor) serve(c net.Conn) {
 		if at, ok := s.names[nk]; !ok || now.Sub(at) > ltCircIdle {
 			newCirc = true
 			s.circNew++
+			if s.circBy == nil {
+				s.circBy = map[string]int{}
+			}
+			s.circBy[kind]++
 			if s.circSec == nil {
 				s.circSec = map[int64]int{}
 			}
@@ -460,8 +466,9 @@ func TestLtJamChild(t *testing.T) {
 type ltTorTally struct {
 	Asked, Done, Failed, Peak, Peak1, Peak10 int
 	Kinds                                    map[string]int
-	// new circuits to onions, and the most in any 60 s
+	// new circuits to onions, and the most in any 60 s, and by where
 	Circ, Circ60 int
+	CircBy       map[string]int
 }
 
 func (s *ltJamTor) take() ltTorTally {
@@ -477,7 +484,8 @@ func (s *ltJamTor) take() ltTorTally {
 		}
 		v.Peak10 = max(v.Peak10, w)
 	}
-	v.Circ = s.circNew
+	v.Circ, v.CircBy = s.circNew, s.circBy
+	s.circBy = map[string]int{}
 	for sec := range s.circSec {
 		w := 0
 		for i := int64(0); i < 60; i++ {
@@ -878,7 +886,7 @@ func TestLoadTor(t *testing.T) {
 	tally("1 cold start")
 	if mins := ltEnv("LT_SOAK", 0); mins > 0 {
 		ltSoak(t, ltSoakIn{tr: tr, in: in, note: note, fail: fail, mark: mark,
-			r1: r1, r2: r2, pub: pub, mins: mins, whos: func() (out []ltSoakWho) {
+			r1: r1, r2: r2, r3: r3, pub: pub, mins: mins, whos: func() (out []ltSoakWho) {
 				for _, w := range whos {
 					out = append(out, ltSoakWho{peer: w.peer, rcv: w.rcv, kind: w.kind, make: w.make})
 				}

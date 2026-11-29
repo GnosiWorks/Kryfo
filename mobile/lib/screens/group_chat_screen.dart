@@ -113,6 +113,7 @@ import '../stickers/sticker_wire.dart' show StickerWire;
 import '../backup.dart' show outOfSpace;
 import '../main.dart'
     show
+        AppStateNames,
         ChatHit,
         GroupPhotoLine,
         typeLeaf,
@@ -903,6 +904,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       break;
     }
+    // a room goes through tor on every route: asked for as it opens
+    if (_isRoom) appState.torWanted();
     // never drawn uncovered: the read below settles it
     _shotsHold.want(appState.shotsBlocksGroup(widget.groupId), now: true);
 
@@ -1370,6 +1373,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         return;
       }
       final members = await session.getGroupMembers(widget.groupId);
+      // members on screen: a name they sent may be read now
+      unawaited(appState.askNamesOf(widget.groupId, members, opening: this));
       _me = await appState.meIn(widget.groupId);
       // keep the pages the user has scrolled in from their oldest, so a
       // mid-scroll reaction does not collapse the list back to one page; a
@@ -3605,7 +3610,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     // an empty file would read as sent with nothing gone
     if (size == 0) {
-      if (mounted) showHaloToast(context, l10n.groupChatCouldNotReadThat);
+      if (mounted) showHaloToast(context, l10n.chatFileEmpty);
       return null;
     }
     final most = await appState.fileLimitForGroup(widget.groupId);

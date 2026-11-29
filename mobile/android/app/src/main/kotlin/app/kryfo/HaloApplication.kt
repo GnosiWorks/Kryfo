@@ -28,6 +28,7 @@ open class HaloApplication : Application() {
             DartExecutor.DartEntrypoint.createDefault()
         )
         FlutterEngineCache.getInstance().put(ENGINE_ID, engine)
+        ProcessTextWarm.install(engine)
         // here, not on a screen: a process the service started has none
         MethodChannel(engine.dartExecutor.binaryMessenger, "halo/restart")
             .setMethodCallHandler { call, result ->

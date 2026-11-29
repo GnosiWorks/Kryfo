@@ -729,7 +729,7 @@ func inCheckIn() bool {
 // out until someone signs in, so nothing is tried and nothing is learned.
 func autoIdleWhy() string {
 	switch {
-	case !modeNeedsTor():
+	case !modeNeedsTor() && !torWantedOff.Load():
 		return "not_tor_mode"
 	case torIsPaused(), inCheckIn():
 		return "paused"
@@ -1693,11 +1693,17 @@ func bridgeStatus() bridgeStatusView {
 	if c := holdCode(); c != "" && v.ErrorCode == "" && (phase != "connected" || (c == codeWait && !v.CanSend)) {
 		v.ErrorCode = c
 	}
-	switch why := autoIdleWhy(); {
-	// relay and fast use no bridge, whatever tor keeps for later
+	why := autoIdleWhy()
+	// relay and fast show no bridge, whatever tor keeps for their files
+	if !modeNeedsTor() {
+		why = "not_tor_mode"
+	}
+	switch {
 	case why == "not_tor_mode":
 		phase, v.ErrorCode = why, why
 		method, source = "", ""
+		// a pass for fast's files never asks about the tor project there
+		v.AskConsent = false
 	case why == "no_internet":
 		phase, v.ErrorCode = why, why
 	// a portal tor gets through anyway is no portal to sign in to
@@ -1779,6 +1785,25 @@ func HaloBridgeStatus() *C.char {
 		return C.CString("{}")
 	}
 	return C.CString(string(b))
+}
+
+// off private nothing runs a pass, so on automatic tor stays off the
+// network there. hidden chats, rooms, pair codes and the badge service
+// still go through tor: the app says so once one is used, and from then on
+// automatic finds tor a way on every route, for the life of the process
+var torWantedOff atomic.Bool
+
+func wantTorOffPrivate() {
+	if !torWantedOff.Swap(true) {
+		log.Println("auto: tor wanted off private")
+	}
+	autoKick()
+}
+
+//export HaloWantTor
+func HaloWantTor() *C.char {
+	wantTorOffPrivate()
+	return C.CString("ok")
 }
 
 // try again now after automatic gave up, as when the app comes to the

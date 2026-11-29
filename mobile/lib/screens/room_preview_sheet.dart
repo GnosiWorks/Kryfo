@@ -222,19 +222,16 @@ class _Open extends StatelessWidget {
         textAlign: TextAlign.center,
         style: HaloType.sans(size: 13, color: HaloColors.text, height: 1.45),
       ),
-      // on fast a room still goes through tor, and waits for it
-      if (torWaitLine() case final wait?) ...[
-        const SizedBox(height: 10),
-        Text(
-          wait,
-          textAlign: TextAlign.center,
-          style: HaloType.sans(
-            size: 13,
-            color: HaloColors.amberText,
-            height: 1.45,
-          ),
+      // on fast a room still goes through tor: said if it does not come
+      TorWaitText(
+        gap: 10,
+        align: TextAlign.center,
+        style: HaloType.sans(
+          size: 13,
+          color: HaloColors.amberText,
+          height: 1.45,
         ),
-      ],
+      ),
     ],
   );
 }

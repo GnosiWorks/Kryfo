@@ -181,6 +181,7 @@ func resetAuto(t *testing.T) {
 	checkInMu.Unlock()
 	atomic.StoreInt32(&torPaused, 0)
 	transportMode.Store(modePrivate)
+	torWantedOff.Store(false)
 	decoyState.Store(decoyOff)
 	dropMoatSettings()
 	netInfoMu.Lock()

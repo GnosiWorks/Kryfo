@@ -28,6 +28,8 @@ class _Phone {
   final store = <String, String>{'my_handle_bio': 'hi'};
   final claims = <(String, String, String)>[];
   final looked = <String>[];
+  // the handle forgotten on this phone
+  var gone = 0;
 
   late final repoint = HandleRepoint(
     invite: () async => invite,
@@ -48,6 +50,7 @@ class _Phone {
       resets.add(i);
       invite = '$_inv&fc=new';
     },
+    gone: () async => gone++,
   );
 }
 
@@ -398,12 +401,24 @@ void main() {
       expect(p.claims.map((c) => c.$2), ['$_inv&fc=new']);
     });
 
-    test("an older invite of mine, mine, none or someone else's: no reset, "
-        'and the repoint goes as before', () async {
+    test('a handle nobody holds any more was let go after the file: never '
+        'claimed back, the phone forgets it', () async {
+      final p = restored()..lookupBody = 'error: status 404';
+      expect(await p.repoint.repoint('wren'), isNotNull);
+      expect(p.claims, isEmpty);
+      expect(p.gone, 1);
+      expect(p.store[kHandleRestoreCheckKey], isNull);
+      final q = restored()..lookupBody = 'error: status 404';
+      expect(await q.repoint.check('wren'), HandleAtRegistry.missing);
+      expect(q.claims, isEmpty);
+      expect(q.gone, 1);
+    });
+
+    test("an older invite of mine, mine or someone else's: no reset, and the "
+        'repoint goes as before', () async {
       for (final body in [
         _held(_key, 'kryfo://share?v=4&i=OLDER'),
         _held(_key, _inv),
-        'error: status 404',
         _held('ff99', 'kryfo://share?v=4&i=NEWER'),
       ]) {
         final p = restored()..lookupBody = body;

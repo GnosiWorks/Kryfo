@@ -984,6 +984,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Cụm mật khẩu phải có ít nhất 12 ký tự';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Ít nhất $countString ký tự';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Cụm mật khẩu không khớp';
 
   @override
@@ -1406,6 +1414,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatCouldNotReadThat => 'Không đọc được tệp đó';
 
   @override
+  String get chatFileEmpty => 'Tệp đó trống';
+
+  @override
   String get chatCouldNotCleanThat => 'Không làm sạch được video đó';
 
   @override
@@ -1586,6 +1597,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatWaitsToSend => 'Đang chờ gửi';
 
   @override
+  String get chatSendsWhenAccepted => 'Sẽ gửi khi họ chấp nhận';
+
+  @override
   String get chatTheyMayNotKnow => 'Có thể họ chưa biết bạn đã chấp nhận';
 
   @override
@@ -1660,6 +1674,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get chatSayHi => 'Gửi lời chào.';
+
+  @override
+  String get chatTheirWordsComing => 'Tin nhắn của họ đang đến…';
 
   @override
   String get chatJustTheTwoOf => 'Chỉ hai bạn với nhau, được mã hóa đầu cuối.';
@@ -2761,9 +2778,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'Đã xóa tên người dùng · trang đã bị gỡ';
-
-  @override
   String get handlePublicHandle => 'Tên người dùng công khai';
 
   @override
@@ -2788,21 +2802,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get handleLinkCopied => 'Đã sao chép liên kết';
 
   @override
-  String get handleDeleteThisHandle => 'Xóa tên người dùng này';
+  String get handleDeleteThisHandle => 'Gỡ @name của tôi';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return 'Xóa @$handle?';
+    return 'Gỡ @$handle?';
   }
 
   @override
-  String get handleDeleteLine => 'Trang công khai của bạn sẽ bị gỡ và ai cũng có thể lấy tên này. Các cuộc trò chuyện hiện có vẫn giữ nguyên.';
+  String get handleDeleteLine => 'Kryfo ngừng gửi nó. Danh bạ của bạn sẽ thấy tên họ đặt cho bạn, hoặc ba từ của bạn, khi điện thoại của họ kiểm tra.';
 
   @override
-  String get handleDeleteYes => 'Xóa tên người dùng';
+  String get handleDeleteYes => 'Gỡ @name của tôi';
 
   @override
-  String get handleDeleting => 'Đang xóa…';
+  String get handleDeleting => 'Đang gỡ…';
 
   @override
   String get handleChecking => 'Đang kiểm tra…';
@@ -3955,9 +3969,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairCodeUnreached => 'Không liên lạc được với các relay. Hãy thử lại sau giây lát.';
 
   @override
-  String get fastRoomsWaitForTor => 'Phòng và mã ghép nối luôn đi qua Tor, kể cả ở chế độ Nhanh. Chúng hoạt động ngay khi Tor kết nối.';
-
-  @override
   String get pairCodeFailed => 'Không thành công. Hãy thử lại.';
 
   @override
@@ -4373,6 +4384,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'Đã chấp nhận';
+
+  @override
+  String get requestsDeclinedNotKept => 'Đã từ chối. Tin nhắn mới của họ sẽ không được lưu.';
 
   @override
   String requestsBlock(Object id) {
@@ -7316,9 +7330,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get handleShowInSearch => 'Hiện tôi trong tìm kiếm';
 
   @override
-  String get handleShowInSearchLine => 'Bất kỳ ai cũng có thể tìm thấy tên người dùng này và nhắn tin cho bạn.';
-
-  @override
   String handleShownAs(Object name) {
     return 'Hiển thị là $name';
   }
@@ -7602,10 +7613,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flowVaultDigits => 'Mã PIN của bạn cũng nên có từ sáu chữ số trở lên, vì ai đang nhìn cũng có thể đếm các dấu chấm.';
 
   @override
-  String get flowVaultReplace => 'Việc này thay thế mọi trò chuyện ẩn mà điện thoại này đang có.';
+  String get flowVaultReplace => 'Đã thiết lập rồi? Mở Kryfo bằng mã PIN trò chuyện ẩn và chọn Ẩn trò chuyện trong menu của một trò chuyện. Việc này thay thế mọi trò chuyện ẩn mà điện thoại này đang có.';
 
   @override
-  String get flowVaultReplaceDesk => 'Việc này thay thế mọi trò chuyện ẩn mà máy tính này đang có.';
+  String get flowVaultReplaceDesk => 'Đã thiết lập rồi? Mở Kryfo bằng mã PIN trò chuyện ẩn và chọn Ẩn trò chuyện trong menu của một trò chuyện. Việc này thay thế mọi trò chuyện ẩn mà máy tính này đang có.';
 
   @override
   String get flowVaultChoose => 'Chọn mã PIN trò chuyện ẩn';
@@ -7667,7 +7678,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flowVaultDone => 'Đã thiết lập trò chuyện ẩn';
 
   @override
-  String get flowVaultDoneLine => 'Nhập mã PIN trò chuyện ẩn ở màn hình khóa để xem chúng. Chuyển sang ứng dụng khác là chúng lại khuất đi.';
+  String get flowVaultDoneLine => 'Nhập mã PIN trò chuyện ẩn ở màn hình khóa để xem chúng. Chuyển sang ứng dụng khác là chúng lại khuất đi. Để ẩn thêm một trò chuyện sau này, mở Kryfo bằng mã PIN đó và chọn Ẩn trò chuyện trong menu của nó.';
 
   @override
   String get flowVaultChanged => 'Đã đổi mã PIN trò chuyện ẩn';
@@ -7676,10 +7687,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flowVaultChangedLine => 'Trò chuyện ẩn của bạn giờ mở bằng mã mới. Mã cũ không còn mở được gì.';
 
   @override
-  String get howVault => 'Mã PIN trò chuyện ẩn mở Kryfo cùng trò chuyện ẩn của bạn; mã PIN và vân tay của bạn mở mà không có chúng. Thiết lập lại trò chuyện ẩn sẽ thay thế những trò chuyện ẩn mà điện thoại này đang có. Quên mã PIN trò chuyện ẩn là chúng mất vĩnh viễn.';
+  String get howVault => 'Mã PIN trò chuyện ẩn mở Kryfo cùng trò chuyện ẩn của bạn; mã PIN và vân tay của bạn mở mà không có chúng. Để ẩn thêm trò chuyện, mở Kryfo bằng mã PIN đó và chọn Ẩn trò chuyện. Thiết lập lại trò chuyện ẩn sẽ thay thế những trò chuyện ẩn mà điện thoại này đang có. Quên mã PIN trò chuyện ẩn là chúng mất vĩnh viễn.';
 
   @override
-  String get howVaultDesk => 'Mã PIN trò chuyện ẩn mở Kryfo cùng trò chuyện ẩn của bạn; mã PIN của bạn mở mà không có chúng. Thiết lập lại trò chuyện ẩn sẽ thay thế những trò chuyện ẩn mà máy tính này đang có. Quên mã PIN trò chuyện ẩn là chúng mất vĩnh viễn.';
+  String get howVaultDesk => 'Mã PIN trò chuyện ẩn mở Kryfo cùng trò chuyện ẩn của bạn; mã PIN của bạn mở mà không có chúng. Để ẩn thêm trò chuyện, mở Kryfo bằng mã PIN đó và chọn Ẩn trò chuyện. Thiết lập lại trò chuyện ẩn sẽ thay thế những trò chuyện ẩn mà máy tính này đang có. Quên mã PIN trò chuyện ẩn là chúng mất vĩnh viễn.';
 
   @override
   String get chatHide => 'Ẩn trò chuyện';
@@ -9309,6 +9320,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'Trong cuộc trò chuyện này, tệp chỉ được tối đa $max cho đến khi mọi người cập nhật Kryfo. Tệp này lớn hơn.';
+  }
+
+  @override
   String get fileDayLimit => 'Hôm nay bạn đã gửi nhiều tệp lớn. Hãy thử lại vào ngày mai.';
 
   @override
@@ -9993,20 +10009,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => 'Mời bạn bè dùng Kryfo';
-
-  @override
-  String get onboardingNameHeadline => 'Một *@tên* công khai, nếu bạn muốn.';
-
-  @override
-  String get onboardingNameLine => 'Một @tên công khai giúp mọi người tìm thấy bạn.\nBỏ qua giúp bạn riêng tư hơn.\nBạn có thể thêm sau.';
-
-  @override
-  String get onboardingNameSkip => 'Bỏ qua lúc này →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Lấy @$handle →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'Giờ thì, *mời một người*.';
@@ -11572,6 +11574,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Khoảng $n phút qua Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'Dưới một phút';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'Khoảng $n phút';
+  }
+
+  @override
+  String get torNeedsTrying => 'Cần kết nối Tor, đang thử…';
 
   @override
   String trayMost(String size) {
@@ -13210,4 +13223,38 @@ class AppLocalizationsVi extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return 'Tải trước · khoảng $size';
   }
+
+  @override
+  String get nameOfferTitle => 'Lấy một @name';
+
+  @override
+  String get nameOfferLine => 'Để mọi người thêm bạn bằng tên';
+
+  @override
+  String get nameOfferYours => '@name của bạn';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Trong 30 ngày không ai đăng ký được @$handle.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return 'Đã gỡ @$handle';
+  }
+
+  @override
+  String get handleListOff => 'Tắt: mọi người vẫn thêm được bạn khi gõ đúng @name của bạn.';
+
+  @override
+  String get handleListOn => 'Bật: @name của bạn hiện ra khi ai đó gõ một phần của nó khi tìm kiếm.';
+
+  @override
+  String get handleTakeBack => 'Bạn vừa bỏ nó gần đây. Chỉ bạn có thể lấy lại.';
+
+  @override
+  String get contactWhoTheyAre => 'Họ là ai';
+
+  @override
+  String get contactWordsAreTheirs => 'Ba từ của họ. Số an toàn chứng minh đúng là họ.';
 }

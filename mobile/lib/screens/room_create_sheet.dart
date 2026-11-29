@@ -4,7 +4,8 @@
 import '../desktop/desktop_mode.dart' show onDesktop;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../main.dart' show appState, linkedRole, AppState, AppStateRooms;
+import '../main.dart'
+    show appState, linkedRole, AppState, AppStateRooms, AppStateRoute;
 import '../rooms.dart';
 import '../theme.dart';
 import '../widgets/notice_banner.dart';
@@ -44,6 +45,13 @@ class _RoomCreateSheetState extends State<_RoomCreateSheet> {
   bool _capOn = false;
   int _cap = roomDefaultCap;
   bool _creating = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // a room goes through tor on every route: asked for as the sheet opens
+    appState.torWanted();
+  }
 
   @override
   void dispose() {
@@ -97,18 +105,14 @@ class _RoomCreateSheetState extends State<_RoomCreateSheet> {
                 height: 1.5,
               ),
             ),
-            // on fast a room still goes through tor, and waits for it
-            if (torWaitLine() case final wait?) ...[
-              const SizedBox(height: 8),
-              Text(
-                wait,
-                style: HaloType.sans(
-                  size: 12,
-                  color: HaloColors.amberText,
-                  height: 1.5,
-                ),
+            // on fast a room still goes through tor: said if it does not come
+            TorWaitText(
+              style: HaloType.sans(
+                size: 12,
+                color: HaloColors.amberText,
+                height: 1.5,
               ),
-            ],
+            ),
             const SizedBox(height: 16),
             ShiftTapGuard(
               controller: _nameCtrl,

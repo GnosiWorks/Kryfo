@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a file sent from the gallery or the files app is copied into the chat's
 // media folder and cleaned there. a copy that cannot be cleaned is not sent
-// and is shredded, not just unlinked. an empty file is refused before it
-// is copied, and a sender handed one says so instead of reading as sent
+// and is shredded, not just unlinked. an empty file is refused as empty
+// before it is copied, and a sender handed one says so instead of reading
+// as sent
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -27,13 +28,13 @@ void main() {
     });
   });
 
-  test('an empty file is refused as one that cannot be read', () {
+  test('an empty file is refused and says it is empty', () {
     screens.forEach((file, sig) {
       final body = bodyOf(sourceOf(file), sig);
       final empty = body.indexOf('if (size == 0) {');
       expect(empty, greaterThan(0), reason: file);
       final refusal = body.substring(empty, body.indexOf('}', empty));
-      expect(refusal, contains('CouldNotReadThat'), reason: file);
+      expect(refusal, contains('l10n.chatFileEmpty'), reason: file);
       expect(refusal, contains('return null;'), reason: file);
       // before anything is copied or counted
       expect(empty, lessThan(body.indexOf('newMsgUid()')), reason: file);

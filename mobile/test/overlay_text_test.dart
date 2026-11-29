@@ -167,6 +167,41 @@ void main() {
     await t.pump(const Duration(seconds: 5));
   });
 
+  testWidgets('the decline toast fits a small phone at 200% in every '
+      'language', (t) async {
+    t.view.physicalSize = const Size(320, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    for (final locale in AppLocalizations.supportedLocales) {
+      final line = lookupAppLocalizations(locale).requestsDeclinedNotKept;
+      late BuildContext ctx;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: buildHaloTheme(),
+          builder: (c, child) => MediaQuery(
+            data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: Builder(
+            builder: (c) {
+              ctx = c;
+              return const SizedBox.expand();
+            },
+          ),
+        ),
+      );
+      showHaloToast(ctx, line);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      expect(t.takeException(), isNull, reason: '$locale');
+      final box = t.getRect(find.text(line));
+      expect(box.left, greaterThanOrEqualTo(0), reason: '$locale');
+      expect(box.right, lessThanOrEqualTo(320), reason: '$locale');
+      expect(box.bottom, lessThanOrEqualTo(640), reason: '$locale');
+      await t.pump(const Duration(seconds: 5));
+    }
+  });
+
   testWidgets('the in-app banner', (t) async {
     final ctx = await bare(t);
     final overlay = Overlay.of(ctx);

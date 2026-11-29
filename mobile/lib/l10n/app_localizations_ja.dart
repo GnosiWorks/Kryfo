@@ -984,6 +984,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'パスフレーズは12文字以上にしてください';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString文字以上';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'パスフレーズが一致しません';
 
   @override
@@ -1406,6 +1414,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatCouldNotReadThat => 'そのファイルを読み込めませんでした';
 
   @override
+  String get chatFileEmpty => 'そのファイルは空です';
+
+  @override
   String get chatCouldNotCleanThat => 'その動画をクリーンにできませんでした';
 
   @override
@@ -1586,6 +1597,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatWaitsToSend => '送信待ち';
 
   @override
+  String get chatSendsWhenAccepted => '相手が承認すると送信されます';
+
+  @override
   String get chatTheyMayNotKnow => '承認したことが相手に伝わっていない可能性があります';
 
   @override
@@ -1659,6 +1673,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chatSayHi => 'あいさつしましょう。';
+
+  @override
+  String get chatTheirWordsComing => 'メッセージが届くところです…';
 
   @override
   String get chatJustTheTwoOf => '2人だけの、エンドツーエンドで暗号化された会話です。';
@@ -2760,9 +2777,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get handleHandleDeletedThePage => 'ユーザー名を削除しました · ページはなくなりました';
-
-  @override
   String get handlePublicHandle => '公開ユーザー名';
 
   @override
@@ -2787,21 +2801,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get handleLinkCopied => 'リンクをコピーしました';
 
   @override
-  String get handleDeleteThisHandle => 'このユーザー名を削除';
+  String get handleDeleteThisHandle => '@nameを外す';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '@$handleを削除しますか？';
+    return '@$handleを外しますか？';
   }
 
   @override
-  String get handleDeleteLine => '公開ページはなくなり、誰でもその名前を取得できるようになります。今あるチャットはそのままです。';
+  String get handleDeleteLine => 'Kryfoはこれを送らなくなります。連絡先には、相手の電話が確認したときから、相手が付けた名前か3つの単語が表示されます。';
 
   @override
-  String get handleDeleteYes => 'ユーザー名を削除';
+  String get handleDeleteYes => '@nameを外す';
 
   @override
-  String get handleDeleting => '削除中…';
+  String get handleDeleting => '外しています…';
 
   @override
   String get handleChecking => '確認中…';
@@ -3954,9 +3968,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairCodeUnreached => 'リレーに接続できませんでした。少ししてからもう一度お試しください。';
 
   @override
-  String get fastRoomsWaitForTor => 'ルームとペアリングコードは、高速でも常にTorを通ります。Torが接続されればすぐに使えます。';
-
-  @override
   String get pairCodeFailed => 'うまくいきませんでした。もう一度お試しください。';
 
   @override
@@ -4372,6 +4383,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get requestsAccepted => '承認済み';
+
+  @override
+  String get requestsDeclinedNotKept => '拒否しました。この相手からの新しいメッセージは保存されません。';
 
   @override
   String requestsBlock(Object id) {
@@ -7315,9 +7329,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get handleShowInSearch => '検索に表示する';
 
   @override
-  String get handleShowInSearchLine => '誰でもこのユーザー名を見つけて、メッセージを送れます。';
-
-  @override
   String handleShownAs(Object name) {
     return '$nameとして表示';
   }
@@ -7601,10 +7612,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get flowVaultDigits => '普段のPINも6桁以上にしてください。見ている人は点の数を数えられるためです。';
 
   @override
-  String get flowVaultReplace => 'このスマホに既にある非表示のチャットは置き換えられます。';
+  String get flowVaultReplace => '設定済みですか？非表示のチャットのPINでKryfoを開き、チャットのメニューで「チャットを非表示」を選んでください。このスマホに既にある非表示のチャットは置き換えられます。';
 
   @override
-  String get flowVaultReplaceDesk => 'このパソコンに既にある非表示のチャットは置き換えられます。';
+  String get flowVaultReplaceDesk => '設定済みですか？非表示のチャットのPINでKryfoを開き、チャットのメニューで「チャットを非表示」を選んでください。このパソコンに既にある非表示のチャットは置き換えられます。';
 
   @override
   String get flowVaultChoose => '非表示のチャットのPINを選ぶ';
@@ -7666,7 +7677,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get flowVaultDone => '非表示のチャットを設定しました';
 
   @override
-  String get flowVaultDoneLine => '見るには、ロック画面で非表示のチャットのPINを入力してください。別のアプリに切り替えると、また見えなくなります。';
+  String get flowVaultDoneLine => '見るには、ロック画面で非表示のチャットのPINを入力してください。別のアプリに切り替えると、また見えなくなります。あとでチャットを追加で非表示にするには、そのPINでKryfoを開き、そのチャットのメニューで「チャットを非表示」を選んでください。';
 
   @override
   String get flowVaultChanged => '非表示のチャットのPINを変更しました';
@@ -7675,10 +7686,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get flowVaultChangedLine => '非表示のチャットは新しいPINで開きます。古いPINではもう何も開きません。';
 
   @override
-  String get howVault => '非表示のチャットのPINでは、非表示のチャットのあるKryfoが開き、普段のPINと指紋では、それらのないKryfoが開きます。非表示のチャットを設定し直すと、このスマホにあるものは置き換えられます。非表示のチャットのPINを忘れると、完全に失われます。';
+  String get howVault => '非表示のチャットのPINでは、非表示のチャットのあるKryfoが開き、普段のPINと指紋では、それらのないKryfoが開きます。非表示にするチャットを増やすには、そのPINでKryfoを開き、「チャットを非表示」を選びます。非表示のチャットを設定し直すと、このスマホにあるものは置き換えられます。非表示のチャットのPINを忘れると、完全に失われます。';
 
   @override
-  String get howVaultDesk => '非表示のチャットのPINでは、非表示のチャットのあるKryfoが開き、普段のPINでは、それらのないKryfoが開きます。非表示のチャットを設定し直すと、このパソコンにあるものは置き換えられます。非表示のチャットのPINを忘れると、完全に失われます。';
+  String get howVaultDesk => '非表示のチャットのPINでは、非表示のチャットのあるKryfoが開き、普段のPINでは、それらのないKryfoが開きます。非表示にするチャットを増やすには、そのPINでKryfoを開き、「チャットを非表示」を選びます。非表示のチャットを設定し直すと、このパソコンにあるものは置き換えられます。非表示のチャットのPINを忘れると、完全に失われます。';
 
   @override
   String get chatHide => 'チャットを非表示';
@@ -9308,6 +9319,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return '全員がKryfoを更新するまで、このチャットのファイルは$maxまでです。このファイルはそれより大きいです。';
+  }
+
+  @override
   String get fileDayLimit => '今日は大きなファイルをたくさん送りました。明日もう一度お試しください。';
 
   @override
@@ -9992,20 +10008,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get homeInviteSomeone => '友だちをKryfoに招待';
-
-  @override
-  String get onboardingNameHeadline => 'よければ、公開の*@ユーザー名*を。';
-
-  @override
-  String get onboardingNameLine => '公開の@ユーザー名があると、人に見つけてもらえます。\nスキップすれば、よりプライベートです。\n後から追加することもできます。';
-
-  @override
-  String get onboardingNameSkip => '今はスキップ →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '@$handleを取得 →';
-  }
 
   @override
   String get onboardingInviteHeadline => 'さあ、*誰かを招待*しましょう。';
@@ -11576,6 +11578,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor経由で約$n分';
   }
+
+  @override
+  String get trayTimeSoonDirect => '1分未満';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '約$n分';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor接続が必要です。接続中…';
 
   @override
   String trayMost(String size) {
@@ -13214,4 +13227,38 @@ class AppLocalizationsJa extends AppLocalizations {
   String shareGetFirstAbout(String size) {
     return '先に入手 · 約 $size';
   }
+
+  @override
+  String get nameOfferTitle => '@nameを取る';
+
+  @override
+  String get nameOfferLine => '名前で追加してもらえます';
+
+  @override
+  String get nameOfferYours => 'あなたの@name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30日間、誰も@$handleを取得できません。';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handleを外しました';
+  }
+
+  @override
+  String get handleListOff => 'オフ：正確な@nameを入力すれば、これまでどおり追加できます。';
+
+  @override
+  String get handleListOn => 'オン：検索で一部を入力すると、あなたの@nameが表示されます。';
+
+  @override
+  String get handleTakeBack => '最近手放した名前です。取り戻せるのはあなただけです。';
+
+  @override
+  String get contactWhoTheyAre => 'この人について';
+
+  @override
+  String get contactWordsAreTheirs => 'この人の3つの単語。安全番号で本人であることを確かめられます。';
 }

@@ -437,8 +437,41 @@ extension AppStateRoute on AppState {
       ? TorStatus.reachable
       : _torStatus;
 
+  /// hidden chats, rooms, pair codes or the badge service are in use: they
+  /// go through tor on every route. off private the engine keeps tor off
+  /// the network on automatic until it hears so. never at the start
+  void torWanted({DateTime? now}) {
+    if (_sendMode == 'private') return;
+    try {
+      engine.wantTor();
+    } catch (e) {
+      dlog('tor: not asked for (${e.runtimeType})');
+    }
+    if (_torAskedAt != null) return;
+    _torAskedAt = now ?? DateTime.now();
+    final left = AppState.torAskGrace - DateTime.now().difference(_torAskedAt!);
+    _torAskTimer?.cancel();
+    _torAskTimer = Timer(
+      left.isNegative ? Duration.zero : left,
+      notifyListeners,
+    );
+  }
+
+  /// asked for tor off private a grace ago, and it is still not up: the
+  /// places that need it say so in one line instead of hanging
+  bool torAskOverdueAt(DateTime now) {
+    final at = _torAskedAt;
+    return _sendMode != 'private' &&
+        !_torCarries &&
+        at != null &&
+        !now.isBefore(at.add(AppState.torAskGrace));
+  }
+
+  bool get torAskOverdue => torAskOverdueAt(DateTime.now());
+
   @visibleForTesting
   LinkView linkViewAt(DateTime now) => linkViewOf(
+    torNeeded: lockState.inVault && torAskOverdue,
     mode: _sendMode,
     status: shownTorStatus,
     pct: _bootstrapPct,

@@ -109,9 +109,9 @@ Future<String?> pickWordsChat(
                                       weight: FontWeight.w500,
                                     ),
                                   ),
-                                  // the three words under a name, as every
-                                  // picker has them
-                                  if (contactName(c.haloId, c.nickname).words
+                                  // the @name or the words under a name you
+                                  // gave, as every picker has them
+                                  if (contactName(c.haloId, c.nickname).under
                                       case final w?)
                                     Text(
                                       w,

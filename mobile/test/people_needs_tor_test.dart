@@ -338,7 +338,10 @@ void main() {
         'engine.torGetJson(url);',
       ),
     );
-    expect(RegExp(r'engine\.\w+\(').allMatches(lane).length, 4);
+    // and someone's @name hint: a tor circuit of its own on every route,
+    // at the registry's host on private and its onion on fast
+    expect(lane, contains('return engine.freshTorGetJson(url);'));
+    expect(RegExp(r'engine\.\w+\(').allMatches(lane).length, 5);
     // a handle's lookup goes the same way
     expect(
       main,
