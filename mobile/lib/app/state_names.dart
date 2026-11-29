@@ -19,6 +19,8 @@ class _NamePace {
   // lands later waits for the next opening. kept for one session only
   final asked = <String, String>{};
   Session? askedIn;
+  // the screen openings that asked already
+  final openings = Expando<bool>();
   final rnd = Random.secure();
 }
 
@@ -283,13 +285,21 @@ extension AppStateNames on AppState {
 
   /// a group's members on screen: the names they sent before it opened
   /// may be read now, once. a hidden group, a room, a decoy asks nothing
-  Future<void> askNamesOf(String groupId, Iterable<String> ids) async {
+  Future<void> askNamesOf(
+    String groupId,
+    Iterable<String> ids, {
+    required Object opening,
+  }) async {
     final p = _namePace;
     final s = _session;
     if (_nameHeld) return;
+    // once per opening: a reload of the same screen (a message, a reaction)
+    // asks nothing, or a name that came since would be read on its heels
+    if (p.openings[opening] == true) return;
+    p.openings[opening] = true;
     try {
       final g = await live.getGroup(groupId);
-      if (g == null || g['room_pub'] != null) return;
+      if (g == null || g['room_pub'] != null || groupEndOf(g) != null) return;
       final want = {
         for (final i in ids)
           if (!looksLikeRoomKey(i)) i,
@@ -338,7 +348,9 @@ extension AppStateNames on AppState {
     if (_nameHeld) return;
     int? at;
     try {
-      at = await live.nextNameRead();
+      // only reads that can still go this run: a spent one waits for the
+      // next start, it never wakes the timer
+      at = await live.nextNameRead(can: _requestLookups.canTake);
     } catch (e) {
       dlog('names: next read not read (${e.runtimeType})');
     }

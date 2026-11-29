@@ -259,7 +259,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
     if (!mounted || gen != _loadGen) return;
     // members on screen: a name they sent may be read now
     if (g?['room_pub'] == null) {
-      unawaited(appState.askNamesOf(widget.groupId, members));
+      unawaited(appState.askNamesOf(widget.groupId, members, opening: this));
     }
     setState(() {
       _held = held;

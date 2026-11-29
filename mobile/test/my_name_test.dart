@@ -365,7 +365,7 @@ void main() {
         await w.nameFrom(_m, 'nikos_k', _now, group: 'g1');
         await w.reads();
         expect(w.io.handleAsks, isEmpty);
-        await w.app.askNamesOf('g1', [_m]);
+        await w.app.askNamesOf('g1', [_m], opening: Object());
         await w.reads();
         expect(w.io.handleAsks, ['nikos_k']);
         expect(w.live.people[_m]!['handle'], 'nikos_k');
@@ -500,7 +500,7 @@ void main() {
         return Duration.zero;
       };
       await w.nameFrom(_m, 'nikos_k', _now, group: 'g1');
-      await w.app.askNamesOf('g1', [_m]);
+      await w.app.askNamesOf('g1', [_m], opening: Object());
       await w.reads();
       expect(w.io.handleAsks, ['nikos_k']);
       expect(waits, ['short']);
@@ -510,6 +510,65 @@ void main() {
       expect(w.io.handleAsks, hasLength(1));
     }, skip: skip);
 
+    test('a screen asks once per opening: a reload after a new name reads '
+        'nothing, the next opening does', () async {
+      const x = 'other-member-here';
+      final xk = _newX();
+      final w = await _World.make();
+      w.live.person(x, onion: 'o-$x', xpub: xk, accepted: 0, backPaired: 0);
+      w.live.people[x]!['caps'] = kCapNames;
+      w.io.sessionKeys[x] = xk;
+      w.live.members['g1']!.add(x);
+      w.io.handleAnswers['nikos_k'] = _answer('nikos_k', _v1(_m, _keys[_m]!));
+      w.io.handleAnswers['xeni_k'] = _answer('xeni_k', _v1(x, xk));
+      await w.nameFrom(_m, 'nikos_k', _now, group: 'g1');
+      final opening = Object();
+      await w.app.askNamesOf('g1', [_m, x], opening: opening);
+      await w.reads();
+      expect(w.io.handleAsks, ['nikos_k']);
+      // a new name lands, then the screen reloads (a message, a reaction)
+      await w.nameFrom(x, 'xeni_k', _now, group: 'g1');
+      await w.app.askNamesOf('g1', [_m, x], opening: opening);
+      await w.reads();
+      expect(w.io.handleAsks, ['nikos_k']);
+      // the screen opened again: now it is read
+      await w.app.askNamesOf('g1', [_m, x], opening: Object());
+      await w.reads();
+      expect(w.io.handleAsks, ['nikos_k', 'xeni_k']);
+    }, skip: skip);
+
+    test(
+      'a read spent this run does not wake the timer again and again',
+      () async {
+        final w = await _World.make();
+        w.io.handleAnswers['wren_k'] = _answer('wren_k', _v1(_f, _keys[_f]!));
+        await w.nameFrom(_f, 'wren_k', _now);
+        await w.reads();
+        expect(w.io.handleAsks, ['wren_k']);
+        // a new name from them, due at once, but their read this run is spent
+        await w.nameFrom(_f, 'wren_n', _now + 1);
+        await w.reads();
+        bool asks(String c) => c == 'namesToCheck';
+        final before = w.live.calls.where(asks).length;
+        await Future<void>.delayed(const Duration(milliseconds: 3500));
+        expect(w.live.calls.where(asks).length - before, lessThanOrEqualTo(1));
+        expect(w.io.handleAsks, ['wren_k']);
+      },
+      skip: skip,
+    );
+
+    test('a background read goes at its time without a sweep', () async {
+      nameReadAtForTest = (now) => now + 1500;
+      final w = await _World.make();
+      w.io.handleAnswers['wren_k'] = _answer('wren_k', _v1(_f, _keys[_f]!));
+      await w.nameFrom(_f, 'wren_k', _now);
+      await w.reads();
+      expect(w.io.handleAsks, isEmpty);
+      await Future<void>.delayed(const Duration(milliseconds: 3500));
+      await w.reads();
+      expect(w.io.handleAsks, ['wren_k']);
+    }, skip: skip);
+
     test(
       'a decoy, a room or a group not on the everyday side asks nothing',
       () async {
@@ -517,16 +576,16 @@ void main() {
         w.io.handleAnswers['nikos_k'] = _answer('nikos_k', _v1(_m, _keys[_m]!));
         await w.nameFrom(_m, 'nikos_k', _now, group: 'g1');
         // a hidden group's id is not in the everyday rows
-        await w.app.askNamesOf('hidden-group', [_m]);
+        await w.app.askNamesOf('hidden-group', [_m], opening: Object());
         await w.reads();
         expect(w.io.handleAsks, isEmpty);
         w.live.group('g4', ['me', _m]);
         w.live.groupRows['g4']!['room_pub'] = 'p';
-        await w.app.askNamesOf('g4', [_m]);
+        await w.app.askNamesOf('g4', [_m], opening: Object());
         await w.reads();
         expect(w.io.handleAsks, isEmpty);
         useDatabasesForTest(w.live, Session(w.decoy));
-        await w.app.askNamesOf('g1', [_m]);
+        await w.app.askNamesOf('g1', [_m], opening: Object());
         // and back on the everyday side the decoy's ask is gone
         useDatabasesForTest(w.live, Session(w.live));
         await w.app.nameSweep();
@@ -799,6 +858,23 @@ void main() {
         expect(_who(w.nameSends), isNot(contains(_m)), reason: what);
       }, skip: skip);
     }
+
+    test(
+      'owed through a group, then blocked in hidden chats: nothing goes',
+      () async {
+        final w = await _World.make();
+        await w.app.setMyHandle('marios_k');
+        await w.app.nameSweep();
+        final v = ArrivalRows(HaloContainer.vault);
+        v.person(_m, onion: 'o-$_m', xpub: _keys[_m]!);
+        v.people[_m]!['blocked'] = 1;
+        useDatabasesForTest(w.live, await Session.withVault(w.live, v));
+        await w.allDue();
+        await w.app.nameSendDue();
+        expect(_who(w.nameSends), isNot(contains(_m)));
+      },
+      skip: skip,
+    );
 
     test('owed, then a decoy opens: nothing goes', () async {
       final w = await _World.make();

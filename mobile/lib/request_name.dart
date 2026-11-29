@@ -109,6 +109,10 @@ class RequestLookups {
     return true;
   }
 
+  /// whether [id] could still be read this run
+  bool canTake(String id) =>
+      _asked.length < kRequestLookupsMost && !_asked.contains(id);
+
   /// a hint that could not be asked about now (no route, or the switch)
   void wait(String id, String hint) {
     if (_asked.contains(id)) return;

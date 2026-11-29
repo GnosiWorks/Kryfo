@@ -268,15 +268,20 @@ mixin _NameRows {
     ];
   }
 
-  /// when the next background read is due, or null
-  Future<int?> nextNameRead() async {
+  /// when the next background read is due among those [can] still read
+  /// this run, or null
+  Future<int?> nextNameRead({bool Function(String id)? can}) async {
     final db = await open();
-    final r = await db.rawQuery('''
-      SELECT MIN(w.read_at) AS at
+    final rows = await db.rawQuery('''
+      SELECT w.halo_id AS id, w.read_at
       FROM name_wait w JOIN contacts c ON c.halo_id = w.halo_id
       WHERE w.handle IS NOT NULL AND c.blocked = 0 AND c.accepted = 1
+      ORDER BY w.read_at
     ''');
-    return r.isEmpty ? null : r.first['at'] as int?;
+    for (final r in rows) {
+      if (can == null || can(r['id'] as String)) return r['read_at'] as int?;
+    }
+    return null;
   }
 
   /// background reads whose time passed while the app was not running

@@ -2802,9 +2802,14 @@ class ArrivalRows implements HaloDb {
   Future<List<NameWait>> namesToCheck({
     Set<String> also = const {},
     int? now,
-  }) async => _named((h) => h.namesToCheck(also: also, now: now));
+  }) async {
+    _hit('namesToCheck', null, null);
+    return _named((h) => h.namesToCheck(also: also, now: now));
+  }
+
   @override
-  Future<int?> nextNameRead() async => _named((h) => h.nextNameRead());
+  Future<int?> nextNameRead({bool Function(String id)? can}) async =>
+      _named((h) => h.nextNameRead(can: can));
   @override
   Future<List<String>> lateNameReads(int before) async =>
       _named((h) => h.lateNameReads(before));
