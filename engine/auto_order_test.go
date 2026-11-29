@@ -183,11 +183,10 @@ func TestFastRunsNoPass(t *testing.T) {
 	}
 }
 
-// fast still sends big files up over tor (the files service). a cold start
-// on fast with automatic left tor off the network for good, so a file past
-// the slices sat at connecting forever. once the app asks for tor there,
-// automatic finds it a way as on private, and the status still says fast
-// uses no bridge
+// fast still takes hidden chats, rooms, pair codes and badges over tor. a
+// cold start on fast with automatic left tor off the network for good.
+// once the app asks for tor there, automatic finds it a way as on private,
+// and the status still says fast uses no bridge
 func TestFastFindsTorAWayOnceAsked(t *testing.T) {
 	f := useFakeAuto(t, wifi())
 	transportMode.Store(modeBalanced)

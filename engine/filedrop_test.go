@@ -951,3 +951,63 @@ func TestDropFetchFollowsTheMode(t *testing.T) {
 		t.Fatalf("a blind fetch in fast: %d tor clients, %d direct dials, want tor only", tor, d)
 	}
 }
+
+// an upload follows the mode too (fast is direct, private
+// is tor): fast goes straight to the files service, so a blocked tor never
+// holds a big file. private, and a hidden chat's file in any mode, keep
+// tor. a cut-off send goes on from its parts over the direct dial as well
+func TestDropSendFollowsTheMode(t *testing.T) {
+	f, lanes := dropRig(t)
+	var direct atomic.Int64
+	old := dropDirectDial
+	dropDirectDial = func(ctx context.Context, network, addr string) (net.Conn, error) {
+		direct.Add(1)
+		return (&net.Dialer{}).DialContext(ctx, network, addr)
+	}
+	oldMode := currentMode()
+	t.Cleanup(func() { dropDirectDial = old; transportMode.Store(oldMode) })
+	sendAs := func(mode string, tor bool, path, uid string) (string, int, int64) {
+		transportMode.Store(mode)
+		*lanes = nil
+		direct.Store(0)
+		b, _ := json.Marshal(dropSendJob{Path: path, UID: uid, Members: []string{"bob"}, Host: "f1", Tor: tor})
+		return dropSend(string(b)), len(*lanes), direct.Load()
+	}
+	path, _ := writeRandom(t, dropChunk+10)
+	if r, tor, d := sendAs(modeBalanced, false, path, "u1"); strings.HasPrefix(r, "error") || tor != 0 || d == 0 {
+		t.Fatalf("fast: %s, %d tor clients, %d direct dials, want direct only", r, tor, d)
+	}
+	if r, tor, d := sendAs(modePrivate, false, path, "u2"); strings.HasPrefix(r, "error") || tor == 0 || d != 0 {
+		t.Fatalf("private: %s, %d tor clients, %d direct dials, want tor only", r, tor, d)
+	}
+	if r, tor, d := sendAs(modeBalanced, true, path, "u3"); strings.HasPrefix(r, "error") || tor == 0 || d != 0 {
+		t.Fatalf("a hidden chat's file in fast: %s, %d tor clients, %d direct dials, want tor only", r, tor, d)
+	}
+	// fast with no tor at all still sends
+	dropDial = func(string) (dialFn, error) { return nil, fmt.Errorf("tor not started") }
+	if r, _, _ := sendAs(modeBalanced, false, path, "u4"); strings.HasPrefix(r, "error") {
+		t.Fatalf("fast with tor down: %s", r)
+	}
+	// resumed direct: the parts in stay in
+	big, _ := writeRandom(t, 3*80*dropChunk)
+	v, _, _, _ := dropValuesFor(big, "u5")
+	f.failParts.Store(1 + int32(dropTries))
+	if r, _, _ := sendAs(modeBalanced, false, big, "u5"); r != "error: net" {
+		t.Fatalf("first go: %s", r)
+	}
+	before := len(f.files[v.id].parts)
+	f.puts.Store(0)
+	f.failParts.Store(0)
+	if r, _, _ := sendAs(modeBalanced, false, big, "u5"); strings.HasPrefix(r, "error") {
+		t.Fatalf("second go: %s", r)
+	}
+	if int(f.puts.Load()) != 3-before {
+		t.Fatalf("%d parts sent again, want %d", f.puts.Load(), 3-before)
+	}
+	// and a take back in fast goes straight too
+	direct.Store(0)
+	b, _ := json.Marshal(dropSendJob{Path: big, UID: "u5", Members: []string{"bob"}, Host: "f1"})
+	if r := dropDrop(string(b)); r != "ok" || direct.Load() == 0 {
+		t.Fatalf("take back in fast: %s, %d direct dials", r, direct.Load())
+	}
+}

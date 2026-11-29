@@ -153,20 +153,19 @@ extension AppStateFiles on AppState {
     }
   }
 
-  /// the files service can be reached now, or within [wait]: off the
-  /// private route tor sleeps in the background and starts again when the
-  /// app comes back, and a file past the slices waits for it here. a held
-  /// tor is woken. [uid]'s bubble says it waits on the network meanwhile,
-  /// and a stop ends the wait
+  /// the files service can be reached now, or within [wait]. fast goes
+  /// straight to it, tor or not; private, and a hidden chat's file on fast,
+  /// go through tor and wait for it here. a held tor is woken, and on fast
+  /// the engine is told tor is wanted. [uid]'s bubble says it waits on the
+  /// network meanwhile, and a stop ends the wait
   Future<bool> filesLaneUp(
     String uid, {
     Duration wait = const Duration(minutes: 5),
   }) async {
+    if (_dropsStraight) return true;
     if (servicesReady) return true;
     if (torHeld) unawaited(_torWake());
-    // on automatic the engine keeps tor off the network off private until
-    // something needs it there
-    if (_sendMode != 'private') engine.wantTor();
+    torWanted();
     mediaWaitingNetSet(uid, true);
     try {
       final until = DateTime.now().add(wait);
@@ -180,7 +179,13 @@ extension AppStateFiles on AppState {
     return servicesReady;
   }
 
-  bool get _dropsRoute => sendMode == 'private' || servicesReady;
+  // fast is direct: an upload goes straight to the
+  // files service, as fast's messages do. a hidden chat's keeps tor
+  bool get _dropsStraight =>
+      sendMode != 'private' && !session.container.wrapped;
+
+  bool get _dropsRoute =>
+      _dropsStraight || sendMode == 'private' || servicesReady;
 
   // ---- sending ----
 
@@ -220,7 +225,12 @@ extension AppStateFiles on AppState {
         [path],
         const [],
         (i, _) => engine.fileSend(
-          dropSendJob(path: i[0], uid: uid, members: members),
+          dropSendJob(
+            path: i[0],
+            uid: uid,
+            members: members,
+            tor: session.container.wrapped,
+          ),
         ),
       );
       final sent = dropSentOf(r);
@@ -256,7 +266,12 @@ extension AppStateFiles on AppState {
         [path],
         const [],
         (i, _) => engine.fileTakeBack(
-          dropSendJob(path: i[0], uid: uid, members: const ['-']),
+          dropSendJob(
+            path: i[0],
+            uid: uid,
+            members: const ['-'],
+            tor: session.container.wrapped,
+          ),
         ),
       );
       if (r != 'ok') dlog('files: not taken back ($r)');
@@ -276,8 +291,11 @@ extension AppStateFiles on AppState {
       // the hidden chats' rows first while they are open, as the delete
       // finds them
       Map<String, Object?>? r;
+      var hidden = false;
       for (final d in [?_openVault, live]) {
-        r ??= await d.sentMediaRow(uid);
+        if (r != null) break;
+        r = await d.sentMediaRow(uid);
+        hidden = r != null && d.container.wrapped;
       }
       // mine: one I sent, or a note to self kept here
       if (r == null ||
@@ -306,7 +324,12 @@ extension AppStateFiles on AppState {
       unawaited(
         engine
             .fileTakeBack(
-              jsonEncode({'host': kDropHost, 'id': v['id'], 'own': v['own']}),
+              jsonEncode({
+                'host': kDropHost,
+                'id': v['id'],
+                'own': v['own'],
+                if (hidden) 'tor': true,
+              }),
             )
             .then((r) {
               if (r != 'ok') dlog('files: not taken back ($r)');

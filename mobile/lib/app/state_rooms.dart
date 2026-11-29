@@ -96,6 +96,8 @@ extension AppStateRooms on AppState {
   }) async {
     // burner rooms stay on the phone
     if (linkedRole) throw StateError('no rooms on a linked device');
+    // a room goes through tor on every route
+    torWanted();
     final k = engine.roomKeygen();
     if (k == null) throw StateError('could not make a room key');
     final fc = engine.roomFcPk(k.priv);
@@ -280,6 +282,7 @@ extension AppStateRooms on AppState {
   // the waiting room opening is the answer, so there is nothing to say
   Future<String> joinRoom(RoomLink link) async {
     if (linkedRole) return l10n.linkedLinkOnPhone;
+    torWanted();
     final now = DateTime.now().millisecondsSinceEpoch;
     if (link.expiresAt <= now) return l10n.appThisRoomHasAlready;
     // the same link twice at once: the first one is opening the room

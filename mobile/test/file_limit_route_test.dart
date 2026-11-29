@@ -124,8 +124,8 @@ void main() {
     // no native engine here: the asks for tor go to a counter
     setUp(() => useEngineForTest(_TorSpy()));
 
-    test('off the private route a big file waits, then says tor', () async {
-      appState.sendModeForTest = 'balanced';
+    test('private: a big file waits for tor, then says tor', () async {
+      appState.sendModeForTest = 'private';
       expect(appState.servicesReady, isFalse);
       final t = Stopwatch()..start();
       expect(
@@ -136,24 +136,22 @@ void main() {
       expect(dropNeedsTor('error: drop tor'), isTrue);
     });
 
-    // a cold start on fast with automatic left tor off the network for
-    // good: the wait asks the engine for tor, private never does
-    for (final mode in ['balanced', 'private']) {
-      test('$mode: the wait asks for tor only off the private route', () async {
-        final spy = _TorSpy();
-        useEngineForTest(spy);
-        appState.sendModeForTest = mode;
-        expect(appState.servicesReady, isFalse);
-        expect(
-          await appState.filesLaneUp('w$mode', wait: const Duration(seconds: 1)),
-          isFalse,
-        );
-        expect(spy.wants, mode == 'private' ? 0 : 1);
-      });
-    }
+    // fast is direct: a big file goes straight to the
+    // files service at once, tor or not, and asks nothing of tor
+    test('fast: a big file goes at once, with tor down', () async {
+      final spy = _TorSpy();
+      useEngineForTest(spy);
+      appState.sendModeForTest = 'balanced';
+      expect(appState.servicesReady, isFalse);
+      expect(
+        await appState.filesLaneUp('wf', wait: const Duration(seconds: 1)),
+        isTrue,
+      );
+      expect(spy.wants, 0);
+    });
 
     test('a stop on the bubble ends the wait at once', () async {
-      appState.sendModeForTest = 'balanced';
+      appState.sendModeForTest = 'private';
       mediaCancelled.add('w2');
       addTearDown(mediaCancelled.clear);
       final t = Stopwatch()..start();

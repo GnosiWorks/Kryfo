@@ -3997,9 +3997,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pairCodeUnreached => 'به رله‌ها دسترسی نشد. کمی بعد دوباره امتحان کنید.';
 
   @override
-  String get fastRoomsWaitForTor => 'اتاق‌ها و کدهای جفت‌سازی همیشه از Tor می‌گذرند، حتی روی حالت سریع. به محض وصل شدن Tor کار می‌کنند.';
-
-  @override
   String get pairCodeFailed => 'انجام نشد. دوباره امتحان کنید.';
 
   @override
@@ -11630,6 +11627,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'حدود $n دقیقه از طریق Tor';
   }
+
+  @override
+  String get trayTimeSoonDirect => 'کمتر از یک دقیقه';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'حدود $n دقیقه';
+  }
+
+  @override
+  String get torNeedsTrying => 'به اتصال Tor نیاز دارد، در حال تلاش…';
 
   @override
   String trayMost(String size) {

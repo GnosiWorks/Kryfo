@@ -265,18 +265,26 @@ void main() {
                 as BoxDecoration)
             .color;
 
-    testWidgets('on fast with tor not up yet it says first contacts wait '
-        'for tor; on private it does not', (t) async {
+    testWidgets('on fast, once tor was asked for and has not come, it '
+        'says so in one line; on private it does not', (t) async {
       expect(appState.torUsable, isFalse);
       appState.sendModeForTest = 'balanced';
       addTearDown(() => appState.sendModeForTest = 'private');
       await open(t);
-      expect(find.text(l10n.fastRoomsWaitForTor), findsOneWidget);
+      // nothing asked yet: nothing said
+      expect(find.text(l10n.torNeedsTrying), findsNothing);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+      appState.torWanted(
+        now: DateTime.now().subtract(const Duration(minutes: 1)),
+      );
+      await open(t);
+      expect(find.text(l10n.torNeedsTrying), findsOneWidget);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
       appState.sendModeForTest = 'private';
       await open(t);
-      expect(find.text(l10n.fastRoomsWaitForTor), findsNothing);
+      expect(find.text(l10n.torNeedsTrying), findsNothing);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
     });

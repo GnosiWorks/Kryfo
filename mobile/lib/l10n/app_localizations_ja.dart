@@ -3968,9 +3968,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairCodeUnreached => 'リレーに接続できませんでした。少ししてからもう一度お試しください。';
 
   @override
-  String get fastRoomsWaitForTor => 'ルームとペアリングコードは、高速でも常にTorを通ります。Torが接続されればすぐに使えます。';
-
-  @override
   String get pairCodeFailed => 'うまくいきませんでした。もう一度お試しください。';
 
   @override
@@ -11581,6 +11578,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String trayTimeMinutes(String n) {
     return 'Tor経由で約$n分';
   }
+
+  @override
+  String get trayTimeSoonDirect => '1分未満';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '約$n分';
+  }
+
+  @override
+  String get torNeedsTrying => 'Tor接続が必要です。接続中…';
 
   @override
   String trayMost(String size) {

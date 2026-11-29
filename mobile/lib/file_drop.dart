@@ -249,15 +249,19 @@ DropSent? dropSentOf(String r) {
 }
 
 /// the job the engine sends a file with
+/// [tor]: over tor whatever the mode, a hidden chat's file. otherwise an
+/// upload follows the mode, direct in fast, tor in private
 String dropSendJob({
   required String path,
   required String uid,
   required List<String> members,
+  bool tor = false,
 }) => jsonEncode({
   'path': path,
   'uid': uid,
   'members': members,
   'host': kDropHost,
+  if (tor) 'tor': true,
 });
 
 /// a file goes through the files service when it takes more than one

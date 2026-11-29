@@ -903,6 +903,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       break;
     }
+    // a room goes through tor on every route: asked for as it opens
+    if (_isRoom) appState.torWanted();
     // never drawn uncovered: the read below settles it
     _shotsHold.want(appState.shotsBlocksGroup(widget.groupId), now: true);
 

@@ -1788,9 +1788,9 @@ func HaloBridgeStatus() *C.char {
 }
 
 // off private nothing runs a pass, so on automatic tor stays off the
-// network there. the files service still takes uploads over tor only: the
-// app says so once a file needs it, and from then on automatic finds tor a
-// way on every route, for the life of the process
+// network there. hidden chats, rooms, pair codes and the badge service
+// still go through tor: the app says so once one is used, and from then on
+// automatic finds tor a way on every route, for the life of the process
 var torWantedOff atomic.Bool
 
 func wantTorOffPrivate() {
