@@ -272,7 +272,7 @@ void main() {
       expect(toast, findsNothing);
       for (final tap in [
         find.bySemanticsLabel(l10n.plusSendFile),
-        find.byIcon(Icons.photo_camera_outlined),
+        findHand(Hand.camera),
       ]) {
         if (tap.evaluate().isEmpty) continue;
         await t.tap(tap);
