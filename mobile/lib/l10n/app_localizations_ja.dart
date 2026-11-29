@@ -13255,4 +13255,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get handleTakeBack => '最近手放した名前です。取り戻せるのはあなただけです。';
+
+  @override
+  String get contactWhoTheyAre => 'この人について';
+
+  @override
+  String get contactWordsAreTheirs => 'この人の3つの単語。安全番号で本人であることを確かめられます。';
 }

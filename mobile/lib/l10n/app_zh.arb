@@ -3791,5 +3791,7 @@
   "handleRemoved": "已移除 @{handle}",
   "handleListOff": "关闭：别人输入你完整的 @name 仍然可以添加你。",
   "handleListOn": "开启：别人在搜索中输入其中一部分时，会出现你的 @name。",
-  "handleTakeBack": "你最近放弃了它。只有你能把它拿回来。"
+  "handleTakeBack": "你最近放弃了它。只有你能把它拿回来。",
+  "contactWhoTheyAre": "对方是谁",
+  "contactWordsAreTheirs": "对方的三个词。安全码可以证明就是对方本人。"
 }

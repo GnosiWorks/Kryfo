@@ -710,6 +710,8 @@ extension AppStateArrivals on AppState {
         at: arrivedAt,
         opener: fromBackPair,
       );
+      // a member in or out: who my @name goes to moves
+      unawaited(nameSweep());
       changed();
       return to;
     }
@@ -727,6 +729,17 @@ extension AppStateArrivals on AppState {
     // a slice of their profile photo, or its take-back
     if (env.photo != null) {
       await _takePhoto(senderHaloId, env, db);
+      return to;
+    }
+    // their @name, or none any more: kept to be checked
+    if (env.name != null) {
+      await _takeName(
+        senderHaloId,
+        env,
+        db,
+        to: to,
+        aside: fromDevice || into != null,
+      );
       return to;
     }
     // a frame for a message not here yet waits for it, from a contact or a
@@ -1911,7 +1924,7 @@ extension AppStateArrivals on AppState {
   }) {
     if (hint == null || to != RouteTo.everyday || isDevChat(id)) return;
     if (sessionQuiet || linkedRole || !_aRequest(row)) return;
-    if (!registryReady || (kRequestNameOnOpenOnly && !opened)) {
+    if (!hintRegistryReady || (kRequestNameOnOpenOnly && !opened)) {
       _requestLookups.wait(id, hint);
       return;
     }
@@ -1920,13 +1933,13 @@ extension AppStateArrivals on AppState {
     unawaited(() async {
       try {
         // the read does not follow the delivery at once (request_name.dart)
-        if (!kRequestNameOnOpenOnly) {
-          await Future<void>.delayed(
-            requestReadWaitForTest?.call() ?? requestReadWait(),
-          );
-        }
+        await _registryPace.turn(
+          kRequestNameOnOpenOnly
+              ? Duration.zero
+              : requestReadWaitForTest?.call() ?? requestReadWait(),
+        );
         bool same() => identical(s, _session) && !sessionQuiet;
-        if (!same() || !registryReady) return;
+        if (!same() || !hintRegistryReady) return;
         final r = await db.getContact(id);
         if (!_aRequest(r)) return;
         // the key their row and their session are bound to, both
@@ -1982,7 +1995,7 @@ extension AppStateArrivals on AppState {
   /// requests screen calls it as it opens
   Future<void> checkWaitingRequestNames() async {
     try {
-      if (sessionQuiet || !registryReady) return;
+      if (sessionQuiet || !hintRegistryReady) return;
       final db = session.primary;
       for (final MapEntry(key: id, value: hint)
           in _requestLookups.drain().entries) {

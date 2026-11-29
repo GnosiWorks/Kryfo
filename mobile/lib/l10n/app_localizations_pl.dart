@@ -13521,4 +13521,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'Niedawno go oddałeś. Tylko ty możesz go odzyskać.';
+
+  @override
+  String get contactWhoTheyAre => 'Kto to jest';
+
+  @override
+  String get contactWordsAreTheirs => 'Jej trzy słowa. Numer bezpieczeństwa potwierdza, że to ta osoba.';
 }

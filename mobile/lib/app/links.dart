@@ -1125,14 +1125,46 @@ Future<String> _registryGet(String url) {
   return sessionQuiet ? engine.decoyTorGetJson(url) : engine.torGetJson(url);
 }
 
-/// a stranger's @name hint: one exact read of it, the one adding by @name
-/// makes, over the same lane. what it gave, typed. the caller checks
-/// registryReady and the session first, and binds the invite to the key
-Future<RegistryAnswer> requestRegistryRead(String hint) => readHandle(
-  hint,
-  _registryGet,
-  idOf: nameIdOfForTest ?? engine.idFromEdPub,
-  v4FaceOf: v4FaceOfLink,
+/// the registry's own onion, empty while it answers on none. a read there
+/// goes over tor on every route
+const kRegistryOnion = '';
+
+/// the onion the reads use: [kRegistryOnion], stood in by the tests
+String? registryOnionForTest;
+String get registryOnion => registryOnionForTest ?? kRegistryOnion;
+
+/// someone's @name hint, a stranger's or a contact's: one exact read of it,
+/// the one adding by @name makes, on the lane hintLaneFor picks. what it
+/// gave, typed. the caller checks hintRegistryReady and the session first,
+/// and binds the invite to the key
+Future<RegistryAnswer> requestRegistryRead(String hint, {bool? private}) =>
+    readHandle(
+      hint,
+      switch (hintLaneFor(
+        private: private ?? appState.sendMode == 'private',
+        onion: registryOnion,
+      )) {
+        HintLane.fresh => _registryFreshGet,
+        HintLane.onion => _registryOnionGet,
+        HintLane.direct => _registryGet,
+      },
+      idOf: nameIdOfForTest ?? engine.idFromEdPub,
+      v4FaceOf: v4FaceOfLink,
+    );
+
+// the exact read on a tor circuit made for it alone, on every route
+// (engine freshTorGetJSON: a new socks name each call and no kept
+// connection, services.go searchTorClient): at the registry's host on
+// private, at its onion on fast
+Future<String> _registryFreshGet(String url) {
+  final stood = handleFetchForTest;
+  if (stood != null) return stood(url);
+  if (sessionQuiet) return unreachedLater(kRegistryNotReached);
+  return engine.freshTorGetJson(url);
+}
+
+Future<String> _registryOnionGet(String url) => _registryFreshGet(
+  url.replaceFirst(kHandleRegistry, 'http://$registryOnion'),
 );
 
 /// the x key (hex) an add of [invite] binds to, as the add reads it: the

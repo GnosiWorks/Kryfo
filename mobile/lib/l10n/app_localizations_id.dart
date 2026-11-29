@@ -13251,4 +13251,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'Kamu baru saja melepasnya. Hanya kamu yang bisa mengambilnya kembali.';
+
+  @override
+  String get contactWhoTheyAre => 'Siapa dia';
+
+  @override
+  String get contactWordsAreTheirs => 'Tiga katanya. Nomor keamanan membuktikan bahwa itu memang dia.';
 }

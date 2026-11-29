@@ -13309,4 +13309,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'به‌تازگی آن را رها کرده‌اید. فقط شما می‌توانید آن را پس بگیرید.';
+
+  @override
+  String get contactWhoTheyAre => 'او کیست';
+
+  @override
+  String get contactWordsAreTheirs => 'سه واژه‌ی او. شماره‌ی امنیتی ثابت می‌کند که خودش است.';
 }

@@ -218,6 +218,8 @@ extension AppStatePhotos on AppState {
   /// where it is not what they hold. a new owe goes at a random time a
   /// few minutes out, so a change is no burst
   Future<void> photoSweep() async {
+    // my @name goes at the same moments: a start, an answer, new caps
+    unawaited(nameSweep());
     if (_photoHeld) return;
     try {
       final me = await live.myPhoto();

@@ -22,6 +22,7 @@ class HaloDb
         _DraftRows,
         _GroupShotsRows,
         _PhotoRows,
+        _NameRows,
         _GroupPhotoRows,
         _FileRows,
         _OwnWordsRows
@@ -393,6 +394,7 @@ class HaloDb
         await wallpaperTable(db);
         await draftsTable(db);
         await photoTables(db);
+        await nameTables(db);
         await healTables(db);
         await takenTables(db);
         await deviceTables(db, addColumn);
@@ -1037,6 +1039,8 @@ class HaloDb
     } catch (e) {
       dlog('silent: column not made (${e.runtimeType})');
     }
+    // my @name to my people and theirs to me: no version step
+    await nameTables(_db!);
     // my @name off their frames for good: no version step
     try {
       await hintOffColumnAtOpen(_db!);

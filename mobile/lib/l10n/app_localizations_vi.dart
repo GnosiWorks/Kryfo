@@ -13251,4 +13251,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'Bạn vừa bỏ nó gần đây. Chỉ bạn có thể lấy lại.';
+
+  @override
+  String get contactWhoTheyAre => 'Họ là ai';
+
+  @override
+  String get contactWordsAreTheirs => 'Ba từ của họ. Số an toàn chứng minh đúng là họ.';
 }

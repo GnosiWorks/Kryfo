@@ -113,6 +113,7 @@ import '../stickers/sticker_wire.dart' show StickerWire;
 import '../backup.dart' show outOfSpace;
 import '../main.dart'
     show
+        AppStateNames,
         ChatHit,
         GroupPhotoLine,
         typeLeaf,
@@ -1372,6 +1373,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         return;
       }
       final members = await session.getGroupMembers(widget.groupId);
+      // members on screen: a name they sent may be read now
+      unawaited(appState.askNamesOf(widget.groupId, members, opening: this));
       _me = await appState.meIn(widget.groupId);
       // keep the pages the user has scrolled in from their oldest, so a
       // mid-scroll reaction does not collapse the list back to one page; a

@@ -118,6 +118,8 @@ extension AppStateProfile on AppState {
     _repointTimer?.cancel();
     _repoint.reset();
     _maybeRepoint();
+    // the people who know me hear of it
+    unawaited(nameSweep());
     notifyListeners();
   }
 

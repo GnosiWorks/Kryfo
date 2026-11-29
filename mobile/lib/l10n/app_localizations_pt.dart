@@ -13329,4 +13329,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'Você liberou há pouco. Só você pode pegar de volta.';
+
+  @override
+  String get contactWhoTheyAre => 'Quem é';
+
+  @override
+  String get contactWordsAreTheirs => 'As três palavras dessa pessoa. O número de segurança comprova que é ela.';
 }

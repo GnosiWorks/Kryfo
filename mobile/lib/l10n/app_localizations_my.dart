@@ -13264,4 +13264,10 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'မကြာသေးမီက ၎င်းကို စွန့်လွှတ်ခဲ့သည်။ သင်သာ ပြန်ယူနိုင်သည်။';
+
+  @override
+  String get contactWhoTheyAre => 'ဘယ်သူလဲ';
+
+  @override
+  String get contactWordsAreTheirs => 'သူတို့ရဲ့ စကားလုံးသုံးလုံး။ လုံခြုံရေးနံပါတ်က သူတို့ဖြစ်ကြောင်း သက်သေပြပါတယ်။';
 }

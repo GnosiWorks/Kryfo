@@ -41,8 +41,8 @@ final kDevIgnored = _set('av bg cp hn');
 // group controls and rosters, an ended group's words, a group's screenshot
 // block and its words, a group photo's version, introductions, polls and a file on the files
 // service and what its zip holds, a clear for both, an ask for the caps
-// list: no such frame goes to him or is taken from him
-final kDevNever = _set('g gc rs rp in pl vt pc ge gs gpv gu bl zg cl ca');
+// list, an @name: no such frame goes to him or is taken from him
+final kDevNever = _set('g gc rs rp in pl vt pc ge gs gpv gu bl zg cl ca nm');
 
 Set<String> _set(String keys) => Set.unmodifiable(keys.split(' '));
 

@@ -13472,4 +13472,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'Ти нещодавно його відпустив. Повернути його можеш лише ти.';
+
+  @override
+  String get contactWhoTheyAre => 'Хто це';
+
+  @override
+  String get contactWordsAreTheirs => 'Три слова цієї людини. Номер безпеки підтверджує, що це вона.';
 }

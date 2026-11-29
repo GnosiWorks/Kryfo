@@ -562,6 +562,9 @@ class AppState extends ChangeNotifier {
   // the strangers whose @name hint this run asked the registry about
   final _requestLookups = RequestLookups();
 
+  // every read of someone's @name, one at a time and far apart
+  final _registryPace = RegistryPace();
+
   // one claim at a time: the registry takes one a second, so two never
   // share one
   Future<void>? _repointRun;

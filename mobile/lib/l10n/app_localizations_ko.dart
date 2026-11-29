@@ -13255,4 +13255,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get handleTakeBack => '최근에 놓아준 이름이에요. 되찾을 수 있는 건 나뿐이에요.';
+
+  @override
+  String get contactWhoTheyAre => '이 사람은';
+
+  @override
+  String get contactWordsAreTheirs => '이 사람의 세 단어. 안전 번호로 본인임을 확인할 수 있습니다.';
 }

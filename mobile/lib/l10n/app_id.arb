@@ -3791,5 +3791,7 @@
   "handleRemoved": "@{handle} dihapus",
   "handleListOff": "Mati: orang tetap bisa menambahkanmu dengan mengetik @name kamu persis.",
   "handleListOn": "Nyala: @name kamu muncul saat orang mengetik sebagiannya di pencarian.",
-  "handleTakeBack": "Kamu baru saja melepasnya. Hanya kamu yang bisa mengambilnya kembali."
+  "handleTakeBack": "Kamu baru saja melepasnya. Hanya kamu yang bisa mengambilnya kembali.",
+  "contactWhoTheyAre": "Siapa dia",
+  "contactWordsAreTheirs": "Tiga katanya. Nomor keamanan membuktikan bahwa itu memang dia."
 }

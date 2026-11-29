@@ -3851,5 +3851,7 @@
   "handleRemoved": "@{handle}を外しました",
   "handleListOff": "オフ：正確な@nameを入力すれば、これまでどおり追加できます。",
   "handleListOn": "オン：検索で一部を入力すると、あなたの@nameが表示されます。",
-  "handleTakeBack": "最近手放した名前です。取り戻せるのはあなただけです。"
+  "handleTakeBack": "最近手放した名前です。取り戻せるのはあなただけです。",
+  "contactWhoTheyAre": "この人について",
+  "contactWordsAreTheirs": "この人の3つの単語。安全番号で本人であることを確かめられます。"
 }

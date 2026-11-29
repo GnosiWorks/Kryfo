@@ -13327,4 +13327,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'آپ نے حال ہی میں اسے چھوڑا ہے۔ صرف آپ اسے واپس لے سکتے ہیں۔';
+
+  @override
+  String get contactWhoTheyAre => 'یہ کون ہیں';
+
+  @override
+  String get contactWordsAreTheirs => 'ان کے تین الفاظ۔ حفاظتی نمبر ثابت کرتا ہے کہ یہ وہی ہیں۔';
 }

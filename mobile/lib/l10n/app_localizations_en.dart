@@ -13324,4 +13324,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get handleTakeBack => 'You let this go lately. Only you can take it back.';
+
+  @override
+  String get contactWhoTheyAre => 'Who they are';
+
+  @override
+  String get contactWordsAreTheirs => 'Their three words. The safety number proves it is them.';
 }
