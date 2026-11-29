@@ -438,13 +438,16 @@ void main() {
       w.io.sessionKeys[_f] = moved;
       await w.nameFrom(_f, 'wren_k', _now + 2);
       await w.reads();
-      expect(w.io.handleAsks, hasLength(2));
-      // the registry still gives the old key: it does not show
+      // not shown on the new key until a read binds it (one read per
+      // person a run: it waits for the next)
       expect(w.live.people[_f]!['handle'], isNull);
+      expect((await w.live.namesToCheck()).map((n) => n.id), contains(_f));
+      expect(w.io.handleAsks, hasLength(1));
     }, skip: skip);
 
     test('a background read waits its own random time (10 min to 6 h), not '
         'the delivery', () async {
+      nameReadAtForTest = null;
       final r = Random(7);
       for (var i = 0; i < 2000; i++) {
         final d = nameReadAt(1000, r) - 1000;
