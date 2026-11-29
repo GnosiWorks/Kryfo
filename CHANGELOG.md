@@ -28,8 +28,9 @@
 - On a computer: new message sounds, and one summary after it catches up instead of a notification per message.
 - Tablets turn sideways and show chats side by side.
 - Zoom a photo up to 6 times: it fills the screen, and a pull closes the viewer from anywhere.
-- PENDING (064-delight batch 2): Hold a reaction to send it big: it plays large once for them too.
+- Hold a reaction to send it big: it plays large once for them too.
 - Message requests show the sender's @name, checked against the name registry, with their three words small underneath.
+- PENDING (kNameLockLive): When you remove your @name, nobody can claim it for 30 days, and only you can take it back.
 
 ### Changed
 - When someone adds you by QR code, you get a notification for their message request, as for a first message.
@@ -40,6 +41,15 @@
 - Photos and videos in a chat show the picture only, without the file name.
 - Smoother motion for swipes, sheets, switches and counts, and Kryfo keeps still when your phone asks for reduced motion.
 - A message request you send shows one tick and a line: they see it in their requests and can accept.
+- A request you send from someone's QR code says it sends when they accept.
+- After you accept a request, the chat says their messages are on the way until they arrive.
+- Declining a request tells you their new messages won't be kept.
+- Get an @name from your profile, whenever you like. Setup no longer asks.
+- The @name search switch says what On and Off do.
+- Kryfo says @name everywhere, and file limits in MB.
+- Backup shows how long the passphrase must be before you type it.
+- Hidden chats tell you how to hide more chats later.
+- PENDING (064-fasttor): On Fast, files upload straight to our files server, as messages do.
 - In Private mode, Kryfo checks your chats in turns over a fixed set of connections, and the chat you have open goes first.
 - The home screen header: your words at full size, Tor ready above the buttons.
 - Wi-Fi only downloads wait for a Wi-Fi that doesn't count against your data.
@@ -63,8 +73,15 @@
 - Big CSV tables with long numbers open at once.
 - On Linux, Open with hands the file over reliably.
 - File viewers fit small phones and large text.
-- Chats open smoothly, without a stutter.
-- PENDING (064-reqcount): Message request limits hold more reliably.
+- Chats open faster and smoothly, the first one after Kryfo starts too.
+- With a linked computer, messages show on both your phone and your computer, also the ones your contact writes from their computer.
+- Groups use less data, and a new group waits for members who have not added you back instead of sending again.
+- Small files and photos come in first, even while a big download runs.
+- On Fast, a big file no longer waits at Connecting after Kryfo starts.
+- Pictures with a see-through background show on a plain background.
+- A photo that can't be shown says Photo unavailable.
+- Kryfo tells you when a file is empty.
+- Message request limits hold more reliably.
 - Kryfo checks messages, files and links from others more carefully.
 - Polish fixes from padrian772, thank you.
 
