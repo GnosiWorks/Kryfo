@@ -9,6 +9,7 @@
 // app's own sql on the host's sqlite; keys are real x25519 keys
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -73,8 +74,8 @@ class _Engine implements HaloEngine {
   @override
   String myXPubkey() => 'x-me';
   @override
-  Future<String> searchPost(String url, String body) async {
-    calls.add(('searchPost', url));
+  Future<String> freshTorGetJson(String url) async {
+    calls.add(('freshTorGetJson', url));
     return 'error: status 404';
   }
 
@@ -171,8 +172,11 @@ class _World {
         (to, e.name!, e.groupId),
   ];
 
-  Future<void> allDue() async =>
-      live.nameMem?.execute('UPDATE name_peers SET next_at = 0');
+  // every owe due now (not missed: a missed one is spread again)
+  Future<void> allDue() async => live.nameMem?.execute(
+    'UPDATE name_peers SET next_at = ?',
+    [DateTime.now().millisecondsSinceEpoch],
+  );
 }
 
 int get _now => DateTime.now().millisecondsSinceEpoch;
@@ -199,10 +203,13 @@ void main() {
     lockState.openForTest();
     contactHandles = const {};
     requestReadWaitForTest = () => Duration.zero;
+    // background reads at once unless a test says otherwise
+    nameReadAtForTest = (now) => now;
   });
 
   tearDown(() {
     requestReadWaitForTest = null;
+    nameReadAtForTest = null;
     for (final p in [_f, _na, _s, _b, _o, _m, _r]) {
       releaseChat(p);
     }
@@ -357,7 +364,7 @@ void main() {
         await w.nameFrom(_m, 'nikos_k', _now, group: 'g1');
         await w.reads();
         expect(w.io.handleAsks, isEmpty);
-        w.app.askNamesOf([_m]);
+        await w.app.askNamesOf('g1', [_m]);
         await w.reads();
         expect(w.io.handleAsks, ['nikos_k']);
         expect(w.live.people[_m]!['handle'], 'nikos_k');
@@ -411,14 +418,119 @@ void main() {
       skip: skip,
     );
 
-    test('the name already shown needs no read', () async {
+    test('the name shown needs no read once it was checked on this key; '
+        'a kept one, or one on a key that moved, is read again', () async {
       final w = await _World.make();
+      w.io.handleAnswers['wren_k'] = _answer('wren_k', _v1(_f, _keys[_f]!));
+      // kept from an add by @name: read once
       w.live.people[_f]!['handle'] = 'wren_k';
       await w.nameFrom(_f, 'wren_k', _now);
       await w.reads();
-      expect(w.io.handleAsks, isEmpty);
+      expect(w.io.handleAsks, ['wren_k']);
+      // checked on this key now: the same name again needs nothing
+      await w.nameFrom(_f, 'wren_k', _now + 1);
+      await w.reads();
+      expect(w.io.handleAsks, hasLength(1));
       expect(w.live.people[_f]!['handle'], 'wren_k');
+      // their key moved: read again, on the new key
+      final moved = _newX();
+      w.live.people[_f]!['xpub'] = moved;
+      w.io.sessionKeys[_f] = moved;
+      await w.nameFrom(_f, 'wren_k', _now + 2);
+      await w.reads();
+      expect(w.io.handleAsks, hasLength(2));
+      // the registry still gives the old key: it does not show
+      expect(w.live.people[_f]!['handle'], isNull);
     }, skip: skip);
+
+    test('a background read waits its own random time (10 min to 6 h), not '
+        'the delivery', () async {
+      final r = Random(7);
+      for (var i = 0; i < 2000; i++) {
+        final d = nameReadAt(1000, r) - 1000;
+        expect(d, greaterThanOrEqualTo(kNameReadFrom.inMilliseconds));
+        expect(d, lessThan(kNameReadTo.inMilliseconds));
+      }
+      nameReadAtForTest = (now) =>
+          now + const Duration(hours: 1).inMilliseconds;
+      final w = await _World.make();
+      w.io.handleAnswers['wren_k'] = _answer('wren_k', _v1(_f, _keys[_f]!));
+      await w.nameFrom(_f, 'wren_k', _now);
+      await w.reads();
+      expect(w.io.handleAsks, isEmpty);
+      expect(await w.live.nextNameRead(), greaterThan(_now + 3500000));
+      // its time comes: read
+      await w.live.setNameReadAt(_f, _now - 1000);
+      await w.app.nameSweep();
+      await w.reads();
+      expect(w.io.handleAsks, ['wren_k']);
+    }, skip: skip);
+
+    test('reads whose time passed while the app was off get a new one: no '
+        'burst at a start', () async {
+      final w = await _World.make();
+      w.io.handleAnswers['wren_k'] = _answer('wren_k', _v1(_f, _keys[_f]!));
+      w.io.handleAnswers['other_k'] = _answer('other_k', _v1(_na, _keys[_na]!));
+      nameReadAtForTest = (now) => now + 60000;
+      await w.nameFrom(_f, 'wren_k', _now);
+      await w.nameFrom(_na, 'other_k', _now);
+      // both were due an hour ago, the app was not running
+      for (final id in [_f, _na]) {
+        await w.live.setNameReadAt(id, _now - 3600000);
+      }
+      nameReadAtForTest = (now) => now + 2 * 3600000;
+      await w.app.nameSweep();
+      await w.reads();
+      expect(w.io.handleAsks, isEmpty);
+      expect(await w.live.nextNameRead(), greaterThan(_now + 7000000));
+    }, skip: skip);
+
+    test('a name a screen asks for reads after the short wait, then the ask '
+        'is spent; one that lands later waits for the next opening', () async {
+      final w = await _World.make();
+      w.io.handleAnswers['nikos_k'] = _answer('nikos_k', _v1(_m, _keys[_m]!));
+      w.io.handleAnswers['nikos_n'] = _answer('nikos_n', _v1(_m, _keys[_m]!));
+      final waits = <String>[];
+      requestReadWaitForTest = () {
+        waits.add('short');
+        return Duration.zero;
+      };
+      await w.nameFrom(_m, 'nikos_k', _now, group: 'g1');
+      await w.app.askNamesOf('g1', [_m]);
+      await w.reads();
+      expect(w.io.handleAsks, ['nikos_k']);
+      expect(waits, ['short']);
+      // a new name after the screen opened: not read on its delivery
+      await w.nameFrom(_m, 'nikos_n', _now + 1, group: 'g1');
+      await w.reads();
+      expect(w.io.handleAsks, hasLength(1));
+    }, skip: skip);
+
+    test(
+      'a decoy, a room or a group not on the everyday side asks nothing',
+      () async {
+        final w = await _World.make();
+        w.io.handleAnswers['nikos_k'] = _answer('nikos_k', _v1(_m, _keys[_m]!));
+        await w.nameFrom(_m, 'nikos_k', _now, group: 'g1');
+        // a hidden group's id is not in the everyday rows
+        await w.app.askNamesOf('hidden-group', [_m]);
+        await w.reads();
+        expect(w.io.handleAsks, isEmpty);
+        w.live.group('g4', ['me', _m]);
+        w.live.groupRows['g4']!['room_pub'] = 'p';
+        await w.app.askNamesOf('g4', [_m]);
+        await w.reads();
+        expect(w.io.handleAsks, isEmpty);
+        useDatabasesForTest(w.live, Session(w.decoy));
+        await w.app.askNamesOf('g1', [_m]);
+        // and back on the everyday side the decoy's ask is gone
+        useDatabasesForTest(w.live, Session(w.live));
+        await w.app.nameSweep();
+        await w.reads();
+        expect(w.io.handleAsks, isEmpty);
+      },
+      skip: skip,
+    );
 
     test(
       'an older or the same version changes nothing, nor one far ahead',
@@ -474,14 +586,14 @@ void main() {
       expect(hintLaneFor(private: false, onion: ''), HintLane.direct);
     });
 
-    test('on private the read goes on a circuit of its own (searchPost), '
+    test('on private the read goes on a circuit of its own, '
         'on fast straight while the registry has no onion', () async {
       await _World.make();
       _engine.calls.clear();
       await requestRegistryRead('wren_k', private: true);
       await requestRegistryRead('wren_k', private: false);
       const url = 'https://relay.kryfo.app/.well-known/kryfo.json?name=wren_k';
-      expect(_engine.calls, [('searchPost', url), ('torGetJson', url)]);
+      expect(_engine.calls, [('freshTorGetJson', url), ('torGetJson', url)]);
     }, skip: skip);
 
     test('reads go one at a time, each after its own wait', () async {
@@ -615,6 +727,85 @@ void main() {
       final due = await w.live.nextNameDue();
       expect(due, isNotNull);
       expect(due!, greaterThan(_now + 60000));
+    }, skip: skip);
+
+    test('sends missed while the app was off are spread again, not sent '
+        'together', () async {
+      final w = await _World.make();
+      await w.app.setMyHandle('marios_k');
+      await w.app.nameSweep();
+      await w.live.nameMem?.execute('UPDATE name_peers SET next_at = ?', [
+        _now - 3600000,
+      ]);
+      await w.app.nameSendDue();
+      expect(w.nameSends, isEmpty);
+      final due = await w.live.nextNameDue();
+      expect(due, isNotNull);
+      expect(due!, greaterThan(_now + 30000));
+    }, skip: skip);
+
+    // owed first, then the world changes before it goes: nothing goes
+    for (final (what, change) in <(String, void Function(_World))>[
+      ('a block', (w) => w.live.people[_f]!['blocked'] = 1),
+      ('another identity', (w) => w.live.people[_f]!['ident'] = 3),
+      ('an answer taken back', (w) => w.live.people[_f]!['back_paired'] = 0),
+    ]) {
+      test('owed, then $what: the send-time check stops it', () async {
+        final w = await _World.make();
+        w.live.members['g1']!.remove(_f);
+        await w.app.setMyHandle('marios_k');
+        await w.app.nameSweep();
+        change(w);
+        await w.allDue();
+        await w.app.nameSendDue();
+        expect(_who(w.nameSends), isNot(contains(_f)), reason: what);
+      }, skip: skip);
+    }
+
+    for (final (what, change) in <(String, void Function(_World))>[
+      ('the member left', (w) => w.live.members['g1']!.remove(_m)),
+      ('the group ended', (w) => w.live.groupRows['g1']!['ended_at'] = 1),
+      ('the group is a room', (w) => w.live.groupRows['g1']!['room_pub'] = 'p'),
+      (
+        'the group went (hidden)',
+        (w) {
+          w.live.groupRows.remove('g1');
+          w.live.members.remove('g1');
+        },
+      ),
+    ]) {
+      test('owed through a group, then $what: nothing goes', () async {
+        final w = await _World.make();
+        await w.app.setMyHandle('marios_k');
+        await w.app.nameSweep();
+        change(w);
+        await w.allDue();
+        await w.app.nameSendDue();
+        expect(_who(w.nameSends), isNot(contains(_m)), reason: what);
+      }, skip: skip);
+    }
+
+    test('owed, then a decoy opens: nothing goes', () async {
+      final w = await _World.make();
+      await w.app.setMyHandle('marios_k');
+      await w.app.nameSweep();
+      useDatabasesForTest(w.live, Session(w.decoy));
+      await w.allDue();
+      await w.app.nameSendDue();
+      expect(w.nameSends, isEmpty);
+    }, skip: skip);
+
+    test('a group gone from the everyday side leaves no id behind', () async {
+      final w = await named('marios_k');
+      // the member is still held by another chat of mine
+      w.live.person(_m, onion: 'o-$_m', xpub: _keys[_m]!, accepted: 0);
+      w.live.groupRows.remove('g1');
+      w.live.members.remove('g1');
+      await w.app.nameSweep();
+      final r = await w.live.nameMem!.rawQuery(
+        'SELECT via FROM name_peers WHERE via IS NOT NULL',
+      );
+      expect(r, isEmpty);
     }, skip: skip);
   });
 }

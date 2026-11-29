@@ -10,10 +10,15 @@ class _NamePace {
   Future<void> sweeping = Future.value();
   Future<void>? going;
   Future<void>? reading;
+  // the next background read, when one waits for its time
+  Timer? readRun;
   // the handle was read at start: before it, none would read as a release
   bool loaded = false;
-  // people on screen whose name may be read though they are no contact
-  final onScreen = <String>{};
+  // names of people on a group's screen who are no contact, as they waited
+  // when it opened (id -> name): read once, then forgotten. a name that
+  // lands later waits for the next opening. kept for one session only
+  final asked = <String, String>{};
+  Session? askedIn;
   final rnd = Random.secure();
 }
 
@@ -52,7 +57,18 @@ extension AppStateNames on AppState {
   /// hours out, so a change is no burst
   Future<void> nameSweep() {
     final p = _namePace;
-    final run = p.sweeping.then((_) => _nameSweepNow());
+    final run = p.sweeping.then((_) async {
+      await _nameSweepNow();
+      // theirs, with or without a name of mine: those that waited from an
+      // earlier run
+      if (_nameHeld) return;
+      try {
+        await _nameReadsRespread();
+      } catch (e) {
+        dlog('names: late reads not spread (${e.runtimeType})');
+      }
+      _nameReadSoon();
+    });
     p.sweeping = run.catchError((Object _) {});
     return run;
   }
@@ -76,20 +92,25 @@ extension AppStateNames on AppState {
         // a release goes only to those who held a name of mine
         final goes = nameGoesTo(facts) && !(cur.isEmpty && peer.held == 0);
         final want = goes && peer.held != ver ? ver : null;
-        if (want == peer.want) continue;
+        // the group it goes through, and none once it needs none: a hidden
+        // or left group's id never stays behind in these rows
+        final via = want != null && facts.viaGroup ? peer.via : null;
+        if (want == peer.want && via == peer.wasVia) continue;
         await live.oweName(
           peer.id,
           want,
-          at: want == null ? 0 : nameFirstAt(now, p.rnd),
-          via: facts.viaGroup ? peer.via : null,
+          at: want == null
+              ? 0
+              : want == peer.want
+              ? peer.nextAt
+              : nameFirstAt(now, p.rnd),
+          via: via,
         );
       }
     } catch (e) {
       dlog('names: not swept (${e.runtimeType})');
     }
     await _nameArm();
-    // names that waited from an earlier run
-    _nameReadSoon();
   }
 
   Future<void> _nameArm() async {
@@ -138,6 +159,7 @@ extension AppStateNames on AppState {
       return;
     }
     if (mine == null) return;
+    final now = DateTime.now().millisecondsSinceEpoch;
     for (final peer in due) {
       if (_nameHeld) return;
       final want = peer.want;
@@ -147,6 +169,17 @@ extension AppStateNames on AppState {
         await live.oweName(peer.id, null, at: 0);
         continue;
       }
+      // its time passed while the app was not running: spread again, so a
+      // start is no burst of sends (and of reads at the registry)
+      if (now - peer.nextAt > kNameLate.inMilliseconds) {
+        await live.oweName(
+          peer.id,
+          want,
+          at: nameCatchUpAt(now, _namePace.rnd),
+          via: peer.via,
+        );
+        continue;
+      }
       bool ok;
       try {
         ok = await _sendNameTo(peer, NameFrame(mine.handle, mine.ver));
@@ -154,13 +187,13 @@ extension AppStateNames on AppState {
         dlog('names: not sent (${e.runtimeType})');
         ok = false;
       }
-      final now = DateTime.now().millisecondsSinceEpoch;
+      final at = DateTime.now().millisecondsSinceEpoch;
       ok
           ? await live.nameSent(peer.id, want)
           : await live.nameLater(
               peer.id,
               want,
-              nameRetryAt(now, peer.tries, _namePace.rnd),
+              nameRetryAt(at, peer.tries, _namePace.rnd),
             );
     }
   }
@@ -172,6 +205,8 @@ extension AppStateNames on AppState {
     if (isDevId(peer.id) || _nameHeld) return false;
     final row = await live.getContact(peer.id);
     if (row == null || row['blocked'] == 1) return false;
+    // blocked in hidden chats too: a shared everyday group carries nothing
+    if (await blockedAnywhere(peer.id)) return false;
     if (((row['ident'] as num?)?.toInt() ?? kMainIdent) != kMainIdent) {
       return false;
     }
@@ -230,11 +265,13 @@ extension AppStateNames on AppState {
       final x = (row['xpub'] as String?)?.toLowerCase();
       final bound = (await _io.sessionXPub(sender))?.toLowerCase();
       if (x == null || x.isEmpty || bound != x) return;
+      final now = DateTime.now().millisecondsSinceEpoch;
       final took = await db.takeName(
         sender,
         x,
         f,
-        now: DateTime.now().millisecondsSinceEpoch,
+        now: now,
+        readAt: nameReadAt(now, _namePace.rnd),
       );
       if (!took) return;
       await refreshContacts();
@@ -244,10 +281,41 @@ extension AppStateNames on AppState {
     }
   }
 
-  /// people on screen (a group's members): their names may be read now
-  void askNamesOf(Iterable<String> ids) {
-    _namePace.onScreen.addAll(ids);
+  /// a group's members on screen: the names they sent before it opened
+  /// may be read now, once. a hidden group, a room, a decoy asks nothing
+  Future<void> askNamesOf(String groupId, Iterable<String> ids) async {
+    final p = _namePace;
+    final s = _session;
+    if (_nameHeld) return;
+    try {
+      final g = await live.getGroup(groupId);
+      if (g == null || g['room_pub'] != null) return;
+      final want = {
+        for (final i in ids)
+          if (!looksLikeRoomKey(i)) i,
+      };
+      final waits = await live.namesToCheck(also: want);
+      if (!identical(s, _session) || _nameHeld) return;
+      if (!identical(p.askedIn, s)) p.asked.clear();
+      p.askedIn = s;
+      for (final w in waits) {
+        if (want.contains(w.id)) p.asked[w.id] = w.handle;
+      }
+    } catch (e) {
+      dlog('names: screen not read (${e.runtimeType})');
+      return;
+    }
     _nameReadSoon();
+  }
+
+  // what a screen asked for, in this session only
+  Map<String, String> _askedNow() {
+    final p = _namePace;
+    if (!identical(p.askedIn, _session)) {
+      p.asked.clear();
+      p.askedIn = null;
+    }
+    return p.asked;
   }
 
   void _nameReadSoon() {
@@ -262,6 +330,35 @@ extension AppStateNames on AppState {
   @visibleForTesting
   Future<void> nameReadsForTest() => _namePace.reading ?? Future.value();
 
+  // the next background read armed for its time
+  Future<void> _nameReadArm() async {
+    final p = _namePace;
+    p.readRun?.cancel();
+    p.readRun = null;
+    if (_nameHeld) return;
+    int? at;
+    try {
+      at = await live.nextNameRead();
+    } catch (e) {
+      dlog('names: next read not read (${e.runtimeType})');
+    }
+    if (at == null) return;
+    final wait = max(0, at - DateTime.now().millisecondsSinceEpoch);
+    p.readRun = Timer(Duration(milliseconds: wait + 1000), () {
+      p.readRun = null;
+      _nameReadSoon();
+    });
+  }
+
+  // background reads whose time passed while the app was not running get a
+  // new one, so a start is no burst of reads at the registry
+  Future<void> _nameReadsRespread() async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    for (final id in await live.lateNameReads(now - kNameLate.inMilliseconds)) {
+      await live.setNameReadAt(id, nameReadAt(now, _namePace.rnd));
+    }
+  }
+
   // the names waiting, one read at a time: contacts in the background,
   // others only once on screen. every read counts toward the request
   // hint's caps, waits its random while and the gap between reads
@@ -272,7 +369,11 @@ extension AppStateNames on AppState {
     while (same() && hintRegistryReady) {
       final List<NameWait> waits;
       try {
-        waits = await live.namesToCheck(also: _namePace.onScreen);
+        final asked = _askedNow();
+        waits = [
+          for (final c in await live.namesToCheck(also: asked.keys.toSet()))
+            if (c.contact || asked[c.id] == c.handle) c,
+        ];
       } catch (e) {
         dlog('names: waiting not read (${e.runtimeType})');
         return;
@@ -284,10 +385,18 @@ extension AppStateNames on AppState {
           break;
         }
       }
-      if (w == null) return;
+      if (w == null) {
+        await _nameReadArm();
+        return;
+      }
+      // a screen's ask is spent by its read, whatever it gives. it reads a
+      // short random while on; a background read's own time has come
+      final onScreen = _askedNow().remove(w.id) != null;
       try {
         await _registryPace.turn(
-          requestReadWaitForTest?.call() ?? requestReadWait(),
+          onScreen
+              ? requestReadWaitForTest?.call() ?? requestReadWait()
+              : Duration.zero,
         );
         if (!same() || !hintRegistryReady) return;
         final r = await live.getContact(w.id);

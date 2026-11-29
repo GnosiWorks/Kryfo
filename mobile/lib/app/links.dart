@@ -1148,26 +1148,20 @@ Future<RegistryAnswer> requestRegistryRead(String hint, {bool? private}) =>
       v4FaceOf: v4FaceOfLink,
     );
 
-// the exact read on a tor circuit made for it alone: people search's lane
-// (engine searchPost: a new socks name each call and no kept connection,
-// services.go searchTorClient). the registry answers the name in the url
-// whatever the method (server/handle main.go, /.well-known/kryfo.json)
+// the exact read on a tor circuit made for it alone, on every route
+// (engine freshTorGetJSON: a new socks name each call and no kept
+// connection, services.go searchTorClient): at the registry's host on
+// private, at its onion on fast
 Future<String> _registryFreshGet(String url) {
   final stood = handleFetchForTest;
   if (stood != null) return stood(url);
   if (sessionQuiet) return unreachedLater(kRegistryNotReached);
-  return engine.searchPost(url, '');
+  return engine.freshTorGetJson(url);
 }
 
-// the exact read by url at the registry's onion: tor's services lane
-Future<String> _registryOnionGet(String url) {
-  final stood = handleFetchForTest;
-  if (stood != null) return stood(url);
-  if (sessionQuiet) return unreachedLater(kRegistryNotReached);
-  return engine.torGetJson(
-    url.replaceFirst(kHandleRegistry, 'http://$kRegistryOnion'),
-  );
-}
+Future<String> _registryOnionGet(String url) => _registryFreshGet(
+  url.replaceFirst(kHandleRegistry, 'http://$kRegistryOnion'),
+);
 
 /// the x key (hex) an add of [invite] binds to, as the add reads it: the
 /// card's identity on a v2 or v3 link, the xpub on a v1, the invite's

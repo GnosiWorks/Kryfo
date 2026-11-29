@@ -10,6 +10,7 @@ part of '../main.dart';
 typedef NamePeer = ({
   String id,
   String? via,
+  String? wasVia,
   int held,
   int? want,
   int nextAt,
@@ -17,7 +18,13 @@ typedef NamePeer = ({
 });
 
 /// their name still to be checked, with the key it came on and its version
-typedef NameWait = ({String id, String handle, String xpub, int ver});
+typedef NameWait = ({
+  String id,
+  String handle,
+  String xpub,
+  int ver,
+  bool contact,
+});
 
 mixin _NameRows {
   Future<Database> open();
@@ -64,7 +71,7 @@ mixin _NameRows {
             AND EXISTS (SELECT 1 FROM group_members me
               WHERE me.group_id = g.group_id AND me.halo_id = ?)
           ORDER BY m.group_id LIMIT 1) AS via,
-        p.held, p.want, p.next_at, p.tries
+        p.held, p.want, p.next_at, p.tries, p.via AS was_via
       FROM contacts c LEFT JOIN name_peers p ON p.halo_id = c.halo_id
       WHERE c.halo_id != ?
     ''',
@@ -95,6 +102,7 @@ mixin _NameRows {
   static NamePeer _namePeerOf(Map<String, Object?> r) => (
     id: r['id'] as String,
     via: r['via'] as String?,
+    wasVia: r['was_via'] as String?,
     held: r['held'] as int? ?? 0,
     want: r['want'] as int?,
     nextAt: r['next_at'] as int? ?? 0,
@@ -133,7 +141,8 @@ mixin _NameRows {
     final db = await open();
     final rows = await db.rawQuery(
       '''
-      SELECT halo_id AS id, via, held, want, next_at, tries FROM name_peers
+      SELECT halo_id AS id, via, via AS was_via, held, want, next_at, tries
+      FROM name_peers
       WHERE want IS NOT NULL AND next_at <= ? ORDER BY next_at
     ''',
       [now],
@@ -181,6 +190,7 @@ mixin _NameRows {
     String xpub,
     NameFrame f, {
     required int now,
+    required int readAt,
   }) async {
     final db = await open();
     return db.transaction((t) async {
@@ -201,7 +211,13 @@ mixin _NameRows {
       );
       if (c.isEmpty) return false;
       final shown = c.first['handle'] as String?;
-      final same = !f.gone && shown == f.handle;
+      // the one shown needs no read only when it was checked on this key:
+      // a key that moved, or a name kept from an add, is read again
+      final same =
+          !f.gone &&
+          shown == f.handle &&
+          had.isNotEmpty &&
+          had.first['xpub'] == xpub.toLowerCase();
       await t.insert('name_wait', {
         'halo_id': id,
         'xpub': xpub.toLowerCase(),
@@ -209,6 +225,7 @@ mixin _NameRows {
         // the one shown already needs no read
         'handle': f.gone || same ? null : f.handle,
         'took_at': now,
+        'read_at': readAt,
       }, conflictAlgorithm: ConflictAlgorithm.replace);
       if (!same && shown != null) {
         await t.update(
@@ -224,24 +241,63 @@ mixin _NameRows {
 
   /// names waiting for a read: contacts first, then [also] (people on
   /// screen), never anyone blocked
-  Future<List<NameWait>> namesToCheck({Set<String> also = const {}}) async {
+  Future<List<NameWait>> namesToCheck({
+    Set<String> also = const {},
+    int? now,
+  }) async {
     final db = await open();
     final rows = await db.rawQuery('''
-      SELECT w.halo_id AS id, w.handle, w.xpub, w.ver, c.accepted
+      SELECT w.halo_id AS id, w.handle, w.xpub, w.ver, w.read_at, c.accepted
       FROM name_wait w JOIN contacts c ON c.halo_id = w.halo_id
       WHERE w.handle IS NOT NULL AND c.blocked = 0
-      ORDER BY c.accepted DESC, w.took_at
+      ORDER BY w.read_at
     ''');
+    final at = now ?? DateTime.now().millisecondsSinceEpoch;
     return [
       for (final r in rows)
-        if (r['accepted'] == 1 || also.contains(r['id']))
+        // on a screen: now. in the background: only once its time came
+        if (also.contains(r['id']) ||
+            (r['accepted'] == 1 && (r['read_at'] as int? ?? 0) <= at))
           (
             id: r['id'] as String,
             handle: r['handle'] as String,
             xpub: r['xpub'] as String,
             ver: r['ver'] as int,
+            contact: r['accepted'] == 1,
           ),
     ];
+  }
+
+  /// when the next background read is due, or null
+  Future<int?> nextNameRead() async {
+    final db = await open();
+    final r = await db.rawQuery('''
+      SELECT MIN(w.read_at) AS at
+      FROM name_wait w JOIN contacts c ON c.halo_id = w.halo_id
+      WHERE w.handle IS NOT NULL AND c.blocked = 0 AND c.accepted = 1
+    ''');
+    return r.isEmpty ? null : r.first['at'] as int?;
+  }
+
+  /// background reads whose time passed while the app was not running
+  Future<List<String>> lateNameReads(int before) async {
+    final db = await open();
+    final r = await db.rawQuery(
+      'SELECT halo_id FROM name_wait WHERE handle IS NOT NULL AND read_at < ?',
+      [before],
+    );
+    return [for (final x in r) x['halo_id'] as String];
+  }
+
+  /// [id]'s background read goes at [at]
+  Future<void> setNameReadAt(String id, int at) async {
+    final db = await open();
+    await db.update(
+      'name_wait',
+      {'read_at': at},
+      where: 'halo_id = ?',
+      whereArgs: [id],
+    );
   }
 
   /// [w] checked out: its name shows, only onto the row as it was checked.
@@ -362,7 +418,8 @@ Future<void> nameTables(DatabaseExecutor db) async {
         xpub TEXT NOT NULL,
         ver INTEGER NOT NULL,
         handle TEXT,
-        took_at INTEGER NOT NULL DEFAULT 0
+        took_at INTEGER NOT NULL DEFAULT 0,
+        read_at INTEGER NOT NULL DEFAULT 0
       )
     ''');
     for (final t in const ['name_peers', 'name_wait']) {

@@ -385,3 +385,33 @@ func TestServicesClientIsATorLaneClient(t *testing.T) {
 		})
 	}
 }
+
+// someone's @name: over tor on every route, each read under a socks name of
+// its own that no lane and no other read has
+func TestFreshReadsTorOnEveryRoute(t *testing.T) {
+	for _, m := range []string{modePrivate, modeBalanced, modeFast} {
+		t.Run(m, func(t *testing.T) {
+			socks := newSocksStandIn(t)
+			useStandIns(t, m, socks, newRelayStandIn(t, 0))
+			svc := newServiceStandIn(t)
+			seen := map[string]bool{}
+			for i := 0; i < 3; i++ {
+				if r := freshTorGetJSON(svc.srv.URL + "/.well-known/kryfo.json?name=wren_k"); strings.HasPrefix(r, "error") {
+					t.Fatalf("read %d: %s", i, r)
+				}
+				calls := svc.remotes()
+				if len(calls) != i+1 {
+					t.Fatalf("%d calls reached the service, want %d", len(calls), i+1)
+				}
+				n, ok := socks.nameOf(calls[i])
+				if !ok {
+					t.Fatalf("a read went out directly in %s mode", m)
+				}
+				if n == laneName(laneServices) || n == laneName(laneOwnHandle) || seen[n] || len(n) != 32 {
+					t.Fatalf("read %d shared a socks name", i)
+				}
+				seen[n] = true
+			}
+		})
+	}
+}

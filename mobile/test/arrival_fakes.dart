@@ -2788,16 +2788,29 @@ class ArrivalRows implements HaloDb {
     String xpub,
     NameFrame f, {
     required int now,
+    required int readAt,
   }) async {
     _hit('takeName', id, null);
-    final r = await _named((h) => h.takeName(id, xpub, f, now: now));
+    final r = await _named(
+      (h) => h.takeName(id, xpub, f, now: now, readAt: readAt),
+    );
     await _namesBack();
     return r;
   }
 
   @override
-  Future<List<NameWait>> namesToCheck({Set<String> also = const {}}) async =>
-      _named((h) => h.namesToCheck(also: also));
+  Future<List<NameWait>> namesToCheck({
+    Set<String> also = const {},
+    int? now,
+  }) async => _named((h) => h.namesToCheck(also: also, now: now));
+  @override
+  Future<int?> nextNameRead() async => _named((h) => h.nextNameRead());
+  @override
+  Future<List<String>> lateNameReads(int before) async =>
+      _named((h) => h.lateNameReads(before));
+  @override
+  Future<void> setNameReadAt(String id, int at) async =>
+      _named((h) => h.setNameReadAt(id, at));
   @override
   Future<bool> nameChecked(NameWait w) async {
     final r = await _named((h) => h.nameChecked(w));

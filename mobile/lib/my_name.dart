@@ -22,6 +22,34 @@ const kNameAheadMost = Duration(days: 1);
 const kNameSpreadFrom = Duration(minutes: 1);
 const kNameSpreadTo = Duration(hours: 6);
 
+/// a name that came in is read at the registry a random while later: far
+/// later in the background (no read follows its delivery), soon when a
+/// screen asks for it (requestReadWait)
+const kNameReadFrom = Duration(minutes: 10);
+const kNameReadTo = Duration(hours: 6);
+
+/// the background read's time, stood in by the tests
+int Function(int now)? nameReadAtForTest;
+
+/// when a background read goes
+int nameReadAt(int now, Random r) {
+  final stood = nameReadAtForTest;
+  if (stood != null) return stood(now);
+  final from = kNameReadFrom.inMilliseconds;
+  return now + from + r.nextInt(kNameReadTo.inMilliseconds - from);
+}
+
+/// a send this far past its time was missed (the app was not running): it
+/// is spread again over [kNameCatchUpTo] instead of going with the rest
+const kNameLate = Duration(minutes: 10);
+const kNameCatchUpTo = Duration(hours: 1);
+
+/// when a missed send goes
+int nameCatchUpAt(int now, Random r) {
+  final from = kNameSpreadFrom.inMilliseconds;
+  return now + from + r.nextInt(kNameCatchUpTo.inMilliseconds - from);
+}
+
 /// how long a failed send waits, step by step
 const kNameBackoff = [
   Duration(minutes: 2),
