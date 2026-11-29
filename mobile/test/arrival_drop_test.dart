@@ -95,6 +95,8 @@ class _Engine implements HaloEngine {
   List<int>? sealedBytes;
   String blindAnswer = 'held';
   final fetched = <String>[];
+  // the job of the fetch that came in last
+  String job = '';
   final gots = <(String, String)>[];
   final cancels = <String>[];
   final sends = <String>[];
@@ -108,6 +110,7 @@ class _Engine implements HaloEngine {
   Future<String> fileFetch(String job) async {
     final path = RegExp(r'"path":"([^"]+)"').firstMatch(job)!.group(1)!;
     fetched.add(path);
+    this.job = job;
     await during?.call();
     if (job.contains('"blind":true')) {
       final b = sealedBytes;
@@ -791,7 +794,7 @@ void main() {
         ..setRouteOKForTest(true);
       final big = Completer<void>();
       eng.during = () async {
-        if (eng.fetched.length == 1) await big.future;
+        if (eng.job.contains('b1' * 16)) await big.future;
       };
       await from(_x, await drop('big', id: 'b1', size: 45 << 20));
       expect(eng.fetched, hasLength(1));
@@ -810,6 +813,30 @@ void main() {
       expect(eng.fetched, hasLength(2));
     },
   );
+
+  // both due at a start, the big one first: the pass leaves the small one
+  // to its lane and never fetches it twice
+  test('a start with a big and a small file due fetches each once', () async {
+    await from(_x, await drop('big2', id: 'b2', size: 45 << 20));
+    await from(_x, await drop('small2', id: 'c2', size: 212 << 10));
+    expect(eng.fetched, isEmpty);
+    final big = Completer<void>();
+    eng.during = () async {
+      if (eng.job.contains('b2' * 16)) await big.future;
+    };
+    app
+      ..setTorStatusForTest(TorStatus.bootstrapped)
+      ..setRouteOKForTest(true);
+    final pass = app.fetchDrops();
+    for (var i = 0; i < 100 && live.msg('small2') == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    expect(live.msg('small2'), isNotNull);
+    big.complete();
+    await pass;
+    expect(live.msg('big2'), isNotNull);
+    expect(eng.fetched, hasLength(2));
+  });
 
   test('a file gone from the service shows the message and a line', () async {
     eng.answer = 'error: gone';
