@@ -4,7 +4,7 @@
 package main
 
 // a cold start on fast with automatic, over the real tor: tor stays off the
-// network until a big file asks for it, and then bootstraps
+// network until a feature that needs it asks, and then bootstraps
 
 import (
 	"os"
