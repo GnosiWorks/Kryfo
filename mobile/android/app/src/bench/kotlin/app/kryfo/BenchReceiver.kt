@@ -14,10 +14,13 @@ import io.flutter.plugin.common.MethodChannel
 // reliability harness sends a numbered text from here. its manifest entry
 // asks for DUMP, which adb's shell holds and no installed app can.
 //   am broadcast --user 10 -n app.kryfo/.BenchReceiver --es to <name> --ei n <count>
+// and the 48 h test's autopilot, once its soak.json is written:
+//   am broadcast --user 10 -n app.kryfo/.BenchReceiver --ez soak true
 class BenchReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        val to = intent?.getStringExtra("to") ?: return
-        val n = intent.getIntExtra("n", 0)
+        val soak = intent?.getBooleanExtra("soak", false) == true
+        val to = intent?.getStringExtra("to") ?: if (soak) "" else return
+        val n = intent?.getIntExtra("n", 0) ?: 0
         // the screen may be off: the cpu stays up until dart answers, a minute at most
         val lock = (context.getSystemService(Context.POWER_SERVICE) as PowerManager)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "kryfo:bench")
@@ -35,8 +38,8 @@ class BenchReceiver : BroadcastReceiver() {
                 return
             }
             MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL).invokeMethod(
-                "send",
-                mapOf("to" to to, "n" to n),
+                if (soak) "soak" else "send",
+                if (soak) null else mapOf("to" to to, "n" to n),
                 object : MethodChannel.Result {
                     override fun success(result: Any?) = done("ok=$result")
                     override fun error(code: String, message: String?, details: Any?) = done("error")

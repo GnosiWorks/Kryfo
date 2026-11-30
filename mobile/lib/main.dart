@@ -75,6 +75,7 @@ import 'conn_check.dart' show connTrail;
 import 'onion_seal.dart'
     show EngineOnionHold, dropSealedOnion, startWithSealedOnion;
 import 'shred.dart';
+import 'soak_log.dart';
 import 'heal.dart';
 import 'identities.dart';
 import 'invites.dart';
@@ -349,6 +350,7 @@ part 'app/door.dart';
 part 'app/state.dart';
 part 'app/state_arrivals.dart';
 part 'app/state_bench.dart';
+part 'app/state_soak.dart';
 part 'app/state_boot.dart';
 part 'app/state_bridges.dart';
 part 'app/state_clear.dart';
@@ -468,6 +470,8 @@ void main() async {
   });
   // debug and profile builds: the reliability harness's sender (state_bench)
   benchListen();
+  // and the 48 h test's autopilot, only with its file there (state_soak)
+  if (!kReleaseMode) unawaited(soakStart());
   // the language, before anything says a word: the first frame, or a
   // notification from a process the job started
   await loadAppLocale();

@@ -626,6 +626,9 @@ extension AppStateArrivals on AppState {
     // could then write past the two the other side will keep.
     if (env.deliveredUid != null) {
       await db.markDelivered(env.deliveredUid!, from: senderHaloId);
+      if (!kReleaseMode) {
+        unawaited(soakTick(env.deliveredUid!, senderHaloId, db));
+      }
       _bumpChatRev(senderHaloId, only: {env.deliveredUid!});
       notifyListeners();
       return to;
@@ -1709,7 +1712,9 @@ extension AppStateArrivals on AppState {
     // saved now, messageExists covers dedup from here
     _inflightUids.removeAll(claims);
     claims.clear();
-    if (!isGroup && !unsealing && senderHaloId != myId) benchGot(env.writtenAt);
+    if (!isGroup && !unsealing && senderHaloId != myId) {
+      benchGot(env.writtenAt, senderHaloId, env.message, db);
+    }
     // an edit that came first is the text it shows
     final edited = env.msgUid == null
         ? null
