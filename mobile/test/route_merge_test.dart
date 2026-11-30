@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/relay_lists.dart';
 import 'package:kryfo/backup.dart' show landCatchUpAnchors;
 import 'package:kryfo/carried_settings.dart';
 import 'package:kryfo/container.dart';
@@ -119,11 +120,11 @@ void main() {
     expect(parts[1], contains('wss://nos.lol'));
     // the old id is the same route
     expect(app.relaysFor('fast'), fast);
-    // private keeps its list, onion first
+    // private: our two onions and our first server, the public backups
+    // only behind a |
     final private = app.relaysFor('private');
-    expect(private, isNot(contains('|')));
     expect(private, startsWith('ws://'));
-    expect(private, contains('.onion,wss://relay.kryfo.app,'));
+    expect(private, contains('.onion,wss://relay.kryfo.app|'));
   });
 
   test(
@@ -219,14 +220,16 @@ void main() {
   );
 
   test('the private route has both servers, each through its onion', () {
-    final private = AppState().relaysFor('private').split(',');
-    expect(private, hasLength(7));
-    expect(private[0], startsWith('ws://z4waup3c'));
-    expect(private[1], startsWith('ws://cvwpee5z'));
-    expect(private[1], endsWith('.onion'));
-    expect(private[2], 'wss://relay.kryfo.app');
-    // no top-up and no backups after a |: private sends to all of them
-    expect(AppState().relaysFor('private'), isNot(contains('|')));
+    final parts = AppState().relaysFor('private').split('|');
+    expect(parts, hasLength(2));
+    final ours = parts[0].split(',');
+    expect(ours, hasLength(3));
+    expect(ours[0], startsWith('ws://z4waup3c'));
+    expect(ours[1], startsWith('ws://cvwpee5z'));
+    expect(ours[1], endsWith('.onion'));
+    expect(ours[2], 'wss://relay.kryfo.app');
+    // the public relays only as backups, while our first server is down
+    expect(parts[1], kPrivateBackups.join(','));
   });
 
   for (final dir in [TextDirection.ltr, TextDirection.rtl]) {
