@@ -1127,7 +1127,7 @@ Future<String> _registryGet(String url) {
 
 /// the registry's own onion, empty while it answers on none. a read there
 /// goes over tor on every route
-const kRegistryOnion = '';
+const kRegistryOnion = 'uipb5znsyf7nm2sjqsoryzzlnrwofou2caiy4kps2tetf7wtvdpzhsid.onion';
 
 /// the onion the reads use: [kRegistryOnion], stood in by the tests
 String? registryOnionForTest;
