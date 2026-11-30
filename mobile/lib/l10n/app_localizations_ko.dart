@@ -2561,9 +2561,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupChatMessage => '메시지';
 
   @override
-  String get groupChatSupporter => '서포터';
-
-  @override
   String get groupChatEdited => '수정됨';
 
   @override
@@ -3042,9 +3039,6 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => '서포터';
 
   @override
   String get homeUnmute => '알림 켜기';

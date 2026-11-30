@@ -51,6 +51,7 @@ import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/breathing_ring.dart';
 import 'package:kryfo/widgets/count_badge.dart';
 import 'package:kryfo/widgets/message_menu.dart' show MenuSheet;
+import 'package:kryfo/widgets/supporter_mark.dart';
 import 'package:kryfo/widgets/page_head.dart' show HeadLine;
 import 'package:kryfo/widgets/room_countdown.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -535,7 +536,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     expect(find.text('wren-oak-lamp'), findsOneWidget);
     expect(find.text('slow-kite-moss'), findsOneWidget);
-    expect(find.text(l10n.homeSupporter), findsOneWidget);
+    expect(find.byType(SupporterMark), findsOneWidget);
     await drain(t);
   });
 

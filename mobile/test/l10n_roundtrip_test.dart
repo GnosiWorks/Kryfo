@@ -1213,7 +1213,6 @@ void main() {
     expect(l.groupChatReplyingToYou, "Replying to you");
     expect(l.groupChatOpenTheCamera, "Open the camera");
     expect(l.groupChatMessage, "Message");
-    expect(l.groupChatSupporter, "Supporter");
     expect(l.groupChatEdited, "Edited");
     expect(l.groupChatTapToRetry, "! Tap to retry");
     expect(l.groupChatReply, "Reply");
@@ -1432,7 +1431,6 @@ void main() {
     expect(l.homeMembers(1), "1 member");
     expect(l.homeMembers(2), "2 members");
     expect(l.homeMembers(5), "5 members");
-    expect(l.homeSupporter, "Supporter");
     expect(l.homeUnmute, "Unmute");
     expect(l.homeMute, "Mute");
     expect(l.homeArchive, "Archive");

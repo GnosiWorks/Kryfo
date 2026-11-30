@@ -2624,9 +2624,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get groupChatMessage => 'Повідомлення';
 
   @override
-  String get groupChatSupporter => 'Прихильник';
-
-  @override
   String get groupChatEdited => 'Змінено';
 
   @override
@@ -3129,9 +3126,6 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Прихильник';
 
   @override
   String get homeUnmute => 'Увімкнути звук';

@@ -2581,9 +2581,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get groupChatMessage => 'Mesaj';
 
   @override
-  String get groupChatSupporter => 'Destekçi';
-
-  @override
   String get groupChatEdited => 'Düzenlendi';
 
   @override
@@ -3071,9 +3068,6 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Destekçi';
 
   @override
   String get homeUnmute => 'Sesi aç';

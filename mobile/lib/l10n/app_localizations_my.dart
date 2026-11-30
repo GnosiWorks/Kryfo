@@ -2561,9 +2561,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupChatMessage => 'မက်ဆေ့ချ်';
 
   @override
-  String get groupChatSupporter => 'ထောက်ခံသူ';
-
-  @override
   String get groupChatEdited => 'ပြင်ထားသည်';
 
   @override
@@ -3042,9 +3039,6 @@ class AppLocalizationsMy extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'ထောက်ခံသူ';
 
   @override
   String get homeUnmute => 'အသံပြန်ဖွင့်ရန်';

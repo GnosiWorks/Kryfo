@@ -2562,9 +2562,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get groupChatMessage => 'Pesan';
 
   @override
-  String get groupChatSupporter => 'Pendukung';
-
-  @override
   String get groupChatEdited => 'Diubah';
 
   @override
@@ -3043,9 +3040,6 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Pendukung';
 
   @override
   String get homeUnmute => 'Bunyikan';
