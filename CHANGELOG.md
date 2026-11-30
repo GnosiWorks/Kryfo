@@ -30,7 +30,7 @@
 - Zoom a photo up to 6 times: it fills the screen, and a pull closes the viewer from anywhere.
 - Hold a reaction to send it big: it plays large once for them too.
 - Message requests show the sender's @name, checked against the name registry, with their three words small underneath.
-- PENDING (kNameLockLive): When you remove your @name, nobody can claim it for 30 days, and only you can take it back.
+- When you remove your @name, nobody can claim it for 30 days, and only you can take it back.
 
 ### Changed
 - When someone adds you by QR code, you get a notification for their message request, as for a first message.
@@ -49,11 +49,18 @@
 - Kryfo says @name everywhere, and file limits in MB.
 - Backup shows how long the passphrase must be before you type it.
 - Hidden chats tell you how to hide more chats later.
-- PENDING (064-fasttor): On Fast, files upload straight to our files server, as messages do.
+- On Fast, files upload straight to our files server, as messages do.
 - In Private mode, Kryfo checks your chats in turns over a fixed set of connections, and the chat you have open goes first.
 - The home screen header: your words at full size, Tor ready above the buttons.
 - Wi-Fi only downloads wait for a Wi-Fi that doesn't count against your data.
 - Translation is skipped for every language you read, and the app language counts as read only when you tick it.
+- New hand-drawn icons, a doodle chat background, and Fokia on empty screens.
+- Sending feels quicker: your message slides into the chat like a text message.
+- Supporter badges are a little bigger.
+- Private mode now runs on our own servers, with public relays as a backup.
+- In Private mode, each @name lookup uses a fresh connection of its own.
+- Fast mode no longer waits for Tor. Features that need it connect when you use them.
+- The cover traffic sheet says plainly what it does.
 - Group admins: please check your group member lists once after updating.
 
 ### Fixed
