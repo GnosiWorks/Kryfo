@@ -33,6 +33,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get atmosphereWaves => 'ঢেউ';
 
   @override
+  String get atmosphereDoodle => 'আঁকিবুঁকি';
+
+  @override
   String get atmosphereRain => 'বৃষ্টি';
 
   @override
@@ -1697,6 +1700,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatJustTheTwoOf => 'শুধু আপনারা দুজন, এন্ড-টু-এন্ড এনক্রিপ্ট করা।';
 
   @override
+  String get chatSealLine => 'এন্ড-টু-এন্ড এনক্রিপ্ট করা';
+
+  @override
   String get chatSayHiSoThey => 'হ্যালো বলুন, যাতে তাঁরা আপনাকে দেখতে পান';
 
   @override
@@ -2576,9 +2582,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get groupChatMessage => 'মেসেজ';
 
   @override
-  String get groupChatSupporter => 'সমর্থক';
-
-  @override
   String get groupChatEdited => 'এডিট করা';
 
   @override
@@ -3065,9 +3068,6 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'সমর্থক';
 
   @override
   String get homeUnmute => 'আনমিউট';
@@ -6625,6 +6625,54 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsPaused => 'থেমে আছে';
+
+  @override
+  String get settingsCoverFast => 'দ্রুত মোডে থেমে আছে';
+
+  @override
+  String get settingsCoverAlwaysOn => 'সবসময় চালু দরকার';
+
+  @override
+  String get settingsCoverSaver => 'ডেটা সেভার চালু থাকায় থেমে আছে';
+
+  @override
+  String get settingsCoverPush => 'পুশের পর কিছুক্ষণ থেমে আছে';
+
+  @override
+  String get settingsCoverOffline => 'অফলাইন থাকায় থেমে আছে';
+
+  @override
+  String get settingsCoverStarting => 'চালু হচ্ছে…';
+
+  @override
+  String get settingsCoverStartingLine => 'আমাদের সার্ভার প্রস্তুত হওয়ার অপেক্ষা';
+
+  @override
+  String get coverInfoLabel => 'হালকা আড়াল ট্রাফিক সম্পর্কে';
+
+  @override
+  String get coverInfoBody => 'Kryfo ব্যবহারের সময় আপনার নিজের ইনবক্সে ছোট ডামি বার্তা পাঠায়, যাতে আপনার আসল বার্তা চেনা কঠিন হয়।';
+
+  @override
+  String get coverInfoRunsWhen => 'এটি চলে যখন:';
+
+  @override
+  String get coverInfoPrivate => 'প্রাইভেট মোড চালু';
+
+  @override
+  String get coverInfoSaverOff => 'ডেটা সেভার বন্ধ';
+
+  @override
+  String get coverInfoOpen => 'Kryfo খোলা (বা PC-তে ট্রেতে)';
+
+  @override
+  String get coverInfoGotIt => 'বুঝেছি';
+
+  @override
+  String get coverInfoMet => 'হ্যাঁ';
+
+  @override
+  String get coverInfoNotMet => 'এখন নয়';
 
   @override
   String get settingsNotifications => 'নোটিফিকেশন';

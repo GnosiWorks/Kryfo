@@ -225,6 +225,8 @@ import '../widgets/halo_hero.dart';
 import '../widgets/new_poll_sheet.dart';
 import '../widgets/poll_card.dart';
 import '../widgets/stroke_icon.dart';
+import '../widgets/hand_icons.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/written_field.dart';
 import '../bidi_safe.dart';
 import '../container.dart' show HaloContainer;
@@ -6713,7 +6715,12 @@ class _Header extends StatelessWidget {
           PaneBack(
             child: IconButton(
               tooltip: l10n.commonBack,
-              icon: Icon(Icons.chevron_left, color: HaloColors.text, size: 26),
+              icon: HandIcon(
+                Hand.back,
+                color: HaloColors.text,
+                size: 26,
+                pointing: true,
+              ),
               onPressed: onBack,
             ),
           ),
@@ -6875,8 +6882,8 @@ class _Header extends StatelessWidget {
                     PinHeaderButton(count: pinnedCount, onTap: onPinned),
                     IconButton(
                       tooltip: l10n.groupChatSearchThisChat,
-                      icon: Icon(
-                        Icons.search,
+                      icon: HandIcon(
+                        Hand.search,
                         color: HaloColors.text2,
                         size: 21,
                       ),
@@ -7119,10 +7126,9 @@ class _Composer extends StatelessWidget {
                         scale: 0.86,
                         child: Padding(
                           padding: const EdgeInsetsDirectional.only(end: 10),
-                          child: StrokeIcon(
-                            plusFileGlyph,
+                          child: HandIcon(
+                            Hand.file,
                             size: 22,
-                            stroke: 1.9,
                             color: HaloColors.text2,
                           ),
                         ),
@@ -7133,8 +7139,8 @@ class _Composer extends StatelessWidget {
                         scale: 0.86,
                         child: Padding(
                           padding: const EdgeInsetsDirectional.only(end: 10),
-                          child: Icon(
-                            Icons.photo_camera_outlined,
+                          child: HandIcon(
+                            Hand.camera,
                             size: 22,
                             color: HaloColors.text2,
                           ),
@@ -7278,8 +7284,8 @@ class _Composer extends StatelessWidget {
                 : null,
           ),
           alignment: Alignment.center,
-          child: Icon(
-            Icons.arrow_upward_rounded,
+          child: HandIcon(
+            Hand.send,
             color: canSend ? HaloColors.onAmber : HaloColors.text3,
             size: 20,
           ),
@@ -7643,34 +7649,18 @@ class _GroupBubble extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            if (senderBadge != null) ...[
-                              const SizedBox(width: 5),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 4,
-                                  vertical: 1,
+                            if (senderBadge != null)
+                              Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  start: 4,
                                 ),
-                                decoration: BoxDecoration(
-                                  color: HaloColors.amber.withValues(
-                                    alpha: 0.18,
-                                  ),
-                                  borderRadius: BorderRadius.circular(5),
-                                  border: Border.all(
-                                    color: HaloColors.amber.withValues(
-                                      alpha: 0.4,
-                                    ),
-                                  ),
-                                ),
-                                child: Text(
-                                  l10n.groupChatSupporter,
-                                  maxLines: 1,
-                                  style: HaloType.mono(
-                                    size: 9,
-                                    color: HaloColors.amberText,
-                                  ),
+                                // sized to this smaller name line; drawn a
+                                // tenth bigger without growing the line
+                                child: Transform.scale(
+                                  scale: 1.1,
+                                  child: const SupporterMark(size: 13),
                                 ),
                               ),
-                            ],
                           ],
                         ),
                       ),

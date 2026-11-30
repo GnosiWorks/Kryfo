@@ -16,7 +16,7 @@ import 'package:kryfo/screens/donate_screen.dart';
 import 'package:kryfo/screens/profile_screen.dart';
 import 'package:kryfo/supporter.dart';
 import 'package:kryfo/theme.dart';
-import 'package:kryfo/widgets/tier_mark.dart';
+import 'package:kryfo/widgets/supporter_mark.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Widget framed(Widget home, {bool still = false}) => MaterialApp(
@@ -233,7 +233,7 @@ void main() {
     expect(find.text(tierLabel(SupporterTier.patron)), findsNWidgets(2));
     expect(
       find.byWidgetPredicate(
-        (w) => w is TierMark && w.tier == SupporterTier.patron,
+        (w) => w is SupporterMark && w.tier == SupporterTier.patron,
       ),
       findsNWidgets(2),
     );

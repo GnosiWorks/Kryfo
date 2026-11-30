@@ -33,6 +33,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get atmosphereWaves => 'لہریں';
 
   @override
+  String get atmosphereDoodle => 'خاکے';
+
+  @override
   String get atmosphereRain => 'بارش';
 
   @override
@@ -1697,6 +1700,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chatJustTheTwoOf => 'صرف آپ دونوں، اینڈ ٹو اینڈ انکرپٹڈ۔';
 
   @override
+  String get chatSealLine => 'اینڈ ٹو اینڈ انکرپٹڈ';
+
+  @override
   String get chatSayHiSoThey => 'سلام کہیں تاکہ وہ آپ کو دیکھ سکیں';
 
   @override
@@ -2576,9 +2582,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get groupChatMessage => 'پیغام';
 
   @override
-  String get groupChatSupporter => 'حامی';
-
-  @override
   String get groupChatEdited => 'ترمیم شدہ';
 
   @override
@@ -3065,9 +3068,6 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'حامی';
 
   @override
   String get homeUnmute => 'آواز کھولیں';
@@ -6625,6 +6625,54 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsPaused => 'رکا ہوا';
+
+  @override
+  String get settingsCoverFast => 'تیز موڈ میں رکا ہوا';
+
+  @override
+  String get settingsCoverAlwaysOn => 'ہمیشہ آن ضروری';
+
+  @override
+  String get settingsCoverSaver => 'ڈیٹا سیور آن ہونے پر رکا ہوا';
+
+  @override
+  String get settingsCoverPush => 'پُش کے بعد کچھ دیر رکا ہوا';
+
+  @override
+  String get settingsCoverOffline => 'آف لائن ہونے پر رکا ہوا';
+
+  @override
+  String get settingsCoverStarting => 'شروع…';
+
+  @override
+  String get settingsCoverStartingLine => 'ہمارے سرورز کے تیار ہونے کا انتظار';
+
+  @override
+  String get coverInfoLabel => 'ہلکی پردہ ٹریفک کے بارے میں';
+
+  @override
+  String get coverInfoBody => 'Kryfo استعمال کے دوران آپ کے اپنے ان باکس میں چھوٹے ڈمی پیغامات بھیجتا ہے، تاکہ آپ کے اصل پیغامات پہچاننا مشکل ہو۔';
+
+  @override
+  String get coverInfoRunsWhen => 'یہ تب چلتا ہے جب:';
+
+  @override
+  String get coverInfoPrivate => 'نجی موڈ آن ہو';
+
+  @override
+  String get coverInfoSaverOff => 'ڈیٹا سیور بند ہو';
+
+  @override
+  String get coverInfoOpen => 'Kryfo کھلا ہو (یا PC پر ٹرے میں)';
+
+  @override
+  String get coverInfoGotIt => 'سمجھ گئے';
+
+  @override
+  String get coverInfoMet => 'ہاں';
+
+  @override
+  String get coverInfoNotMet => 'ابھی نہیں';
 
   @override
   String get settingsNotifications => 'اطلاعات';

@@ -33,6 +33,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get atmosphereWaves => 'Ondas';
 
   @override
+  String get atmosphereDoodle => 'Rabiscos';
+
+  @override
   String get atmosphereRain => 'Chuva';
 
   @override
@@ -1697,6 +1700,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chatJustTheTwoOf => 'Só vocês dois, com criptografia de ponta a ponta.';
 
   @override
+  String get chatSealLine => 'Criptografado de ponta a ponta';
+
+  @override
   String get chatSayHiSoThey => 'Dê um oi para a pessoa saber de você';
 
   @override
@@ -2576,9 +2582,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get groupChatMessage => 'Mensagem';
 
   @override
-  String get groupChatSupporter => 'Apoiador';
-
-  @override
   String get groupChatEdited => 'Editada';
 
   @override
@@ -3065,9 +3068,6 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Apoiador';
 
   @override
   String get homeUnmute => 'Ativar som';
@@ -6627,6 +6627,54 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsPaused => 'Pausado';
+
+  @override
+  String get settingsCoverFast => 'Pausado no modo rápido';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Requer Sempre ativo';
+
+  @override
+  String get settingsCoverSaver => 'Pausado com Economia de dados';
+
+  @override
+  String get settingsCoverPush => 'Pausado por um tempo após o push';
+
+  @override
+  String get settingsCoverOffline => 'Pausado sem conexão';
+
+  @override
+  String get settingsCoverStarting => 'Iniciando…';
+
+  @override
+  String get settingsCoverStartingLine => 'Aguardando nossos servidores ficarem prontos';
+
+  @override
+  String get coverInfoLabel => 'Sobre o tráfego de cobertura leve';
+
+  @override
+  String get coverInfoBody => 'Envia pequenas mensagens de preenchimento para a sua própria caixa de entrada enquanto você usa o Kryfo, para que suas mensagens reais sejam mais difíceis de identificar.';
+
+  @override
+  String get coverInfoRunsWhen => 'Funciona quando:';
+
+  @override
+  String get coverInfoPrivate => 'O modo Privado está ativo';
+
+  @override
+  String get coverInfoSaverOff => 'A Economia de dados está desativada';
+
+  @override
+  String get coverInfoOpen => 'O Kryfo está aberto (ou na bandeja no PC)';
+
+  @override
+  String get coverInfoGotIt => 'Entendi';
+
+  @override
+  String get coverInfoMet => 'Sim';
+
+  @override
+  String get coverInfoNotMet => 'Agora não';
 
   @override
   String get settingsNotifications => 'Notificações';

@@ -41,6 +41,7 @@ import '../widgets/motion.dart' show kHouseCurve, kHouseTime, motionStill;
 import '../widgets/swap.dart' show RiseSwap;
 import '../widgets/poll_card.dart' show pollGlyph;
 import '../widgets/press_scale.dart';
+import '../widgets/hand_icons.dart';
 import '../widgets/stroke_icon.dart';
 import 'chat_door.dart';
 import '../widgets/written_field.dart';
@@ -780,15 +781,14 @@ class _Morph extends StatelessWidget {
                   top: 0,
                   bottom: 0,
                   child: Center(
-                    child: StrokeIcon(
-                      searchGlyph,
+                    child: HandIcon(
+                      Hand.search,
                       size: 18,
                       color: Color.lerp(
                         HaloColors.text2,
                         focused ? HaloColors.amber : HaloColors.text2,
                         f,
                       )!,
-                      stroke: 1.7,
                     ),
                   ),
                 ),
@@ -882,11 +882,10 @@ class _Field extends StatelessWidget {
       ),
       child: Row(
         children: [
-          StrokeIcon(
-            searchGlyph,
+          HandIcon(
+            Hand.search,
             size: 18,
             color: on ? HaloColors.amber : HaloColors.text2,
-            stroke: 1.7,
           ),
           const SizedBox(width: 10),
           Expanded(

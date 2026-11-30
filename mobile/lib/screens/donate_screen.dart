@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../supporter.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/tier_mark.dart';
 import '../badge_client.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -1919,6 +1920,16 @@ class _ConfirmedViewState extends State<_ConfirmedView>
                 height: 1.55,
               ),
             ),
+            // the badge it gave draws itself once, right after the check
+            if (t != SupporterTier.none) ...[
+              const SizedBox(height: 16),
+              SupporterChip(
+                tier: t,
+                label: tierLabel(t),
+                reveal: !widget.kept,
+                delay: _c.duration! + const Duration(milliseconds: 60),
+              ),
+            ],
             const SizedBox(height: 32),
             AnimatedOpacity(
               opacity: _showBadge ? 1 : 0,

@@ -33,6 +33,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get atmosphereWaves => 'أمواج';
 
   @override
+  String get atmosphereDoodle => 'رسومات';
+
+  @override
   String get atmosphereRain => 'مطر';
 
   @override
@@ -1761,6 +1764,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatJustTheTwoOf => 'أنتما فقط، والمحادثة مشفّرة بين الطرفين.';
 
   @override
+  String get chatSealLine => 'مشفّر بين الطرفين';
+
+  @override
   String get chatSayHiSoThey => 'قل مرحبًا حتى يراك';
 
   @override
@@ -2660,9 +2666,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupChatMessage => 'رسالة';
 
   @override
-  String get groupChatSupporter => 'داعم';
-
-  @override
   String get groupChatEdited => 'معدّلة';
 
   @override
@@ -3180,9 +3183,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'داعم';
 
   @override
   String get homeUnmute => 'إلغاء الكتم';
@@ -6796,6 +6796,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get settingsCoverFast => 'متوقف مؤقتًا في الوضع السريع';
+
+  @override
+  String get settingsCoverAlwaysOn => 'يتطلب «متصل دائمًا»';
+
+  @override
+  String get settingsCoverSaver => 'متوقف مؤقتًا مع توفير البيانات';
+
+  @override
+  String get settingsCoverPush => 'متوقف مؤقتًا لفترة بعد إشعارات الدفع';
+
+  @override
+  String get settingsCoverOffline => 'متوقف مؤقتًا دون اتصال';
+
+  @override
+  String get settingsCoverStarting => 'جارٍ البدء…';
+
+  @override
+  String get settingsCoverStartingLine => 'بانتظار جاهزية خوادمنا';
+
+  @override
+  String get coverInfoLabel => 'حول حركة وهمية خفيفة';
+
+  @override
+  String get coverInfoBody => 'يرسل رسائل وهمية صغيرة إلى صندوق الوارد الخاص بك أثناء استخدام Kryfo، فيصعب تمييز رسائلك الحقيقية.';
+
+  @override
+  String get coverInfoRunsWhen => 'يعمل عندما:';
+
+  @override
+  String get coverInfoPrivate => 'يكون الوضع الخاص مفعّلًا';
+
+  @override
+  String get coverInfoSaverOff => 'يكون توفير البيانات معطّلًا';
+
+  @override
+  String get coverInfoOpen => 'يكون Kryfo مفتوحًا (أو في شريط النظام على الكمبيوتر)';
+
+  @override
+  String get coverInfoGotIt => 'فهمت';
+
+  @override
+  String get coverInfoMet => 'نعم';
+
+  @override
+  String get coverInfoNotMet => 'ليس الآن';
 
   @override
   String get settingsNotifications => 'الإشعارات';

@@ -33,6 +33,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get atmosphereWaves => '波';
 
   @override
+  String get atmosphereDoodle => '落書き';
+
+  @override
   String get atmosphereRain => '雨';
 
   @override
@@ -1681,6 +1684,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatJustTheTwoOf => '2人だけの、エンドツーエンドで暗号化された会話です。';
 
   @override
+  String get chatSealLine => 'エンドツーエンドで暗号化';
+
+  @override
   String get chatSayHiSoThey => 'あいさつして相手に知らせましょう';
 
   @override
@@ -2555,9 +2561,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get groupChatMessage => 'メッセージ';
 
   @override
-  String get groupChatSupporter => 'サポーター';
-
-  @override
   String get groupChatEdited => '編集済み';
 
   @override
@@ -3036,9 +3039,6 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'サポーター';
 
   @override
   String get homeUnmute => 'ミュート解除';
@@ -6583,6 +6583,54 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPaused => '一時停止';
+
+  @override
+  String get settingsCoverFast => '高速モードでは一時停止';
+
+  @override
+  String get settingsCoverAlwaysOn => '常時接続が必要';
+
+  @override
+  String get settingsCoverSaver => 'データセーバー中は一時停止';
+
+  @override
+  String get settingsCoverPush => 'プッシュ後しばらく一時停止';
+
+  @override
+  String get settingsCoverOffline => 'オフライン中は一時停止';
+
+  @override
+  String get settingsCoverStarting => '起動中…';
+
+  @override
+  String get settingsCoverStartingLine => 'サーバーの準備を待っています';
+
+  @override
+  String get coverInfoLabel => '軽いカバートラフィックについて';
+
+  @override
+  String get coverInfoBody => 'Kryfoの使用中に、自分の受信箱へ小さな空メッセージを送ります。本物のメッセージを見分けにくくします。';
+
+  @override
+  String get coverInfoRunsWhen => '動作する条件：';
+
+  @override
+  String get coverInfoPrivate => 'プライベートモードがオン';
+
+  @override
+  String get coverInfoSaverOff => 'データセーバーがオフ';
+
+  @override
+  String get coverInfoOpen => 'Kryfoが開いている（PCではトレイ内も可）';
+
+  @override
+  String get coverInfoGotIt => 'OK';
+
+  @override
+  String get coverInfoMet => 'はい';
+
+  @override
+  String get coverInfoNotMet => '今は満たしていません';
 
   @override
   String get settingsNotifications => '通知';

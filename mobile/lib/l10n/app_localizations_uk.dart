@@ -33,6 +33,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get atmosphereWaves => 'Хвилі';
 
   @override
+  String get atmosphereDoodle => 'Малюнки';
+
+  @override
   String get atmosphereRain => 'Дощ';
 
   @override
@@ -1729,6 +1732,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get chatJustTheTwoOf => 'Лише ви двоє, з наскрізним шифруванням.';
 
   @override
+  String get chatSealLine => 'Наскрізне шифрування';
+
+  @override
   String get chatSayHiSoThey => 'Привітайся, щоб тебе помітили';
 
   @override
@@ -2618,9 +2624,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get groupChatMessage => 'Повідомлення';
 
   @override
-  String get groupChatSupporter => 'Прихильник';
-
-  @override
   String get groupChatEdited => 'Змінено';
 
   @override
@@ -3123,9 +3126,6 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Прихильник';
 
   @override
   String get homeUnmute => 'Увімкнути звук';
@@ -6717,6 +6717,54 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsPaused => 'Пауза';
+
+  @override
+  String get settingsCoverFast => 'Пауза у швидкому режимі';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Потрібен режим «Завжди на зв’язку»';
+
+  @override
+  String get settingsCoverSaver => 'Пауза під час заощадження трафіку';
+
+  @override
+  String get settingsCoverPush => 'Пауза на певний час після push';
+
+  @override
+  String get settingsCoverOffline => 'Пауза без мережі';
+
+  @override
+  String get settingsCoverStarting => 'Запуск…';
+
+  @override
+  String get settingsCoverStartingLine => 'Чекаємо, поки наші сервери будуть готові';
+
+  @override
+  String get coverInfoLabel => 'Про легкий маскувальний трафік';
+
+  @override
+  String get coverInfoBody => 'Надсилає невеликі порожні повідомлення до вашої власної скриньки, поки ви користуєтеся Kryfo, щоб ваші справжні повідомлення було важче помітити.';
+
+  @override
+  String get coverInfoRunsWhen => 'Працює, коли:';
+
+  @override
+  String get coverInfoPrivate => 'Увімкнено приватний режим';
+
+  @override
+  String get coverInfoSaverOff => 'Заощадження трафіку вимкнено';
+
+  @override
+  String get coverInfoOpen => 'Kryfo відкрито (або в треї на ПК)';
+
+  @override
+  String get coverInfoGotIt => 'Зрозуміло';
+
+  @override
+  String get coverInfoMet => 'Так';
+
+  @override
+  String get coverInfoNotMet => 'Зараз ні';
 
   @override
   String get settingsNotifications => 'Сповіщення';

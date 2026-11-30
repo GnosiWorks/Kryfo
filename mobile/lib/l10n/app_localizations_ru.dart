@@ -33,6 +33,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get atmosphereWaves => 'Волны';
 
   @override
+  String get atmosphereDoodle => 'Рисунки';
+
+  @override
   String get atmosphereRain => 'Дождь';
 
   @override
@@ -1729,6 +1732,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatJustTheTwoOf => 'Только вы двое, со сквозным шифрованием.';
 
   @override
+  String get chatSealLine => 'Сквозное шифрование';
+
+  @override
   String get chatSayHiSoThey => 'Поздоровайся, чтобы тебя заметили';
 
   @override
@@ -2621,9 +2627,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupChatMessage => 'Сообщение';
 
   @override
-  String get groupChatSupporter => 'Сторонник';
-
-  @override
   String get groupChatEdited => 'Изменено';
 
   @override
@@ -3126,9 +3129,6 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Сторонник';
 
   @override
   String get homeUnmute => 'Включить звук';
@@ -6720,6 +6720,54 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsPaused => 'Пауза';
+
+  @override
+  String get settingsCoverFast => 'Пауза в быстром режиме';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Нужен режим «Всегда на связи»';
+
+  @override
+  String get settingsCoverSaver => 'Пауза при экономии трафика';
+
+  @override
+  String get settingsCoverPush => 'Пауза на время после push';
+
+  @override
+  String get settingsCoverOffline => 'Пауза без сети';
+
+  @override
+  String get settingsCoverStarting => 'Старт…';
+
+  @override
+  String get settingsCoverStartingLine => 'Ждём готовности наших серверов';
+
+  @override
+  String get coverInfoLabel => 'О лёгком маскирующем трафике';
+
+  @override
+  String get coverInfoBody => 'Отправляет небольшие пустые сообщения в ваш собственный почтовый ящик, пока вы пользуетесь Kryfo, чтобы ваши настоящие сообщения было труднее заметить.';
+
+  @override
+  String get coverInfoRunsWhen => 'Работает, когда:';
+
+  @override
+  String get coverInfoPrivate => 'Включён приватный режим';
+
+  @override
+  String get coverInfoSaverOff => 'Экономия трафика выключена';
+
+  @override
+  String get coverInfoOpen => 'Kryfo открыт (или в трее на ПК)';
+
+  @override
+  String get coverInfoGotIt => 'Понятно';
+
+  @override
+  String get coverInfoMet => 'Да';
+
+  @override
+  String get coverInfoNotMet => 'Сейчас нет';
 
   @override
   String get settingsNotifications => 'Уведомления';

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart' hide Curve;
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/react_taps.dart' show kReactTapWindow;
 import 'package:kryfo/devchat/dev_chat.dart' show devChatTables;
 import 'package:kryfo/l10n/l10n.dart';
@@ -35,6 +36,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'bars_check.dart';
 import 'dev_chat_fakes.dart';
+import 'hand_find.dart';
 import 'mem_db.dart';
 
 const _peer = 'amber-slow-river';
@@ -536,7 +538,7 @@ void main() {
         avatarSeed: _friend,
       ),
     );
-    await t.tap(find.byIcon(Icons.mic_none_rounded));
+    await t.tap(findHand(Hand.mic));
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
     expect(find.text('Hold to record a voice note'), findsOneWidget);
@@ -693,7 +695,7 @@ void main() {
     // nothing between them is part way grown
     final grows = find
         .ancestor(
-          of: find.byIcon(Icons.arrow_upward),
+          of: findHand(Hand.send),
           matching: find.byType(ScaleTransition),
         )
         .evaluate()

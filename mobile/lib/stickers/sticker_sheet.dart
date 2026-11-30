@@ -23,6 +23,7 @@ import '../widgets/menu_backdrop.dart';
 import '../widgets/motion.dart' show houseSpring;
 import '../widgets/press_scale.dart';
 import '../widgets/sheet_handle.dart';
+import '../widgets/hand_icons.dart';
 import '../widgets/stroke_icon.dart';
 import '../widgets/text_ground.dart';
 import 'sticker_pack.dart';
@@ -70,7 +71,7 @@ class StickerButton extends StatelessWidget {
         width: 36,
         height: 36,
         child: Center(
-          child: StrokeIcon(stickerGlyph, size: 22, color: HaloColors.text2),
+          child: HandIcon(Hand.sticker, size: 22, color: HaloColors.text2),
         ),
       ),
     );

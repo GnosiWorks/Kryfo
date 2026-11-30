@@ -33,6 +33,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get atmosphereWaves => 'Sóng';
 
   @override
+  String get atmosphereDoodle => 'Nét vẽ';
+
+  @override
   String get atmosphereRain => 'Mưa';
 
   @override
@@ -1682,6 +1685,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatJustTheTwoOf => 'Chỉ hai bạn với nhau, được mã hóa đầu cuối.';
 
   @override
+  String get chatSealLine => 'Được mã hóa đầu cuối';
+
+  @override
   String get chatSayHiSoThey => 'Gửi lời chào để họ thấy bạn';
 
   @override
@@ -2556,9 +2562,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupChatMessage => 'Tin nhắn';
 
   @override
-  String get groupChatSupporter => 'Người ủng hộ';
-
-  @override
   String get groupChatEdited => 'Đã sửa';
 
   @override
@@ -3037,9 +3040,6 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Người ủng hộ';
 
   @override
   String get homeUnmute => 'Bật tiếng';
@@ -6584,6 +6584,54 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsPaused => 'Đã tạm dừng';
+
+  @override
+  String get settingsCoverFast => 'Tạm dừng ở chế độ nhanh';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Cần chế độ Luôn bật';
+
+  @override
+  String get settingsCoverSaver => 'Tạm dừng khi bật Tiết kiệm dữ liệu';
+
+  @override
+  String get settingsCoverPush => 'Tạm dừng một lúc sau push';
+
+  @override
+  String get settingsCoverOffline => 'Tạm dừng khi ngoại tuyến';
+
+  @override
+  String get settingsCoverStarting => 'Khởi động…';
+
+  @override
+  String get settingsCoverStartingLine => 'Đang chờ máy chủ của chúng tôi sẵn sàng';
+
+  @override
+  String get coverInfoLabel => 'Giới thiệu lưu lượng tin nhắn trống nhẹ';
+
+  @override
+  String get coverInfoBody => 'Gửi các tin nhắn trống nhỏ vào hộp thư của chính bạn khi bạn đang dùng Kryfo, để tin nhắn thật của bạn khó bị nhận ra hơn.';
+
+  @override
+  String get coverInfoRunsWhen => 'Chạy khi:';
+
+  @override
+  String get coverInfoPrivate => 'Chế độ Riêng tư đang bật';
+
+  @override
+  String get coverInfoSaverOff => 'Tiết kiệm dữ liệu đang tắt';
+
+  @override
+  String get coverInfoOpen => 'Kryfo đang mở (hoặc ở khay hệ thống trên PC)';
+
+  @override
+  String get coverInfoGotIt => 'Đã hiểu';
+
+  @override
+  String get coverInfoMet => 'Có';
+
+  @override
+  String get coverInfoNotMet => 'Chưa';
 
   @override
   String get settingsNotifications => 'Thông báo';

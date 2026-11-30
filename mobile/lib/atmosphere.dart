@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import 'doodle.dart';
 import 'theme.dart';
 import 'l10n/l10n.dart';
 
@@ -20,6 +21,7 @@ enum Atmo {
   dots,
   grid,
   waves,
+  doodle,
   rain,
   lateNight,
   warmAfternoon,
@@ -36,6 +38,7 @@ Atmo atmoFromName(String? n) => switch (n) {
   'dots' => Atmo.dots,
   'grid' => Atmo.grid,
   'waves' => Atmo.waves,
+  'doodle' => Atmo.doodle,
   'rain' => Atmo.rain,
   'lateNight' => Atmo.lateNight,
   'warmAfternoon' => Atmo.warmAfternoon,
@@ -46,7 +49,7 @@ Atmo atmoFromName(String? n) => switch (n) {
 };
 
 bool atmoIsPattern(Atmo a) =>
-    a == Atmo.dots || a == Atmo.grid || a == Atmo.waves;
+    a == Atmo.dots || a == Atmo.grid || a == Atmo.waves || a == Atmo.doodle;
 
 bool atmoIsMood(Atmo a) => moodOf(a) != null;
 
@@ -55,7 +58,7 @@ Color atmoAccent(Atmo a) => switch (a) {
   Atmo.dusk => HaloColors.violet,
   Atmo.moss => HaloColors.green,
   Atmo.rose => HaloColors.rose,
-  Atmo.dots || Atmo.grid || Atmo.waves => HaloColors.text2,
+  Atmo.dots || Atmo.grid || Atmo.waves || Atmo.doodle => HaloColors.text2,
   Atmo.none => HaloColors.surface,
   _ => moodOf(a)!.base,
 };
@@ -69,6 +72,7 @@ String atmoLabel(Atmo a) => switch (a) {
   Atmo.dots => l10n.atmosphereDots,
   Atmo.grid => l10n.atmosphereGrid,
   Atmo.waves => l10n.atmosphereWaves,
+  Atmo.doodle => l10n.atmosphereDoodle,
   Atmo.rain => l10n.atmosphereRain,
   Atmo.lateNight => l10n.atmosphereLateNight,
   Atmo.warmAfternoon => l10n.atmosphereWarmAfternoon,
@@ -231,6 +235,8 @@ class PatternPainter extends CustomPainter {
           }
           canvas.drawPath(path, p);
         }
+      case Atmo.doodle:
+        paintDoodle(canvas, size, scale: scale);
       default:
         break;
     }

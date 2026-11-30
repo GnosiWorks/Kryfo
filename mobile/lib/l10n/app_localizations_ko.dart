@@ -33,6 +33,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get atmosphereWaves => '물결';
 
   @override
+  String get atmosphereDoodle => '낙서';
+
+  @override
   String get atmosphereRain => '비';
 
   @override
@@ -1681,6 +1684,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatJustTheTwoOf => '두 사람만의 대화, 종단 간 암호화돼요.';
 
   @override
+  String get chatSealLine => '종단 간 암호화';
+
+  @override
   String get chatSayHiSoThey => '인사해서 상대에게 알려 주세요';
 
   @override
@@ -2555,9 +2561,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupChatMessage => '메시지';
 
   @override
-  String get groupChatSupporter => '서포터';
-
-  @override
   String get groupChatEdited => '수정됨';
 
   @override
@@ -3036,9 +3039,6 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => '서포터';
 
   @override
   String get homeUnmute => '알림 켜기';
@@ -6583,6 +6583,54 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsPaused => '일시 중지';
+
+  @override
+  String get settingsCoverFast => '빠름 모드에서 일시 중지';
+
+  @override
+  String get settingsCoverAlwaysOn => '항상 켜짐 필요';
+
+  @override
+  String get settingsCoverSaver => '데이터 절약 모드 중 일시 중지';
+
+  @override
+  String get settingsCoverPush => '푸시 후 잠시 일시 중지';
+
+  @override
+  String get settingsCoverOffline => '오프라인이라 일시 중지';
+
+  @override
+  String get settingsCoverStarting => '시작 중…';
+
+  @override
+  String get settingsCoverStartingLine => '서버가 준비되기를 기다리는 중';
+
+  @override
+  String get coverInfoLabel => '가벼운 더미 트래픽 정보';
+
+  @override
+  String get coverInfoBody => 'Kryfo를 사용하는 동안 내 받은편지함으로 작은 더미 메시지를 보내 실제 메시지를 알아보기 어렵게 합니다.';
+
+  @override
+  String get coverInfoRunsWhen => '작동 조건:';
+
+  @override
+  String get coverInfoPrivate => '비공개 모드가 켜져 있음';
+
+  @override
+  String get coverInfoSaverOff => '데이터 절약 모드가 꺼져 있음';
+
+  @override
+  String get coverInfoOpen => 'Kryfo가 열려 있음 (PC에서는 트레이 포함)';
+
+  @override
+  String get coverInfoGotIt => '알겠어요';
+
+  @override
+  String get coverInfoMet => '예';
+
+  @override
+  String get coverInfoNotMet => '지금은 아님';
 
   @override
   String get settingsNotifications => '알림';

@@ -27,6 +27,7 @@ import '../voice_length.dart';
 import '../voice_live.dart';
 import '../voice_mask.dart';
 import 'motion.dart';
+import 'hand_icons.dart';
 import 'key_ring.dart';
 import 'press_scale.dart';
 import 'say.dart';
@@ -985,7 +986,7 @@ class MicGlyph extends StatelessWidget {
         clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
-          Icon(Icons.mic_none_rounded, size: 22, color: HaloColors.text2),
+          HandIcon(Hand.mic, size: 22, color: HaloColors.text2),
           PositionedDirectional(
             end: -6,
             bottom: -4,

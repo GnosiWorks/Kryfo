@@ -49,8 +49,11 @@ class ChatWall {
 /// or a group's from its info page, so an open chat shows it at once
 final wallpaperRevision = ValueNotifier<int>(0);
 
+/// the default until one is picked. picking none keeps a row, so plain stays
+const kDefaultWall = ChatWall(Atmo.doodle);
+
 ChatWall _wallOf(({String atmo, Uint8List? photo})? row) {
-  if (row == null) return ChatWall.none;
+  if (row == null) return kDefaultWall;
   final photo = row.photo;
   if (row.atmo == kPhotoWall) {
     return photo == null ? ChatWall.none : ChatWall(Atmo.none, photo);

@@ -30,6 +30,8 @@ import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/stickers/sticker_pack.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
+import 'hand_find.dart';
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -152,7 +154,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, words);
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
   }
 
@@ -185,7 +187,7 @@ void main() {
     await settle(t);
     expect(relay.ciphers, isEmpty);
     // both slots are spent: the composer is gone, nothing more goes
-    expect(find.byIcon(Icons.arrow_upward), findsNothing);
+    expect(findHand(Hand.send), findsNothing);
     expect(find.text(l10n.chatWaitingForThemTo), findsOneWidget);
     db.held.first.complete();
     await settle(t);
@@ -239,7 +241,7 @@ void main() {
     db.held[1].completeError(StateError('the disk is full'));
     await settle(t);
     // its row stays and its retry would go: both slots are spent
-    expect(find.byIcon(Icons.arrow_upward), findsNothing);
+    expect(findHand(Hand.send), findsNothing);
     expect(find.text(l10n.chatWaitingForThemTo), findsOneWidget);
     expect(
       mem.rows('messages').where((r) => r['direction'] == 'out'),
@@ -259,7 +261,7 @@ void main() {
       s.complete('ok');
     }
     await settle(t);
-    expect(find.byIcon(Icons.arrow_upward), findsNothing);
+    expect(findHand(Hand.send), findsNothing);
     expect(t.takeException(), isNull);
     await devClose(t);
   });

@@ -187,6 +187,12 @@ abstract class AppLocalizations {
   /// atmosphere.dart
   ///
   /// In en, this message translates to:
+  /// **'Doodle'**
+  String get atmosphereDoodle;
+
+  /// atmosphere.dart
+  ///
+  /// In en, this message translates to:
   /// **'Rain'**
   String get atmosphereRain;
 
@@ -2914,6 +2920,12 @@ abstract class AppLocalizations {
   /// **'Just the two of you, end-to-end encrypted.'**
   String get chatJustTheTwoOf;
 
+  /// widgets/seal_line.dart
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end encrypted'**
+  String get chatSealLine;
+
   /// widgets/say_hi_card.dart: the card in a chat with someone just added, while nothing has gone to them
   ///
   /// In en, this message translates to:
@@ -4405,12 +4417,6 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Supporter'**
-  String get groupChatSupporter;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Edited'**
   String get groupChatEdited;
 
@@ -5133,12 +5139,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} member} other{{count} members}}'**
   String homeMembers(int count);
-
-  /// screens/home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Supporter'**
-  String get homeSupporter;
 
   /// screens/home_screen.dart
   ///
@@ -11367,6 +11367,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paused'**
   String get settingsPaused;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused because Fast mode skips Tor
+  ///
+  /// In en, this message translates to:
+  /// **'Paused in Fast mode'**
+  String get settingsCoverFast;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused because delivery is not Always on (the delivery mode's name)
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Always on'**
+  String get settingsCoverAlwaysOn;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused while android's data saver is on
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while data saver is on'**
+  String get settingsCoverSaver;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused for up to a month after a push delivery mode (helper app or google push)
+  ///
+  /// In en, this message translates to:
+  /// **'Paused for a while after push'**
+  String get settingsCoverPush;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused while the phone has no network
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while offline'**
+  String get settingsCoverOffline;
+
+  /// screens/settings_screen.dart: light cover traffic on, waiting for our servers to support it, or its first run
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get settingsCoverStarting;
+
+  /// cover row: the line under the label while it waits for our servers or its first run
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for our servers to be ready'**
+  String get settingsCoverStartingLine;
+
+  /// screen reader label of the info mark after Light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'About light cover traffic'**
+  String get coverInfoLabel;
+
+  /// cover info sheet: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.'**
+  String get coverInfoBody;
+
+  /// cover info sheet: header of the conditions
+  ///
+  /// In en, this message translates to:
+  /// **'It runs when:'**
+  String get coverInfoRunsWhen;
+
+  /// cover info sheet: condition
+  ///
+  /// In en, this message translates to:
+  /// **'Private mode is on'**
+  String get coverInfoPrivate;
+
+  /// cover info sheet: condition
+  ///
+  /// In en, this message translates to:
+  /// **'Data saver is off'**
+  String get coverInfoSaverOff;
+
+  /// cover info sheet: condition, the same words on every platform
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo is open (or in the tray on PC)'**
+  String get coverInfoOpen;
+
+  /// cover info sheet: the button that closes it
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get coverInfoGotIt;
+
+  /// screen reader: a condition met now
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get coverInfoMet;
+
+  /// screen reader: a condition not met now
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get coverInfoNotMet;
 
   /// screens/settings_screen.dart
   ///

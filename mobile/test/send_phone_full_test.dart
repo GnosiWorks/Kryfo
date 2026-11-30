@@ -21,9 +21,11 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dev_chat_fakes.dart';
+import 'hand_find.dart';
 import 'mem_db.dart';
 import 'say_hi_fakes.dart';
 import 'signal_kit.dart';
@@ -162,7 +164,7 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
     await t.pump();
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await t.pump();
     await t.pump(const Duration(milliseconds: 900));
     await settle(t);

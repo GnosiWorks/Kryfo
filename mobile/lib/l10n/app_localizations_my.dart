@@ -33,6 +33,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get atmosphereWaves => 'လှိုင်းများ';
 
   @override
+  String get atmosphereDoodle => 'ပုံလေးများ';
+
+  @override
   String get atmosphereRain => 'မိုး';
 
   @override
@@ -1681,6 +1684,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chatJustTheTwoOf => 'သင်တို့နှစ်ဦးသာ၊ အစမှအဆုံး ကုဒ်ဝှက်ထားသည်။';
 
   @override
+  String get chatSealLine => 'အစမှအဆုံး ကုဒ်ဝှက်ထားသည်';
+
+  @override
   String get chatSayHiSoThey => 'သူတို့ သင့်ကို မြင်ရန် နှုတ်ဆက်ပါ';
 
   @override
@@ -2555,9 +2561,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get groupChatMessage => 'မက်ဆေ့ချ်';
 
   @override
-  String get groupChatSupporter => 'ထောက်ခံသူ';
-
-  @override
   String get groupChatEdited => 'ပြင်ထားသည်';
 
   @override
@@ -3036,9 +3039,6 @@ class AppLocalizationsMy extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'ထောက်ခံသူ';
 
   @override
   String get homeUnmute => 'အသံပြန်ဖွင့်ရန်';
@@ -6583,6 +6583,54 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get settingsPaused => 'ခဏရပ်';
+
+  @override
+  String get settingsCoverFast => 'အမြန်မုဒ်တွင် ခဏရပ်';
+
+  @override
+  String get settingsCoverAlwaysOn => 'အမြဲဖွင့် လိုအပ်သည်';
+
+  @override
+  String get settingsCoverSaver => 'ဒေတာချွေတာမှု ဖွင့်ထားစဉ် ခဏရပ်';
+
+  @override
+  String get settingsCoverPush => 'push ပြီးနောက် ခဏရပ်';
+
+  @override
+  String get settingsCoverOffline => 'အော့ဖ်လိုင်းဖြစ်၍ ခဏရပ်';
+
+  @override
+  String get settingsCoverStarting => 'စတင်…';
+
+  @override
+  String get settingsCoverStartingLine => 'ကျွန်ုပ်တို့ ဆာဗာများ အသင့်ဖြစ်ရန် စောင့်နေသည်';
+
+  @override
+  String get coverInfoLabel => 'ပေါ့ပါးသော ဖုံးကွယ်ရေး ဒေတာ အကြောင်း';
+
+  @override
+  String get coverInfoBody => 'Kryfo ကို သုံးနေစဉ် သင့်ကိုယ်ပိုင် စာဝင်ပုံးသို့ သေးငယ်သော အလွတ် မက်ဆေ့ချ်များ ပို့သဖြင့် သင့်တကယ့် မက်ဆေ့ချ်များကို ခွဲခြားရ ခက်စေသည်။';
+
+  @override
+  String get coverInfoRunsWhen => 'အလုပ်လုပ်သည့်အခါ -';
+
+  @override
+  String get coverInfoPrivate => 'သီးသန့်မုဒ် ဖွင့်ထားသည်';
+
+  @override
+  String get coverInfoSaverOff => 'ဒေတာချွေတာမှု ပိတ်ထားသည်';
+
+  @override
+  String get coverInfoOpen => 'Kryfo ဖွင့်ထားသည် (သို့မဟုတ် PC တွင် tray ထဲ)';
+
+  @override
+  String get coverInfoGotIt => 'နားလည်ပြီ';
+
+  @override
+  String get coverInfoMet => 'ဟုတ်';
+
+  @override
+  String get coverInfoNotMet => 'ယခု မဟုတ်';
 
   @override
   String get settingsNotifications => 'အသိပေးချက်များ';

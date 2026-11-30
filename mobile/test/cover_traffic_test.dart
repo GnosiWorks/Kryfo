@@ -207,36 +207,112 @@ void main() {
       expect(calls, ['set false']);
     });
 
-    test('the row reads paused unless the engine and the app both let it '
-        'run', () async {
+    test('the row names why it waits, one reason by a fixed order', () async {
       var held = '';
       engineCoverHeld = () => held;
       final app = AppState()..deliveryModeForTest = DeliveryMode.always;
-      // not told yet: paused
-      expect(app.coverPaused, isTrue);
+      // not told yet: on its way
+      expect(app.coverWhyNow(), CoverWhy.starting);
       await app.tellCoverForTest();
-      expect(app.coverPaused, isFalse);
-      for (final why in ['relay', 'public', 'route', 'knock', 'blocks']) {
-        held = why;
-        expect(app.coverPaused, isTrue, reason: why);
+      expect(app.coverWhyNow(), CoverWhy.on);
+      for (final (w, why) in [
+        ('relay', CoverWhy.starting),
+        ('blocks', CoverWhy.starting),
+        ('linked', CoverWhy.starting),
+        ('public', CoverWhy.public),
+        ('route', CoverWhy.fast),
+        ('knock', CoverWhy.push),
+        ('something new', CoverWhy.held),
+      ]) {
+        held = w;
+        expect(app.coverWhyNow(), why, reason: w);
       }
       held = '';
       engineCoverHeld = () => throw UnsupportedError('no');
-      expect(app.coverPaused, isTrue, reason: 'no answer');
+      expect(app.coverWhyNow(), CoverWhy.starting, reason: 'no answer');
       engineCoverHeld = () => held;
+      expect(app.coverWhyNow(offline: true), CoverWhy.offline);
       app.netDetailEvent('{"on":true,"kind":"cellular","saver":true}');
-      expect(app.coverPaused, isTrue, reason: 'data saver');
+      expect(app.coverWhyNow(), CoverWhy.saver);
       app.netDetailEvent('{"on":true,"kind":"cellular","saver":false}');
       await Future<void>.delayed(const Duration(milliseconds: 50));
-      expect(app.coverPaused, isFalse);
+      expect(app.coverWhyNow(), CoverWhy.on);
       app.deliveryModeForTest = DeliveryMode.checkins;
       await app.tellCoverForTest();
-      expect(app.coverPaused, isTrue, reason: 'check-ins');
-      // the switch is the row's own: off reads off, not paused
+      expect(app.coverWhyNow(), CoverWhy.delivery);
+      app.sendModeForTest = 'fast';
+      expect(app.coverWhyNow(), CoverWhy.fast);
+      app.sendModeForTest = 'private';
       app.deliveryModeForTest = DeliveryMode.always;
       await app.tellCoverForTest();
-      await app.setCoverSwitch(false);
-      expect(app.coverPaused, isFalse);
+      expect(app.coverWhyNow(), CoverWhy.on);
+    });
+
+    test('forgets left read as push, after the first tell', () async {
+      SharedPreferences.setMockInitialValues({kHelperForgetKey: '[{"i":"x"}]'});
+      engineCoverHeld = () => '';
+      final app = AppState()..deliveryModeForTest = DeliveryMode.always;
+      expect(app.coverWhyNow(), CoverWhy.starting);
+      await app.tellCoverForTest();
+      expect(app.coverWhyNow(), CoverWhy.push);
+    });
+
+    test('the order: fast, delivery, saver, push, offline, public, '
+        'starting', () {
+      CoverWhy w({
+        bool private = true,
+        DeliveryMode mode = DeliveryMode.always,
+        bool saver = false,
+        bool left = false,
+        bool asked = true,
+        bool offline = false,
+        String? held = '',
+      }) => coverWhy(
+        private: private,
+        mode: mode,
+        saver: saver,
+        forgetsLeft: left,
+        asked: asked,
+        offline: offline,
+        held: held,
+      );
+      expect(w(), CoverWhy.on);
+      // every gate shut: the first wins, then each one off in turn
+      expect(
+        w(
+          private: false,
+          mode: DeliveryMode.helper,
+          saver: true,
+          left: true,
+          offline: true,
+          held: 'public',
+          asked: false,
+        ),
+        CoverWhy.fast,
+      );
+      expect(
+        w(
+          mode: DeliveryMode.helper,
+          saver: true,
+          left: true,
+          offline: true,
+          held: 'public',
+        ),
+        CoverWhy.delivery,
+      );
+      expect(
+        w(saver: true, left: true, offline: true, held: 'public'),
+        CoverWhy.saver,
+      );
+      expect(w(left: true, offline: true, held: 'public'), CoverWhy.push);
+      expect(w(offline: true, held: 'relay'), CoverWhy.offline);
+      expect(w(held: 'public', asked: false), CoverWhy.public);
+      expect(w(asked: false), CoverWhy.starting);
+      expect(w(held: null), CoverWhy.starting);
+      expect(w(held: 'relay'), CoverWhy.starting);
+      // the engine's word for fast or a knock wins over a later one
+      expect(w(held: 'route', offline: true), CoverWhy.fast);
+      expect(w(held: 'knock', offline: true), CoverWhy.push);
     });
 
     test(
@@ -372,7 +448,7 @@ void main() {
       await app.tellCoverForTest();
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(calls, isEmpty);
-      expect(app.coverPaused, isFalse);
+      expect(app.coverWhyNow(), CoverWhy.on);
       app.appInFront(true);
       app.appInFront(false);
       // the tray's quit

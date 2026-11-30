@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // the composer's + and the sheet that rises out of it: timed messages on
 // top, then what can go into the chat. one for chats and groups
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,6 +13,7 @@ import 'burn_sheet.dart' show burnShort;
 import 'motion.dart' show motionStill;
 import 'poll_card.dart' show pollGlyph;
 import 'press_scale.dart';
+import 'hand_icons.dart';
 import 'stroke_icon.dart';
 
 const _spring = Cubic(0.34, 1.32, 0.64, 1);
@@ -18,7 +21,6 @@ const _house = Cubic(0.2, 0.9, 0.25, 1);
 const _foldCurve = Cubic(0.2, 0.8, 0.2, 1);
 
 const plusGlyph = ['M12 5v14', 'M5 12h14'];
-const _xGlyph = ['M6.5 6.5l11 11', 'M17.5 6.5l-11 11'];
 const plusFileGlyph = [
   'M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z',
   'M14 3v5h5',
@@ -258,12 +260,10 @@ class _ComposerPlusState extends State<ComposerPlus> {
     if (still) {
       mark = AnimatedSwitcher(
         duration: const Duration(milliseconds: 150),
-        child: StrokeIcon(
-          _open ? _xGlyph : plusGlyph,
+        child: Transform.rotate(
           key: ValueKey(_open),
-          size: 20,
-          stroke: 2,
-          color: ink,
+          angle: _open ? math.pi / 4 : 0,
+          child: HandIcon(Hand.plus, size: 20, color: ink),
         ),
       );
     } else {
@@ -271,7 +271,7 @@ class _ComposerPlusState extends State<ComposerPlus> {
         turns: _open ? 0.125 : 0,
         duration: const Duration(milliseconds: 300),
         curve: _spring,
-        child: StrokeIcon(plusGlyph, size: 20, stroke: 2, color: ink),
+        child: HandIcon(Hand.plus, size: 20, color: ink),
       );
     }
     return CompositedTransformTarget(

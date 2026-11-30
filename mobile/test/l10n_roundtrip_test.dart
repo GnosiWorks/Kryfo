@@ -1213,7 +1213,6 @@ void main() {
     expect(l.groupChatReplyingToYou, "Replying to you");
     expect(l.groupChatOpenTheCamera, "Open the camera");
     expect(l.groupChatMessage, "Message");
-    expect(l.groupChatSupporter, "Supporter");
     expect(l.groupChatEdited, "Edited");
     expect(l.groupChatTapToRetry, "! Tap to retry");
     expect(l.groupChatReply, "Reply");
@@ -1432,7 +1431,6 @@ void main() {
     expect(l.homeMembers(1), "1 member");
     expect(l.homeMembers(2), "2 members");
     expect(l.homeMembers(5), "5 members");
-    expect(l.homeSupporter, "Supporter");
     expect(l.homeUnmute, "Unmute");
     expect(l.homeMute, "Mute");
     expect(l.homeArchive, "Archive");
@@ -2386,6 +2384,22 @@ void main() {
     expect(l.settingsYourProtections, "Your protections");
     expect(l.settingsTorRouting, "Tor routing");
     expect(l.settingsOffFastMode, "Off · fast mode");
+    expect(l.settingsCoverFast, "Paused in Fast mode");
+    expect(l.settingsCoverAlwaysOn, "Needs Always on");
+    expect(l.settingsCoverSaver, "Paused while data saver is on");
+    expect(l.settingsCoverPush, "Paused for a while after push");
+    expect(l.settingsCoverOffline, "Paused while offline");
+    expect(l.settingsCoverStarting, "Starting…");
+    expect(l.settingsCoverStartingLine, "Waiting for our servers to be ready");
+    expect(l.coverInfoLabel, "About light cover traffic");
+    expect(l.coverInfoBody, "Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.");
+    expect(l.coverInfoRunsWhen, "It runs when:");
+    expect(l.coverInfoPrivate, "Private mode is on");
+    expect(l.coverInfoSaverOff, "Data saver is off");
+    expect(l.coverInfoOpen, "Kryfo is open (or in the tray on PC)");
+    expect(l.coverInfoGotIt, "Got it");
+    expect(l.coverInfoMet, "Yes");
+    expect(l.coverInfoNotMet, "Not now");
     expect(l.settingsAppLock, "App lock");
     expect(l.settingsBlockedByAndroid, "Blocked by Android");
     expect(l.settingsSpeedPrivacy, "Speed & privacy");
