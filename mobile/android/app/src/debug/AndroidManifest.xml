@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- the flutter tool talks to the app over it: breakpoints, hot reload -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- the bench and soak sender holds the cpu awake while it sends -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <!-- the reliability harness's sender (src/bench): only adb's shell holds DUMP -->
     <application>
         <receiver
