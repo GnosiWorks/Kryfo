@@ -165,6 +165,38 @@ func TestRefreshDropsRepeats(t *testing.T) {
 	}
 }
 
+// lines we took out stay out although moat still lists them
+func TestRefreshKeepsDroppedOut(t *testing.T) {
+	b, err := os.ReadFile("testdata/moat/builtin.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var set map[string][]string
+	if err := json.Unmarshal(b, &set); err != nil {
+		t.Fatal(err)
+	}
+	// one flaky (tls eof inside obfs4), one dead
+	dropped := []string{"obfs4 45.145.95.6:27015 C5B7CD69", "obfs4 146.57.248.225:22 10A6CD36"}
+	for _, ln := range builtinBundled["obfs4"] {
+		for _, d := range dropped {
+			if strings.HasPrefix(ln, d) {
+				t.Errorf("%s is bundled", d)
+			}
+		}
+	}
+	kept, _ := acceptRefreshed(map[string][]string{"obfs4": set["obfs4"]})
+	if len(kept["obfs4"]) != len(builtinBundled["obfs4"]) {
+		t.Errorf("kept %d of %d", len(kept["obfs4"]), len(builtinBundled["obfs4"]))
+	}
+	for _, ln := range kept["obfs4"] {
+		for _, d := range dropped {
+			if strings.HasPrefix(ln, d) {
+				t.Errorf("%s came back", d)
+			}
+		}
+	}
+}
+
 func first(s string, _ bool) string { return s }
 
 func TestBridgeCacheRoundTrip(t *testing.T) {
