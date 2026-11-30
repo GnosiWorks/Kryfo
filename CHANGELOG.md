@@ -61,7 +61,7 @@
 - In Private mode, each @name lookup uses a fresh connection of its own.
 - Fast mode no longer waits for Tor. Features that need it connect when you use them.
 - The cover traffic sheet says plainly what it does.
-- Group admins: please check your group member lists once after updating.
+- Group admins: this update tidies member lists, so please look over yours once.
 
 ### Fixed
 - Files over 15 MB go again in chats where everyone is up to date.
