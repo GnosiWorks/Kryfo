@@ -12,6 +12,14 @@ import 'motion.dart';
 /// the flight's length: the house spring, as the 0.6.3 slide
 const kSendFlightTime = kHouseTime;
 
+/// the move's spring: the house spring's overshoot, a third quicker, so it
+/// is at rest about when the 0.6.3 slide was (~350 ms from the tap)
+const kSendFlightSpring = SpringDescription(
+  mass: 1,
+  stiffness: 900,
+  damping: 44.7,
+);
+
 /// the bubble's background comes in over this much of the flight
 const kSendFlightTint = Duration(milliseconds: 120);
 
@@ -99,11 +107,12 @@ class _SendFlightState extends State<SendFlight>
     _m
         .animateWith(
           SpringSimulation(
-            kHouseSpring,
+            kSendFlightSpring,
             0,
             1,
             0,
-            tolerance: const Tolerance(distance: 0.001, velocity: 0.01),
+            // the last fifth of a percent is under a pixel
+            tolerance: const Tolerance(distance: 0.002, velocity: 0.02),
           ),
         )
         .whenCompleteOrCancel(() {

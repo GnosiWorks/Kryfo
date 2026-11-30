@@ -13,9 +13,9 @@ const _box = Key('box');
 const _inset = 16.0;
 const _composer = 80.0;
 
-// the house spring, as the mockup draws it
+// the flight's spring: the mockup's curve, a third quicker
 double _spring(double t) {
-  const k = 520.0, c = 34.0;
+  final k = kSendFlightSpring.stiffness, c = kSendFlightSpring.damping;
   final w = math.sqrt(k), z = c / (2 * w), wd = w * math.sqrt(1 - z * z);
   return 1 -
       math.exp(-z * w * t) *
@@ -129,6 +129,21 @@ void main() {
         }
         await t.pumpAndSettle();
         expect(t.getRect(find.byKey(_box)), rest);
+      });
+
+      testWidgets('at rest in its row by 320 ms, as the old slide', (t) async {
+        await t.pumpWidget(_chat(out: true, active: false, dir: dir));
+        final rest = t.getRect(find.byKey(_box));
+        await t.pumpWidget(const SizedBox());
+        await t.pumpWidget(
+          _chat(out: true, active: true, from: _from(t, dir), dir: dir),
+        );
+        for (var ms = 0; ms < 320; ms += 16) {
+          await t.pump(const Duration(milliseconds: 16));
+        }
+        expect(find.byType(SendFlight), findsOneWidget);
+        expect(t.getRect(find.byKey(_box)), rest);
+        expect(find.byType(OverlayPortal), findsNothing);
       });
 
       testWidgets('never more than the small settle past its place', (
