@@ -52,7 +52,10 @@ Future<void> saveReceivedFile(
   String? copy;
   try {
     final facts = await readFileFacts(path, name);
-    final shown = safeFileName(name, facts: facts);
+    final shown = safeFileName(
+      name == null ? null : await pictureNameByBytes(path, name),
+      facts: facts,
+    );
     String? from = path;
     // an app installer is never media, whatever it is called
     if (!facts.installer &&

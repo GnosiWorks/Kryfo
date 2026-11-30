@@ -66,9 +66,11 @@ Future<SetSaved> saveEach(
       final from = out.path;
       if (from == null) continue;
       final video = nameSaysVideo(it.name);
-      final facts = await readFileFacts(from, it.name);
-      final mime = facts.mime ?? (video ? 'video/mp4' : 'image/jpeg');
-      final name = safeFileName(it.name, facts: facts);
+      final named = await pictureNameByBytes(from, it.name);
+      final facts = await readFileFacts(from, named);
+      final mime =
+          facts.mime ?? (video ? 'video/mp4' : pictureMimeOf(facts.ext));
+      final name = safeFileName(named, facts: facts);
       if (!await put(from, name, mime)) continue;
       video ? videos++ : photos++;
     } on LockDropped {

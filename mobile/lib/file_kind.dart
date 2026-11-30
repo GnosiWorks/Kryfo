@@ -12,7 +12,8 @@ import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'doc_clean/doc_clean.dart' show DocKind, docKindOfFile;
 import 'file_drop.dart' show kFreeFileBytes;
 import 'file_name.dart';
-import 'image_strip.dart' show PictureKind, pictureHead, pictureKind;
+import 'image_strip.dart'
+    show PictureKind, pictureExt, pictureHead, pictureKind;
 import 'mp4_strip.dart' show videoNameNeedsStrip;
 import 'open_file.dart' show nameSaysVideo;
 import 'desktop/desktop_mode.dart' show runIsolated;
@@ -592,6 +593,32 @@ Future<Uint8List?> _head(String path) async {
     await raf?.close();
   }
 }
+
+/// [name] with the extension the picture's bytes call for. a received
+/// picture is kept as in_x.jpg whatever it is, and a gif saved under .jpg
+/// shows as one still frame in a gallery
+Future<String> pictureNameByBytes(String path, String name) async {
+  if (kindOfName(name) != FileKind.picture) return name;
+  final head = await _head(path);
+  if (head == null || pictureKind(head) == PictureKind.other) return name;
+  final want = pictureExt(head);
+  final ext = _nameExt(name);
+  if (ext == want ||
+      '$ext/$want' == 'jpeg/jpg' ||
+      '$ext/$want' == 'heif/heic') {
+    return name;
+  }
+  return '${name.substring(0, name.lastIndexOf('.'))}.$want';
+}
+
+/// what a gallery is told a picture with [ext] is
+String pictureMimeOf(String ext) => switch (ext) {
+  'png' => 'image/png',
+  'gif' => 'image/gif',
+  'webp' => 'image/webp',
+  'heic' || 'heif' => 'image/heif',
+  _ => 'image/jpeg',
+};
 
 /// an iso media file with a video's brand, told by its bytes: the video
 /// cleaner walks it whatever it is called

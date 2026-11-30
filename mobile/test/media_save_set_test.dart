@@ -4,8 +4,12 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/file_kind.dart' show pictureNameByBytes;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/media_save_set.dart';
+
+// a gif's first bytes: 1x1, a 2-colour palette
+const _gif = [0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 1, 0, 1, 0, 0x80, 0, 0];
 
 void main() {
   late Directory dir;
@@ -103,6 +107,67 @@ void main() {
     expect(setSavedLine(const SetSaved(1, 0, 1)), '1 photo saved');
     expect(setSavedLine(const SetSaved(2, 1, 3)), '3 photos and videos saved');
     expect(setSavedLine(const SetSaved(0, 0, 3)), l10n.fileNotSaved);
+  });
+
+  // a received picture is kept as in_x.jpg whatever it is: the save goes by
+  // its bytes, or a gallery shows a gif as one still frame
+  Future<List<(String, String)>> saved(List<int> bytes, String name) async {
+    final put = <(String, String)>[];
+    final f = File('${dir.path}/in_ab12.jpg')..writeAsBytesSync(bytes);
+    await saveEach(
+      [(path: f.path, name: name)],
+      stage: dir,
+      clean: (path, name, stage) async => (path: path, copy: null),
+      put: (_, name, mime) async {
+        put.add((name, mime));
+        return true;
+      },
+    );
+    return put;
+  }
+
+  test('a gif kept as .jpg is saved as a gif', () async {
+    expect(await saved(_gif, 'Kryfo-20261130-152209.jpg'), [
+      ('Kryfo-20261130-152209.gif', 'image/gif'),
+    ]);
+    // one of ours keeps its .gif and says so
+    expect(await saved(_gif, 'Kryfo-20261130-152209.gif'), [
+      ('Kryfo-20261130-152209.gif', 'image/gif'),
+    ]);
+  });
+
+  test('a png kept as .jpg is saved as a png, a jpeg as it was', () async {
+    final png = [0x89, ...'PNG'.codeUnits, 13, 10, 26, 10, 0, 0, 0, 13];
+    expect(await saved(png, 'Kryfo-1.jpg'), [('Kryfo-1.png', 'image/png')]);
+    final jpeg = [0xff, 0xd8, 0xff, 0xe0, 0, 16, ...'JFIF'.codeUnits, 0];
+    expect(await saved(jpeg, 'Kryfo-1.jpg'), [('Kryfo-1.jpg', 'image/jpeg')]);
+    expect(await saved(jpeg, 'IMG_1.jpeg'), [('IMG_1.jpeg', 'image/jpeg')]);
+  });
+
+  test('a file the save does not know keeps its name', () async {
+    expect(await saved([1, 2, 3], 'notes.txt'), hasLength(1));
+    expect((await saved([1, 2, 3], 'notes.txt')).single.$1, 'notes.txt');
+    // a gif sent as a document under another picture name goes by its bytes
+    expect((await saved(_gif, 'cat.png')).single.$1, 'cat.gif');
+  });
+
+  test('a real gif kept as .jpg saves as a gif', () async {
+    final real = File(
+      '${Platform.environment['KRYFO_CORPUS']}'
+      '/telegram-study/telegram/chat-folders-2020.gif',
+    );
+    if (!real.existsSync()) return markTestSkipped('no real gif here');
+    expect(await saved(real.readAsBytesSync(), 'Kryfo-1.jpg'), [
+      ('Kryfo-1.gif', 'image/gif'),
+    ]);
+  });
+
+  test('a picture name by its bytes', () async {
+    final f = File('${dir.path}/in_cd34.jpg')..writeAsBytesSync(_gif);
+    expect(await pictureNameByBytes(f.path, 'Kryfo-1.jpg'), 'Kryfo-1.gif');
+    expect(await pictureNameByBytes(f.path, 'clip.mp4'), 'clip.mp4');
+    expect(await pictureNameByBytes(f.path, 'noext'), 'noext');
+    expect(await pictureNameByBytes('${dir.path}/gone', 'a.jpg'), 'a.jpg');
   });
 
   test('a name taken in the folder gets a number', () {
