@@ -168,6 +168,15 @@ void main() {
     expect(await pictureNameByBytes(f.path, 'clip.mp4'), 'clip.mp4');
     expect(await pictureNameByBytes(f.path, 'noext'), 'noext');
     expect(await pictureNameByBytes('${dir.path}/gone', 'a.jpg'), 'a.jpg');
+    // only what an arrived picture can be: a jpeg, a png or a gif
+    final heif = File('${dir.path}/h')
+      ..writeAsBytesSync([0, 0, 0, 24, ...'ftypavif'.codeUnits, 0, 0, 0, 0]);
+    expect(await pictureNameByBytes(heif.path, 'x.avif'), 'x.avif');
+    expect(await pictureNameByBytes(heif.path, 'x.jpg'), 'x.jpg');
+    final jpeg = File('${dir.path}/j')
+      ..writeAsBytesSync([0xff, 0xd8, 0xff, 0xe0, 0, 16, ...'JFIF'.codeUnits]);
+    expect(await pictureNameByBytes(jpeg.path, 'x.jfif'), 'x.jfif');
+    expect(await pictureNameByBytes(jpeg.path, 'x.gif'), 'x.jpg');
   });
 
   test('a name taken in the folder gets a number', () {

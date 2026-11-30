@@ -12,8 +12,7 @@ import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'doc_clean/doc_clean.dart' show DocKind, docKindOfFile;
 import 'file_drop.dart' show kFreeFileBytes;
 import 'file_name.dart';
-import 'image_strip.dart'
-    show PictureKind, pictureExt, pictureHead, pictureKind;
+import 'image_strip.dart' show PictureKind, pictureHead, pictureKind;
 import 'mp4_strip.dart' show videoNameNeedsStrip;
 import 'open_file.dart' show nameSaysVideo;
 import 'desktop/desktop_mode.dart' show runIsolated;
@@ -598,14 +597,18 @@ Future<Uint8List?> _head(String path) async {
 /// picture is kept as in_x.jpg whatever it is, and a gif saved under .jpg
 /// shows as one still frame in a gallery
 Future<String> pictureNameByBytes(String path, String name) async {
-  if (kindOfName(name) != FileKind.picture) return name;
-  final head = await _head(path);
-  if (head == null || pictureKind(head) == PictureKind.other) return name;
-  final want = pictureExt(head);
+  const plain = {'jpg', 'jpeg', 'png', 'gif'};
   final ext = _nameExt(name);
-  if (ext == want ||
-      '$ext/$want' == 'jpeg/jpg' ||
-      '$ext/$want' == 'heif/heic') {
+  if (!plain.contains(ext)) return name;
+  final head = await _head(path);
+  if (head == null) return name;
+  final want = switch (pictureKind(head)) {
+    PictureKind.jpeg => 'jpg',
+    PictureKind.png => 'png',
+    PictureKind.gif => 'gif',
+    _ => null,
+  };
+  if (want == null || ext == want || (ext == 'jpeg' && want == 'jpg')) {
     return name;
   }
   return '${name.substring(0, name.lastIndexOf('.'))}.$want';
