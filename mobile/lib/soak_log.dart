@@ -101,6 +101,10 @@ Future<SoakConfig?> soakConfigAt(
 String soakStartLine({required int at, required int pid}) =>
     jsonEncode({'t': 'start', 'at': at, 'pid': pid});
 
+/// adb woke a process whose autopilot already runs: it takes the file at
+/// its next beat
+String soakWokenLine({required int at}) => jsonEncode({'t': 'woken', 'at': at});
+
 String soakBadConfigLine({required int at}) =>
     jsonEncode({'t': 'config', 'ok': false, 'at': at});
 

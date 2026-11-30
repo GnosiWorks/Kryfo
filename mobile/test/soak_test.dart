@@ -188,6 +188,7 @@ void main() {
         'ok': false,
         'at': 1,
       });
+      expect(j(soakWokenLine(at: 1)), {'t': 'woken', 'at': 1});
     });
 
     test('a sample', () {

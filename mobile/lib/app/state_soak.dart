@@ -33,7 +33,11 @@ int _soakNow() => DateTime.now().millisecondsSinceEpoch;
 /// whether it runs
 Future<bool> soakStart() async {
   if (kReleaseMode) return false;
-  if (_soak != null) return true;
+  final on = _soak;
+  if (on != null) {
+    await on.log.add(soakWokenLine(at: _soakNow()));
+    return true;
+  }
   if (_soakOpening) return false;
   _soakOpening = true;
   try {
