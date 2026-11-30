@@ -42,6 +42,7 @@ import 'package:kryfo/main.dart'
         newMsgUid,
         signalSeal,
         handleFetchForTest,
+        registryOnionForTest,
         handleHaloUriAdded,
         hasSessionWith,
         LinkKin,
@@ -1876,10 +1877,13 @@ void main() {
     setUp(() {
       requestReadWaitForTest = () => Duration.zero;
       app.sendModeForTest = 'fast';
+      // fast reads go straight here; the onion lane has its own tests
+      registryOnionForTest = '';
     });
     tearDown(() {
       requestReadWaitForTest = null;
       handleFetchForTest = null;
+      registryOnionForTest = null;
     });
 
     // the registry's answer for @[h]: [owner]'s own invite, as claimed

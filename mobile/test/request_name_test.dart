@@ -22,6 +22,7 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/main.dart'
     show
         AppState,
+        registryOnionForTest,
         HaloDb,
         AppStateReceive,
         AppStateRoute,
@@ -167,10 +168,13 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
     // no wait unless a test asks for one
     requestReadWaitForTest = () => Duration.zero;
+    // fast reads go straight here; the onion lane has its own tests
+    registryOnionForTest = '';
   });
 
   tearDown(() {
     requestReadWaitForTest = null;
+    registryOnionForTest = null;
   });
 
   group('the title', () {

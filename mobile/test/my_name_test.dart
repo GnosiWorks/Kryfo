@@ -652,6 +652,7 @@ void main() {
     test('on private the read goes on a circuit of its own, '
         'on fast straight while the registry has no onion', () async {
       await _World.make();
+      registryOnionForTest = '';
       _engine.calls.clear();
       await requestRegistryRead('wren_k', private: true);
       await requestRegistryRead('wren_k', private: false);
