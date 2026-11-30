@@ -64,6 +64,7 @@
 - Group admins: this update tidies member lists, so please look over yours once.
 
 ### Fixed
+- GIFs you save to your phone stay animated in your gallery.
 - Files over 15 MB go again in chats where everyone is up to date.
 - Steadier Tor in Private with many contacts: fewer connections and a quicker recovery after a hard spell.
 - A photo or file waiting for the connection says so, instead of showing only a clock.
