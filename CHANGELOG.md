@@ -92,6 +92,7 @@
 - Message request limits hold more reliably.
 - Kryfo checks messages, files and links from others more carefully.
 - Polish fixes from padrian772, thank you.
+- Thanks to 陈永桔 (Chen Yongju) for reporting missing length checks on Nostr tag reads.
 
 ## [0.6.3] - 2026-11-20
 
