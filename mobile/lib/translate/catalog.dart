@@ -167,6 +167,13 @@ const builtInCatalog = TranslateCatalog(
       dirs: ['aren-base-memory'],
     ),
     LangBundle(
+      id: 'bn-en',
+      gz: 50331648,
+      disk: 22915947,
+      pairs: ['bn-en'],
+      dirs: ['bnen-tiny'],
+    ),
+    LangBundle(
       id: 'de-en',
       gz: 50331648,
       disk: 37317656,
@@ -179,6 +186,13 @@ const builtInCatalog = TranslateCatalog(
       disk: 35565070,
       pairs: ['en-ar'],
       dirs: ['enar-base-memory'],
+    ),
+    LangBundle(
+      id: 'en-bn',
+      gz: 50331648,
+      disk: 21329765,
+      pairs: ['en-bn'],
+      dirs: ['enbn-tiny'],
     ),
     LangBundle(
       id: 'en-de',
@@ -230,6 +244,20 @@ const builtInCatalog = TranslateCatalog(
       dirs: ['enit-base-memory'],
     ),
     LangBundle(
+      id: 'en-ja',
+      gz: 50331648,
+      disk: 49601566,
+      pairs: ['en-ja'],
+      dirs: ['enja-base-memory'],
+    ),
+    LangBundle(
+      id: 'en-ko',
+      gz: 50331648,
+      disk: 51906032,
+      pairs: ['en-ko'],
+      dirs: ['enko-base-memory'],
+    ),
+    LangBundle(
       id: 'en-pl',
       gz: 50331648,
       disk: 35923451,
@@ -263,6 +291,13 @@ const builtInCatalog = TranslateCatalog(
       disk: 35538228,
       pairs: ['en-uk'],
       dirs: ['enuk-base-memory'],
+    ),
+    LangBundle(
+      id: 'en-ur',
+      gz: 50331648,
+      disk: 35472108,
+      pairs: ['en-ur'],
+      dirs: ['enur-base-memory'],
     ),
     LangBundle(
       id: 'en-vi',
@@ -328,6 +363,20 @@ const builtInCatalog = TranslateCatalog(
       dirs: ['iten-base-memory'],
     ),
     LangBundle(
+      id: 'ja-en',
+      gz: 50331648,
+      disk: 54769181,
+      pairs: ['ja-en'],
+      dirs: ['jaen-base-memory'],
+    ),
+    LangBundle(
+      id: 'ko-en',
+      gz: 50331648,
+      disk: 54005366,
+      pairs: ['ko-en'],
+      dirs: ['koen-base-memory'],
+    ),
+    LangBundle(
       id: 'pl-en',
       gz: 50331648,
       disk: 37347607,
@@ -361,6 +410,13 @@ const builtInCatalog = TranslateCatalog(
       disk: 21941581,
       pairs: ['uk-en'],
       dirs: ['uken-tiny'],
+    ),
+    LangBundle(
+      id: 'ur-en',
+      gz: 50331648,
+      disk: 35923430,
+      pairs: ['ur-en'],
+      dirs: ['uren-base-memory'],
     ),
     LangBundle(
       id: 'vi-en',

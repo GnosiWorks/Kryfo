@@ -50,7 +50,7 @@ import 'mem_db.dart';
 import 'source_body.dart';
 
 const _dev = 'dev:m1';
-const _words = 'scare-raven-rare';
+const _words = 'brave-otter-mild';
 const _myWords = 'my-own-words';
 // the everyday store's registration id: past the range a new one is drawn
 // from, so the made name's can never be it by chance
@@ -155,6 +155,58 @@ class _Phone extends DevTestDb {
   @override
   Future<Map<String, Object?>?> getContact(String haloId) async =>
       _contact(haloId);
+
+  // the frame queue, as the app keeps it, over the same rows
+  @override
+  Future<void> queueFrame(
+    String msgUid,
+    String kind,
+    String peerId,
+    String body,
+  ) async {
+    await dropFrame(msgUid, kind, peerId, body);
+    await mem.insert('frames_out', {
+      'msg_uid': msgUid,
+      'kind': kind,
+      'peer_id': peerId,
+      'body': body,
+      'at': DateTime.now().millisecondsSinceEpoch,
+    });
+  }
+
+  @override
+  Future<List<Map<String, Object?>>> unsentFrames({
+    Iterable<String> waiting = const [],
+    int? now,
+  }) async => [
+    for (final r in mem.rows('frames_out'))
+      if (!waiting.contains(r['peer_id'])) r,
+  ];
+
+  @override
+  Future<void> triedFrame(
+    String msgUid,
+    String kind,
+    String peerId,
+    String body,
+    int tries,
+    int now,
+  ) async {}
+
+  @override
+  Future<void> dropFrame(
+    String msgUid,
+    String kind,
+    String peerId,
+    String body,
+  ) async {
+    await mem.delete(
+      'frames_out',
+      where: 'msg_uid = ? AND kind = ? AND peer_id = ? AND body = ?',
+      whereArgs: [msgUid, kind, peerId, body],
+    );
+  }
+
   @override
   Future<bool> isAccepted(String haloId) async => _flag(haloId, 'accepted');
   @override
@@ -166,6 +218,11 @@ class _Phone extends DevTestDb {
   @override
   Future<bool> isBackPaired(String peerId) async =>
       _flag(peerId, 'back_paired');
+  // his chat takes no hello: nobody here asked first
+  @override
+  Future<bool> theyAsked(String peerId) async => mem
+      .rows('hellos')
+      .any((r) => r['once'] == 1 && r['peer'] == peerId);
   @override
   Future<void> markBackPaired(String peerId) async => mem.update(
     'contacts',
@@ -198,6 +255,7 @@ class _Phone extends DevTestDb {
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {}
   // what the outbox took as sent
   final marked = <String>[];
@@ -210,14 +268,6 @@ class _Phone extends DevTestDb {
   ];
   @override
   Future<void> markSent(String msgUid) async => marked.add(msgUid);
-  // a frame that went: nothing queued here to drop
-  @override
-  Future<void> dropFrame(
-    String msgUid,
-    String kind,
-    String peerId,
-    String body,
-  ) async {}
   @override
   Future<bool> messageExists(String msgUid) async =>
       mem.rows('messages').any((r) => r['msg_uid'] == msgUid);
@@ -318,8 +368,12 @@ class _Io extends AppIo {
   String edPub() => _myEd;
   @override
   String xPub() => _myX;
+  // no route: every send is turned down
+  var down = false;
+
   @override
   Future<String> relaySend(int ident, String xPub, String cipher) async {
+    if (down) return 'error: down';
     sent.add(('relay $xPub', cipher));
     return 'ok';
   }
@@ -427,6 +481,7 @@ Future<void> _world() async {
   for (final t in [
     'contacts',
     'messages',
+    'frames_out',
     'devchat',
     'sessions',
     'peer_identities',
@@ -712,6 +767,31 @@ void main() {
       });
     }
 
+    for (final anon in [false, true]) {
+      final how = anon ? 'anonymous' : 'three words';
+      test('$how: a frame with my @name on it reaches him, without it, '
+          'before he has written', () async {
+        await everythingButASend();
+        expect(await _app.devBegin(anon: anon), DevStart.ok);
+        final frame = await wrapMessage(
+          'a bug',
+          msgUid: 'p${_n++}',
+          sender: SenderInfo(
+            haloId: _myWords,
+            edPub: _myEd,
+            onion: 'me.onion',
+            xPub: _myX,
+            handle: 'wren_k',
+          ),
+        );
+        final c = await signalEncrypt(_dev, frame);
+        final read = await _hisRead('who-${_n++}', c);
+        expect(read['m'], 'a bug');
+        expect(read, isNot(contains('hn')));
+        expect(jsonEncode(read), isNot(contains('wren_k')));
+      });
+    }
+
     test('two screens asking at once start it once', () async {
       final a = _app.devBegin(anon: true);
       final b = _app.devBegin(anon: false);
@@ -945,6 +1025,30 @@ void main() {
       expect((await _hisRead(s.who, tick.$2))['h'], _myWords);
     });
 
+    test('three words: a tick that found no route waits queued and goes '
+        'once the route is back', () async {
+      final s = await started(false);
+      final answer = await _hisAnswer(s.who, 'on it', 'r9');
+      _io.down = true;
+      try {
+        await _app.receiveRelay([(peer: s.tag!, cipher: answer)]);
+        await _settle();
+      } finally {
+        _io.down = false;
+      }
+      expect(_inbox(), ['on it']);
+      expect(_io.sent, isEmpty);
+      final q = _mem.rows('frames_out').single;
+      expect((q['msg_uid'], q['kind'], q['peer_id']), ('r9', 'receipt', _dev));
+      _app.sendModeForTest = 'fast';
+      await _app.drainOutbox();
+      await _settle();
+      final tick = _io.sent.single;
+      expect(tick.$1, 'relay ${_m1.xPub}');
+      expect((await _hisRead(s.who, tick.$2))['dr'], 'r9');
+      expect(_mem.rows('frames_out'), isEmpty);
+    });
+
     test('an answer that opened and did not go in lands when it comes '
         'again', () async {
       final s = await started(false);
@@ -1079,6 +1183,50 @@ void main() {
           anon ? 'room ${_row().anonXPriv}' : 'out',
           anon ? 'room ${_row().anonXPriv}' : 'out',
         ]);
+      });
+    }
+  });
+
+  group('before he answers', () {
+    for (final anon in [false, true]) {
+      test('${anon ? 'anonymous' : 'three words'}: a new chat\'s unanswered '
+          'messages all go, each to his first-contact address', () async {
+        await _app.devBegin(anon: anon);
+        const words = ['hi', 'it crashes', 'on a photo'];
+        for (var i = 0; i < words.length; i++) {
+          await _mem.insert('messages', {
+            'peer_id': _dev,
+            'direction': 'out',
+            'plaintext': words[i],
+            'sent_at': DateTime.now().millisecondsSinceEpoch - 60000 + i,
+            'msg_uid': 'b$i',
+            'sent': 0,
+            'pow_nonce': grindPow(words[i], powBits),
+          });
+        }
+        _app.sendModeForTest = 'fast';
+        await _app.drainOutbox();
+        for (var i = 0; i < 100 && _live.marked.length < words.length; i++) {
+          await _settle();
+        }
+        expect(_live.marked.toSet(), {'b0', 'b1', 'b2'});
+        expect(_io.sent, hasLength(words.length));
+        // as his phone opens each: in the first-contact slot, then filed
+        // under the name the first made
+        final who = 'who-${_n++}';
+        final ss = _marios.ss;
+        final read = <String>[];
+        for (final s in _io.sent) {
+          expect(s.$1, 'fc ${_m1.xPub} ${_m1.fc}');
+          await ss.sessionStore.delete(kFirstContactSlot);
+          read.add((await _hisRead(kFirstContactSlot, s.$2))['m'] as String);
+          await ss.keepOpenedSession(
+            who,
+            (await ss.sessionStore.load(kFirstContactSlot))!,
+          );
+          await ss.sessionStore.delete(kFirstContactSlot);
+        }
+        expect(read.toSet(), words.toSet());
       });
     }
   });

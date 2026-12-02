@@ -15,6 +15,7 @@ import 'foreign.dart';
 import 'hant.dart';
 import 'segment.dart';
 import 'settings.dart';
+import 'tidy.dart';
 import 'translator.dart';
 
 class TranslationHub extends ChangeNotifier {
@@ -65,6 +66,7 @@ class TranslationHub extends ChangeNotifier {
     return _loading = () async {
       try {
         _settings = await store.load();
+        if (!_settings.appTicked) await _tickApp();
       } catch (_) {
         _settings = const TranslateSettings();
       }
@@ -79,6 +81,20 @@ class TranslationHub extends ChangeNotifier {
     }();
   }
 
+  // up to 0.6.3 the app's language was read by itself: it stays ticked for
+  // those settings, once, and can be unticked like any other
+  Future<void> _tickApp() async {
+    final app = appLang();
+    final has = _settings.mine.any((l) => baseLang(l) == baseLang(app));
+    _settings = _settings.copyWith(
+      mine: has ? null : [app, ..._settings.mine],
+      appTicked: true,
+    );
+    try {
+      await store.save(_settings);
+    } catch (_) {}
+  }
+
   Future<void> saveSettings(TranslateSettings s) async {
     // a new default reaches the chats nobody set
     if (s.autoDefault != _settings.autoDefault) _chatAuto.clear();
@@ -87,7 +103,11 @@ class TranslationHub extends ChangeNotifier {
     await store.save(s);
   }
 
-  Set<String> get mine => readLangs(appLang(), _settings.mine);
+  Set<String> get mine => readLangs(_settings.mine);
+
+  // the language translations go into
+  String get into =>
+      baseLang(_settings.target.isEmpty ? appLang() : _settings.target);
 
   // translation offered at all
   bool get on => _settings.on;
@@ -109,6 +129,38 @@ class TranslationHub extends ChangeNotifier {
     );
     if (o == null || _settings.never.contains(o.from)) return null;
     return o;
+  }
+
+  // a message in [lang] the person asked to have translated from the menu:
+  // into the language they chose, or english when that is the message's
+  // own. null when translation is off or no model reads it into another
+  Offer? askedOffer(String lang) {
+    if (!on || lang.isEmpty) return null;
+    final from = baseLang(lang);
+    var to = targetFor(
+      lang,
+      catalog,
+      appLang: appLang(),
+      chosen: _settings.target,
+      mine: mine,
+    );
+    if (to == null && from != 'en' && catalog.route(from, 'en') != null) {
+      to = 'en';
+    }
+    if (to == null) return null;
+    final want = _settings.target.isEmpty ? appLang() : _settings.target;
+    return Offer(from, to, lang, to == 'zh' ? hantForm(want) : HantForm.none);
+  }
+
+  // a foreign message in a language there is no pack for yet: its guess,
+  // for the line that says so. the same rules as an offer otherwise
+  String? notYetOf(LangGuess g, String text) {
+    if (!on || !wordyEnough(text) || !isForeign(g, mine)) return null;
+    final from = baseLang(g.lang);
+    // the language translations go into has nothing to wait for
+    if (from == into || _settings.never.contains(from)) return null;
+    if (catalog.packsOf(from).isNotEmpty) return null;
+    return g.lang;
   }
 
   // the packs an offer needs that are not on the phone yet
@@ -192,10 +244,14 @@ class TranslationHub extends ChangeNotifier {
     var out = await translator.holding(route, () async {
       var step = plan.asks;
       for (final (f, t) in route) {
-        step = await translator.translateAll(step, from: f, to: t);
-        if (step.length != plan.asks.length) {
-          throw StateError('translate: ${step.length} answers');
+        final got = await translator.translateAll(step, from: f, to: t);
+        if (got.length != plan.asks.length) {
+          throw StateError('translate: ${got.length} answers');
         }
+        // each answer held to its own ask, before a pivot reads it on
+        step = [
+          for (var i = 0; i < got.length; i++) tidyAnswer(step[i], got[i]),
+        ];
       }
       return step;
     });

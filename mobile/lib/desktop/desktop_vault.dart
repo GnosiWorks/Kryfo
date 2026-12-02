@@ -73,6 +73,10 @@ Uint8List? _engineKey(String passphrase, Uint8List salt, int logN) {
   }
 }
 
+// top level: a closure made in a member could take `this` to the isolate
+Future<Uint8List?> _engineKeyOff(String passphrase, Uint8List salt, int logN) =>
+    Isolate.run(() => _engineKey(passphrase, salt, logN));
+
 /// the engine linked into the runner
 class EngineVaultCrypto implements VaultCrypto {
   const EngineVaultCrypto();
@@ -81,7 +85,7 @@ class EngineVaultCrypto implements VaultCrypto {
   // the key comes back moved, not copied (Isolate.exit)
   @override
   Future<Uint8List?> keyOf(String passphrase, Uint8List salt, int logN) =>
-      Isolate.run(() => _engineKey(passphrase, salt, logN));
+      _engineKeyOff(passphrase, salt, logN);
 
   static final _keys = ChunkKeys(haloLibrary());
 

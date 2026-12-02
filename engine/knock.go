@@ -277,25 +277,7 @@ func (it knockItem) at(now time.Time) time.Time {
 // a lane's client through tor's socks port, whatever the route: a route
 // switch cannot hand a registration a direct client
 func knockTorClient(lane string) (*http.Client, error) {
-	key := "tor:" + lane
-	cachedNostrClientMu.Lock()
-	defer cachedNostrClientMu.Unlock()
-	if c := cachedNostrClients[key]; c != nil {
-		return c, nil
-	}
-	mu.Lock()
-	t := torNode
-	mu.Unlock()
-	if t == nil {
-		return nil, fmt.Errorf("tor not started")
-	}
-	d, err := torDialerAs(context.Background(), t, laneName(lane))
-	if err != nil {
-		return nil, fmt.Errorf("tor dialer: %v", err)
-	}
-	c := torLaneClient(d.DialContext)
-	cachedNostrClients[key] = c
-	return c, nil
+	return cachedTorClient("tor:"+lane, "", func() string { return laneName(lane) })
 }
 
 // the direct client fast's sockets use, never tor's
@@ -405,6 +387,7 @@ func knockRegister(raw string) string {
 	// the route the batch began on: anything not sent before it changes
 	// stays unsent
 	moved := func() bool { return currentMode() != mode || routeGone(routeC) }
+	stamped := false
 	for _, it := range items {
 		var sk, pk, lane, name string
 		forget := it.E == ""
@@ -433,6 +416,12 @@ func knockRegister(raw string) string {
 		ev, err := knockEvent(sk, pk, it.E, it.at(now))
 		if err != nil {
 			continue
+		}
+		// a registration lives a month on the relay: no cover in it, and
+		// none still on its way when this one goes out
+		if !forget && !stamped {
+			stamped = true
+			coverKnockSigned(publishWait + coverBusyMore)
 		}
 		wg.Add(1)
 		go func() {
@@ -525,6 +514,19 @@ func knockCheck() string {
 	if err != nil {
 		return "error: " + err.Error()
 	}
+	tags, why := relayInfoTags(ctx, client, own)
+	if why != "" {
+		return why
+	}
+	if slices.Contains(tags, knockTag) {
+		return "yes"
+	}
+	return "no"
+}
+
+// the tags of the first of a store's entries whose info answers, or why
+// none did
+func relayInfoTags(ctx context.Context, client *http.Client, own []string) ([]string, string) {
 	last := "error: no answer"
 	for _, u := range own {
 		info, ok := knockInfoURL(u)
@@ -555,10 +557,7 @@ func knockCheck() string {
 			last = "error: bad relay info"
 			continue
 		}
-		if slices.Contains(doc.Tags, knockTag) {
-			return "yes"
-		}
-		return "no"
+		return doc.Tags, ""
 	}
-	return last
+	return nil, last
 }

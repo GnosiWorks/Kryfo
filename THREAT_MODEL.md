@@ -9,8 +9,8 @@ put you in danger, read all of it.
   a tor connection, or a bridge when tor is blocked, not who you talk to or
   what you say. fast mode, which you can choose, skips tor for speed. on
   fast your network can see that you connect to Kryfo's servers, not what
-  you send or to whom. burner rooms, pair codes and first contacts still go
-  through tor on fast.
+  you send or to whom. burner rooms and pair codes still go through tor on
+  fast. adding people and @names go straight, as messages do.
 - networks that block tor. automatic mode tries what worked on that
   network type before, then tor the usual way. when tor's own signals say
   the network cuts it off, it tries bridges one at a time: what the tor
@@ -33,7 +33,8 @@ put you in danger, read all of it.
   mailbox. while the first relay is down, fast mode also reaches public
   relays, through tor, never directly.
 - recorded traffic and a future quantum computer. chats between 0.6 phones
-  use post-quantum keys (pqxdh and spqr) from the first message, and older
+  use post-quantum keys (pqxdh and spqr, as signal ships them) from the first
+  message, designed to keep recorded traffic closed, and older
   chats move over once both phones run 0.6. docs/FORWARD_SECRECY.md says
   what that does not cover.
 - someone guessing a pair code. a pair code is eight digits: two find the
@@ -182,6 +183,49 @@ put you in danger, read all of it.
   has not had an independent review.
 
 docs/FORWARD_SECRECY.md says what a key taken from a phone can open later.
+what each feature can't stop is listed below, in
+[what Kryfo can't stop](#what-kryfo-cant-stop).
+
+## what Kryfo can't stop
+
+every feature in Kryfo does what it says. this is where each one ends.
+
+screenshot blocking in chats, groups and rooms
+- apps you allowed to read the screen (accessibility apps) can still read
+  the chat.
+- a rooted or modified phone, or a copy of Kryfo changed to ignore the
+  block.
+- a second camera pointed at the screen.
+- on linux computers screenshots can't be blocked. on windows, block ai and
+  screenshots covers it.
+
+block ai and screenshots
+- on android 8 to 13, apps you gave screen access to (accessibility) can
+  still read Kryfo. from android 14, only real accessibility tools like
+  talkback can.
+- gemini's newer screen automation (android 16, some pixel and galaxy
+  phones) only works in apps you pick, and Kryfo isn't one of them. we
+  haven't been able to test it yet.
+- your keyboard app sees what you type, in Kryfo as in every app. use a
+  keyboard you trust.
+- on windows, recall and screen capture are blocked. linux can't block
+  them.
+
+hiding the app icon
+- other apps on your phone can still see that Kryfo is installed.
+- android's own dialogs and prompts may show its name.
+
+removing a linked device
+- a device someone has tampered with may keep the messages it already has.
+
+cleaning photos and videos
+- invisible watermarks and the camera sensor's own fingerprint stay in the
+  picture.
+- what the picture shows (faces, places, reflections) stays too.
+
+passphrase on a computer
+- someone who copies Kryfo's folder can try passphrases on their own
+  computer. four or more random words hold up; a short passphrase doesn't.
 
 ## on a computer
 
@@ -274,10 +318,11 @@ a computer linked to your phone (linked devices):
   phone's onion address, so it can tell when your phone is online. a
   contact who took one of its bundles before the removal can still start a
   session with it until their app has your new list.
-- a contact you deleted is not told when you remove a computer, so they
-  cannot tell you still use Kryfo. if they still have you, their app may
-  keep sending that computer a copy of what they write to you, until you
-  add them again.
+- when you remove a computer, a contact you deleted or blocked who could
+  have it on your list still gets your new list, on their phone alone and
+  nothing else with it, so the removed computer cannot go on writing to them
+  as you. it shows them you still use Kryfo. a contact deleted before you
+  linked any computer gets nothing.
 - restoring your phone from a backup cuts every linked computer off, but
   cannot tell one that is away: it erases itself once it has heard nothing
   from your phone for 30 days of being online.

@@ -12,12 +12,14 @@ import (
 	"crypto/rand"
 	"encoding/binary"
 	"encoding/hex"
+	"encoding/json"
 	"io"
 	"maps"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -60,6 +62,8 @@ type siReq struct {
 	at     time.Time
 	id     string
 	filter nostr.Filter
+	// when its eose went out, zero before
+	eosed time.Time
 }
 
 type relayStandIn struct {
@@ -74,6 +78,9 @@ type relayStandIn struct {
 	resent    int // stored events sent in answer to a req
 	resentB   int
 	keep      bool // keeps what is published, as a real relay does
+	// hands what is published to the subscriptions open on it, as a real
+	// relay does
+	relayOut bool
 	// before the websocket upgrade is answered: the tls round trip a ws://
 	// stand-in does not have
 	upgradeDelay time.Duration
@@ -98,6 +105,10 @@ type relayStandIn struct {
 	hangUp bool
 	// before a publish's ok goes back, as from a relay far away
 	okDelay time.Duration
+	// the tags its relay info lists (nip-11), answered to a plain get
+	info []string
+	// info asks answered
+	infoAsked int
 	// relay-live's req budget per connection, none when 0: a req past it
 	// is answered CLOSED rate-limited
 	reqPerSec, reqBurst float64
@@ -119,6 +130,23 @@ func (s *relayStandIn) store(evs ...nostr.Event) {
 }
 
 func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
+	if r.Header.Get("Accept") == "application/nostr+json" && r.Header.Get("Upgrade") == "" {
+		s.mu.Lock()
+		if s.down {
+			s.mu.Unlock()
+			http.Error(w, "down", http.StatusBadGateway)
+			return
+		}
+		tags := slices.Clone(s.info)
+		s.infoAsked++
+		s.mu.Unlock()
+		if tags == nil {
+			tags = []string{}
+		}
+		w.Header().Set("Content-Type", "application/nostr+json")
+		json.NewEncoder(w).Encode(map[string]any{"name": "stand-in", "tags": tags})
+		return
+	}
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
 	c := &siConn{remote: r.RemoteAddr, opened: time.Now(), addrs: map[string]bool{},
@@ -179,6 +207,7 @@ func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
 			s.mu.Lock()
 			c.subIDs = append(c.subIDs, e.SubscriptionID)
 			c.reqs = append(c.reqs, siReq{at: time.Now(), id: e.SubscriptionID, filter: f})
+			reqAt := len(c.reqs) - 1
 			for _, p := range f.Tags["p"] {
 				c.addrs[p] = true
 			}
@@ -249,6 +278,9 @@ func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
 			if conn.Write(ctx, ws.MessageText, b) != nil {
 				return
 			}
+			s.mu.Lock()
+			c.reqs[reqAt].eosed = time.Now()
+			s.mu.Unlock()
 		case *nostr.CloseEnvelope:
 			s.mu.Lock()
 			c.closedIDs[string(*e)] = true
@@ -271,7 +303,11 @@ func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
 				s.accepted++
 			}
 			okDelay := s.okDelay
+			out := s.relayOut && refuse == ""
 			s.mu.Unlock()
+			if out {
+				s.fanOut(e.Event)
+			}
 			if okDelay > 0 {
 				time.Sleep(okDelay)
 			}
@@ -288,6 +324,13 @@ func (s *relayStandIn) handle(w http.ResponseWriter, r *http.Request) {
 func (s *relayStandIn) pushLive(ev nostr.Event) {
 	s.mu.Lock()
 	s.events = append(s.events, ev)
+	s.mu.Unlock()
+	s.fanOut(ev)
+}
+
+// ev to every open subscription it matches
+func (s *relayStandIn) fanOut(ev nostr.Event) {
+	s.mu.Lock()
 	type target struct {
 		conn *ws.Conn
 		sid  string
@@ -358,6 +401,25 @@ func (s *relayStandIn) windows(addr string) int {
 				if p == addr {
 					n++
 				}
+			}
+		}
+	}
+	return n
+}
+
+// the reqs for an address's own window r answered in full, eose and all
+func (s *relayStandIn) windowsRead(addr string) int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	n := 0
+	for _, c := range s.conns {
+		for _, q := range c.reqs {
+			f := q.filter
+			if q.eosed.IsZero() || f.LimitZero || len(f.IDs) > 0 || f.Until != 0 {
+				continue
+			}
+			if slices.Contains(f.Tags["p"], addr) {
+				n++
 			}
 		}
 	}
@@ -472,6 +534,9 @@ type socksStandIn struct {
 	refuse atomic.Bool
 	// the streams it dropped so
 	refused atomic.Int32
+	// streams asked for and not yet answered, now and at most: what waits
+	// on tor's circuits
+	waiting, waitingMost atomic.Int32
 }
 
 // one direction of a circuit: bytes queue behind each other at its rate
@@ -579,6 +644,19 @@ func (s *socksStandIn) serve(c net.Conn) {
 		return
 	}
 	target := net.JoinHostPort(host, strconv.Itoa(int(binary.BigEndian.Uint16(p))))
+	for w := s.waiting.Add(1); ; {
+		if m := s.waitingMost.Load(); w <= m || s.waitingMost.CompareAndSwap(m, w) {
+			break
+		}
+	}
+	answered := false
+	answer := func() {
+		if !answered {
+			answered = true
+			s.waiting.Add(-1)
+		}
+	}
+	defer answer()
 	s.mu.Lock()
 	if to, ok := s.route[host]; ok {
 		target = to
@@ -607,6 +685,7 @@ func (s *socksStandIn) serve(c net.Conn) {
 	if delay > 0 {
 		time.Sleep(delay)
 	}
+	answer()
 	c.Write([]byte{5, 0, 0, 1, 0, 0, 0, 0, 0, 0})
 	done := make(chan struct{}, 2)
 	if lag == 0 && rate == 0 {
@@ -764,6 +843,9 @@ func useStandIns(t *testing.T, mode string, socks *socksStandIn, relays ...*rela
 		wakeReset()
 	})
 
+	// places in the tor line a test before this one left held
+	torLineReset()
+	torFlowAt.Store(0)
 	// addresses a test before this one left registered would crowd the cap
 	liveReset()
 	wakeReset()

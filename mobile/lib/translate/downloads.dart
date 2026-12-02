@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a language pack's download, shared by the settings page and the chat's
-// sheet. the engine fetches over tor and checks the pins; this side starts
-// and polls it, and only from a tap
+// sheet. the engine fetches over tor, or on fast straight from our relay,
+// and checks the pins; this side starts and polls it, and only from a tap
 import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
+import '../transfers.dart' show unmeteredNow;
 import 'catalog.dart';
 import 'engine_bridge.dart';
 
@@ -28,7 +29,7 @@ enum DlPhase {
 }
 
 enum DlFail {
-  // tor is not up: nothing is fetched another way
+  // tor is not up, and on fast the direct way did not answer either
   noTor,
   // the host or the circuit: a retry may do
   network,
@@ -36,6 +37,16 @@ enum DlFail {
   badFile,
   // this build's engine cannot download
   noEngine,
+  // the phone had no room for it: a retry fails the same way until there is
+  noSpace,
+}
+
+// what a running download says beyond its count
+enum DlNote {
+  // on tor, and tor is not connected yet
+  waitingTor,
+  // no byte came for a minute; it keeps trying
+  stalled,
 }
 
 @immutable
@@ -46,12 +57,15 @@ class DlState {
   final DlFail? fail;
   // what its files take now, whole or in part
   final int onDisk;
+  // only while it runs
+  final DlNote? note;
   const DlState(
     this.phase, {
     this.done = 0,
     this.total = 0,
     this.fail,
     this.onDisk = 0,
+    this.note,
   });
 
   bool get busy => phase == DlPhase.starting || phase == DlPhase.running;
@@ -63,12 +77,14 @@ class DlState {
     int? total,
     DlFail? fail,
     int? onDisk,
+    DlNote? note,
   }) => DlState(
     phase ?? this.phase,
     done: done ?? this.done,
     total: total ?? this.total,
     fail: fail,
     onDisk: onDisk ?? this.onDisk,
+    note: note,
   );
 
   @override
@@ -78,11 +94,13 @@ class DlState {
       other.done == done &&
       other.total == total &&
       other.fail == fail &&
-      other.onDisk == onDisk;
+      other.onDisk == onDisk &&
+      other.note == note;
   @override
-  int get hashCode => Object.hash(phase, done, total, fail, onDisk);
+  int get hashCode => Object.hash(phase, done, total, fail, onDisk, note);
   @override
-  String toString() => 'DlState($phase $done/$total $fail disk $onDisk)';
+  String toString() =>
+      'DlState($phase $done/$total $fail disk $onDisk${note == null ? '' : ' $note'})';
 }
 
 // where packs are kept and how they are fetched; the engine on a phone, a
@@ -159,7 +177,8 @@ class EngineModelBackend implements ModelBackend {
 
 class ModelDownloads extends ChangeNotifier {
   final ModelBackend backend;
-  // whether the phone is on wi-fi now
+  // whether the phone is on a network wi-fi only may use now: the files'
+  // unmeteredNow unless a test says otherwise
   final Future<bool> Function() onWifi;
   final bool Function() wifiOnly;
   // a quiet session (the decoy): the phone's packs do not show in it, and a
@@ -169,21 +188,45 @@ class ModelDownloads extends ChangeNotifier {
   // how often one waiting for wi-fi looks again, null for never: it then
   // waits for a tap
   final Duration? wifiWait;
+  // how often a download under wi-fi only looks at the network itself, for
+  // a change no event brought
+  final Duration netEvery;
   ModelDownloads({
     required this.backend,
-    required this.onWifi,
+    Future<bool> Function()? onWifi,
     required this.wifiOnly,
     this.quiet = _loud,
     this.poll = const Duration(milliseconds: 500),
     this.wifiWait,
-  });
+    this.netEvery = const Duration(seconds: 5),
+  }) : onWifi = onWifi ?? _unmetered {
+    _all.add(this);
+  }
 
   static bool _loud() => false;
+  static Future<bool> _unmetered() => unmeteredNow();
+
+  // every live one, for the app's network events
+  static final Set<ModelDownloads> _all = {};
+
+  /// the network changed: each pack under wi-fi only stops on a metered
+  /// one or none, and one stopped so goes on once it is unmetered again
+  static Future<void> netChangedAll() async {
+    for (final d in _all.toList()) {
+      await d.netChanged();
+    }
+  }
 
   final Map<String, DlState> _st = {};
   final Map<String, DlState> _quiet = {};
   final Map<String, Timer> _timers = {};
   final Map<String, Timer> _waits = {};
+  // running under wi-fi only (not sent on any network by the person)
+  final Set<String> _wifiRule = {};
+  // stopped here for the network, not by the person: goes on by itself
+  final Set<String> _netCut = {};
+  Timer? _netTimer;
+  bool _netLooking = false;
   bool _gone = false;
 
   DlState of(String lang) =>
@@ -244,6 +287,7 @@ class ModelDownloads extends ChangeNotifier {
       return;
     }
     _unwait(lang);
+    _netCut.remove(lang);
     _set(lang, was.copyWith(phase: DlPhase.starting));
     final out = await backend.start(lang);
     if (out != 'ok') {
@@ -253,9 +297,54 @@ class ModelDownloads extends ChangeNotifier {
       );
       return;
     }
+    if (wifiOnly() && !anyNetwork) {
+      _wifiRule.add(lang);
+      _netTimer ??= Timer.periodic(netEvery, (_) => netChanged());
+      // the network may have turned while it started
+      unawaited(netChanged());
+    } else {
+      _wifiRule.remove(lang);
+    }
     _timers[lang]?.cancel();
     _timers[lang] = Timer.periodic(poll, (_) => _tick(lang));
     _tick(lang);
+  }
+
+  /// the network changed (or the download's own look): see netChangedAll
+  Future<void> netChanged() async {
+    if (_gone || _netLooking || quiet()) return;
+    if (_wifiRule.isEmpty && _netCut.isEmpty) return _netIdle();
+    _netLooking = true;
+    try {
+      final ok = !wifiOnly() || await onWifi();
+      if (_gone) return;
+      if (!ok) {
+        for (final lang in _wifiRule.toList()) {
+          // one still starting is weighed on the next look
+          if (_real(lang).phase != DlPhase.running) continue;
+          _netCut.add(lang);
+          _wifiRule.remove(lang);
+          backend.cancel(lang);
+        }
+        return;
+      }
+      for (final lang in _netCut.toList()) {
+        if (_real(lang).phase != DlPhase.wifiNeeded) {
+          _netCut.remove(lang);
+          continue;
+        }
+        // start takes it off the list once it goes
+        await start(lang);
+      }
+    } finally {
+      _netLooking = false;
+    }
+    if (_wifiRule.isEmpty && _netCut.isEmpty) _netIdle();
+  }
+
+  void _netIdle() {
+    _netTimer?.cancel();
+    _netTimer = null;
   }
 
   Future<void> _startQuiet(String lang, bool anyNetwork) async {
@@ -311,23 +400,47 @@ class ModelDownloads extends ChangeNotifier {
       case 'running':
         _set(
           lang,
-          now.copyWith(phase: DlPhase.running, done: s.done, total: s.total),
+          now.copyWith(
+            phase: DlPhase.running,
+            done: s.done,
+            total: s.total,
+            note: s.wait == 'tor'
+                ? DlNote.waitingTor
+                : s.stalled
+                ? DlNote.stalled
+                : null,
+          ),
         );
       case 'done':
         _stop(lang);
+        _wifiRule.remove(lang);
         _set(lang, now.copyWith(phase: DlPhase.running, done: s.total));
         unawaited(_finished(lang));
       case 'cancelled':
         _stop(lang);
-        _set(lang, now.copyWith(phase: DlPhase.paused));
+        _wifiRule.remove(lang);
+        if (_netCut.contains(lang)) {
+          // the network's stop, not the person's: it waits for wi-fi
+          _set(lang, now.copyWith(phase: DlPhase.wifiNeeded));
+          _waitWifi(lang);
+        } else {
+          _set(lang, now.copyWith(phase: DlPhase.paused));
+        }
         unawaited(_measure(lang));
       case 'failed':
         _stop(lang);
+        _wifiRule.remove(lang);
+        _netCut.remove(lang);
         _set(
           lang,
           now.copyWith(
             phase: DlPhase.failed,
-            fail: s.kind == 'hash' ? DlFail.badFile : DlFail.network,
+            fail: switch (s.kind) {
+              'hash' => DlFail.badFile,
+              'tor' => DlFail.noTor,
+              'disk' => DlFail.noSpace,
+              _ => DlFail.network,
+            },
           ),
         );
         unawaited(_measure(lang));
@@ -335,7 +448,15 @@ class ModelDownloads extends ChangeNotifier {
     }
   }
 
-  void _stop(String lang) => _timers.remove(lang)?.cancel();
+  void _stop(String lang) {
+    _timers.remove(lang)?.cancel();
+    // the network look ends with the last download it watched
+    if (_wifiRule.length <= 1 && _netCut.isEmpty) {
+      scheduleMicrotask(() {
+        if (_wifiRule.isEmpty && _netCut.isEmpty) _netIdle();
+      });
+    }
+  }
 
   Future<void> _finished(String lang) async {
     final disk = await backend.onDisk(lang);
@@ -351,6 +472,7 @@ class ModelDownloads extends ChangeNotifier {
     // one waiting for wi-fi stops waiting
     if (of(lang).phase == DlPhase.wifiNeeded) {
       _unwait(lang);
+      _netCut.remove(lang);
       final now = of(lang);
       final back = now.onDisk > 0
           ? now.copyWith(phase: DlPhase.paused)
@@ -372,6 +494,7 @@ class ModelDownloads extends ChangeNotifier {
 
   Future<bool> remove(String lang) async {
     _unwait(lang);
+    _netCut.remove(lang);
     if (quiet()) {
       _setQuiet(lang, const DlState(DlPhase.absent));
       return true;
@@ -408,6 +531,16 @@ class ModelDownloads extends ChangeNotifier {
         break;
       }
     }
+    // waiting for tor says the most, then a stall
+    final notes = {
+      for (final s in all)
+        if (s.busy && s.note != null) s.note!,
+    };
+    final note = notes.contains(DlNote.waitingTor)
+        ? DlNote.waitingTor
+        : notes.isEmpty
+        ? null
+        : DlNote.stalled;
     final phase = all.isEmpty
         ? DlPhase.absent
         : all.every((s) => s.phase == DlPhase.installed)
@@ -419,7 +552,14 @@ class ModelDownloads extends ChangeNotifier {
               first((s) => s.phase == DlPhase.paused) ??
               first((s) => s.phase == DlPhase.unknown) ??
               DlPhase.absent;
-    return DlState(phase, done: done, total: total, fail: fail, onDisk: disk);
+    return DlState(
+      phase,
+      done: done,
+      total: total,
+      fail: fail,
+      onDisk: disk,
+      note: phase == DlPhase.running || phase == DlPhase.starting ? note : null,
+    );
   }
 
   // each one not on the phone yet, side by side
@@ -447,6 +587,8 @@ class ModelDownloads extends ChangeNotifier {
   @override
   void dispose() {
     _gone = true;
+    _all.remove(this);
+    _netIdle();
     for (final t in [..._timers.values, ..._waits.values]) {
       t.cancel();
     }

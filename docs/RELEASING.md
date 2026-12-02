@@ -53,11 +53,13 @@ commit it as `X.Y.Z`. no tag yet.
 ## update notice
 
 copies from the site or github check https://kryfo.app/version.json once a
-day over tor. the file is signed with an ed25519 key kept offline.
+day over tor. the file is signed with an ed25519 key kept offline: the
+offline key (kryfo-version.key on the offline stick). `<stick>` below is
+where that stick is mounted.
 
 once, to make the key (outside any git tree, under a passphrase):
 
-    scripts/make-version-key.sh ~/offline/kryfo-version.pem
+    scripts/make-version-key.sh <stick>/kryfo-version.key
 
 it prints the public key: put it in `kVersionPubKeyB64` in
 mobile/lib/update_check.dart, in place of `kVersionKeyPlaceholder`.
@@ -67,8 +69,8 @@ pinned one.
 
 each release, after site/release.py has the new version in release.json:
 
-    scripts/sign-version.sh X.Y.Z ~/offline/kryfo-version.pem [site folder]
-    scripts/sign-version.sh --pubkey ~/offline/kryfo-version.pem
+    scripts/sign-version.sh X.Y.Z <stick>/kryfo-version.key [site folder]
+    scripts/sign-version.sh --pubkey <stick>/kryfo-version.key
 
 the second line has to print the key the app pins. the first writes
 static/version.json and version.json.sig into the site folder (site/ by
@@ -101,6 +103,21 @@ bytes. see repro/README.md.
 both builds have to pass: MATCH at f-droid's path, SAME at another one. no
 `--no-cross` or `--cache` for a release.
 
+## play bundle
+
+the play flavor is built on the host, from a clean worktree at the tag,
+given the foss apks release.sh left in the release checkout's repro/out/:
+
+    repro/play.sh <out>/app-arm64-v8a-release.apk \
+        <out>/app-armeabi-v7a-release.apk <out>/app-x86_64-release.apk \
+        <out>/app-universal-release.apk
+
+it builds the engine, the signal shim, the translation and the voice
+libraries into jniLibs, then the bundle, and checks it against the foss apks
+of the same tag: `repro/check-aab-libs.sh <aab> <apk>...` fails when any
+lib/<abi>/*.so of an apk is not at base/lib/<abi>/ in the bundle. gradle
+signs it with key.properties when there is one.
+
 ## tag and push
 
     git tag vX.Y.Z
@@ -115,9 +132,22 @@ every crate its Cargo.lock names (libsignal's AGPL-3.0 ones, and the build
 scripts and their dependencies too), vendored with checksums, so it builds
 with `cargo build --offline` and nothing else. its README says how.
 
-release.sh writes SHA256SUMS (`repro/sums.sh`). put the windows installer and zip and the linux
-tarball into repro/out/ too, then `./sums.sh out X.Y.Z` adds SHA256SUMS-windows and
-SHA256SUMS-linux, and `./sums.sh --check out X.Y.Z` checks all three. `./sums-test.sh` tests it.
+release.sh writes SHA256SUMS (`repro/sums.sh`). put the windows installer (and the zip, if
+there is one) and the linux tarball into repro/out/ too, then `./sums.sh out X.Y.Z` adds
+SHA256SUMS-windows and SHA256SUMS-linux, and `./sums.sh --check out X.Y.Z` checks all three.
+each line is `<sha256>  <file name>`, as sha256sum writes it. `./sums-test.sh` tests it.
+
+the sums are signed with the sums key (ed25519, kept offline; the app pins its public half
+in engine/sumsig/pin.go). `scripts/make-sums-key.sh <stick>/kryfo-sums.key` makes it once,
+on an offline stick (encrypted with scrypt under a passphrase of five or more words), never
+in the home folder. `release.sh --sums-key <stick>/kryfo-sums.key`
+asks its passphrase and sums.sh writes `SHA256SUMS.sig` beside each sums file; no key is read
+from a default place, and sums.sh refuses a key in the home folder or in a git tree. after adding the windows
+and linux files, run sums.sh again with `KRYFO_SUMS_KEY=<stick>/kryfo-sums.key` so the
+signatures are made again too, then unplug the stick. once a key is pinned, sums.sh refuses to write unsigned sums and `--check` checks
+every .sig. attach the .sig files to the release with the sums. a computer updates itself
+only from a release whose SHA256SUMS-windows or SHA256SUMS-linux has a .sig that verifies
+for that exact version; without one it keeps the download page.
 
 ## version codes
 
@@ -167,7 +197,8 @@ it has to agree with the release:
   (whisper.lock's commit, v1.9.5; fdroiddata's `srclibs/whisper.cpp.yml` is `RepoType: git`,
   `Repo: https://github.com/ggml-org/whisper.cpp.git`), in `prebuild:`
   `KV_WHISPER_DIR=$$whisper.cpp$$ bash ../engine/voice/native/fetch-whisper.sh` (it checks the
-  checkout is the pinned commit and clean, then unpacks it with git archive), `scandelete:`
+  checkout holds the pinned commit, unpacks that commit with git archive, replace refs ignored,
+  and checks the files against the tree whisper.lock pins; the build.gradle files f-droid rewrites in the srclib do not matter), `scandelete:`
   `engine/voice/native/.third_party/whisper.cpp-d1be6fde11ac6e0407606b4e42fe72d34add8037/models`,
   `.../examples` and `.../bindings` (the test models, three gradle files and a package.json
   without a lock: fdroid scanner 2.4.5 flags nothing else, and the library builds the same

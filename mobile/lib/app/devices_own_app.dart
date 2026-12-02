@@ -53,12 +53,19 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
       if (linkedRole) {
         await _ownDevInboxLoad(await live.open());
         await _ownDevAnswersLoad(await live.open());
+        await _ownPassOnLoad(await live.open());
+        await _ownMediaOnLoad(await live.open());
+        await _ownClearOnLoad(await live.open());
+        await _ownPhoneAsksLoad(await live.open());
         unawaited(_ownSayInbox());
+        unawaited(_ownSayAsks());
       }
       // a linked device that never heard my phone's name asks for it
       if (linkedRole && _ownPhoneId == null) unawaited(_ownBeat());
       // whether the vault keeps what went too, before its first delete
       await _ownGoneOn(await live.open(), live.container);
+      // a computer's timed answers a missed last removal left unstarted
+      if (!linkedRole) await _madeApp?.answersUnseenGo();
       await _madeApp?._ownPass();
     } catch (e) {
       dlog('own: not started (${e.runtimeType})');
@@ -69,6 +76,11 @@ void _bootOwnSync(DeviceState ds, DeviceSend send, DeviceReceive recv) {
 /// the kryfo id my phone goes by, as a linked device learnt it from its
 /// phone ('profile'): the same person as this device in every group
 const kOwnPhoneIdMeta = 'own_phone_id';
+
+/// on a linked device, signal_meta 'own_gw:' and a group id: the members
+/// my phone said still wait for the group's create. what this device sends
+/// them goes through the phone, behind the create, until it says no more
+const kOwnCreateOwedMeta = 'own_gw:';
 
 /// on a linked device, signal_meta 'own_pb:' and a contact's kryfo id: the
 /// block my phone last told for them (1 or 0)
@@ -96,6 +108,31 @@ Future<void> _ownPhoneBlockPut(Database d, String id, int b) => d.insert(
 );
 
 String? _ownPhoneId;
+
+// a linked device's phone id from its meta, when not held yet: a vote or a
+// close before the own sync loaded it never goes as this container's id
+Future<void> _ownPhoneIdRead() async {
+  if (_ownPhoneId != null || !linkedRole || sessionQuiet) return;
+  try {
+    final r = await (await live.open()).query(
+      'signal_meta',
+      columns: ['v'],
+      where: 'k = ?',
+      whereArgs: [kOwnPhoneIdMeta],
+      limit: 1,
+    );
+    if (r.isNotEmpty) _ownPhoneId ??= r.first['v'] as String?;
+  } catch (e) {
+    dlog('own: the phone id not read (${e.runtimeType})');
+  }
+}
+
+@visibleForTesting
+set ownPhoneIdForTest(String? id) => _ownPhoneId = id;
+
+/// who this device is as a group member: its phone on a linked computer
+@visibleForTesting
+String meAsMemberForTest() => appState._meAsMember;
 
 /// a linked device's phone not heard this long: its chats may still be on
 /// their way, and the home says so
@@ -160,6 +197,32 @@ Future<void> _ownSayInbox() async {
 
 /// on a linked device, signal_meta: its phone was told it shows the inbox
 const kOwnInboxToldMeta = 'own_inbox_told';
+
+/// on a linked device, signal_meta: its phone was told it asks for adds
+const kOwnAsksToldMeta = 'own_asks_told';
+
+/// on a phone, signal_meta 'own_me_aq:' and a device: my profile was told
+/// again once that device said it asks for adds
+const kOwnMeAsksMeta = 'own_me_aq:';
+
+// a linked device on a version that asks its phone to add people says so
+// once, at once: a phone that takes asks answers with its profile, which
+// says it does
+Future<void> _ownSayAsks() async {
+  final own = _ownSync;
+  if (own == null || !_ownSends || !linkedRole) return;
+  try {
+    final d = await live.open();
+    if (await devMeta(d, kOwnAsksToldMeta) != null) return;
+    if (!await own.beat(kMainIdent, now: true, mark: 'q')) return;
+    await d.insert('signal_meta', {
+      'k': kOwnAsksToldMeta,
+      'v': '1',
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  } catch (e) {
+    dlog('own: asks word not sent (${e.runtimeType})');
+  }
+}
 
 // on his phone: every device of mine shows the inbox, so a waiting chat
 // may go to them
@@ -413,6 +476,13 @@ class _AppOwn implements OwnApply {
   }
 
   @override
+  Future<bool> ask(int ident, OwnPeer from, OwnAsk ask) async {
+    final app = _madeApp;
+    if (app == null) return false;
+    return app._ownAskIn(ident, from, ask);
+  }
+
+  @override
   Future<void> heard(int ident, int device, String key, int at) async {
     final d = await live.open();
     await ownDeviceHeard(d, ident: ident, dev: device, key: key, at: at);
@@ -426,20 +496,40 @@ class _AppOwn implements OwnApply {
       whereArgs: [k],
       limit: 1,
     );
-    if (told.isNotEmpty) return;
+    // a device that now asks for adds hears my profile once more: the one
+    // it was told before its update said nothing of that
+    final ka = '$kOwnMeAsksMeta$ident/$device/$key';
+    final asks = await devMeta(d, ownAsksDevMeta(ident, device, key)) == '1';
+    final toldAsks = !asks || await devMeta(d, ka) != null;
+    if (told.isNotEmpty && toldAsks) return;
     // kept as told only once it went: a decoy open now or a send that
     // failed tells it again at the next word
     if (await _madeApp?._ownTellMe() != true) return;
-    await d.insert('signal_meta', {
-      'k': k,
-      'v': '$at',
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    if (told.isEmpty) {
+      await d.insert('signal_meta', {
+        'k': k,
+        'v': '$at',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+    if (asks) {
+      await d.insert('signal_meta', {
+        'k': ka,
+        'v': '$at',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
   }
 }
 
 /// a linked device's seal went: its copies are on their way from here
 class DeviceSent implements Exception {
   const DeviceSent();
+}
+
+/// a linked device's message whose copies wait here for a relay: it went
+/// for whatever counts a hand-off as gone (a file's slices, a group's
+/// controls), and a message shows it waiting until a relay takes one
+class DeviceQueued extends DeviceSent {
+  const DeviceQueued();
 }
 
 /// a linked device cannot reach [peer] itself (no list of theirs, an
@@ -449,16 +539,19 @@ class DeviceCannotReach implements Exception {
   final String peer;
 }
 
-enum _DeviceSend { sent, cannot, failed }
+// handed: its phone sends it (DeviceHanded), not sent from here yet.
+// queued: its copies wait for a relay (DeviceQueued)
+enum _DeviceSend { sent, handed, queued, cannot, failed }
 
 /// a send this linked device could not make: its phone answers that chat
 const kNotFromDevice = 'error: not from this device';
 
-/// what a send makes of a seal that threw on a linked device: 'ok' when its
-/// copies went from here (DeviceSent), 'parked' when its phone sends it
-/// (DeviceHanded), [kNotFromDevice] when no device of theirs holds a
-/// session with this one, null for any other failure
-String? deviceSealOutcome(Object e) => e is DeviceHanded
+/// what a send makes of a seal that threw on a linked device: 'ok' when a
+/// relay took its copies (DeviceSent), 'parked' when its phone sends it
+/// (DeviceHanded) or its copies wait for a relay (DeviceQueued),
+/// [kNotFromDevice] when no device of theirs holds a session with this
+/// one, null for any other failure
+String? deviceSealOutcome(Object e) => e is DeviceHanded || e is DeviceQueued
     ? 'parked'
     : e is DeviceSent
     ? 'ok'
@@ -550,12 +643,35 @@ Future<bool> _ownGoneFrom(
   }
 }
 
+/// a relay took a copy of my message [uid] from this linked device
+@visibleForTesting
+Future<void> deviceRelayedForTest(String uid) => appState._deviceRelayed(uid);
+
 extension AppStateOwn on AppState {
+  // on a linked device: whether my phone said [member] still waits for
+  // [groupId]'s create. a frame from here would reach them first and be
+  // dropped, so it goes through the phone, which sends it behind the create
+  Future<bool> _ownCreateWaits(String groupId, String member) async {
+    if (!linkedRole || !_ownSends) return false;
+    try {
+      final v = await devMeta(await live.open(), '$kOwnCreateOwedMeta$groupId');
+      if (v == null) return false;
+      final j = jsonDecode(v);
+      return j is List && j.contains(member);
+    } catch (_) {
+      return false;
+    }
+  }
+
   // a frame of mine to [peer] from a linked device: on its device sessions
   // or not at all
   Future<_DeviceSend> _sendFromDevice(String peer, String wrapped) async {
     try {
       await _io.seal(peer, wrapped);
+    } on DeviceHanded {
+      return _DeviceSend.handed;
+    } on DeviceQueued {
+      return _DeviceSend.queued;
     } on DeviceSent {
       return _DeviceSend.sent;
     } on DeviceCannotReach {
@@ -565,6 +681,66 @@ extension AppStateOwn on AppState {
       return _DeviceSend.failed;
     }
     return _DeviceSend.failed;
+  }
+
+  // a relay took a copy of my message [uid] from this linked device: the
+  // row is sent now, a timed one's clock starts, the chat shows it
+  Future<void> _deviceRelayed(String uid) async {
+    if (!linkedRole) return;
+    try {
+      final chat = await live.chatOf(uid);
+      if (chat == null) return;
+      // a row of mine still going: one held back by a block stays so
+      final n = await (await live.open()).update(
+        'messages',
+        {'sent': 1},
+        where: "msg_uid = ? AND direction = 'out' AND sent = 0",
+        whereArgs: [uid],
+      );
+      if (n == 0) return;
+      await live.lightBurn(uid);
+      chatChanged(chat.$2 == null ? chat.$1 : 'group:${chat.$2}');
+    } catch (e) {
+      dlog('devices: a sent mark not set (${e.runtimeType})');
+    }
+  }
+
+  // a group message of mine from this linked device, sent to some member:
+  // it went once a relay took a member's copy. one whose copies wait here
+  // is sent when one is taken (_deviceRelayed), one handed to the phone
+  // when the phone's copy comes (_ownAnswerWent), and the outbox leaves
+  // it to the phone so it is never handed twice
+  Future<bool> _groupWentHere(
+    String groupId,
+    String uid,
+    Map<String, _DeviceSend> via,
+  ) async {
+    if (!linkedDevicesOn || !linkedRole || via.isEmpty) return true;
+    if (via.values.contains(_DeviceSend.sent)) return true;
+    final queued = via.values.contains(_DeviceSend.queued);
+    if (via.values.any(
+      (r) => r == _DeviceSend.cannot || r == _DeviceSend.handed,
+    )) {
+      // no own copy goes to the phone: nothing waits for it, as before
+      if (!_ownSends || !await _ownChatShared((id: groupId, group: true))) {
+        return !queued;
+      }
+      await _ownHandedNote(await live.open(), uid);
+    }
+    return false;
+  }
+
+  // my message [uid]'s copies were let go with none taken by a relay: the
+  // chat reads its row again, which shows it failed with a retry
+  Future<void> _deviceLapsed(String uid) async {
+    if (!linkedRole) return;
+    try {
+      final chat = await live.chatOf(uid);
+      if (chat == null) return;
+      chatChanged(chat.$2 == null ? chat.$1 : 'group:${chat.$2}');
+    } catch (e) {
+      dlog('devices: a lapse not told (${e.runtimeType})');
+    }
   }
 
   // one own copy of a group frame for my other devices, whichever members
@@ -609,7 +785,11 @@ extension AppStateOwn on AppState {
     if (isOwnNotes(chat)) return _fileOwnNote(frame);
     if (!await _ownChatShared(chat)) return false;
     final env = unwrapMessage(frame);
-    if (env.typing || env.deliveredUid != null || env.groupControl != null) {
+    // a clear for both made there cleared here by its own op
+    if (env.typing ||
+        env.deliveredUid != null ||
+        env.groupControl != null ||
+        env.clear != null) {
       return false;
     }
     // a group frame names its group, a 1:1 one none
@@ -811,6 +991,15 @@ extension AppStateOwn on AppState {
       sentAt: now,
       writtenAt: written,
     );
+    // its formatting, as my other device sent it: a spoiler stays hidden here
+    if (sticker == null && shown == env.message) {
+      await keepArrivedFormat(
+        db,
+        formatKey(uid, formatChatOf(chat.id, group), from: ''),
+        shown,
+        env.format,
+      );
+    }
     if (sliced) await db.dropMediaChunks(uid);
     return true;
   }
@@ -907,9 +1096,15 @@ extension AppStateOwn on AppState {
     if (to.isEmpty) return;
     final wrapped = _ownRewrapped(frame);
     if (wrapped == null) return;
+    // one still to get a control of the group gets this behind it, in its
+    // lane: ahead of the create it would be dropped as a stranger's group
+    final waiting = await d.groupCtlWaiting(groupId);
     final held = <String>[];
     for (final m in to) {
-      if (!await _sendGroupEnvelope(groupId, m, wrapped)) held.add(m);
+      if (waiting.contains(m) ||
+          !await _sendGroupEnvelope(groupId, m, wrapped)) {
+        held.add(m);
+      }
     }
     if (held.isEmpty) return;
     try {
@@ -1014,8 +1209,9 @@ extension AppStateOwn on AppState {
     String sender,
     UnwrappedMessage env,
     String wire,
-    RouteTo to,
-  ) async {
+    RouteTo to, {
+    bool fromTheirDevice = false,
+  }) async {
     final own = _ownSync;
     if (own == null || !linkedDevicesOn || linkedRole) return;
     if (to != RouteTo.everyday) return;
@@ -1025,7 +1221,18 @@ extension AppStateOwn on AppState {
     if (env.typing || env.pqRestart != null || env.photo != null) return;
     if (env.need != null || env.intro != null) return;
     if (deviceWordsOnly(wire)) return;
-    final plain = withoutDeviceWords(wire);
+    // their computer's receipt alone: a tick, no message to miss
+    if (fromTheirDevice &&
+        env.deliveredUid != null &&
+        env.msgUid == null &&
+        env.reaction == null &&
+        env.edit == null &&
+        env.unsend == null) {
+      return;
+    }
+    // the devices of mine their burst reached, when they say
+    final reached = devicesReachedOf(wire);
+    final plain = withoutReached(withoutDeviceWords(wire));
     if (await live.isBlocked(sender)) return;
     // a request stays on the phone until it is accepted there, unless it
     // waits in the developer's inbox
@@ -1039,9 +1246,22 @@ extension AppStateOwn on AppState {
         ? (id: env.groupId!, group: true)
         : (id: sender, group: false);
     try {
-      if ((await own.others(identOfPeer(sender))).isEmpty) return;
+      final mine = await own.others(identOfPeer(sender));
+      if (mine.isEmpty) return;
       if (!await _ownChatShared(chat)) return;
-      if (await _reachesMyDevices(sender)) return;
+      if (reached != null) {
+        // they said: only what their burst left out goes on from here, and
+        // all of it while my list is on its way (an id may be a new one)
+        if (mine.every((p) => reached.contains(p.id)) &&
+            !await _myListOwedTo(sender)) {
+          return;
+        }
+      } else if (!fromTheirDevice && await _reachesMyDevices(sender)) {
+        // an older Kryfo's phone: the guess. their computer fans out on
+        // the list it holds, which my phone cannot see: what it sent here
+        // always goes on, my devices drop a second one
+        return;
+      }
       if (hold) {
         await _ownHold(chat, sender, plain);
         return;
@@ -1126,6 +1346,28 @@ extension AppStateOwn on AppState {
 
   // whether [sender] sends to my devices themselves: a contact of mine who
   // reads lists, on a post-quantum session, who holds my list now
+  // a list of mine naming a new device still on its way to [sender]
+  Future<bool> _myListOwedTo(String sender) async {
+    final db = await live.open();
+    final r = await db.query(
+      'contacts',
+      columns: ['ident', 'ikey'],
+      where: 'halo_id = ?',
+      whereArgs: [sender],
+      limit: 1,
+    );
+    final ikey = r.isEmpty ? null : r.first['ikey'] as String?;
+    if (ikey == null) return false;
+    final owed = await db.query(
+      'dev_pushes',
+      columns: ['kind'],
+      where: "ident = ? AND peer = ? AND kind = 'add'",
+      whereArgs: [r.first['ident'] as int? ?? kMainIdent, ikey],
+      limit: 1,
+    );
+    return owed.isNotEmpty;
+  }
+
   Future<bool> _reachesMyDevices(String sender) async {
     final db = await live.open();
     final r = await db.query(
@@ -1143,14 +1385,7 @@ extension AppStateOwn on AppState {
     }
     final ident = r.first['ident'] as int? ?? kMainIdent;
     // a list of mine on its way to them: they cannot reach a new device yet
-    final owed = await db.query(
-      'dev_pushes',
-      columns: ['kind'],
-      where: "ident = ? AND peer = ? AND kind = 'add'",
-      whereArgs: [ident, ikey],
-      limit: 1,
-    );
-    if (owed.isNotEmpty) return false;
+    if (await _myListOwedTo(sender)) return false;
     final pq = phonePqForTest;
     if (pq != null) return pq(sender);
     final info = await (await signalOfIdent(ident)).sessionInfo(sender);
@@ -1166,6 +1401,8 @@ extension AppStateOwn on AppState {
   ) async {
     if (!linkedDevicesOn) return false;
     if (kind == 'profile') return _ownProfile(a);
+    // my phone's word on an ask of this device's
+    if (kind == 'asked') return _ownAsked(a);
     if (chat == null) return false;
     // my phone sent no answer of this device's
     if (kind == 'answer') return _ownAnswerRefused(chat, a);
@@ -1264,11 +1501,18 @@ extension AppStateOwn on AppState {
       case 'group':
         if (!chat.group || !linkedRole) return false;
         return _ownGroup(chat.id, a);
+      case 'gph':
+        return _ownGroupPhotoIn(chat, a);
       case 'ungroup':
         if (!chat.group || !linkedRole) return false;
         if (await live.getGroup(chat.id) == null) return false;
         // its notifications leave the shade with it (_dropGroup)
         await ownGoneMadeAt(_ownMadeAt(a), () => _dropGroup(chat.id, live));
+        await (await live.open()).delete(
+          'signal_meta',
+          where: 'k = ?',
+          whereArgs: ['$kOwnCreateOwedMeta${chat.id}'],
+        );
         await _ownMarkPass(chat);
         await refreshGroups();
         return true;
@@ -1351,6 +1595,7 @@ extension AppStateOwn on AppState {
           : null;
       if ((b == 0 || b == 1) && (b == 1) != await live.isBlocked(id)) {
         await live.setBlocked(id, b == 1);
+        await appState._tellCoverBlocked();
       }
       // a chat moved in the inbox there moves here
       if (inbox != null) await _inboxFromDevice(id, inbox);
@@ -1380,7 +1625,18 @@ extension AppStateOwn on AppState {
     } else {
       // a block goes as a block here goes, and only when my phone's moved
       final b = put.remove('blocked');
+      // the request counts only ever climb here: a late row from the phone
+      // frees no slot this device used
+      final sent = put.remove('req_sent');
+      final recv = put.remove('req_recv');
       await d.update('contacts', put, where: 'halo_id = ?', whereArgs: [id]);
+      if (sent is int || recv is int) {
+        await d.rawUpdate(
+          'UPDATE contacts SET req_sent = MAX(req_sent, ?), '
+          'req_recv = MAX(req_recv, ?) WHERE halo_id = ?',
+          [sent is int ? sent : 0, recv is int ? recv : 0, id],
+        );
+      }
       await _ownPhoneBlock(id, b);
     }
     // its place in the developer's inbox, as the phone has it
@@ -1440,7 +1696,7 @@ extension AppStateOwn on AppState {
     if (!linkedRole && _routeOf(id, null) != RouteTo.everyday) return false;
     // the shade lets go of them too (a hide on the phone clears its own)
     final tags = {?await live.notifTagOf(id)};
-    await _devForget(id, sessions: true);
+    await _devForget(id, sessions: true, gone: true);
     await live.deleteConversation(id);
     // a linked device keeps no more of them than the phone's everyday side
     // keeps after a hide: a key-only row while a group names them
@@ -1488,6 +1744,26 @@ extension AppStateOwn on AppState {
       for (final x in m.take(1024))
         if (x is String && x.length <= 128) x,
     ]);
+    // who still waits for the create, as my phone said: none when it said
+    // nothing (an older phone, or all have it)
+    final w = a['w'];
+    final owed = [
+      if (w is List)
+        for (final x in w.take(1024))
+          if (x is String && x.isNotEmpty && x.length <= 128) x,
+    ];
+    if (owed.isEmpty) {
+      await d.delete(
+        'signal_meta',
+        where: 'k = ?',
+        whereArgs: ['$kOwnCreateOwedMeta$id'],
+      );
+    } else {
+      await d.insert('signal_meta', {
+        'k': '$kOwnCreateOwedMeta$id',
+        'v': jsonEncode(owed),
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
     await _ownMarkPass((id: id, group: true));
     await refreshGroups();
     return true;
@@ -1513,6 +1789,12 @@ extension AppStateOwn on AppState {
     final had = _ownDevInbox;
     await _ownDevInboxPut(d, a['dv']);
     await _ownDevAnswersPut(d, a['oa']);
+    await _ownPassOnPut(d, a['po']);
+    await _ownMediaOnPut(d, a['om']);
+    await _ownClearOnPut(d, a['oc']);
+    // my phone adds people this device asks for
+    await _ownPhoneAsksPut(d, a['aq']);
+    await _ownPhoneGroupsPut(d, a['ag']);
     await _ownMarkPass(null);
     // the word often lands after the history copy's last refresh: home
     // swaps the developer row for the inbox now, not at the next start
@@ -1557,6 +1839,15 @@ extension AppStateOwn on AppState {
         'bg': await _ownBadge(),
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
+        'aq': true,
+        // and makes groups for them
+        'ag': true,
+        // the phone passes on a device's words it cannot send itself
+        'po': true,
+        // and its pictures, stickers and files, which it looks at first
+        'om': true,
+        // and a clear for both made there
+        'oc': true,
       };
       final sent = await own.op(kMainIdent, 'profile', null, me);
       await _ownKept('me', ownDigest(me));
@@ -1775,7 +2066,15 @@ extension AppStateOwn on AppState {
           for (final c in cols)
             c: g[c] is List<int> ? base64Encode(g[c] as List<int>) : g[c],
         };
-        final op = <String, Object?>{'r': row, 'm': members, 'p': people};
+        // who is still to get its create: my devices send them nothing
+        // themselves meanwhile (_ownCreateWaits)
+        final owed = await live.groupCreateOwed(id);
+        final op = <String, Object?>{
+          'r': row,
+          'm': members,
+          'p': people,
+          if (owed.isNotEmpty) 'w': owed,
+        };
         out[ownChatName(chat)] = (digest: ownDigest(op), op: op);
       }
       final me = <String, Object?>{
@@ -1784,6 +2083,15 @@ extension AppStateOwn on AppState {
         'bg': await _ownBadge(),
         if (devMode) 'dv': true,
         if (devMode) 'oa': true,
+        'aq': true,
+        // and makes groups for them
+        'ag': true,
+        // the phone passes on a device's words it cannot send itself
+        'po': true,
+        // and its pictures, stickers and files, which it looks at first
+        'om': true,
+        // and a clear for both made there
+        'oc': true,
       };
       out['me'] = (digest: ownDigest(me), op: me);
     }
@@ -1930,8 +2238,16 @@ extension AppStateOwn on AppState {
   );
 }
 
-// what moves with every message, never told as a change
-const _kOwnNotTold = {'first_seen', 'last_seen', 'back_paired', 'caps_at'};
+// what moves with every message, never told as a change. the request
+// counts go with the first copy only
+const _kOwnNotTold = {
+  'first_seen',
+  'last_seen',
+  'back_paired',
+  'caps_at',
+  'req_sent',
+  'req_recv',
+};
 
 // the sender a linked device's own slices are kept under
 const _kOwnChunks = 'own:';
@@ -1945,6 +2261,17 @@ bool _ownPaused = false;
 /// the most frames kept to pass on while the decoy is open
 const kOwnHeldMost = 2048;
 Timer? _ownPassTimer;
+
+/// whether a pass of my state to my devices is due
+@visibleForTesting
+bool get ownPassDueForTest => _ownPassTimer != null;
+
+/// no pass due, as at a start
+@visibleForTesting
+void ownPassSoonResetForTest() {
+  _ownPassTimer?.cancel();
+  _ownPassTimer = null;
+}
 
 /// how long after the lists moved the chats' state is told
 const kOwnPassAfter = Duration(seconds: 3);

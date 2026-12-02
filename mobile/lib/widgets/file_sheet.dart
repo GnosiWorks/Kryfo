@@ -8,10 +8,13 @@ import 'package:flutter/material.dart';
 
 import '../desktop/desktop_mode.dart' show canShareOut;
 import '../file_kind.dart';
+import '../file_pages.dart' show officeParts, pdfPageCount;
+import '../l10n/numbers.dart' show whole;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'halo_sheet.dart';
 import 'file_badge.dart';
+import 'file_actions.dart' show openWithOffered;
 import 'file_viewer_parts.dart' show OpenWithNote;
 import 'media_bubbles.dart' show humanFileSize;
 import 'press_scale.dart';
@@ -21,8 +24,11 @@ import 'stagger_in.dart';
 enum FileSheetPick { open, save, share }
 
 /// the picks a file has. an app installer only ever leaves through a save
-List<FileSheetPick> fileSheetPicks(FileFacts facts) => [
-  if (!facts.installer) FileSheetPick.open,
+/// an app installer only ever leaves through a save, and on a computer a
+/// file of a hidden chat or the decoy's has no "Open with…" either
+List<FileSheetPick> fileSheetPicks(FileFacts facts, {String? path}) => [
+  if (!facts.installer && (path == null || openWithOffered(path)))
+    FileSheetPick.open,
   FileSheetPick.save,
   if (!facts.installer && canShareOut) FileSheetPick.share,
 ];
@@ -45,6 +51,8 @@ Future<FileSheetPick?> showFileSheet(
   } catch (_) {
     // gone or unreadable: the sheet shows no size
   }
+  final pages = facts.kind == FileKind.pdf ? await pdfPageCount(path) : null;
+  final parts = await officeParts(path, facts);
   if (!context.mounted) return null;
   final shown = safeFileName(name, facts: facts);
   final kind = facts.ext.isEmpty
@@ -81,7 +89,16 @@ Future<FileSheetPick?> showFileSheet(
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        size == null ? kind : '$kind · ${humanFileSize(size)}',
+                        [
+                          kind,
+                          if (pages != null)
+                            l10n.filePages(pages, whole(pages)),
+                          if (parts?.sheets case final n?)
+                            l10n.fileSheets(n, whole(n)),
+                          if (parts?.slides case final n?)
+                            l10n.fileSlides(n, whole(n)),
+                          if (size != null) humanFileSize(size),
+                        ].join(' · '),
                         style: HaloType.mono(size: 11, color: HaloColors.text),
                       ),
                     ],
@@ -89,8 +106,20 @@ Future<FileSheetPick?> showFileSheet(
                 ),
               ],
             ),
+            // a picture that came here: said plainly that it is not shown
+            if (facts.kind == FileKind.picture) ...[
+              const SizedBox(height: 12),
+              Text(
+                l10n.filePictureNotHere,
+                style: HaloType.sans(
+                  size: 13.5,
+                  color: HaloColors.text,
+                  height: 1.4,
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
-            for (final p in fileSheetPicks(facts)) ...[
+            for (final p in fileSheetPicks(facts, path: path)) ...[
               _PickLine(
                 icon: switch (p) {
                   FileSheetPick.open => Icons.open_in_new_rounded,

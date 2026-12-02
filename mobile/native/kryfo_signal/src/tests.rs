@@ -71,6 +71,11 @@ pub(crate) fn run(op: Op, w: &mut Writer) -> Result<Vec<Vec<u8>>, Error> {
             _ => Error::Internal,
         });
     }
+    // no output is a null pointer, never a dangling one
+    assert_eq!(out.is_null(), n == 0);
+    if out.is_null() {
+        return Ok(Vec::new());
+    }
     let bytes = unsafe { std::slice::from_raw_parts(out, n) }.to_vec();
     unsafe { ks_free(out, n) };
     let mut r = Reader::new(&bytes);
@@ -663,6 +668,17 @@ fn a_classic_session_goes_on() {
     // still the classic session: libsignal does not move it on by itself
     let info = run(session_info, w().bytes(&b)).unwrap();
     assert_eq!(u32_of(&info[1]), 3);
+}
+
+#[test]
+fn an_empty_output_is_null() {
+    let mut out = std::ptr::NonNull::<u8>::dangling().as_ptr();
+    let mut n = 7;
+    let code = unsafe { call(|_| Ok(Vec::new()), std::ptr::null(), 0, &mut out, &mut n) };
+    assert_eq!(code, 0);
+    assert!(out.is_null());
+    assert_eq!(n, 0);
+    unsafe { ks_free(out, n) };
 }
 
 #[test]

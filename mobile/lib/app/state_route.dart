@@ -196,8 +196,7 @@ extension AppStateRoute on AppState {
     // the relay rows carry the only live signal: fails counts failures since
     // that relay's last success and is cleared the moment one lands.
     try {
-      final tx = engine.transportState();
-      _noteRelayHealth(tx['relays'] as List?, now: now);
+      _noteRelayHealth(engine.relayRows(), now: now);
     } catch (_) {
       // transport not readable yet: nothing to conclude
     }
@@ -228,6 +227,7 @@ extension AppStateRoute on AppState {
   void _newRoute() {
     _newTorTry();
     _usableAt = null;
+    _bounceAt = null;
     _routeOnPurpose = AppState.routeOnPurposePolls;
   }
 
@@ -265,8 +265,11 @@ extension AppStateRoute on AppState {
     final always = _deliveryMode == DeliveryMode.always;
     final private = _sendMode == 'private';
     var silent = 0;
+    var wanted = false;
     if (!_inFront && always && private && !_torHeld && _online && !ready) {
-      silent = (engine.transportState()['ctrl_silent'] as num?)?.toInt() ?? 0;
+      final st = engine.transportState();
+      silent = (st['ctrl_silent'] as num?)?.toInt() ?? 0;
+      wanted = st['restart_wanted'] == true;
     }
     return AutoView(
       inFront: _inFront,
@@ -284,6 +287,9 @@ extension AppStateRoute on AppState {
       torReady: ready,
       ctrlSilent: silent,
       passRuns: autoPassRuns,
+      restartWanted: wanted,
+      relaysDown: _relaysDown,
+      downSince: ready ? null : _torTryingSince,
       stuckSince: ready ? null : (_pctMovedAt ?? _torTryingSince),
     );
   }
@@ -322,7 +328,12 @@ extension AppStateRoute on AppState {
     final pct = parseBootstrapPct(raw);
     final rok = parseRouteOK(raw);
     final rgen = parseRouteGen(raw);
+    final down = parseRelaysDown(raw);
     var changed = false;
+    if (down != _relaysDown) {
+      _relaysDown = down;
+      changed = true;
+    }
     if (st != _torStatus ||
         pct != _bootstrapPct ||
         rok != _routeOK ||
@@ -332,6 +343,16 @@ extension AppStateRoute on AppState {
       if (rgen != _routeGen && _routeOnPurpose > 0) {
         _routeOnPurpose = 0;
         _usableAt = null;
+      }
+      if (st != TorStatus.starting) {
+        _bounceAt = null;
+      } else if (!_routeOK &&
+          (_torStatus == TorStatus.bootstrapped ||
+              _torStatus == TorStatus.publishing ||
+              _torStatus == TorStatus.reachable)) {
+        // a bounce in a wait for a relay. one from a route that carried (a
+        // network change, a bridge switch) starts over in plain words
+        _bounceAt = at;
       }
       _torStatus = st;
       _routeOK = rok;
@@ -343,7 +364,7 @@ extension AppStateRoute on AppState {
       _noteTorProgress(at);
       changed = true;
       // a repoint waiting on tor goes once tor carries
-      if (_torCarries) _maybeRepoint();
+      if (registryReady) _maybeRepoint();
     }
     if (fresh) _torTryingSince = torReady ? null : at;
     // a change asked for and no new generation after a while: the engine
@@ -416,8 +437,41 @@ extension AppStateRoute on AppState {
       ? TorStatus.reachable
       : _torStatus;
 
+  /// hidden chats, rooms, pair codes or the badge service are in use: they
+  /// go through tor on every route. off private the engine keeps tor off
+  /// the network on automatic until it hears so. never at the start
+  void torWanted({DateTime? now}) {
+    if (_sendMode == 'private') return;
+    try {
+      engine.wantTor();
+    } catch (e) {
+      dlog('tor: not asked for (${e.runtimeType})');
+    }
+    if (_torAskedAt != null) return;
+    _torAskedAt = now ?? DateTime.now();
+    final left = AppState.torAskGrace - DateTime.now().difference(_torAskedAt!);
+    _torAskTimer?.cancel();
+    _torAskTimer = Timer(
+      left.isNegative ? Duration.zero : left,
+      notifyListeners,
+    );
+  }
+
+  /// asked for tor off private a grace ago, and it is still not up: the
+  /// places that need it say so in one line instead of hanging
+  bool torAskOverdueAt(DateTime now) {
+    final at = _torAskedAt;
+    return _sendMode != 'private' &&
+        !_torCarries &&
+        at != null &&
+        !now.isBefore(at.add(AppState.torAskGrace));
+  }
+
+  bool get torAskOverdue => torAskOverdueAt(DateTime.now());
+
   @visibleForTesting
   LinkView linkViewAt(DateTime now) => linkViewOf(
+    torNeeded: lockState.inVault && torAskOverdue,
     mode: _sendMode,
     status: shownTorStatus,
     pct: _bootstrapPct,
@@ -429,6 +483,8 @@ extension AppStateRoute on AppState {
     now: now,
     everUsable: _everUsable,
     caught: _startCaught,
+    bouncedAt: _bounceAt,
+    relaysDown: _relaysDown,
   );
 
   /// a card is on screen, to scan or to show: the engine builds the hello
@@ -470,11 +526,15 @@ extension AppStateRoute on AppState {
       (_torStatus == TorStatus.bootstrapped ||
           _torStatus == TorStatus.publishing ||
           _torStatus == TorStatus.reachable);
-  // tor can carry the services lane: the registry, people search and the
-  // badges go over it on every route. on onion the route's verdict is about
-  // tor and counts; elsewhere it is about the direct route, so tor's own
-  // word, and not held asleep, is what there is
+  // tor can carry the services lane: the badges and the files go over it on
+  // every route. on onion the route's verdict is about tor and counts;
+  // elsewhere it is about the direct route, so tor's own word, and not held
+  // asleep, is what there is
   bool get servicesReady => _torCarries && (_sendMode != 'private' || _routeOK);
+  // the registry and people search can be asked: over tor on private, so
+  // tor must carry there. fast runs no tor and asks them straight, as the
+  // messages go
+  bool get registryReady => _sendMode != 'private' || servicesReady;
   // tor itself is connected and not held asleep, whatever the direct route
   bool get torCarries => _torCarries;
   int get bootstrapPct => _bootstrapPct;
@@ -522,6 +582,9 @@ extension AppStateRoute on AppState {
   bool _torLooksBlockedAt(DateTime now) {
     if (_sendMode != 'private') return false;
     if (torReady) return false;
+    // off is tor not trying at all, as after a reconnect its control port
+    // never answered: no network blocks a tor that is not on it
+    if (_torStatus == TorStatus.off) return false;
     final t = _torTryingSince;
     if (t == null) return false;
     // still early: give it room before calling anything wrong
@@ -544,6 +607,7 @@ extension AppStateRoute on AppState {
   bool suggestBridgesAt(DateTime now) {
     if (_bridgeHintOff || !_online || inDecoyView) return false;
     if (_bridge.choice != BridgeChoice.direct) return false;
+    if (_bridgeStatus.clockWrong) return false;
     return _torLooksBlockedAt(now);
   }
 
@@ -577,6 +641,7 @@ extension AppStateRoute on AppState {
     if (_torUpOnce || !_online || inDecoyView) return false;
     if (_sendMode != 'private' || torReady) return false;
     if (_torCarries || _bridgeStatus.canSend) return false;
+    if (_bridgeStatus.clockWrong) return false;
     if (_bridge.choice != BridgeChoice.auto) return false;
     const away = {'no_internet', 'offline', 'paused', 'captive'};
     if (away.contains(_bridgeStatus.phase)) return false;
@@ -590,9 +655,7 @@ extension AppStateRoute on AppState {
   // android's word, once our servers do not answer through it
   bool get captiveWait =>
       !inDecoyView &&
-      (_sendMode == 'private'
-          ? _bridgeStatus.phase == 'captive'
-          : fastCaptive);
+      (_sendMode == 'private' ? _bridgeStatus.phase == 'captive' : fastCaptive);
 
   // fast behind a sign-in page: what is down is the wi-fi, not our servers
   bool get fastCaptive =>
@@ -615,6 +678,8 @@ extension AppStateRoute on AppState {
   @visibleForTesting
   bool suggestPrivateFallbackAt(DateTime now) {
     if (_relayHintOff || _sendMode != 'balanced' || !_online) return false;
+    // private meets the same wall
+    if (_bridgeStatus.clockWrong) return false;
     // private would meet the same sign-in page
     if (_netCaptive) return false;
     final t = _relayDownSince;
@@ -630,7 +695,7 @@ extension AppStateRoute on AppState {
     final at = now ?? DateTime.now();
     final wasDown = _relayDownSince != null;
     try {
-      _noteRelayHealth(engine.transportState()['relays'] as List?, now: at);
+      _noteRelayHealth(engine.relayRows(), now: at);
     } catch (_) {
       // transport not readable yet: nothing to conclude
     }
@@ -713,7 +778,7 @@ extension AppStateRoute on AppState {
   /// run only in balanced mode or when tor moves, so a tick reads its own
   void sampleRelayUp({DateTime? now}) {
     try {
-      if (relaysAnswer(engine.transportState()['relays'] as List?)) {
+      if (relaysAnswer(engine.relayRows())) {
         _relayUpAt = (now ?? DateTime.now()).millisecondsSinceEpoch;
       }
     } catch (_) {
@@ -755,6 +820,8 @@ extension AppStateRoute on AppState {
   void netDetailEvent(String json) {
     _lastNetDetail = json;
     engine.networkDetail(json);
+    // wi-fi only downloads follow metered and data saver too
+    unawaited(fileNetChanged());
     bool? on;
     int? net;
     var captive = false;
@@ -763,6 +830,9 @@ extension AppStateRoute on AppState {
       if (m is Map && m['on'] is bool) on = m['on'] as bool;
       if (m is Map && m['net'] is int) net = m['net'] as int;
       captive = m is Map && m['limited'] == true;
+      // light cover traffic waits while data saver is on. a json without
+      // the word (no network) leaves it as it was
+      if (m is Map && m.containsKey('saver')) _coverSaverIs(dataSaverIn(m));
     } catch (_) {}
     if (on == null) return;
     captive = captive && on;
@@ -823,6 +893,7 @@ extension AppStateRoute on AppState {
     if (flip == false) engine.networkChanged(online: false);
     // online goes by the watch once it has spoken, as the engine does
     noteOnline(_netWatchOn ?? seen);
+    unawaited(fileNetChanged());
   }
 
   // tor's connections belong to the network that went

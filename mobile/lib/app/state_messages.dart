@@ -296,19 +296,28 @@ extension AppStateMessages on AppState {
   // a reaction in a 1:1 chat, empty to take it off. queued like a pin.
   // none for someone blocked. on a row a block kept from going it waits
   // for the tap, as an edit does
-  Future<void> reactInChat(String peer, String uid, String emoji) async {
+  // [big]: held for its effect, which the far side plays once
+  Future<void> reactInChat(
+    String peer,
+    String uid,
+    String emoji, {
+    bool big = false,
+  }) async {
     if (await blockedAnywhere(peer)) return;
-    await session.queueReaction(uid, peer, emoji);
+    final body = reactBody(emoji, big: big);
+    await session.queueReaction(uid, peer, body);
     if (await session.heldBack(uid)) return;
-    await _frameNow(peer, uid, kFrameReaction, emoji);
+    await _frameNow(peer, uid, kFrameReaction, body);
   }
 
   Future<void> _frameNow(
     String peer,
     String uid,
     String kind,
-    String body,
-  ) async {
+    String body, {
+    // when it was queued, where every copy must say the same
+    int? writtenAt,
+  }) async {
     // a quiet session keeps it queued here: nothing leaves
     if (everydayHeld) return;
     if (!_framesInflight.add('$kind $uid')) return;
@@ -318,6 +327,7 @@ extension AppStateMessages on AppState {
         uid,
         kind,
         body,
+        writtenAt: writtenAt,
       ).whenComplete(() => _framesInflight.remove('$kind $uid')),
     );
   }
@@ -339,9 +349,22 @@ extension AppStateMessages on AppState {
           sender: _mySender(),
           writtenAt: writtenAt,
         ),
+        kFrameClear => await wrapMessage(
+          '',
+          clear: ClearFrame(id: uid, theirs: body.isEmpty ? null : body),
+          sender: _mySender(),
+          writtenAt: writtenAt,
+        ),
         kFrameReceipt => await wrapMessage(
           '',
           deliveredUid: uid,
+          sender: _mySender(),
+          writtenAt: writtenAt,
+        ),
+        // nothing but the ask; the seal puts the list on
+        kFrameCapsAsk => await wrapMessage(
+          '',
+          capsAsk: true,
           sender: _mySender(),
           writtenAt: writtenAt,
         ),
@@ -399,8 +422,45 @@ extension AppStateMessages on AppState {
   }
 
   int chatRevOf(String haloId) => _chatRev[haloId] ?? 0;
-  void _bumpChatRev(String haloId) {
-    _chatRev[haloId] = (_chatRev[haloId] ?? 0) + 1;
+
+  // [only]: the rows this bump is about; none named means any row.
+  // [marked]: the bump a payload makes once all of it is written, about the
+  // rows it noted on the way (_noteTouch)
+  void _bumpChatRev(String haloId, {Set<String>? only, bool marked = false}) {
+    final rev = (_chatRev[haloId] ?? 0) + 1;
+    _chatRev[haloId] = rev;
+    final noted = marked ? _touchPending.remove(haloId) : null;
+    final rows = only ?? noted;
+    final log = _chatTouch[haloId] ??= [];
+    log.add((rev, rows == null ? null : {...rows}));
+    if (log.length > 16) log.removeAt(0);
+  }
+
+  // a payload changed [uid] of [haloId] (null: something it does not name)
+  void _noteTouch(String haloId, String? uid) {
+    if (_touchPending.containsKey(haloId) && _touchPending[haloId] == null) {
+      return;
+    }
+    if (uid == null) {
+      _touchPending[haloId] = null;
+      return;
+    }
+    (_touchPending[haloId] ??= {}).add(uid);
+  }
+
+  /// the rows of [haloId] changed since rev [rev], when every bump since
+  /// named them; null when one did not, or the log no longer reaches back
+  Set<String>? chatTouchedSince(String haloId, int rev) {
+    final log = _chatTouch[haloId];
+    if (log == null || log.isEmpty || rev < 0) return null;
+    if (log.first.$1 > rev + 1) return null;
+    final out = <String>{};
+    for (final (r, rows) in log) {
+      if (r <= rev) continue;
+      if (rows == null) return null;
+      out.addAll(rows);
+    }
+    return out;
   }
 
   // a chat's rows changed from outside it: an upload that a screen since
@@ -409,4 +469,20 @@ extension AppStateMessages on AppState {
     _bumpChatRev(haloId);
     notifyListeners();
   }
+
+  // only [uids] of the chat changed (a receipt, a reaction, an edit)
+  void chatRowsChanged(String haloId, Set<String> uids) {
+    _bumpChatRev(haloId, only: uids);
+    notifyListeners();
+  }
+}
+
+/// the open session's databases, the everyday one first: what is kept
+/// beside a row (format_rows.dart, replay_rows.dart) is read in both
+List<HaloDb> sessionDbs() => [session.primary, ?session.vault];
+
+/// the database that holds [chatId]'s rows: the vault's for a hidden chat
+HaloDb sessionDbOf(String chatId) {
+  final v = session.vault;
+  return v != null && session.isHidden(chatId) ? v : session.primary;
 }

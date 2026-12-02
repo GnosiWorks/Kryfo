@@ -23,12 +23,14 @@ import '../widgets/menu_backdrop.dart';
 import '../widgets/motion.dart' show houseSpring;
 import '../widgets/press_scale.dart';
 import '../widgets/sheet_handle.dart';
+import '../widgets/hand_icons.dart';
 import '../widgets/stroke_icon.dart';
 import '../widgets/text_ground.dart';
 import 'sticker_pack.dart';
 import 'sticker_recents.dart';
 import 'sticker_view.dart';
 import '../widgets/entrance.dart';
+import '../desktop/title_bar.dart' show deskBoxRect, deskToApp;
 
 // a sticker: a rounded square with its corner peeled, and a smile
 const stickerGlyph = [
@@ -69,7 +71,7 @@ class StickerButton extends StatelessWidget {
         width: 36,
         height: 36,
         child: Center(
-          child: StrokeIcon(stickerGlyph, size: 22, color: HaloColors.text2),
+          child: HandIcon(Hand.sticker, size: 22, color: HaloColors.text2),
         ),
       ),
     );
@@ -214,6 +216,7 @@ class StickerSheetState extends State<StickerSheet>
     super.initState();
     _load();
     _loadFavs();
+    _loadTab();
     final g = widget.gifs;
     if (g != null) {
       Future.wait([g.loadOn(), g.loadAsked()]).then((v) {
@@ -260,9 +263,35 @@ class StickerSheetState extends State<StickerSheet>
     });
   }
 
+  // the tab it was last moved to, where it is still offered. a pick made
+  // before this is read wins
+  Future<void> _loadTab() async {
+    String? name;
+    try {
+      name = await widget.recents.loadTab();
+    } catch (e) {
+      dlog('sticker tab: not read (${e.runtimeType})');
+    }
+    if (!mounted || _kindPicked || name == null) return;
+    final k = _Kind.values.where((k) => k.name == name).firstOrNull;
+    if (k == null || k == _kind || !_kinds.contains(k)) return;
+    // none kept: the favourites read as none, and the stickers stay
+    if (k == _Kind.favourites && (_favs?.isEmpty ?? false)) return;
+    setState(() => _kind = k);
+    if (k == _Kind.gifs) {
+      _maybeAsk();
+      if (_gifOn ?? false) _growSoon();
+    }
+  }
+
   void _setKind(_Kind k) {
     _kindPicked = true;
     if (k == _kind) return;
+    unawaited(
+      Future(() => widget.recents.saveTab(k.name)).catchError((Object e) {
+        dlog('sticker tab: not kept (${e.runtimeType})');
+      }),
+    );
     HapticFeedback.selectionClick();
     FocusManager.instance.primaryFocus?.unfocus();
     _closePreviewNow();
@@ -498,9 +527,7 @@ class StickerSheetState extends State<StickerSheet>
     );
     final pick = StickerPick(
       ref,
-      from: drawn == null
-          ? Rect.zero
-          : drawn.localToGlobal(Offset.zero) & drawn.size,
+      from: drawn == null ? Rect.zero : deskBoxRect(drawn),
       at: drawn?.time ?? -1.0,
     );
     _closePreviewNow();
@@ -537,7 +564,7 @@ class StickerSheetState extends State<StickerSheet>
   Rect? _cellRect(String key) {
     final box = _keys[key]?.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.attached || !box.hasSize) return null;
-    return box.localToGlobal(Offset.zero) & box.size;
+    return deskBoxRect(box);
   }
 
   void _openPreview(_Shown s, {required bool held}) {
@@ -570,7 +597,7 @@ class StickerSheetState extends State<StickerSheet>
     for (final e in _keys.entries) {
       if (e.key == cur.key) continue;
       final r = _cellRect(e.key);
-      if (r == null || !r.contains(global)) continue;
+      if (r == null || !r.contains(deskToApp(global))) continue;
       final s = _shownFor(e.key);
       if (s == null) return;
       HapticFeedback.selectionClick();

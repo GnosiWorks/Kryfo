@@ -165,9 +165,11 @@ Future<bool> landCarriedSettings(
 Future<void> _deliveryMoved() async {
   if (kIsWeb || !Platform.isAndroid) return;
   try {
+    // a start with no screen attached may never be answered: it does not
+    // wait for that, the service follows the mode at its next start
     await const MethodChannel(
       'halo/platform',
-    ).invokeMethod('applyDeliveryMode');
+    ).invokeMethod('applyDeliveryMode').timeout(const Duration(seconds: 3));
   } catch (e) {
     dlog('restore: android did not take the mode (${e.runtimeType})');
   }

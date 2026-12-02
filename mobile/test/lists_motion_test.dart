@@ -20,6 +20,7 @@ import 'package:kryfo/screens/saved_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/breathing_ring.dart';
+import 'package:kryfo/widgets/empty_fokia.dart';
 import 'package:kryfo/widgets/burn_fade.dart' show FadeFold;
 import 'package:kryfo/widgets/press_scale.dart';
 import 'package:kryfo/widgets/row_motion.dart' show GrowIn;
@@ -253,6 +254,19 @@ void main() {
       await drain(t);
     });
 
+    testWidgets('a decline says their new messages won\'t be kept', (t) async {
+      phone(t);
+      db.requests = [_person('amber-fox-river')];
+      await t.pumpWidget(framed(const RequestsScreen()));
+      await t.pump(const Duration(seconds: 1));
+      await t.tap(find.text(l10n.requestsDecline));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text(l10n.requestsDeclinedNotKept), findsOneWidget);
+      await rest(t);
+      await drain(t);
+    });
+
     testWidgets('each answer takes a finger: 44 high at least', (t) async {
       phone(t);
       db.requests = [_person('amber-fox-river')];
@@ -272,12 +286,13 @@ void main() {
       await drain(t);
     });
 
-    testWidgets('the empty inbox pulses three times, then stops', (t) async {
+    testWidgets('the empty inbox shows fokia, still, no ring', (t) async {
       phone(t);
       await t.pumpWidget(framed(const RequestsScreen()));
       await t.pump(const Duration(milliseconds: 500));
-      expect(find.byType(BreathingRing), findsOneWidget);
-      expect(t.hasRunningAnimations, isTrue);
+      expect(find.byType(BreathingRing), findsNothing);
+      expect(find.byType(EmptyFokia), findsOneWidget);
+      expect(t.getSize(find.byType(EmptyFokia)), const Size(98, 98));
       await rest(t);
       expect(t.hasRunningAnimations, isFalse);
       await drain(t);

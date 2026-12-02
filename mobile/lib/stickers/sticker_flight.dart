@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../widgets/motion.dart' show houseSpring;
 import 'sticker_pack.dart';
 import 'sticker_view.dart';
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 /// where a flight comes down. the bubble puts [key] on its sticker box and
 /// stays hidden until [landed]
@@ -22,7 +23,7 @@ class StickerLanding {
   Rect? get rect {
     final box = key.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return null;
-    return box.localToGlobal(Offset.zero) & box.size;
+    return deskBoxRect(box);
   }
 
   void land(double atMs) {

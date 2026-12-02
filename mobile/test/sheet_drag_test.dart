@@ -11,7 +11,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/app_shell.dart' show HaloScrollBehavior;
 import 'package:kryfo/l10n/l10n.dart';
-import 'package:kryfo/main.dart' show showAddContact;
+import 'package:kryfo/main.dart'
+    show linkedRoleForTest, phoneAddsForTest, showAddContact;
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/halo_sheet.dart';
 import 'package:kryfo/widgets/sheet_handle.dart';
@@ -91,6 +92,38 @@ void main() {
       expect(find.text(l10n.appAddSomeone), findsOneWidget);
     }
 
+    testWidgets('on a linked computer the sheet opens only once its phone '
+        'adds for it, without the row for a code of its own', (t) async {
+      linkedRoleForTest = true;
+      phoneAddsForTest = false;
+      addTearDown(() {
+        linkedRoleForTest = false;
+        phoneAddsForTest = false;
+      });
+      _phone(t);
+      await t.pumpWidget(_app(showAddContact));
+      await _open(t);
+      // its phone has not said so: the old line, and no sheet
+      expect(find.text(l10n.appAddSomeone), findsNothing);
+      expect(find.text(l10n.linkedAddOnPhone), findsOneWidget);
+      await t.pump(const Duration(seconds: 6));
+      phoneAddsForTest = true;
+      await _open(t);
+      expect(find.text(l10n.appAddSomeone), findsOneWidget);
+      expect(find.text(l10n.appAddThem), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
+      // its code, its link and its handle are its phone's
+      expect(find.text(l10n.appEveryWayToAdd), findsNothing);
+      await t.drag(find.byType(SheetHandle), const Offset(0, 400));
+      await t.pumpAndSettle();
+      // a phone keeps the row
+      linkedRoleForTest = false;
+      await _open(t);
+      expect(find.text(l10n.appEveryWayToAdd), findsOneWidget);
+      await t.drag(find.byType(SheetHandle), const Offset(0, 400));
+      await t.pumpAndSettle();
+    });
+
     testWidgets('a drag down from the middle closes it', (t) async {
       await openAdd(t);
       await t.drag(find.text(l10n.appScanTheirCodeOr), const Offset(0, 400));
@@ -147,7 +180,8 @@ void main() {
       expect(find.text('@wren'), findsOneWidget);
       // the sheet scrolls under the keyboard: up to its top first
       final g = await t.startGesture(t.getCenter(find.text('@wren')));
-      for (var i = 0; i < 30; i++) {
+      // the find by @name row makes the sheet longer: a longer pull
+      for (var i = 0; i < 40; i++) {
         await g.moveBy(const Offset(0, 20));
         await t.pump(const Duration(milliseconds: 16));
       }

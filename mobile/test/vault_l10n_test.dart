@@ -35,6 +35,11 @@ Future<void> _loadFonts() async {
     'Noto Naskh Arabic': ['NotoNaskhArabic-Kryfo.ttf'],
     'Noto Sans Arabic': ['NotoSansArabic-Kryfo.ttf'],
     'Noto Sans Devanagari': ['NotoSansDevanagari-Kryfo.ttf'],
+    'Noto Sans Bengali': ['NotoSansBengali-Kryfo.ttf'],
+    'Noto Sans Myanmar': ['NotoSansMyanmar-Kryfo.ttf'],
+    'Noto Sans Ethiopic': ['NotoSansEthiopic-Kryfo.ttf'],
+    'Noto Sans JP': ['NotoSansJP-Kryfo.ttf'],
+    'Noto Sans KR': ['NotoSansKR-Kryfo.ttf'],
   };
   for (final e in families.entries) {
     final loader = FontLoader(e.key);
@@ -162,7 +167,7 @@ List<HideChoice> _chats() => [
     group: true,
     members: 3,
   ),
-  const HideChoice(id: 'hidden-wreck-tone', name: 'Hana'),
+  const HideChoice(id: 'silent-crane-bell', name: 'Hana'),
   const HideChoice(id: 'visible-plain-row', name: 'Vic'),
 ];
 

@@ -101,8 +101,10 @@ class _Told extends OwnSync {
     int ident,
     String kind,
     OwnChat? chat,
-    Map<String, Object?> a,
-  ) async {
+    Map<String, Object?> a, {
+    OwnPeer? only,
+    OwnPeer? except,
+  }) async {
     ops.add((kind, chat == null ? null : ownChatName(chat), a));
     return true;
   }
@@ -693,10 +695,10 @@ void main() {
 
     test('the phone\'s profile says whether the inbox shows here', () async {
       linkedRoleForTest = true;
-      await op('profile', null, {'h': 'scare-raven-rare', 'dv': true});
+      await op('profile', null, {'h': 'brave-otter-mild', 'dv': true});
       expect(devInboxHere, isTrue);
       expect(app.devInbox, isTrue);
-      await op('profile', null, {'h': 'scare-raven-rare'});
+      await op('profile', null, {'h': 'brave-otter-mild'});
       expect(devInboxHere, isFalse);
     }, skip: skip);
 

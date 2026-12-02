@@ -57,7 +57,7 @@ void main() {
         if (b.decoration is BoxDecoration)
           (b.decoration as BoxDecoration).color,
     ];
-    expect(tints, contains(HaloColors.amber.withValues(alpha: 0.07)));
+    expect(tints, contains(HaloColors.warn.withValues(alpha: 0.07)));
     expect(tints, isNot(contains(HaloColors.rose.withValues(alpha: 0.07))));
   });
 

@@ -217,6 +217,12 @@ extension AppStateArrivals on AppState {
     // typing rides the onion door alone (receiveOnion): on any other lane,
     // or sealed for later, it is dropped unseen
     if (env.typing) return RouteTo.dropped;
+    // nothing is someone else's under this phone's own words: my own
+    // devices' copies come on their own pairs
+    if (ownWords(senderHaloId)) {
+      dlog('recv: under my own words, dropped');
+      return RouteTo.dropped;
+    }
     // the dev chat takes a frame only while it runs, and only what his
     // chat may carry, said by his pinned key. the rest is dropped unseen
     if (isDevId(senderHaloId)) {
@@ -265,9 +271,16 @@ extension AppStateArrivals on AppState {
         reached: reached,
       );
       if (AppState._shown(to)) _typingAnswered(senderHaloId, env);
-      // linked devices: what reached this phone alone goes on to my devices
-      if (linkedDevicesOn && !fromDevice && !fromBackPair) {
-        await _ownPassOn(senderHaloId, env, wire, to);
+      // linked devices: what reached this phone alone goes on to my devices,
+      // a contact's linked computer's too: it may hold no list of mine yet
+      if (linkedDevicesOn && !fromBackPair) {
+        await _ownPassOn(
+          senderHaloId,
+          env,
+          wire,
+          to,
+          fromTheirDevice: fromDevice,
+        );
       }
       // a v4 first contact keeps no onion until they answer: their first
       // frame on the session gives it, and a held one is never replaced
@@ -283,7 +296,7 @@ extension AppStateArrivals on AppState {
       // all of it is written now: a chat it changed reads it once more,
       // even if a notify on the way already took the first mark
       for (final k in marks) {
-        _bumpChatRev(k);
+        _bumpChatRev(k, marked: true);
       }
       if (marks.isNotEmpty) notifyListeners();
     }
@@ -313,6 +326,74 @@ extension AppStateArrivals on AppState {
     int? wrappedAt,
     bool late = false,
     Reached? reached,
+  }) async {
+    // one copy of a message at a time: a copy on another route, or one
+    // sealed again by a retry, waits until this one is filed and then reads
+    // as known. only a plain message: an edit or a take-back filed early
+    // runs inside its message's arrival
+    final one =
+        env.msgUid != null &&
+            env.mediaId == null &&
+            env.deliveredUid == null &&
+            env.edit == null &&
+            env.unsend == null &&
+            env.reaction == null &&
+            env.groupControl == null
+        ? '$senderHaloId|${env.groupId ?? ''}|${env.msgUid}'
+        : null;
+    if (one == null) {
+      return _fileArrivalOnce(
+        senderHaloId,
+        env,
+        wire: wire,
+        fromBackPair: fromBackPair,
+        fromDevice: fromDevice,
+        into: into,
+        arrivedAt: arrivedAt,
+        marks: marks,
+        wrappedAt: wrappedAt,
+        late: late,
+        reached: reached,
+      );
+    }
+    for (var going = _uidArriving[one]; going != null;) {
+      await going;
+      going = _uidArriving[one];
+    }
+    final done = Completer<void>();
+    _uidArriving[one] = done.future;
+    try {
+      return await _fileArrivalOnce(
+        senderHaloId,
+        env,
+        wire: wire,
+        fromBackPair: fromBackPair,
+        fromDevice: fromDevice,
+        into: into,
+        arrivedAt: arrivedAt,
+        marks: marks,
+        wrappedAt: wrappedAt,
+        late: late,
+        reached: reached,
+      );
+    } finally {
+      _uidArriving.remove(one);
+      done.complete();
+    }
+  }
+
+  Future<RouteTo> _fileArrivalOnce(
+    String senderHaloId,
+    UnwrappedMessage env, {
+    required String wire,
+    required bool fromBackPair,
+    required bool fromDevice,
+    required HaloDb? into,
+    required int? arrivedAt,
+    required Set<String>? marks,
+    required int? wrappedAt,
+    required bool late,
+    required Reached? reached,
   }) async {
     // a uid claimed and never saved is let go, or a copy that comes again
     // is taken for one already in and dropped
@@ -426,10 +507,14 @@ extension AppStateArrivals on AppState {
     final unsealing = arrivedAt != null;
     // the live path marks a chat it wrote to once all is written, in
     // _applyIncomingPayload
-    void changed() => marks?.addAll([
-      senderHaloId,
-      if (env.groupId != null) 'group:${env.groupId}',
-    ]);
+    // [uid]: the one row it changed, so an open chat reads only that
+    void changed({String? uid}) {
+      final m = marks;
+      if (m == null) return;
+      m.addAll([senderHaloId, if (env.groupId != null) 'group:${env.groupId}']);
+      _noteTouch(senderHaloId, env.groupId == null ? uid : null);
+    }
+
     if (into != null) {
       _bumpChatRev(senderHaloId);
       if (env.groupId != null) _bumpChatRev('group:${env.groupId}');
@@ -462,6 +547,23 @@ extension AppStateArrivals on AppState {
         if (env.groupId != null) await refreshGroups();
         notifyListeners();
       }
+      // and their phone's word that it holds my list, which ends my
+      // removal to them (DeviceReceive.takePhone takes nothing else)
+      if (takes) {
+        final home = identical(db, live)
+            ? live
+            : identical(db, _vaultDevOf)
+            ? db
+            : null;
+        if (home != null) {
+          await _devPhoneFrames(
+            senderHaloId,
+            wire,
+            home: home,
+            unsealed: into != null,
+          );
+        }
+      }
       return to;
     }
     // linked devices: a contact's phone's lists, bundles and asks, on the
@@ -487,9 +589,13 @@ extension AppStateArrivals on AppState {
       wire = withoutDeviceWords(wire);
       env = unwrapMessage(wire);
     }
-    await _takeShots(senderHaloId, env, db);
+    await _takeShots(senderHaloId, env, db, fromDevice: fromDevice);
     // a device's copy carries no caps of the phone's: they stay as they are
     final capsMoved = !fromDevice && await _takeCaps(senderHaloId, env, db);
+    // their phone asks for this one's list: a frame of nothing carries it
+    if (env.capsAsk && !fromDevice && !fromBackPair && env.groupId == null) {
+      unawaited(_answerCapsAsk(senderHaloId, db));
+    }
     if (!fromDevice) {
       await _memberCaps(senderHaloId, env, db, oneToOneMoved: capsMoved);
     }
@@ -520,7 +626,10 @@ extension AppStateArrivals on AppState {
     // could then write past the two the other side will keep.
     if (env.deliveredUid != null) {
       await db.markDelivered(env.deliveredUid!, from: senderHaloId);
-      _bumpChatRev(senderHaloId);
+      if (!kReleaseMode) {
+        unawaited(soakTick(env.deliveredUid!, senderHaloId, db));
+      }
+      _bumpChatRev(senderHaloId, only: {env.deliveredUid!});
       notifyListeners();
       return to;
     }
@@ -534,6 +643,8 @@ extension AppStateArrivals on AppState {
         unawaited(forgetPeerFc(senderHaloId));
         // added back: our photo may go to them now
         unawaited(photoSweep());
+        // and the group controls parked for them (kGroupCtlParked)
+        unawaited(_owedDueFor(senderHaloId));
         // the door just opened: rows parked for them go now, not when the
         // backoff runs out
         _outboxTries.clear();
@@ -571,7 +682,8 @@ extension AppStateArrivals on AppState {
           wrapped: wrappedAt,
         )) {
       dlog('recv: may be from a block that ended, dropped');
-      return to;
+      // a clear never goes on from here: my devices lack the relay's stamps
+      return env.clear != null ? RouteTo.dropped : to;
     }
     // the developer's own phone: a chat started from the Marios row goes to
     // support by its marker, and is never a way into his groups or contacts
@@ -601,6 +713,8 @@ extension AppStateArrivals on AppState {
         at: arrivedAt,
         opener: fromBackPair,
       );
+      // a member in or out: who my @name goes to moves
+      unawaited(nameSweep());
       changed();
       return to;
     }
@@ -618,6 +732,17 @@ extension AppStateArrivals on AppState {
     // a slice of their profile photo, or its take-back
     if (env.photo != null) {
       await _takePhoto(senderHaloId, env, db);
+      return to;
+    }
+    // their @name, or none any more: kept to be checked
+    if (env.name != null) {
+      await _takeName(
+        senderHaloId,
+        env,
+        db,
+        to: to,
+        aside: fromDevice || into != null,
+      );
       return to;
     }
     // a frame for a message not here yet waits for it, from a contact or a
@@ -729,7 +854,21 @@ extension AppStateArrivals on AppState {
       } else {
         await db.addReaction(r.targetUid, senderHaloId, r.emoji, at: arrivedAt);
       }
-      changed();
+      // a reaction to a message of ours shows it reached them, whether or
+      // not its receipt did
+      if (where.$2 == null && env.groupId == null) {
+        try {
+          await db.markDelivered(
+            r.targetUid,
+            from: senderHaloId,
+            oneToOne: true,
+          );
+        } catch (e) {
+          dlog('reaction: no tick (${e.runtimeType})');
+        }
+      }
+      await oweReplay(db, r, senderHaloId);
+      changed(uid: r.targetUid);
       return to;
     }
     // 2.5) edit: swap the text of an existing message
@@ -760,7 +899,7 @@ extension AppStateArrivals on AppState {
           env.edit!.newText,
           from: senderHaloId,
         );
-        changed();
+        changed(uid: env.edit!.targetUid);
         // home's row shows the last line, and only a refresh rereads it
         await refreshContacts();
         notifyListeners();
@@ -837,12 +976,68 @@ extension AppStateArrivals on AppState {
       notifyListeners();
       return to;
     }
+    // a clear for both of our 1:1 chat (clear_chat.dart): nothing else in
+    // the frame counts, and it is never answered. one left out here goes
+    // no further, so my devices never judge it without this phone
+    if (env.clear != null) {
+      if (!await _applyClear(
+        senderHaloId,
+        env,
+        db,
+        arrivedAt: arrivedAt,
+        support: support.on,
+      )) {
+        return RouteTo.dropped;
+      }
+      changed();
+      return to;
+    }
     // a data message, 1:1 or group
     final blockedKey = env.msgUid ?? env.mediaId;
     if (blockedKey != null &&
         await db.droppedWhileBlocked(senderHaloId, blockedKey)) {
       dlog('recv: written while they were blocked, dropped');
       return to;
+    }
+    // written before a clear between us and landing only now: it stays out
+    // here as it went there. ticked as a hidden chat's sealed frame is
+    // (_sealArrival), so the tick never tells whether the chat is hidden and
+    // the vault shut. one opened from the seal was ticked when it was sealed
+    if (env.groupId == null) {
+      final came = arrivedAt ?? DateTime.now().millisecondsSinceEpoch;
+      final out = await _clearKeepsOut(
+        senderHaloId,
+        env,
+        db,
+        mapped: writtenAtOf(
+          env.writtenAt,
+          wrapped: wrappedAt,
+          reached: reached,
+          came: came,
+        ),
+      );
+      if (out) {
+        final u = env.msgUid;
+        final previewOnly =
+            env.preview != null &&
+            env.message.isEmpty &&
+            env.imageB64 == null &&
+            env.fileB64 == null &&
+            env.drop == null;
+        // a sliced file once, on its last slice, as the seal ticks it whole
+        final last =
+            !AppState._sliced(env) || env.chunkIndex == env.chunkTotal! - 1;
+        if (u != null &&
+            !unsealing &&
+            senderHaloId != myId &&
+            env.reaction == null &&
+            env.edit == null &&
+            !previewOnly &&
+            last) {
+          unawaited(_sendDeliveryReceipt(senderHaloId, u));
+        }
+        return to;
+      }
     }
     final isGroup = env.groupId != null;
     if (isGroup && !await db.groupExists(env.groupId!)) {
@@ -859,6 +1054,16 @@ extension AppStateArrivals on AppState {
         !(await db.getGroupMembers(env.groupId!)).contains(senderHaloId)) {
       dlog('group msg: dropped, the sender is not a member');
       return to;
+    }
+    // a stranger turned away at their two: what they send now is dropped,
+    // nothing kept, nothing rung, nothing told to my devices
+    if (!isGroup &&
+        !support.on &&
+        !await db.isAccepted(senderHaloId) &&
+        !await db.isVouched(senderHaloId) &&
+        await db.turnedAway(senderHaloId)) {
+      dlog('stranger: turned away at their two, dropped');
+      return RouteTo.dropped;
     }
     // badge rides real chat rows only. present = set, absent = clear so
     // turning it off propagates. control frames and preview patches never
@@ -882,7 +1087,8 @@ extension AppStateArrivals on AppState {
       final fromAdmin =
           adminId != null &&
           senderHaloId == adminId &&
-          roster.contains(adminId);
+          roster.contains(adminId) &&
+          await _adminMaySay(senderHaloId, db, opener: fromBackPair);
       // the admin's own list without this phone: taken out, as a remove
       // naming it says, and that remove may never come
       if (fromAdmin && !isRoom && !roster.contains(myId)) {
@@ -930,14 +1136,28 @@ extension AppStateArrivals on AppState {
     // the admin's word on the group's screenshot block heals as the
     // roster does, from the admin alone
     final heard = env.groupShots;
-    if (isGroup && heard != null && !support.on) {
+    if (isGroup &&
+        heard != null &&
+        !support.on &&
+        await _adminMaySay(senderHaloId, db, opener: fromBackPair)) {
       await _takeGroupShots(env.groupId!, senderHaloId, heard, db);
+    }
+    // and its photo's version: one missed here is asked for
+    if (isGroup && !support.on) {
+      await _groupPhotoHeard(senderHaloId, env, db);
     }
     // stranger lock + proof-of-work gate (1:1 only, unaccepted senders).
     // a sender a friend introduced is not a stranger: no pow, no cap. they
     // still land in requests and still need an accept to get a reply.
+    // a stranger's words take one of their two as they are saved, below.
+    // his support chats have no limit, only their proof of work, but are
+    // counted: one he declines is turned away as any request is
+    var stranger = false;
+    int? strangerCap;
     if (!isGroup && !await db.isAccepted(senderHaloId)) {
       final vouched = await db.isVouched(senderHaloId);
+      stranger = true;
+      strangerCap = vouched || support.on ? null : 2;
       // pow: only the back-pair message (true first contact) must carry a
       // valid nonce, the one lane a cold stranger can arrive on. a whisper
       // through an existing session already paid once. dropped silently so
@@ -963,10 +1183,12 @@ extension AppStateArrivals on AppState {
       }
       // 2-message cap: a stranger gets 2 into requests, then the chat is locked
       // until we accept them. past the cap there is no receipt. a file still
-      // in slices counts as one of the two, and its own slices come in
-      final have = vouched
+      // in slices counts as one of the two, and its own slices come in. the
+      // two are counted on their row: a delete, a timer or a cleared chat
+      // gives none back
+      final have = vouched || support.on
           ? 0
-          : await db.countMessagesFrom(senderHaloId) +
+          : await db.requestsFrom(senderHaloId) +
                 await db.filesInFlightFrom(
                   senderHaloId,
                   // a file from the files service is its message's own
@@ -976,7 +1198,7 @@ extension AppStateArrivals on AppState {
         accepted: false,
         vouched: vouched,
         have: have,
-        cap: support.on ? kSupportCap : 2,
+        cap: 2,
       )) {
         dlog('stranger lock: holding from $senderHaloId (cap hit)');
         throw _HeldIn(db);
@@ -1010,6 +1232,8 @@ extension AppStateArrivals on AppState {
     String? mediaPath;
     String? filePath;
     var unsaved = false;
+    // the app file, which only a phone keeps: a linked computer points there
+    var onPhone = false;
     final fileName = env.fileName;
     // dedup comes before anything is written, so a uid this phone holds or
     // is filing right now never touches a file. the db check alone races
@@ -1097,6 +1321,8 @@ extension AppStateArrivals on AppState {
         // what waits unfinished has a ceiling: past it the file whose last
         // slice came longest ago goes, this one too if it alone is past it
         final gone = await db.trimUnfinishedMedia(keep: _inflightUids);
+        // a computer's half sent one among them hears so
+        if (gone.isNotEmpty && linkedDevicesOn) unawaited(_ownMediaLost());
         if (gone.contains(mid)) {
           incomingMediaDone(progressKey);
           return to;
@@ -1228,6 +1454,11 @@ extension AppStateArrivals on AppState {
         }
         if (got.isEmpty) {
           unsaved = true;
+          onPhone =
+              onDesktop &&
+              !isGroup &&
+              env.drop!.whole &&
+              isAppFileName(env.fileName);
         } else if (fileName != null) {
           filePath = got;
         } else {
@@ -1262,7 +1493,7 @@ extension AppStateArrivals on AppState {
     final bodyText = unsaved
         ? [
             env.message,
-            l10n.appAnAttachmentCouldNotShown,
+            onPhone ? l10n.shareChatOnPhone : l10n.appAnAttachmentCouldNotShown,
           ].where((s) => s.trim().isNotEmpty).join('\n')
         : env.message;
     // a sticker is a message of its own: a frame with media, a file or a
@@ -1382,50 +1613,82 @@ extension AppStateArrivals on AppState {
         if (!fits) album = null;
       }
     }
+    // a stranger's slot, taken in the write that checks it: two at once
+    // never both get the last. none left, it is held as the gate holds. a
+    // death before the save keeps the slot taken: closed, not open
+    if (stranger && !await db.takeRequestSlot(senderHaloId, cap: strangerCap)) {
+      dlog('stranger lock: holding from $senderHaloId (cap hit at save)');
+      for (final f in [mediaPath, filePath]) {
+        if (f != null) await shredFile(f).catchError((_) {});
+      }
+      throw _HeldIn(db);
+    }
     // past the gates: what it says of their phone is kept on their own row
-    await _takeOpus(senderHaloId, env, db);
-    await db.saveMessage(
-      senderHaloId,
-      'in',
-      text,
-      album: album,
-      spoiler: env.spoiler,
-      burnSecs: albumGone || !waits ? null : burnSecs,
-      burnAt: albumGone ? DateTime.now().millisecondsSinceEpoch : burnAt,
-      msgUid: env.msgUid,
-      replyTo: env.replyTo,
-      groupId: env.groupId,
-      voiceDisguised: env.voiceDisguised,
-      mediaPath: mediaPath,
-      filePath: filePath,
-      fileName: fileName,
-      // a preview the sender fetched over tor, title and url only. kept from
-      // someone accepted or a member of a group you chose to be in; a
-      // stranger's title is text they control and stays plain. a room's
-      // frames never reach this path.
-      preview: shippedPreview(env.preview, accepted: isGroup || senderAccepted),
-      secure: env.secure,
-      // a poll lives in a group or a room; in a 1:1 it is just its question.
-      // never closed on arrival, whatever the frame says: only a close from
-      // its creator does that
-      poll: isGroup ? _arrivingPoll(env.poll) : null,
-      sticker: sticker?.value,
-      // a timed copy from before a restore keeps its earlier start, which
-      // its wait to be read counts from
-      sentAt: came < (arrivedAt ?? now) ? came : arrivedAt,
-      writtenAt: writtenAt,
-      // his phone: a contact who wrote through the developer chat keeps
-      // their chat, and the message says how it came
-      viaDev:
-          (_devIdentity || devInboxHere) &&
-          to == RouteTo.everyday &&
-          viaDevChat(
-            env,
-            sender: senderHaloId,
-            filed: support.on,
-            accepted: senderAccepted,
-          ),
-    );
+    // a save that fails is no message: its slot goes back for the retry
+    try {
+      await _takeOpus(senderHaloId, env, db);
+      await db.saveMessage(
+        senderHaloId,
+        'in',
+        text,
+        album: album,
+        spoiler: env.spoiler,
+        burnSecs: albumGone || !waits ? null : burnSecs,
+        burnAt: albumGone ? DateTime.now().millisecondsSinceEpoch : burnAt,
+        msgUid: env.msgUid,
+        replyTo: env.replyTo,
+        groupId: env.groupId,
+        voiceDisguised: env.voiceDisguised,
+        mediaPath: mediaPath,
+        filePath: filePath,
+        fileName: fileName,
+        // a preview the sender fetched over tor, title and url only. kept from
+        // someone accepted or a member of a group you chose to be in; a
+        // stranger's title is text they control and stays plain. a room's
+        // frames never reach this path.
+        preview: shippedPreview(
+          env.preview,
+          accepted: isGroup || senderAccepted,
+        ),
+        secure: env.secure,
+        // a poll lives in a group or a room; in a 1:1 it is just its question.
+        // never closed on arrival, whatever the frame says: only a close from
+        // its creator does that
+        poll: isGroup ? _arrivingPoll(env.poll) : null,
+        sticker: sticker?.value,
+        // a timed copy from before a restore keeps its earlier start, which
+        // its wait to be read counts from
+        sentAt: came < (arrivedAt ?? now) ? came : arrivedAt,
+        writtenAt: writtenAt,
+        // his phone: a contact who wrote through the developer chat keeps
+        // their chat, and the message says how it came
+        viaDev:
+            (_devIdentity || devInboxHere) &&
+            to == RouteTo.everyday &&
+            viaDevChat(
+              env,
+              sender: senderHaloId,
+              filed: support.on,
+              accepted: senderAccepted,
+            ),
+      );
+    } catch (_) {
+      if (stranger) await db.giveRequestSlot(senderHaloId, uid: env.msgUid);
+      rethrow;
+    }
+    // its formatting, when it came with some and its words are as sent
+    if (sticker == null && text == env.message) {
+      await keepArrivedFormat(
+        db,
+        formatKey(
+          env.msgUid,
+          formatChatOf(senderHaloId, env.groupId),
+          from: senderHaloId,
+        ),
+        text,
+        env.format,
+      );
+    }
     changed();
     if (sliced != null) await db.dropMediaChunks(sliced);
     // an end filed while this one was: it goes with the rest
@@ -1449,7 +1712,9 @@ extension AppStateArrivals on AppState {
     // saved now, messageExists covers dedup from here
     _inflightUids.removeAll(claims);
     claims.clear();
-    if (!isGroup && !unsealing && senderHaloId != myId) benchGot(env.writtenAt);
+    if (!isGroup && !unsealing && senderHaloId != myId) {
+      benchGot(env.writtenAt, senderHaloId, env.message, db);
+    }
     // an edit that came first is the text it shows
     final edited = env.msgUid == null
         ? null
@@ -1460,6 +1725,16 @@ extension AppStateArrivals on AppState {
     // their own and are handled before any gate on the far side.
     if (!isGroup && !unsealing && uid != null && senderHaloId != myId) {
       unawaited(_sendDeliveryReceipt(senderHaloId, uid));
+    }
+    // and a reply to a message of ours shows that one reached them,
+    // whether or not its receipt did
+    final quoted = env.replyTo;
+    if (!isGroup && quoted != null && senderHaloId != myId) {
+      try {
+        await db.markDelivered(quoted, from: senderHaloId, oneToOne: true);
+      } catch (e) {
+        dlog('reply: no tick (${e.runtimeType})');
+      }
     }
     // notification context: for groups, title = group name and body
     // prefixes the sender. payload uses "group:<id>" so tap-to-open can
@@ -1478,7 +1753,8 @@ extension AppStateArrivals on AppState {
     } else if (env.groupId != null) {
       if (!reading) {
         await db.bumpGroupUnread(env.groupId!);
-        if (mentionsMe(said, myId)) {
+        if (mentionsMe(said, myId) ||
+            (_meAsMember != myId && mentionsMe(said, _meAsMember))) {
           await db.setGroupMentioned(env.groupId!);
         }
       } else {
@@ -1500,14 +1776,12 @@ extension AppStateArrivals on AppState {
     // the face a banner in the app may show: none for a line naming no one
     String? face;
     var request = false;
-    final shownText = edited ?? env.message;
+    // a spoiler's words never reach the shade, a banner or a toast
+    final shownText = edited ?? maskSpoilers(env.message, env.format);
     // the name given to them here. android keeps titles in its history, so
     // with none given it says someone, never their id
     final them = await db.getContact(senderHaloId);
-    final nickname = them?['nickname'] as String?;
-    final named = nickname == null || nickname.isEmpty
-        ? l10n.notificationsSomeone
-        : nickname;
+    final named = shadeName(them);
     if (isGroup) {
       final g = await db.getGroup(env.groupId!);
       // ended as this one was filed: it goes, and nothing rings
@@ -1540,7 +1814,11 @@ extension AppStateArrivals on AppState {
       // a stranger chose these words; they do not go on a lock screen
       // where anyone nearby reads them. that a request arrived is enough.
       notifTitle = l10n.appNewRequest;
-      notifBody = l10n.appSomeoneYouHaveNot;
+      // the name you gave or their checked @name, never one they typed
+      final who = requestShadeName(them);
+      notifBody = who == null
+          ? l10n.appSomeoneYouHaveNot
+          : l10n.appRequestFrom(who);
       notifPayload = senderHaloId;
       request = true;
       suppress = reading || await db.isMuted(senderHaloId);
@@ -1628,7 +1906,110 @@ extension AppStateArrivals on AppState {
         request: request,
       );
     }
+    if (request) {
+      _requestHandleSoon(senderHaloId, env.senderHandle, them, db, to);
+    }
     return to;
+  }
+
+  // a stranger's @name hint: one registry read in the background, a random
+  // while after their request, and the @name kept only when its invite is
+  // the very key their session is bound to. only a request's own message
+  // asks: a frame with nothing to show asks nothing. never in a quiet
+  // session, for a hidden chat, on a linked device, or for one whose @name
+  // is known already. every read counts toward both caps, whatever it gave.
+  // one that cannot be asked now waits for checkWaitingRequestNames
+  void _requestHandleSoon(
+    String id,
+    String? hint,
+    Map<String, Object?>? row,
+    HaloDb db,
+    RouteTo to, {
+    bool opened = false,
+  }) {
+    if (hint == null || to != RouteTo.everyday || isDevChat(id)) return;
+    if (sessionQuiet || linkedRole || !_aRequest(row)) return;
+    if (!hintRegistryReady || (kRequestNameOnOpenOnly && !opened)) {
+      _requestLookups.wait(id, hint);
+      return;
+    }
+    if (!_requestLookups.take(id)) return;
+    final s = _session;
+    unawaited(() async {
+      try {
+        // the read does not follow the delivery at once (request_name.dart)
+        await _registryPace.turn(
+          kRequestNameOnOpenOnly
+              ? Duration.zero
+              : requestReadWaitForTest?.call() ?? requestReadWait(),
+        );
+        bool same() => identical(s, _session) && !sessionQuiet;
+        if (!same() || !hintRegistryReady) return;
+        final r = await db.getContact(id);
+        if (!_aRequest(r)) return;
+        // the key their row and their session are bound to, both
+        final x = r!['xpub'] as String?;
+        final bound = await _io.sessionXPub(id);
+        if (x == null || bound == null) return;
+        if (bound.toLowerCase() != x.toLowerCase()) return;
+        final got = await _io.requestRegistry(hint);
+        final inv = got.invite;
+        if (got.read != HandleRead.invite || inv == null) return;
+        if (!inviteBindsTo(
+          id,
+          x,
+          inviteId: linkPartsOf(inv)?['id'],
+          inviteX: inviteXOf(inv),
+        )) {
+          return;
+        }
+        // a decoy opened while it was asked: nothing more of it now
+        if (!same()) return;
+        // only onto the row as it was checked: a key that moved since, or
+        // an @name written meanwhile, takes nothing
+        if (!await db.setRequestHandle(id, hint, x)) return;
+        // the arrival's batch went long ago: this one is home's own
+        await runZoned(refreshContacts, zoneValues: {_homeBatchKey: null});
+        // a request still up in the shade takes the name, whichever
+        // message of theirs rang it
+        final who = requestShadeName(await db.getContact(id));
+        if (who == null) return;
+        await _io.retitleRequest(
+          id,
+          l10n.appNewRequest,
+          l10n.appRequestFrom(who),
+        );
+      } catch (e) {
+        dlog('request name: not checked (${e.runtimeType})');
+      }
+    }());
+  }
+
+  // a row that reads as a stranger's request with no @name yet: not
+  // accepted, blocked or deleted
+  bool _aRequest(Map<String, Object?>? row) {
+    int n(String k, int none) => (row?[k] as num?)?.toInt() ?? none;
+    return row != null &&
+        n('accepted', 1) == 0 &&
+        n('blocked', 0) == 0 &&
+        n('archived', 0) == 0 &&
+        handleHint(row['handle']) == null;
+  }
+
+  /// the hints that waited for a route: asked now, when they can be. the
+  /// requests screen calls it as it opens
+  Future<void> checkWaitingRequestNames() async {
+    try {
+      if (sessionQuiet || !hintRegistryReady) return;
+      final db = session.primary;
+      for (final MapEntry(key: id, value: hint)
+          in _requestLookups.drain().entries) {
+        final row = await db.getContact(id);
+        _requestHandleSoon(id, hint, row, db, RouteTo.everyday, opened: true);
+      }
+    } catch (e) {
+      dlog('request names: waiting ones not asked (${e.runtimeType})');
+    }
   }
 
   // his own phone, everyday container only: what the support marker files.
@@ -1650,6 +2031,11 @@ extension AppStateArrivals on AppState {
     }
     if (!_devIdentity) return (on: false, fresh: false);
     try {
+      // a request he declined, or one that came without the marker, is no
+      // support chat: the marker never opens one for a key he turned away
+      if (!await db.support.has(sender) && await db.countedRequest(sender)) {
+        return (on: false, fresh: false);
+      }
       return await fileSupport(
         db.support,
         sender,
@@ -1671,9 +2057,11 @@ extension AppStateArrivals on AppState {
     required String body,
     String? msgUid,
   }) async {
-    // a linked computer's gate is up: no chat shows yet, here either
-    if (linkCheck.value == LinkCheckStage.checking) return;
+    // a linked computer not confirmed yet: nothing pops up
+    if (linkSendsHeld) return;
     try {
+      // a wipe under way: nothing rings
+      if (haloWiping) return;
       if (answered) {
         await _bell.chat(
           chatId: id,
@@ -1722,4 +2110,21 @@ extension AppStateArrivals on AppState {
       dlog('shield: $e');
     }
   }
+}
+
+/// who a request's notification names: the name you gave them, else their
+/// @name once the registry answered it for their key, else no one
+String? requestShadeName(Map<String, Object?>? contact) {
+  final n = (contact?['nickname'] as String?)?.trim();
+  if (n != null && n.isNotEmpty) return n;
+  final h = handleHint(contact?['handle']);
+  return h == null ? null : '@$h';
+}
+
+/// who a notification names: the name you gave them, else "someone". never
+/// their @name or their words: android keeps titles in its history and on
+/// the lock screen, and an @name is public and searchable
+String shadeName(Map<String, Object?>? contact) {
+  final n = (contact?['nickname'] as String?)?.trim();
+  return n == null || n.isEmpty ? l10n.notificationsSomeone : n;
 }

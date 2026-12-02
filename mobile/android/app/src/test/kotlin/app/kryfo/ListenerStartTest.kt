@@ -105,7 +105,7 @@ class ListenerStartTest {
             n.extras.getCharSequence(Notification.EXTRA_TEXT).toString()
         )
         assertEquals(R.drawable.ic_halo_notification, n.smallIcon.resId)
-        assertEquals(0xFFF59E0B.toInt(), n.color)
+        assertEquals(0xFFE58A2B.toInt(), n.color)
         assertTrue(n.flags and Notification.FLAG_ONGOING_EVENT != 0)
         @Suppress("DEPRECATION")
         assertEquals(NotificationCompat.PRIORITY_MIN, n.priority)

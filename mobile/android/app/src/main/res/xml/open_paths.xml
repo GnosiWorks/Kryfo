@@ -2,7 +2,8 @@
 <!-- the folders OpenFileProvider can serve. a file is copied into open/,
      share/ or share_q/ (shared from a hidden chat or the decoy) when the
      person opens or shares it with another app, and shredded once it is a
-     few minutes old. a backup goes to backup_out/,
+     few minutes old. a backup goes to backup_out/, kryfo's own app file
+     to share_apk/ (one copy, replaced by the next),
      kept until the next one or a day. the app's own media folder is never
      reachable from outside. -->
 <paths>
@@ -11,4 +12,5 @@
     <cache-path name="share_q" path="share_q/" />
     <cache-path name="backup_out" path="backup_out/" />
     <cache-path name="tools_out" path="tools_out/" />
+    <cache-path name="share_apk" path="share_apk/" />
 </paths>

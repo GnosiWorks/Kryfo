@@ -33,6 +33,8 @@ class _Engine implements HaloEngine {
   List<Map<String, dynamic>> relays = const [];
   int retries = 0;
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': relays};
   @override
   String setTransportMode(String mode) => mode;

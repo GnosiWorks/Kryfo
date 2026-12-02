@@ -10,14 +10,7 @@ class _OnboardingGate extends StatefulWidget {
   State<_OnboardingGate> createState() => _OnboardingGateState();
 }
 
-// when the cold start's splash lets go, set once for the process: a gate
-// built again for a switched session holds it to the same moment
-DateTime? _splashUntil;
-
 class _OnboardingGateState extends State<_OnboardingGate> {
-  // boot is quick enough that the onion is gone before it registers. hold
-  // the splash a beat on cold start so it gets seen. warm reopens skip it.
-  bool _hold = false;
   // keeps the onboarding's state while it fades out over home
   var _onboardingKey = GlobalKey();
   Widget? _last;
@@ -26,33 +19,31 @@ class _OnboardingGateState extends State<_OnboardingGate> {
   @override
   void initState() {
     super.initState();
-    if (!appState.ready) {
-      appState.bootWhenWanted();
-      _splashUntil ??= DateTime.now().add(const Duration(milliseconds: 2500));
-    }
-    final left = _splashUntil?.difference(DateTime.now());
-    if (left != null && left > Duration.zero) {
-      _hold = true;
-      Future.delayed(left, () {
-        if (mounted) setState(() => _hold = false);
-      });
-    }
+    // the splash stays only until the app is ready, then fades out
+    if (!appState.ready) appState.bootWhenWanted();
   }
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: appState,
+      listenable: Listenable.merge([appState, receiverCheck]),
       builder: (context, _) {
+        // a fresh copy from a friend shows the 4-word check first
+        if (appState.ready && receiverCheck.value == ReceiverCheck.unknown) {
+          unawaited(
+            decideReceiverCheck(onboarded: appState.onboardingComplete),
+          );
+        }
+        final rxCheck = !appState.onboardingComplete
+            ? receiverCheck.value
+            : ReceiverCheck.skip;
         final Widget before;
         if (appState.bootError != null) {
           before = BootFailedScreen(
             key: const ValueKey('failed'),
             error: appState.bootError!,
-            onRetry: () {
-              setState(() => _hold = false);
-              appState.retryBoot();
-            },
+            full: appState.bootFull,
+            onRetry: appState.retryBoot,
             onReopen: appState.bootStuck ? reopenApp : null,
             // a database that will not open stays as it is until one of
             // these is chosen, and start fresh asks twice
@@ -60,19 +51,32 @@ class _OnboardingGateState extends State<_OnboardingGate> {
                 Navigator.of(context).push(haloRoute(const RestoreScreen())),
             onStartFresh: () => unawaited(wipeHalo()),
           );
-        } else if (!appState.ready || _hold || appState.firstRunAsk) {
+        } else if (!appState.ready ||
+            appState.firstRunAsk ||
+            rxCheck == ReceiverCheck.unknown) {
           before = const TorBootSplash(key: ValueKey('splash'));
         } else if (appState.movedAway && !appState.movedReadOnly) {
           before = const MovedScreen(key: ValueKey('moved'));
+        } else if (rxCheck == ReceiverCheck.show) {
+          before = const ReceiverCheckScreen(key: ValueKey('rxCheck'));
         } else if (!appState.onboardingComplete) {
           before = OnboardingScreen(
             key: _onboardingKey,
             appState: appState,
-            onComplete: () => appState.markOnboardingComplete(),
+            onComplete: () async {
+              // a fresh phone: home says once to make a backup now and then
+              if (!onDesktop) await OnceTold.owe(kBackupTipTold);
+              await appState.markOnboardingComplete();
+            },
           );
         } else {
-          // the onboarding fades out over home, once
-          if (_last?.key == _onboardingKey) _leaving = _last;
+          // the onboarding or the splash fades out over home, once
+          final last = _last;
+          if (last != null &&
+              (last.key == _onboardingKey ||
+                  last.key == const ValueKey('splash'))) {
+            _leaving = last;
+          }
           _last = null;
           return FadeOver(leaving: _leaving, child: widget.child);
         }
@@ -141,7 +145,7 @@ class _LocaleScopeState extends State<_LocaleScope>
       // a new navigator, home only
       renewRootNavigator();
     } else {
-      rootNavKey.currentState?.popUntil((r) => r.isFirst);
+      homeOnly();
     }
     setState(() {});
     if (!reduceMotion(context)) _fade.forward(from: 0);
@@ -170,27 +174,22 @@ class _LockGate extends StatefulWidget {
 
 class _LockGateState extends State<_LockGate> {
   // a linked device that unlinked shows only what happened, over the lock
-  // too: nothing behind it opens any more. one that starts shows its
-  // check the same way: nothing behind it is built until it gives way
+  // too: nothing behind it opens any more. one that starts opens as any
+  // other, its check in the title bar
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<LinkedEnd?>(
     valueListenable: deviceUnlinked,
-    builder: (context, why, _) => ValueListenableBuilder<LinkCheckStage?>(
-      valueListenable: linkCheck,
-      builder: (context, stage, _) => AnimatedSwitcher(
-        duration: motionStill(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 320),
-        child: why != null
-            ? UnlinkedScreen(
-                key: const ValueKey('unlinked'),
-                why: why,
-                onClose: () => unawaited(_closeUnlinked()),
-              )
-            : stage == LinkCheckStage.checking
-            ? const LinkCheckScreen(key: ValueKey('checking'))
-            : KeyedSubtree(key: const ValueKey('app'), child: _gate(context)),
-      ),
+    builder: (context, why, _) => AnimatedSwitcher(
+      duration: motionStill(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 320),
+      child: why != null
+          ? UnlinkedScreen(
+              key: const ValueKey('unlinked'),
+              why: why,
+              onClose: () => unawaited(_closeUnlinked()),
+            )
+          : KeyedSubtree(key: const ValueKey('app'), child: _gate(context)),
     ),
   );
 
@@ -439,7 +438,7 @@ class TorHaloState extends State<TorHalo> with SingleTickerProviderStateMixin {
                 tween: ColorTween(end: accent),
                 duration: still
                     ? Duration.zero
-                    : const Duration(milliseconds: 260),
+                    : const Duration(milliseconds: 220),
                 curve: Curves.easeOutCubic,
                 builder: (_, c, _) => build(c ?? accent),
               );
@@ -483,13 +482,15 @@ class TorHaloState extends State<TorHalo> with SingleTickerProviderStateMixin {
                       ),
                       transitionBuilder: (child, anim) => FadeTransition(
                         opacity: anim,
-                        child: SlideTransition(
-                          position: Tween(
-                            begin: const Offset(0, 0.35),
-                            end: Offset.zero,
-                          ).animate(anim),
-                          child: child,
-                        ),
+                        child: still
+                            ? child
+                            : SlideTransition(
+                                position: Tween(
+                                  begin: const Offset(0, 0.35),
+                                  end: Offset.zero,
+                                ).animate(anim),
+                                child: child,
+                              ),
                       ),
                       // the words change in place within a kind and cross
                       // over between kinds

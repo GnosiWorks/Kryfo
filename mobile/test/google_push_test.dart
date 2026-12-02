@@ -82,6 +82,8 @@ class _Knocks implements KnockEngine {
       '{"done":[],"dup":[],"unknown":[]}';
   @override
   Future<String> knockCheck() async => 'yes';
+  @override
+  void coverKnocked() {}
 }
 
 class _Engine implements HaloEngine {
@@ -103,6 +105,8 @@ class _Engine implements HaloEngine {
   String setTransportMode(String mode) => 'ok';
   @override
   String nostrInit(String relaysCSV) => 'ok';
+  @override
+  List? relayRows() => transportState()['relays'] as List?;
   @override
   Map<String, dynamic> transportState() => const {};
   @override

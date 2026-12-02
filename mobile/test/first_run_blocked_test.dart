@@ -15,6 +15,7 @@ import 'package:kryfo/screens/bridges_screen.dart';
 import 'package:kryfo/screens/modes_screen.dart';
 import 'package:kryfo/screens/onboarding_screen.dart';
 import 'package:kryfo/widgets/card_action.dart';
+import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:kryfo/widgets/tor_boot_splash.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -102,7 +103,7 @@ void main() {
     );
     await t.pump(const Duration(seconds: 6));
     final pages = t.widget<PageView>(find.byType(PageView)).controller!;
-    pages.jumpToPage(3);
+    pages.jumpToPage(2);
     await t.pump();
     await t.pump(const Duration(seconds: 2));
     expect(find.text(l10n.modesPrivate), findsOneWidget);
@@ -114,13 +115,13 @@ void main() {
     await t.tap(find.text(l10n.onboardingContinue));
     await t.pump();
     // the route is written first, then the step moves on
-    for (var i = 0; i < 30 && pages.page != 4; i++) {
+    for (var i = 0; i < 30 && pages.page != 3; i++) {
       await t.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)),
       );
       await t.pump(const Duration(milliseconds: 300));
     }
-    expect(pages.page, 4);
+    expect(pages.page, 3);
   }
 
   // the card picked on the route step, or not
@@ -430,6 +431,9 @@ void main() {
     appState.bridgeSetupForTest = const BridgeSetup(
       choice: BridgeChoice.direct,
     );
+    // tor trying and not getting anywhere: off would be tor not trying
+    appState.setTorStatusForTest(TorStatus.starting);
+    addTearDown(() => appState.setTorStatusForTest(TorStatus.off));
     appState.torTryingSinceForTest = DateTime.now().subtract(
       const Duration(minutes: 5),
     );

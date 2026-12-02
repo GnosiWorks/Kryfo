@@ -8,6 +8,8 @@ import 'dart:convert';
 
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
+import '../twin_triggers.dart';
+
 /// the transcripts' settings for one identity
 class VoiceTxSettings {
   // offered under voice notes at all
@@ -181,10 +183,7 @@ class DbVoiceTxStore implements VoiceTxStore {
         )
       ''')
       ..execute('CREATE INDEX IF NOT EXISTS voice_tx_chat ON voice_tx(chat)')
-      ..execute(
-        'CREATE TRIGGER IF NOT EXISTS voice_tx_gone AFTER DELETE ON messages '
-        'BEGIN DELETE FROM voice_tx WHERE uid = old.msg_uid; END',
-      )
+      ..execute(kTwinTriggers['voice_tx_gone']!)
       // the note's file let go (cleared to free space, say): nothing left
       // to have been heard
       ..execute(
@@ -196,7 +195,14 @@ class DbVoiceTxStore implements VoiceTxStore {
         'CREATE TRIGGER IF NOT EXISTS voice_tx_follow AFTER DELETE ON '
         'contacts BEGIN DELETE FROM voice_tx WHERE chat = old.halo_id; END',
       );
-    await b.commit(noResult: true);
+    await b.commit(
+      noResult: true,
+    ); // a file made before: its trigger takes this chat's alone
+    try {
+      await twinTriggersAtOpen(d, const ['voice_tx_gone']);
+    } catch (_) {
+      // the older one goes on until the next open: never the store with it
+    }
   }
 
   static Future<String?> _get(Database d, String k) async {

@@ -16,11 +16,11 @@ void main() {
       expect(l.appAKryfoLinkA.toLowerCase(), isNot(contains('wren')));
       expect(l.handleHintName, 'name', reason: '$loc');
     }
-    expect(seen, hasLength(17));
+    expect(seen, hasLength(23));
   });
 
   test('right to left keeps the @ before the word', () {
-    for (final code in ['ar', 'fa']) {
+    for (final code in ['ar', 'fa', 'ur']) {
       final l = lookupAppLocalizations(Locale(code));
       expect(l.appAKryfoLinkA, endsWith('‎@name'), reason: code);
     }

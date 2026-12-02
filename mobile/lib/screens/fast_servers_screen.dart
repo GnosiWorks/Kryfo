@@ -12,6 +12,7 @@ import '../fast_servers.dart';
 import '../l10n/l10n.dart';
 import '../main.dart' hide live;
 import '../theme.dart';
+import '../wide/read_width.dart' show DeskPage;
 import '../widgets/halo_rows.dart' show HaloSection;
 import '../widgets/stagger_in.dart';
 import '../widgets/swap.dart';
@@ -73,33 +74,39 @@ class _FastServersScreenState extends State<FastServersScreen> {
           style: HaloType.serif(size: 18, italic: true, color: HaloColors.text),
         ),
       ),
-      body: ListView(
-        padding: EdgeInsets.fromLTRB(
-          20,
-          8,
-          20,
-          40 + MediaQuery.paddingOf(context).bottom,
+      body: DeskPage(
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            8,
+            20,
+            40 + MediaQuery.paddingOf(context).bottom,
+          ),
+          children: staggerAll([
+            Text(
+              l10n.serversLine,
+              style: HaloType.sans(
+                size: 14,
+                color: HaloColors.text,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 18),
+            _ServerRow(
+              name: l10n.serversOne,
+              server: of('1'),
+              down: fastOn && v.link == FastLink.down,
+            ),
+            const SizedBox(height: 10),
+            _ServerRow(
+              name: l10n.serversTwo,
+              server: of('2'),
+              down: fastOn && v.link == FastLink.down,
+            ),
+            HaloSection(l10n.serversBackups, flush: true),
+            _BackupRow(inUse: v.backupInUse),
+          ]),
         ),
-        children: staggerAll([
-          Text(
-            l10n.serversLine,
-            style: HaloType.sans(size: 14, color: HaloColors.text, height: 1.5),
-          ),
-          const SizedBox(height: 18),
-          _ServerRow(
-            name: l10n.serversOne,
-            server: of('1'),
-            down: fastOn && v.link == FastLink.down,
-          ),
-          const SizedBox(height: 10),
-          _ServerRow(
-            name: l10n.serversTwo,
-            server: of('2'),
-            down: fastOn && v.link == FastLink.down,
-          ),
-          HaloSection(l10n.serversBackups, flush: true),
-          _BackupRow(inUse: v.backupInUse),
-        ]),
       ),
     );
   }

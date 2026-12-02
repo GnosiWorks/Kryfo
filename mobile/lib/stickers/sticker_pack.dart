@@ -17,6 +17,7 @@ import 'sticker_player.dart';
 const kStickerAssets = [
   'assets/stickers/fokia.kst',
   'assets/stickers/fokiaremix.kst',
+  'assets/stickers/fokiaemote.kst',
 ];
 const kStickerBox = 512.0;
 

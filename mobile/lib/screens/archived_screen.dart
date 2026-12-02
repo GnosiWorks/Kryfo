@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../contact_name.dart' show shownName;
 import '../theme.dart';
 import '../widgets/halo_hero.dart';
 import '../widgets/kryfo_avatar.dart';
@@ -424,7 +425,7 @@ class _ArchivedRowState extends State<_ArchivedRow> {
                       children: [
                         Flexible(
                           child: Text(
-                            c.nickname ?? c.haloId,
+                            shownName(c.haloId, c.nickname),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: HaloType.sans(

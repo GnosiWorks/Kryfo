@@ -2,18 +2,34 @@
 // your protections: tor, the app lock and the last backup on a phone; on a
 // computer the passphrase that opens its vault in place of the app lock.
 // each side reads its own backup time, and a decoy never the real one's
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show kRestorablePrefs;
 import 'package:kryfo/container.dart';
+import 'package:kryfo/cover_traffic.dart' show kCoverOnKey, loadCoverDecoyOn;
+import 'package:kryfo/widgets/cover_info_sheet.dart'
+    show CoverCondition, CoverInfo;
+import 'package:kryfo/delivery_mode.dart';
+import 'package:kryfo/main.dart'
+    show
+        AppStateDelivery,
+        AppStateRoute,
+        appState,
+        coverToldResetForTest,
+        engineCoverHeld,
+        engineCoverSet;
 import 'package:kryfo/desktop/desktop_mode.dart';
 import 'package:kryfo/l10n/dates.dart' show dayMonthMaybeYear;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/last_backup.dart';
 import 'package:kryfo/lock_state.dart';
+import 'package:kryfo/main.dart' show appState, AppStateScreen, kBlockAiKey;
 import 'package:kryfo/screens/backup_screen.dart';
+import 'package:kryfo/screens/pins_screen.dart';
 import 'package:kryfo/screens/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -125,6 +141,23 @@ Future<void> _settle(WidgetTester t) async {
   }
 }
 
+// cover as on an always-on phone, the engine's gates as [held]. what the
+// engine was told comes back, after the start's own tell
+Future<List<bool>> _coverWorld(WidgetTester t, {String held = ''}) async {
+  coverToldResetForTest();
+  engineCoverHeld = () => held;
+  engineCoverSet = (on) {};
+  addTearDown(() {
+    engineCoverSet = (on) {};
+    engineCoverHeld = () => '';
+  });
+  appState.deliveryModeForTest = DeliveryMode.always;
+  await t.runAsync(appState.tellCoverForTest);
+  final told = <bool>[];
+  engineCoverSet = told.add;
+  return told;
+}
+
 ProtectionLine? _line(WidgetTester t, String label) {
   final f = find.byWidgetPredicate(
     (w) => w is ProtectionLine && w.label == label,
@@ -135,6 +168,12 @@ ProtectionLine? _line(WidgetTester t, String label) {
 (bool, String)? _read(WidgetTester t, String label) {
   final l = _line(t, label);
   return l == null ? null : (l.on, l.state);
+}
+
+// the cover line: its mark, its pill and the line under its label
+(bool, String, String?)? _cover(WidgetTester t) {
+  final l = _line(t, 'Light cover traffic');
+  return l == null ? null : (l.on, l.state, l.note);
 }
 
 void main() {
@@ -201,6 +240,24 @@ void main() {
   });
 
   group('on a phone', () {
+    testWidgets('every line is a finger tall, at any text size', (t) async {
+      for (final scale in [1.0, 2.0]) {
+        await _world(t, lockOn: true, size: const Size(720, 4000));
+        await t.pumpWidget(
+          devApp(const SettingsScreen(), still: true, scale: scale),
+        );
+        await _settle(t);
+        final lines = find.byType(ProtectionLine);
+        expect(lines, findsWidgets);
+        for (final e in lines.evaluate()) {
+          final h = (e.renderObject! as RenderBox).size.height;
+          expect(h, greaterThanOrEqualTo(48), reason: 'at ${scale}x');
+        }
+        expect(t.takeException(), isNull);
+        await devClose(t);
+      }
+    });
+
     for (final now in _nows) {
       group('at ${now.toIso8601String().substring(11, 16)}', () {
         setUp(() => _now = now);
@@ -231,6 +288,236 @@ void main() {
           await t.tap(find.byKey(const ValueKey('backupLine')));
           await _settle(t);
           expect(find.byType(BackupScreen), findsOneWidget);
+          await devClose(t);
+        });
+
+        testWidgets('the app lock line opens App lock', (t) async {
+          await _world(t, lockOn: true);
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          await t.tap(find.byKey(const ValueKey('appLockLine')));
+          await _settle(t);
+          expect(find.byType(PinsScreen), findsOneWidget);
+          await devClose(t);
+        });
+
+        testWidgets('light cover traffic: on with its line, a tap turns it '
+            'off in the engine at once', (t) async {
+          await _world(t);
+          final told = await _coverWorld(t);
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          expect(
+            find
+                .text(
+                  'Sends small dummy messages to your own inbox while Kryfo is in use.',
+                )
+                .hitTestable(),
+            findsOneWidget,
+          );
+          final line = find.byKey(const ValueKey('coverLine'));
+          final sem = t.ensureSemantics();
+          final node = t.getSemantics(
+            find.descendant(of: line, matching: find.byType(Semantics)).first,
+          );
+          expect(node.flagsCollection.isToggled, Tristate.isTrue);
+          sem.dispose();
+          await t.tap(line);
+          expect(told, contains(false));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          expect(
+            (await SharedPreferences.getInstance()).getBool(kCoverOnKey),
+            isFalse,
+          );
+          expect(t.takeException(), isNull);
+          await devClose(t);
+        });
+
+        testWidgets('light cover traffic reads paused while the engine '
+            'holds it, and on once it lets it run', (t) async {
+          await _world(t);
+          await _coverWorld(t, held: 'relay');
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_cover(t), (
+            true,
+            l10n.settingsCoverStarting,
+            l10n.settingsCoverStartingLine,
+          ));
+          for (final (w, text) in [
+            ('route', l10n.settingsCoverFast),
+            ('knock', l10n.settingsCoverPush),
+            // public relays: paused, with the row's own line
+            ('public', l10n.settingsCoverTrafficLine),
+          ]) {
+            engineCoverHeld = () => w;
+            appState.notifyListeners();
+            await _settle(t);
+            expect(_cover(t), (true, l10n.settingsPaused, text), reason: w);
+          }
+          engineCoverHeld = () => '';
+          appState.deliveryModeForTest = DeliveryMode.checkins;
+          await t.runAsync(appState.tellCoverForTest);
+          await _settle(t);
+          expect(_cover(t), (
+            true,
+            l10n.settingsPaused,
+            l10n.settingsCoverAlwaysOn,
+          ));
+          appState.deliveryModeForTest = DeliveryMode.always;
+          await t.runAsync(appState.tellCoverForTest);
+          appState.notifyListeners();
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          await devClose(t);
+        });
+
+        testWidgets('a decoy has the same line, with a switch of its own the '
+            'engine never hears', (t) async {
+          await _world(t, container: HaloContainer.decoy);
+          final told = await _coverWorld(t);
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          expect(
+            find
+                .text(
+                  'Sends small dummy messages to your own inbox while Kryfo is in use.',
+                )
+                .hitTestable(),
+            findsOneWidget,
+          );
+          await t.tap(find.byKey(const ValueKey('coverLine')));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          expect(told, isEmpty);
+          expect(appState.coverSwitch, isTrue);
+          final prefs = await SharedPreferences.getInstance();
+          expect(prefs.getBool(kCoverOnKey), isNull);
+          expect(prefs.getBool('d.kryfo.cover.decoy'), isFalse);
+          // read back the next time, and held as the real one is
+          await devClose(t);
+          await _world(
+            t,
+            container: HaloContainer.decoy,
+            prefs: {'d.kryfo.cover.decoy': true},
+          );
+          await _coverWorld(t, held: 'public');
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_cover(t), (
+            true,
+            l10n.settingsPaused,
+            l10n.settingsCoverTrafficLine,
+          ));
+          expect(t.takeException(), isNull);
+          await devClose(t);
+        });
+
+        testWidgets('a decoy\'s reasons are the real one\'s, whatever the '
+            'real switch says', (t) async {
+          await _world(
+            t,
+            container: HaloContainer.decoy,
+            prefs: {'d.kryfo.cover.decoy': true},
+          );
+          await _coverWorld(t, held: 'relay');
+          await t.runAsync(() => appState.setCoverSwitch(false));
+          await t.runAsync(() => loadCoverDecoyOn(HaloContainer.decoy));
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          await _settle(t);
+          expect(_cover(t), (
+            true,
+            l10n.settingsCoverStarting,
+            l10n.settingsCoverStartingLine,
+          ));
+          engineCoverHeld = () => 'route';
+          appState.notifyListeners();
+          await _settle(t);
+          expect(_cover(t), (
+            true,
+            l10n.settingsPaused,
+            l10n.settingsCoverFast,
+          ));
+          engineCoverHeld = () => '';
+          appState.notifyListeners();
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (true, l10n.settingsOn));
+          expect(t.takeException(), isNull);
+          await devClose(t);
+        });
+
+        for (final decoy in [false, true]) {
+          testWidgets('the info mark opens what it needs, its own tap, '
+              '${decoy ? 'in a decoy' : 'everyday'}', (t) async {
+            await _world(
+              t,
+              container: decoy ? HaloContainer.decoy : HaloContainer.everyday,
+              prefs: {'d.kryfo.cover.decoy': true},
+            );
+            await _coverWorld(t, held: 'knock');
+            if (decoy) {
+              await t.runAsync(() => loadCoverDecoyOn(HaloContainer.decoy));
+            }
+            appState.sendModeForTest = 'balanced';
+            addTearDown(() => appState.sendModeForTest = 'private');
+            await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+            await _settle(t);
+            final sem = t.ensureSemantics();
+            await t.pump();
+            expect(
+              find.bySemanticsLabel('About light cover traffic'),
+              findsOneWidget,
+            );
+            sem.dispose();
+            final at = t.getCenter(find.byIcon(Icons.info_outline_rounded));
+            // a finger's width off the mark still finds it
+            await t.tapAt(at + const Offset(18, 12));
+            await _settle(t);
+            expect(find.text('It runs when:'), findsOneWidget);
+            expect(find.byType(CoverInfo), findsOneWidget);
+            final info = t.widget<CoverInfo>(find.byType(CoverInfo));
+            expect(info.private, isFalse);
+            expect(info.saverOff, isTrue);
+            // the sheet is its three lines and nothing else: why it waits
+            // is the row's
+            expect(find.byType(CoverCondition), findsNWidgets(3));
+            expect(find.text(l10n.settingsCoverPush), findsNothing);
+            expect(
+              find.text('Kryfo is open (or in the tray on PC)'),
+              findsOneWidget,
+            );
+            // the switch did not move
+            expect(_cover(t)!.$1, isTrue);
+            await t.tap(find.text('Got it'));
+            await _settle(t);
+            expect(find.byType(CoverInfo), findsNothing);
+            // the rest of the line is still the switch
+            await t.tap(find.text(l10n.settingsCoverFast));
+            await _settle(t);
+            expect(_cover(t)!.$1, isFalse);
+            expect(find.byType(CoverInfo), findsNothing);
+            expect(t.takeException(), isNull);
+            await devClose(t);
+          });
+        }
+
+        testWidgets('a decoy\'s switch saved off reads off from the first '
+            'frame', (t) async {
+          await _world(
+            t,
+            container: HaloContainer.decoy,
+            prefs: {'d.kryfo.cover.decoy': false},
+          );
+          await _coverWorld(t);
+          // as the decoy's unlock reads it
+          await t.runAsync(() => loadCoverDecoyOn(HaloContainer.decoy));
+          await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
+          await _settle(t);
+          expect(_read(t, 'Light cover traffic'), (false, l10n.settingsOff));
           await devClose(t);
         });
 
@@ -284,6 +571,142 @@ void main() {
     }
   });
 
+  group('block AI and screenshots', () {
+    // the window calls, as method=on
+    late List<String> told;
+    Future<void> world(
+      WidgetTester t, {
+      Map<String, String> store = const {},
+      HaloContainer container = HaloContainer.everyday,
+    }) async {
+      await _world(t, container: container, size: const Size(720, 4000));
+      FlutterSecureStorage.setMockInitialValues({...store});
+      told = [];
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('halo/platform'),
+        (c) async {
+          if (c.method == 'setSecure' || c.method == 'setBlockAi') {
+            told.add('${c.method}=${(c.arguments as Map)['on']}');
+          }
+          return null;
+        },
+      );
+      await t.runAsync(appState.loadScreenSecure);
+      told.clear();
+    }
+
+    testWidgets('off at first, last in the card, its line under it', (t) async {
+      await world(t);
+      await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+      await _settle(t);
+      expect(_read(t, l10n.settingsBlockAi), (false, l10n.settingsOff));
+      expect(
+        find.text(
+          "Stops screenshots, and stops Gemini and other assistants from "
+          "reading Kryfo.",
+        ),
+        findsOneWidget,
+      );
+      // after backup, and the meter keeps its three
+      double y(String l) => t
+          .getTopLeft(
+            find.byWidgetPredicate((w) => w is ProtectionLine && w.label == l),
+          )
+          .dy;
+      expect(
+        y(l10n.settingsBlockAi),
+        greaterThan(y(l10n.settingsProtectBackup)),
+      );
+      expect(
+        t.widget<ProtectionMeter>(find.byType(ProtectionMeter)).on.length,
+        3,
+      );
+      // a switch, not a page: no chevron
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('blockAiLine')),
+          matching: find.byIcon(Icons.chevron_right),
+        ),
+        findsNothing,
+      );
+      await devClose(t);
+    });
+
+    testWidgets('a tap turns it on and off, kept and told to the window', (
+      t,
+    ) async {
+      await world(t);
+      await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+      await _settle(t);
+      await t.tap(find.byKey(const ValueKey('blockAiLine')));
+      await _settle(t);
+      expect(_read(t, l10n.settingsBlockAi), (true, l10n.settingsOn));
+      expect(appState.blockAiOn, isTrue);
+      expect(await const FlutterSecureStorage().read(key: kBlockAiKey), 'true');
+      expect(told, ['setSecure=true', 'setBlockAi=true']);
+      // a switch to a screen reader, said on or off
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('blockAiLine')),
+          matching: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.toggled == true,
+          ),
+        ),
+        findsOneWidget,
+      );
+      await t.tap(find.byKey(const ValueKey('blockAiLine')));
+      await _settle(t);
+      expect(_read(t, l10n.settingsBlockAi), (false, l10n.settingsOff));
+      expect(
+        await const FlutterSecureStorage().read(key: kBlockAiKey),
+        'false',
+      );
+      expect(told, [
+        'setSecure=true',
+        'setBlockAi=true',
+        'setSecure=false',
+        'setBlockAi=false',
+      ]);
+      await devClose(t);
+    });
+
+    testWidgets('the decoy shows and turns the same switch', (t) async {
+      await world(
+        t,
+        store: {kBlockAiKey: 'true'},
+        container: HaloContainer.decoy,
+      );
+      await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+      await _settle(t);
+      expect(_read(t, l10n.settingsBlockAi), (true, l10n.settingsOn));
+      await t.tap(find.byKey(const ValueKey('blockAiLine')));
+      await _settle(t);
+      expect(
+        await const FlutterSecureStorage().read(key: kBlockAiKey),
+        'false',
+      );
+      await devClose(t);
+    });
+
+    testWidgets('readable at a small width with large text, in arabic', (
+      t,
+    ) async {
+      for (final locale in [const Locale('en'), const Locale('ar')]) {
+        await world(t, store: {kBlockAiKey: 'true'});
+        setL10nLocale(locale);
+        addTearDown(() => setL10nLocale(const Locale('en')));
+        t.view.physicalSize = const Size(640, 4000);
+        await t.pumpWidget(
+          devApp(const SettingsScreen(), still: true, scale: 2),
+        );
+        await _settle(t);
+        expect(t.takeException(), isNull);
+        expect(_line(t, l10n.settingsBlockAi), isNotNull);
+        await devClose(t);
+      }
+    });
+  });
+
   group('on a computer', () {
     for (final (seal, on, words) in [
       (ComputerSeal.passphrase, true, () => l10n.settingsOn),
@@ -301,9 +724,27 @@ void main() {
         expect(_line(t, l10n.settingsAppLock), isNull);
         expect(_line(t, 'Screenshots'), isNull);
         expect(_line(t, l10n.settingsProtectBackup), isNotNull);
+        // a computer cannot keep its window from screenshots
+        expect(_line(t, l10n.settingsBlockAi), isNull);
         await devClose(t);
       });
     }
+
+    testWidgets('windows: the block line, with what windows keeps out', (
+      t,
+    ) async {
+      await _world(t, size: const Size(2560, 4000));
+      _desk(_Lock(ComputerSeal.keyring));
+      blockAiWindowsForTest = true;
+      addTearDown(() => blockAiWindowsForTest = null);
+      await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+      await _settle(t);
+      final line = _line(t, l10n.settingsBlockAi);
+      expect(line, isNotNull);
+      expect(line!.note, l10n.settingsBlockAiLineDesk);
+      expect(line.note, contains('Windows Recall'));
+      await devClose(t);
+    });
 
     testWidgets('off then on follows the lock, and the line opens its page', (
       t,

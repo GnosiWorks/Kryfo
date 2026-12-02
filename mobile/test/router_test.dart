@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead;
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
@@ -30,7 +31,7 @@ import 'package:kryfo/stranger_gate.dart' show Shelved;
 import 'package:kryfo/session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _v = 'visible-plain-row';
 const _gone = 'former-quiet-one';
 const _g2 = 'g2hidden0001';
@@ -152,6 +153,17 @@ class _Seal implements VaultSeal {
 }
 
 class _Io implements AppIo {
+  @override
+  Future<({HandleRead read, String? invite})> requestRegistry(
+    String hint,
+  ) async => (read: HandleRead.nobody, invite: null);
+
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async {}
   // nothing here types
   @override
   Future<String> typingSeal(String peer, String plain) =>
@@ -613,6 +625,18 @@ class _Mem implements HaloDb {
             )
             .length,
       );
+  // no delete here takes a slot back: the rows are the count
+  @override
+  Future<int> requestsFrom(String peerId) => countMessagesFrom(peerId);
+  @override
+  Future<bool> takeRequestSlot(String peerId, {int? cap}) async =>
+      cap == null || await countMessagesFrom(peerId) < cap;
+  @override
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {}
+  @override
+  Future<bool> turnedAway(String peerId) async => false;
+  @override
+  Future<bool> countedRequest(String peerId) async => false;
   @override
   Future<Map<String, Object?>?> shieldFor(String haloId) async =>
       _hit('shieldFor', haloId, null);
@@ -664,6 +688,7 @@ class _Mem implements HaloDb {
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {
     _hit('markDelivered', msgUid, null);
     delivered.add(msgUid);

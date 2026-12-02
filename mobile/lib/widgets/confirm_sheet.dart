@@ -263,6 +263,100 @@ Future<bool> showConfirmSheet(
   return r == true;
 }
 
+/// a 1:1 chat's clear: for me alone, or with [box] ticked for them too.
+/// [name] is theirs as the box says it. with [canBoth] false the box stays
+/// unticked and says why. [onlyLine] is what an unticked clear says.
+/// true for both, false for me alone, null when kept or dismissed
+Future<bool?> showClearChatSheet(
+  BuildContext context, {
+  required String name,
+  required bool box,
+  required bool canBoth,
+  required String onlyLine,
+  LockGuard? shutOnLock,
+}) => showHaloSheet<bool>(
+  context,
+  builder: (ctx) {
+    var both = false;
+    final body = StatefulBuilder(
+      builder: (ctx, set) => _frame([
+        _title(l10n.chatClearChatTitle, color: HaloColors.roseText),
+        const SizedBox(height: 8),
+        _line(both ? l10n.chatClearForBoth : onlyLine),
+        if (box) ...[
+          const SizedBox(height: 10),
+          _ClearBox(
+            label: l10n.chatClearAlsoFor(ltr(name)),
+            on: both,
+            onTap: canBoth ? () => set(() => both = !both) : null,
+          ),
+          if (!canBoth)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 36),
+              child: Text(
+                l10n.chatClearNeedsLatest,
+                style: HaloType.sans(
+                  size: 12,
+                  color: HaloColors.text,
+                  height: 1.35,
+                ),
+              ),
+            ),
+        ],
+        const SizedBox(height: 16),
+        _primary(l10n.chatClear, () => Navigator.pop(ctx, both), rose: true),
+        const SizedBox(height: 6),
+        _quiet(l10n.commonCancel, () => Navigator.pop(ctx)),
+      ]),
+    );
+    return shutOnLock == null
+        ? body
+        : ShutOnLock(guard: shutOnLock, child: body);
+  },
+);
+
+// the clear sheet's box: off it may look off, its words stay readable
+class _ClearBox extends StatelessWidget {
+  const _ClearBox({required this.label, required this.on, this.onTap});
+  final String label;
+  final bool on;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final can = onTap != null;
+    return MergeSemantics(
+      child: Semantics(
+        checked: on,
+        enabled: can,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              children: [
+                Icon(
+                  on ? Icons.check_box_rounded : Icons.check_box_outline_blank,
+                  size: 22,
+                  color: on ? HaloColors.amber : HaloColors.text3,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: HaloType.sans(size: 14, color: HaloColors.text),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 // the same question with a further answer beside it, such as remove and
 // also shut the door. 'yes', 'more', or null when kept or dismissed. rose
 // unless told: most such answers destroy something. [detail] as above

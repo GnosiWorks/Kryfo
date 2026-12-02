@@ -147,8 +147,24 @@ func dropLane(lane string) {
 	// the lane's client from tor's socks port too (knock.go), or the next
 	// one on this lane would ride the old circuit
 	delete(cachedNostrClients, "tor:"+lane)
+	cachedNostrGen++
 	cachedNostrClientMu.Unlock()
 	pubCloseAll(lane)
+}
+
+// a rotated unit's lane takes a new socks name for its visit, so a new
+// circuit. its sockets of the old name live on until they close
+func renewLaneName(lane string) {
+	laneMu.Lock()
+	delete(laneNames, lane)
+	laneMu.Unlock()
+	cachedNostrClientMu.Lock()
+	delete(cachedNostrClients, lane)
+	delete(cachedNostrClients, "tor:"+lane)
+	// a client being built under the old name is not kept
+	cachedNostrKeyGen[lane]++
+	cachedNostrKeyGen["tor:"+lane]++
+	cachedNostrClientMu.Unlock()
 }
 
 // over tor a pong often takes longer than the library's 800ms, and three late
@@ -171,8 +187,8 @@ func subscribeRelayOptions() nostr.RelayOptions {
 }
 
 // the same for a socket of lane to relay u: whatever goes through tor gets
-// tor's on every route. on fast the lanes that keep tor (rooms, pairs, first
-// contact, hello, hidden), the backups and the public relays reach theirs
+// tor's on every route. on fast the lanes that keep tor (rooms, pairs,
+// hidden), the backups and the public relays reach theirs
 // through tor too, and the library's 800ms closed them about once a minute
 func relayOptionsFor(lane, u string) nostr.RelayOptions {
 	if modeNeedsTor() || relayOverTor(lane, u) {

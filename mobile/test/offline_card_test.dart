@@ -27,6 +27,8 @@ import 'arrival_fakes.dart';
 class _Engine implements HaloEngine {
   int reconnects = 0;
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => const {};
   @override
   Future<String> reconnectNow() async {

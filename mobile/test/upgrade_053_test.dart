@@ -19,6 +19,7 @@ import 'package:kryfo/main.dart';
 import 'package:kryfo/screens/key_verification_screen.dart';
 import 'package:kryfo/signal_ffi/kryfo_signal.dart';
 import 'package:kryfo/signal_session.dart';
+import 'package:kryfo/twin_triggers.dart' show kTwinTriggers;
 import 'package:kryfo/wire_pad.dart' show unpad;
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -342,7 +343,7 @@ void main() {
         );
         await raw.close();
         final db = await (f == 'halo.db' ? everyday() : decoy());
-        expect(await db.getVersion(), 98, reason: f);
+        expect(await db.getVersion(), 100, reason: f);
         final rows = await identityRows(db);
         expect(rows.map((r) => r.id), [kMainIdent], reason: f);
         final row = rows.single;
@@ -463,5 +464,51 @@ void main() {
       },
       skip: needsShim,
     );
+  });
+
+  test('a uid\'s triggers take only their own chat after the upgrade', () async {
+    if (skip()) return;
+    Future<Map<String, String>> shapes(Database d) async => {
+      for (final r in await d.rawQuery(
+        "SELECT name, sql FROM sqlite_master WHERE type = 'trigger'",
+      ))
+        if (kTwinTriggers.containsKey(r['name']))
+          r['name'] as String: r['sql'] as String,
+    };
+    String tail(String sql, String name) =>
+        sql.substring(sql.indexOf(name) + name.length).trim();
+    final raw = await openDatabase(
+      p.absolute('$_fixtures/halo.db'),
+      readOnly: true,
+      singleInstance: false,
+    );
+    final old = await shapes(raw);
+    await raw.close();
+    expect(old, isNotEmpty);
+    for (final open in [everyday, decoy]) {
+      final d = await open();
+      final now = await shapes(d);
+      expect(now.keys, containsAll(old.keys));
+      for (final e in now.entries) {
+        expect(
+          tail(e.value, e.key),
+          tail(kTwinTriggers[e.key]!, e.key),
+          reason: e.key,
+        );
+      }
+      // every trigger fires on a delete and none names a column not there
+      await d.insert('messages', {
+        'peer_id': _alice,
+        'direction': 'in',
+        'plaintext': 'x',
+        'sent_at': 1,
+        'msg_uid': 'twin-check',
+        'poll': '{}',
+      });
+      expect(
+        await d.delete('messages', where: "msg_uid = 'twin-check'"),
+        1,
+      );
+    }
   });
 }

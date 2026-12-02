@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// a pdf's pages, drawn by android's own renderer (PdfPages.kt): no pdf
-// library in the app. the plaintext goes over as an anonymous file in
-// memory (phone_seal.dart plainViewOf), zeroed when the document closes,
-// and pages come back as pixels that live only in memory. the lock closes
-// every document and drops every page
+// a pdf's pages, drawn by android's own renderer: no pdf library in the
+// app, and the renderer not in the app's process either. it runs in the
+// parse process (ParseService.kt, isolated: no keys, no files of ours, no
+// network), which PdfPages.kt talks to. the plaintext goes over as an
+// anonymous file in memory (phone_seal.dart plainViewOf), zeroed when the
+// document closes, and pages come back as pixels that live only in memory.
+// the lock closes every document, drops every page and ends that process
 import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
@@ -17,12 +19,14 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'dlog.dart';
+import 'file_pages.dart' show forgetFilePages;
 import 'phone_seal.dart' show PlainView, plainViewOfLater;
 import 'picture_lock.dart' show picturesShut;
 
 const _channel = MethodChannel('kryfo/pdf');
 
-/// why a pdf did not open. struck: it took the app down once while drawn
+/// why a pdf did not open. struck: it took the renderer's process down or
+/// hung it once
 enum PdfTrouble { locked, unreadable, struck }
 
 class PdfOpenFailed implements Exception {
@@ -30,10 +34,18 @@ class PdfOpenFailed implements Exception {
   const PdfOpenFailed(this.why);
 }
 
-/// what draws the pages: the phone, or a test's stand-in
+/// the renderer's process went down, or hung, under a call for a file:
+/// that file's mark stays, and it is not drawn here again
+class PdfDied implements Exception {
+  const PdfDied();
+}
+
+/// what draws the pages: the phone, or a test's stand-in. render and find
+/// throw [PdfDied] when the renderer went down under them
 abstract class PdfBackend {
-  /// {id, pages, sizes: [w, h, ...] in points, find}, or {error}. [first]:
-  /// only the first page's size, for a glance
+  /// {id, pages, sizes: [w, h, ...] in points, find}, or {error}: locked,
+  /// unreadable, or died (the renderer went down). [first]: only the first
+  /// page's size, for a glance
   Future<Map<Object?, Object?>?> open(String path, {bool first = false});
   Future<({int w, int h, Uint8List rgba})?> render(int id, int page, int width);
   Future<List<int>> find(int id, String words);
@@ -59,6 +71,7 @@ class _PhoneBackend implements PdfBackend {
       'page': page,
       'width': width,
     });
+    if (m?['error'] == 'died') throw const PdfDied();
     final b = m?['rgba'];
     if (m == null || b is! Uint8List) return null;
     // the channel's bytes are read-only: a copy the page can zero after
@@ -67,15 +80,19 @@ class _PhoneBackend implements PdfBackend {
 
   @override
   Future<List<int>> find(int id, String words) async {
-    final r = await _channel.invokeListMethod<int>('find', {
+    final r = await _channel.invokeMethod<Object?>('find', {
       'id': id,
       'words': words,
     });
-    return r ?? const [];
+    if (r is Map && r['error'] == 'died') throw const PdfDied();
+    return r is List ? r.cast<int>() : const [];
   }
 
   @override
   Future<void> close(int id) => _channel.invokeMethod('close', {'id': id});
+
+  /// the lock: the renderer's process ends now, whatever it is drawing
+  Future<void> shut() => _channel.invokeMethod('shut');
 }
 
 PdfBackend _backend = _PhoneBackend();
@@ -87,22 +104,27 @@ set pdfBackendForTest(PdfBackend? b) => _backend = b ?? _PhoneBackend();
 @visibleForTesting
 int get pdfDocsOpen => _open.length;
 
-// ---- the renderer's marks: a pdf that took the app down is not drawn again
+// ---- the renderer's marks: a pdf that took it down is not drawn again
 
-// a pdf that crashes the phone's renderer takes the app with it, every time
-// a chat that shows it opens. so a mark goes down before each call into the
-// renderer for a file and comes up after it; a mark found with no call
-// running means that file brought the app down, and it is never drawn here
-// again: its tile, and Open with. the mark's name is a hash of the path
+// a pdf that crashes or hangs the phone's renderer takes its process down,
+// every time a chat that shows it opens (the app itself, before the
+// renderer had a process of its own). so a mark goes down before each call
+// into the renderer for a file and comes up after it; a mark found with no
+// call running means that file brought the renderer down, and it is never
+// drawn here again: its tile, and Open with. a call that ends with the
+// renderer gone ([PdfDied]) leaves its mark. the mark's name is a hash of
+// the path
 String? _marksDir;
 bool _marksAsked = false;
 final Map<String, int> _drawing = {};
+final Set<String> _died = {};
 
 @visibleForTesting
 set pdfMarksDirForTest(String? dir) {
   _marksDir = dir;
   _marksAsked = dir != null;
   _drawing.clear();
+  _died.clear();
 }
 
 Future<String?> _marks() async {
@@ -152,13 +174,19 @@ Future<T> _marked<T>(String path, Future<T> Function() call) async {
   }
   try {
     return await call();
+  } on PdfDied {
+    _died.add(path);
+    rethrow;
   } finally {
     final left = (_drawing[path] ?? 1) - 1;
     if (left <= 0) {
       _drawing.remove(path);
-      try {
-        mark?.deleteSync();
-      } catch (_) {}
+      // the renderer went down under this file: its mark stays
+      if (!_died.remove(path)) {
+        try {
+          mark?.deleteSync();
+        } catch (_) {}
+      }
     } else {
       _drawing[path] = left;
     }
@@ -181,7 +209,12 @@ void closeAllPdfs() {
   for (final d in _open.toList()) {
     unawaited(d.close());
   }
+  final b = _backend;
+  if (b is _PhoneBackend) {
+    unawaited(b.shut().catchError((Object _) {}));
+  }
   forgetPdfPreviews();
+  forgetFilePages();
 }
 
 class PdfDoc {
@@ -227,7 +260,11 @@ class PdfDoc {
         stop: () => picturesShut.value,
       );
       final v = view;
-      final m = await _marked(path, () => _backend.open(v.path, first: first));
+      final m = await _marked(path, () async {
+        final m = await _backend.open(v.path, first: first);
+        if (m?['error'] == 'died') throw const PdfDied();
+        return m;
+      });
       final err = m?['error'];
       if (m == null || err != null) {
         throw PdfOpenFailed(
@@ -258,6 +295,10 @@ class PdfDoc {
     } on PdfOpenFailed {
       view?.close();
       rethrow;
+    } on PdfDied {
+      dlog('pdf: the renderer went down on open');
+      view?.close();
+      throw const PdfOpenFailed(PdfTrouble.struck);
     } catch (e) {
       dlog('pdf: not opened (${e.runtimeType})');
       view?.close();

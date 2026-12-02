@@ -127,6 +127,21 @@ mixin _ChatSettingRows {
     );
   }
 
+  /// a chat's unread count, by its notification payload: a group's starts
+  /// with 'group:'
+  Future<int> unreadIn(String chat) async {
+    final db = await open();
+    final group = chat.startsWith('group:');
+    final rows = await db.query(
+      group ? 'groups' : 'contacts',
+      columns: ['unread'],
+      where: group ? 'group_id = ?' : 'halo_id = ?',
+      whereArgs: [group ? chat.substring(6) : chat],
+      limit: 1,
+    );
+    return rows.isEmpty ? 0 : (rows.first['unread'] as int? ?? 0);
+  }
+
   Future<void> clearUnread(String peerId) async {
     final db = await open();
     await db.update(
@@ -289,12 +304,14 @@ mixin _ChatSettingRows {
   }
 
   // what a 1:1 envelope from [peer] says of the block. [counts]: a message
-  // of theirs (shotsCanAfter). true when anything changed
+  // of theirs (shotsCanAfter). [fromDevice]: a device's copy, which says
+  // nothing of their phone. true when anything changed
   Future<bool> takeShots(
     String peer,
     ShotsWord? word, {
     required bool counts,
     int? written,
+    bool fromDevice = false,
   }) async {
     final db = await open();
     return db.transaction((t) async {
@@ -310,12 +327,14 @@ mixin _ChatSettingRows {
       // a request sets nothing on this screen: it could keep its own words
       // from being kept
       final accepted = rows.first['accepted'] == 1;
-      final can = shotsCanAfter(
-        was.can,
-        carried: word != null,
-        counts: counts,
-        written: written,
-      );
+      final can = fromDevice
+          ? null
+          : shotsCanAfter(
+              was.can,
+              carried: word != null,
+              counts: counts,
+              written: written,
+            );
       final now = DateTime.now().millisecondsSinceEpoch;
       final took =
           accepted &&

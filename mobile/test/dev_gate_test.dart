@@ -563,6 +563,10 @@ void main() {
         "'HaloNostrSendDeviceOpener'",
         "'HaloNostrSend'",
       ],
+      'Future<String> nostrSendLast(': [
+        'devPairRefused(',
+        "'HaloNostrSendLast'",
+      ],
     };
     for (final e in doors.entries) {
       final b = body(e.key);
@@ -593,5 +597,6 @@ void main() {
     expect(count("'HaloRoomSendFirstContact'"), 1);
     expect(count("'HaloRoomSubscribe'"), 1);
     expect(count("'HaloNostrSendDeviceOpener'"), 1);
+    expect(count("'HaloNostrSendLast'"), 1);
   });
 }

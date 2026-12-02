@@ -8,6 +8,7 @@ import "C"
 
 import (
 	"encoding/json"
+	"slices"
 	"sync"
 	"time"
 )
@@ -199,11 +200,16 @@ type transportView struct {
 	CtrlTimeouts int64 `json:"ctrl_timeouts"`
 	// calls in a row nothing answered: two or more is a control port gone
 	CtrlSilent int64 `json:"ctrl_silent"`
+	// tor says ready and nothing answered past every bounce: a new process
+	// would help (an embedded tor cannot be made again in this one)
+	RestartWanted bool `json:"restart_wanted"`
 	// how the check after the last network change ended
 	NetCheck string `json:"net_check"`
 	// the latest bounces newest first, and the count of each kind
 	Bounces      []bounceNote   `json:"bounces"`
 	BounceCounts map[string]int `json:"bounce_counts"`
+	// tor's counts, in a debug build only (torcounts.go)
+	TorCounts *torCountsView `json:"tor_counts,omitempty"`
 }
 
 func transportSnapshot() transportView {
@@ -220,8 +226,10 @@ func transportSnapshot() transportView {
 	v.CtrlDials = ctrlDialCount()
 	v.CtrlTimeouts = ctrlTimeoutCount()
 	v.CtrlSilent = ctrlSilentCount()
+	v.RestartWanted = restartWanted()
 	v.NetCheck = lastNetCheck()
 	v.Bounces, v.BounceCounts = bounceSnapshot()
+	v.TorCounts = torCountsNow()
 
 	mu.Lock()
 	v.OnionAddr = myAddr
@@ -237,36 +245,8 @@ func transportSnapshot() transportView {
 	nostrMu.Unlock()
 	v.SubCount = len(v.Subs)
 
+	v.Relays = relayRows(urls, backups, true)
 	now := time.Now()
-	quick := quickerStore(urls)
-	inUse := len(backups) > 0 && backupsOn()
-	relayHealthMu.Lock()
-	for _, u := range append(urls, backups...) {
-		rv := relayView{URL: u, Fails: relayFails[u]}
-		rv.Store = storeOf(urls, u)
-		rv.Backup = containsStr(backups, u) && !containsStr(urls, u)
-		rv.InUse = rv.Backup && inUse
-		rv.Quicker = rv.Store != "" && rv.Store == quick
-		rv.Ms = relayMsOf(u)
-		// up: it answered lately either way in, and the direct way has not
-		// failed since. fails is the direct way's alone
-		rv.TorFails = relayFails[torRowPrefix+u]
-		if relayFails[u] == 0 {
-			for _, k := range []string{u, torRowPrefix + u} {
-				if at, ok := relayUpAt[k]; ok && now.Sub(at) < ownUpRecent {
-					rv.Up = true
-				}
-			}
-		}
-		rv.CatchupMs, rv.CatchupDrop, rv.CatchupLong, rv.CatchupSeen = catchupOf(u)
-		rv.ConnectMs, rv.CatchupPages, rv.CatchupEvents, rv.CatchupSubs, rv.CatchupDropped = catchupDetailOf(u)
-		if till, ok := relayCoolTill[u]; ok && now.Before(till) {
-			rv.Benched = true
-			rv.BenchFor = int(time.Until(till).Seconds())
-		}
-		v.Relays = append(v.Relays, rv)
-	}
-	relayHealthMu.Unlock()
 
 	txMu.RLock()
 	v.PublishingS = -1
@@ -284,6 +264,68 @@ func transportSnapshot() transportView {
 	txMu.RUnlock()
 
 	return v
+}
+
+// the relay rows: what the banner and the outbox read every few seconds.
+// withCatchup adds each relay's last catch-up, one walk of every address's
+// record for all rows at once
+func relayRows(urls, backups []string, withCatchup bool) []relayView {
+	var ups map[string]catchupAgg
+	if withCatchup {
+		ups = catchupByRelay()
+	}
+	now := time.Now()
+	quick := quickerStore(urls)
+	inUse := len(backups) > 0 && backupsOn()
+	var out []relayView
+	relayHealthMu.Lock()
+	defer relayHealthMu.Unlock()
+	for _, u := range append(slices.Clone(urls), backups...) {
+		rv := relayView{URL: u, Fails: relayFails[u]}
+		rv.Store = storeOf(urls, u)
+		rv.Backup = containsStr(backups, u) && !containsStr(urls, u)
+		rv.InUse = rv.Backup && inUse
+		rv.Quicker = rv.Store != "" && rv.Store == quick
+		rv.Ms = relayMsOf(u)
+		// up: it answered lately either way in, and the direct way has not
+		// failed since. fails is the direct way's alone
+		rv.TorFails = relayFails[torRowPrefix+u]
+		if relayFails[u] == 0 {
+			for _, k := range []string{u, torRowPrefix + u} {
+				if at, ok := relayUpAt[k]; ok && now.Sub(at) < ownUpRecent {
+					rv.Up = true
+				}
+			}
+		}
+		if a, ok := ups[u]; ok {
+			r := a.slow
+			rv.CatchupMs, rv.CatchupDrop, rv.CatchupLong, rv.CatchupSeen = r.Ms, r.Dropped, r.Long, true
+			rv.ConnectMs, rv.CatchupPages, rv.CatchupEvents, rv.CatchupSubs, rv.CatchupDropped = r.ConnectMs, r.Pages, r.Events, a.subs, a.dropped
+		}
+		if till, ok := relayCoolTill[u]; ok && now.Before(till) {
+			rv.Benched = true
+			rv.BenchFor = int(time.Until(till).Seconds())
+		}
+		out = append(out, rv)
+	}
+	return out
+}
+
+// the rows alone, without the catch-ups or the addresses: the app's
+// sampler reads these every 5 s, and the full state is a walk of every
+// address and ~130 KB at 2,000 contacts
+//
+//export HaloRelayRows
+func HaloRelayRows() *C.char {
+	nostrMu.Lock()
+	urls := append([]string(nil), nostrRelays...)
+	backups := append([]string(nil), nostrBackups...)
+	nostrMu.Unlock()
+	b, err := json.Marshal(relayRows(urls, backups, false))
+	if err != nil || string(b) == "null" {
+		return C.CString("[]")
+	}
+	return C.CString(string(b))
 }
 
 //export HaloTransportState

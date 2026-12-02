@@ -136,7 +136,8 @@ void main() {
     await _rest(t);
     await t.tap(find.text(l10n.handleDeleteThisHandle));
     await _rest(t);
-    await t.tap(find.text(l10n.handleDeleteYes));
+    // the sheet's answer, over the row of the same words
+    await t.tap(find.text(l10n.handleDeleteYes).last);
     await _rest(t);
     expect(reg.asked, ['release wren']);
     // back, before the registry answers
@@ -151,6 +152,31 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  testWidgets('a 3 letter handle from before the 5 rule shows and lets go', (
+    t,
+  ) async {
+    _phone(t);
+    registry();
+    await devWorld();
+    await appState.setMyHandle('ann', invite: 'halo:old');
+    addTearDown(() => appState.setMyHandle(null));
+    await t.pumpWidget(_app());
+    await t.tap(find.text('open'));
+    await _rest(t);
+    expect(find.textContaining('ann'), findsWidgets);
+    expect(find.text(l10n.handleNameRule), findsNothing);
+    await t.tap(find.text(l10n.handleDeleteThisHandle));
+    await _rest(t);
+    // the sheet's answer, over the row of the same words
+    await t.tap(find.text(l10n.handleDeleteYes).last);
+    await _rest(t);
+    expect(reg.asked, ['release ann']);
+    reg.release.complete('ok');
+    await _rest(t);
+    expect(appState.myHandle, isNull);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('a handle claimed while the page is taken away is kept', (
     t,
   ) async {
@@ -161,7 +187,7 @@ void main() {
     await t.pumpWidget(_app());
     await t.tap(find.text('open'));
     await _rest(t);
-    await t.enterText(find.byType(TextField).first, 'wren');
+    await t.enterText(find.byType(TextField).first, 'wrens');
     await t.pump();
     await _rest(t);
     await t.enterText(find.byType(TextField).at(1), 'hello');
@@ -169,42 +195,78 @@ void main() {
     await t.ensureVisible(find.text(l10n.handleClaimThisHandle));
     await t.tap(find.text(l10n.handleClaimThisHandle));
     await t.pump();
-    expect(reg.asked, ['claim wren']);
+    expect(reg.asked, ['claim wrens']);
     // the lock renews the navigator: the page is gone mid-request
     await t.pumpWidget(const SizedBox());
     reg.claim.complete('ok');
     await _rest(t);
-    expect(appState.myHandle, 'wren');
-    expect(await secureStore.read(key: 'my_handle'), 'wren');
+    expect(appState.myHandle, 'wrens');
+    expect(await secureStore.read(key: 'my_handle'), 'wrens');
     expect(await secureStore.read(key: 'my_handle_bio'), 'hello');
     expect(await secureStore.read(key: kHandleClaimedKey), isNotNull);
   });
 
-  testWidgets('a slow claim says the registry is still being reached, and '
-      'the line goes with the answer', (t) async {
-    _phone(t);
-    registry();
-    await devWorld();
-    addTearDown(() => appState.setMyHandle(null));
-    await t.pumpWidget(_app());
-    await t.tap(find.text('open'));
-    await _rest(t);
-    await t.enterText(find.byType(TextField).first, 'wren');
-    await t.pump();
-    await _rest(t);
-    await t.ensureVisible(find.text(l10n.handleClaimThisHandle));
-    await t.tap(find.text(l10n.handleClaimThisHandle));
-    await _rest(t, 5);
-    expect(find.text(l10n.handleStillReaching), findsNothing);
-    await _rest(t, 6);
-    expect(find.text(l10n.handleStillReaching), findsOneWidget);
-    reg.claim.complete('ok');
-    await _rest(t);
-    expect(find.text(l10n.handleStillReaching), findsNothing);
-    expect(appState.myHandle, 'wren');
-    await t.pumpWidget(const SizedBox());
-    await _rest(t);
-  });
+  for (final mode in ['private', 'balanced']) {
+    final onTor = mode == 'private';
+    testWidgets(
+      onTor
+          ? 'a slow claim says the registry is still being reached, and '
+                'the line goes with the answer'
+          : 'a slow claim on $mode says nothing of tor, as the registry is '
+                'asked straight',
+      (t) async {
+        appState.sendModeForTest = mode;
+        _phone(t);
+        registry();
+        await devWorld();
+        addTearDown(() => appState.setMyHandle(null));
+        await t.pumpWidget(_app());
+        await t.tap(find.text('open'));
+        await _rest(t);
+        await t.enterText(find.byType(TextField).first, 'wrens');
+        await t.pump();
+        await _rest(t);
+        await t.ensureVisible(find.text(l10n.handleClaimThisHandle));
+        await t.tap(find.text(l10n.handleClaimThisHandle));
+        await _rest(t, 5);
+        expect(find.text(l10n.handleStillReaching), findsNothing);
+        await _rest(t, 6);
+        expect(
+          find.text(l10n.handleStillReaching),
+          onTor ? findsOneWidget : findsNothing,
+        );
+        reg.claim.complete('ok');
+        await _rest(t);
+        expect(find.text(l10n.handleStillReaching), findsNothing);
+        expect(appState.myHandle, 'wrens');
+        await t.pumpWidget(const SizedBox());
+        await _rest(t);
+      },
+    );
+  }
+
+  for (final mode in ['private', 'balanced']) {
+    testWidgets('a slow check on $mode', (t) async {
+      appState.sendModeForTest = mode;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: buildHaloTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: HandleAvailability(state: 'checking', slow: true),
+          ),
+        ),
+      );
+      await t.pump(const Duration(seconds: 1));
+      expect(
+        find.text(
+          mode == 'private' ? l10n.handleStillReaching : l10n.handleChecking,
+        ),
+        findsOneWidget,
+      );
+    });
+  }
 
   test('the app waits on the registry past the engine\'s own bound', () {
     final go = File('../engine/handle.go').readAsStringSync();

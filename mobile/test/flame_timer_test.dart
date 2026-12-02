@@ -98,11 +98,11 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  test('both screens open the sheet from a tap on the flame', () {
+  test('both screens open the sheet from the + (a hold, or its timer row)', () {
     final one = File('lib/screens/chat_screen.dart').readAsStringSync();
     final group = File('lib/screens/group_chat_screen.dart').readAsStringSync();
-    expect(one, contains('onToggleGhost: _pickBurnDuration,'));
-    expect(group, contains('onToggleGhost: _showBurnPicker,'));
+    expect(one, contains('onPickBurn: _pickBurnDuration,'));
+    expect(group, contains('onTimer: _showBurnPicker,'));
     expect(one, contains('showBurnSheet('));
     expect(group, contains('showBurnSheet('));
   });

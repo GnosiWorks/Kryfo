@@ -33,9 +33,11 @@ import 'package:kryfo/main.dart'
         AppStateRefresh;
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/widgets/chat_parts.dart' show SentTick;
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/voice_mic.dart' show HoldToTalkMic;
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
+import 'hand_find.dart';
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
@@ -239,13 +241,16 @@ void main() {
     expect(find.text(l10n.chatInboxAnswerFromPhone), findsNothing);
     // the mic is gone; attach says where files go
     expect(find.byType(HoldToTalkMic), findsNothing);
-    await t.tap(find.byIcon(Icons.add_photo_alternate_outlined));
+    await t.tap(find.byKey(const ValueKey('plus')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 700));
+    await t.tap(find.byKey(const ValueKey('plus-photos')));
     await settle(t, 2);
     expect(find.text(l10n.chatInboxFilesFromPhone), findsOneWidget);
     await t.enterText(find.byType(TextField).last, 'from my desk');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t, 10);
     expect(phone.handed, hasLength(1));
     expect(phone.handed.single, contains('from my desk'));
@@ -265,11 +270,10 @@ void main() {
       await open(t, still: still);
       final toast = find.byKey(const ValueKey('composer-toast'));
       expect(toast, findsNothing);
-      for (final icon in [
-        Icons.add_photo_alternate_outlined,
-        Icons.photo_camera_outlined,
+      for (final tap in [
+        find.bySemanticsLabel(l10n.plusSendFile),
+        findHand(Hand.camera),
       ]) {
-        final tap = find.byIcon(icon);
         if (tap.evaluate().isEmpty) continue;
         await t.tap(tap);
         await t.pump();
@@ -305,7 +309,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'from my desk');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t, 10);
     expect(phone.handed, hasLength(1));
     return phone;

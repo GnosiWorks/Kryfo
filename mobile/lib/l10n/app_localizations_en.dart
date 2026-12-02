@@ -33,6 +33,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get atmosphereWaves => 'Waves';
 
   @override
+  String get atmosphereDoodle => 'Doodle';
+
+  @override
   String get atmosphereRain => 'Rain';
 
   @override
@@ -417,6 +420,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appSomeoneYouHaveNot => 'Someone you have not added wrote to you';
 
   @override
+  String appRequestFrom(String name) {
+    return '$name wrote to you';
+  }
+
+  @override
   String get appSettingUpYourKeys => 'Setting up your keys';
 
   @override
@@ -489,10 +497,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appAddSomeone => 'Add someone';
 
   @override
-  String get appScanTheirCodeOr => 'Scan their code, or paste what they gave you: a link, an @handle, or a room link.';
+  String get appScanTheirCodeOr => 'Scan their code, or paste what they gave you: a link, an @name, or a room link.';
 
   @override
-  String get appScanTheirCodeOrDesk => 'Paste what they gave you: a link, an @handle, or a room link.';
+  String get appScanTheirCodeOrDesk => 'Paste what they gave you: a link, an @name, or a room link.';
 
   @override
   String get appScanTheirCode => 'Scan their code';
@@ -507,7 +515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appEveryWayToAdd => 'Every way to add someone';
 
   @override
-  String get appShowYourCodeSend => 'Show your code, send a link, claim a handle';
+  String get appShowYourCodeSend => 'Show your code, send a link, claim an @name';
 
   @override
   String get appHelloFromTheOther => 'Hello from the other side';
@@ -991,6 +999,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'Passphrase must be at least 12 characters';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'At least $countString characters';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'Passphrases don\'t match';
 
   @override
@@ -1104,6 +1120,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupNoSpaceDesk => 'There isn\'t enough free space on this computer to make the backup. Free up some space and try again.';
+
+  @override
+  String get commonPhoneFull => 'Your phone is full. Free up some space, then try again.';
+
+  @override
+  String get commonPhoneFullDesk => 'This computer is out of space. Free up some space, then try again.';
 
   @override
   String get backupHiddenNotIn => 'Hidden chats are not in it.';
@@ -1313,10 +1335,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatUnsendMessage => 'Unsend message';
 
   @override
-  String get chatItDisappearsWithNo => 'It will be removed from both phones, unless it has already been saved. This can\'t be undone.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'It will be removed from both devices, unless it has already been saved. This can\'t be undone.';
+  String get chatItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -1413,6 +1432,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatCouldNotReadThat => 'Could not read that file';
 
   @override
+  String get chatFileEmpty => 'That file is empty';
+
+  @override
   String get chatCouldNotCleanThat => 'Could not clean that video';
 
   @override
@@ -1467,9 +1489,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatWallpaper => 'Wallpaper';
 
   @override
-  String get chatClearConversation => 'Clear conversation';
-
-  @override
   String get chatNoteOnThisContact => 'Note on this contact';
 
   @override
@@ -1497,9 +1516,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatNoteSaved => 'Note saved';
 
   @override
-  String get chatClearThisConversation => 'Clear this conversation?';
-
-  @override
   String get chatEveryMessageHereIs => 'Every message here is erased from this phone. This only clears your copy. It does not touch their device.';
 
   @override
@@ -1507,6 +1523,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatClear => 'Clear';
+
+  @override
+  String get chatClearChatTitle => 'Clear chat';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'Also clear for $name';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'Clear only for you?';
+
+  @override
+  String get chatClearForBoth => 'Clear for both of you?';
+
+  @override
+  String get chatClearNeedsLatest => 'Needs the latest Kryfo on their side';
 
   @override
   String get chatBlockThisContact => 'Block this contact?';
@@ -1573,13 +1606,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatMessageRequest => 'Message request';
 
   @override
-  String get chatTheyNeedToAccept => 'They need to accept before you can keep chatting.';
+  String get chatSeesInRequests => 'They see it in their requests and can accept.';
 
   @override
   String get chatWaitingForThemTo => 'Waiting for them to accept your request';
 
   @override
   String get chatWaitsToSend => 'Waiting to send';
+
+  @override
+  String get chatSendsWhenAccepted => 'Sends when they accept';
 
   @override
   String get chatTheyMayNotKnow => 'They may not know you accepted';
@@ -1658,7 +1694,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatSayHi => 'Say hi.';
 
   @override
+  String get chatTheirWordsComing => 'Their messages are on the way…';
+
+  @override
   String get chatJustTheTwoOf => 'Just the two of you, end-to-end encrypted.';
+
+  @override
+  String get chatSealLine => 'End-to-end encrypted';
 
   @override
   String get chatSayHiSoThey => 'Say hi so they see you';
@@ -1697,9 +1739,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatOpenTheCamera => 'Open the camera';
-
-  @override
-  String get chatAttachAPhoto => 'Attach a photo';
 
   @override
   String get chatMessage => 'Message';
@@ -2140,10 +2179,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateWeCanTVerify => 'We can\'t verify this chain without asking an outside service about you, so we don\'t. Send it if you like. It won\'t unlock a badge.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin badges need onion mode';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin badges need Private';
 
   @override
-  String get donateSwitchToOnion => 'Switch to onion';
+  String get donateSwitchToOnion => 'Switch to Private';
 
   @override
   String get donatePayWithBitcoin => 'Pay with bitcoin  →';
@@ -2201,7 +2240,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateUseTheAddressInstead => 'Use the address instead';
 
   @override
-  String get donateThePaymentServiceIs => 'The payment service is an onion, and only onion mode can reach it. Nothing was sent.';
+  String get donateThePaymentServiceIs => 'The payment service is an onion, and only Private can reach it. Nothing was sent.';
 
   @override
   String get donateTorWasSlowTo => 'Tor was slow to reach the payment service. You can donate to the address below, but your badge won\'t unlock automatically. Try again later for the badge.';
@@ -2439,10 +2478,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupChatUnsendMessage => 'Unsend message';
 
   @override
-  String get groupChatItDisappearsWithNo => 'It will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'It will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.';
+  String get groupChatItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
   String get groupChatUnsend => 'Unsend';
@@ -2537,19 +2573,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupChatReplyingToYou => 'Replying to you';
 
   @override
-  String get groupChatTimedMessages => 'Timed messages';
-
-  @override
   String get groupChatOpenTheCamera => 'Open the camera';
 
   @override
-  String get groupChatAttachAPhoto => 'Attach a photo';
-
-  @override
   String get groupChatMessage => 'Message';
-
-  @override
-  String get groupChatSupporter => 'Supporter';
 
   @override
   String get groupChatEdited => 'Edited';
@@ -2662,7 +2689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonRemove => 'Remove';
 
   @override
-  String get groupInfoClearThisConversation => 'Clear this conversation?';
+  String get groupInfoClearChat => 'Clear chat?';
 
   @override
   String get groupInfoEveryMessageHereIs => 'Every message here is erased from this phone. This only clears your copy, other members keep theirs.';
@@ -2674,7 +2701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupInfoClear => 'Clear';
 
   @override
-  String get groupInfoConversationCleared => 'Conversation cleared';
+  String get groupInfoChatCleared => 'Chat cleared';
 
   @override
   String get groupInfoLeaveRoom => 'Leave room?';
@@ -2756,9 +2783,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupInfoSharedMedia => 'Shared media';
 
   @override
-  String get groupInfoClearConversation => 'Clear conversation';
-
-  @override
   String get groupInfoLeaveRoom2 => 'Leave room';
 
   @override
@@ -2776,9 +2800,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String handleYouAre(Object h) {
     return 'You are @$h';
   }
-
-  @override
-  String get handleHandleDeletedThePage => 'Handle deleted · the page is gone';
 
   @override
   String get handlePublicHandle => 'Public handle';
@@ -2805,21 +2826,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handleLinkCopied => 'Link copied';
 
   @override
-  String get handleDeleteThisHandle => 'Delete this handle';
+  String get handleDeleteThisHandle => 'Remove my @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return 'Delete @$handle?';
+    return 'Remove @$handle?';
   }
 
   @override
-  String get handleDeleteLine => 'Your public page goes away and anyone can claim the name. Chats you already have stay as they are.';
+  String get handleDeleteLine => 'Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.';
 
   @override
-  String get handleDeleteYes => 'Delete handle';
+  String get handleDeleteYes => 'Remove my @name';
 
   @override
-  String get handleDeleting => 'Deleting…';
+  String get handleDeleting => 'Removing…';
 
   @override
   String get handleChecking => 'Checking…';
@@ -2831,7 +2852,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handleAlreadyTaken => 'Already taken';
 
   @override
-  String get handleNameRule => '3 to 20 characters: a-z, 0-9 or _';
+  String get handleNameRule => '5 to 20 characters: a-z, 0-9 or _';
 
   @override
   String get handleWhatAHandleDoes => 'What a handle does';
@@ -2986,13 +3007,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'No Kryfos yet.';
+  String get homeNoKryfosYet => 'Your chats will appear here';
 
   @override
-  String get homeScanTheirCodeSend => 'Scan their code, send them a link, or type the @handle they gave you.';
+  String get homeScanTheirCodeSend => 'Scan their code, send them a link, or type the @name they gave you.';
 
   @override
-  String get homeScanTheirCodeSendDesk => 'Send them a link, or type the @handle they gave you.';
+  String get homeScanTheirCodeSendDesk => 'Send them a link, or type the @name they gave you.';
 
   @override
   String get homeAddSomeone => 'Add someone';
@@ -3044,9 +3065,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'Supporter';
 
   @override
   String get homeUnmute => 'Unmute';
@@ -3220,6 +3238,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'Compare all 12 groups with $peerName, in person or on a call you trust. If every group matches, no one is in between and your messages are for the two of you alone.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.';
 
   @override
   String get keyVerificationVerified => 'Verified';
@@ -3543,13 +3564,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'If this link ends up somewhere you did not mean, reset it in settings. Everyone who has it needs a new one then.';
 
   @override
+  String get myKryfoWayQr => 'Show a QR code';
+
+  @override
+  String get myKryfoWayQrLine => 'Best when you\'re together';
+
+  @override
+  String get myKryfoWayCode => 'Read out a code';
+
+  @override
+  String get myKryfoWayCodeLine => 'Eight digits, ten minutes';
+
+  @override
+  String get myKryfoWayLink => 'Send a link';
+
+  @override
+  String get myKryfoWayLinkLine => 'In any messenger';
+
+  @override
+  String get myKryfoWayIntro => 'Get introduced';
+
+  @override
+  String get myKryfoWayIntroLine => 'A friend you both know';
+
+  @override
+  String get myKryfoWayName => 'Type their @name';
+
+  @override
+  String get myKryfoWayNameLine => 'Works if they claimed one';
+
+  @override
+  String get myKryfoMakeACode => 'Make a code';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'Already share a friend on Kryfo? They can introduce you both from their chat, and you skip the request.';
 
   @override
   String get myKryfoHandleCopied => 'Handle copied';
-
-  @override
-  String get myKryfoTheyReHereWith => 'They\'re here with me';
 
   @override
   String get myKryfoPointYourPhonesAt => 'Point your phones at each other. Nothing goes through a server.';
@@ -3562,12 +3613,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'They read you a code';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'They\'re somewhere else';
-
-  @override
-  String get myKryfoSendThemALink => 'Send them a link. It opens straight into add.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'Your link appears once you are connected';
@@ -3591,12 +3636,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myKryfoContactFile => 'Contact file';
 
   @override
-  String get myKryfoIKnowTheirHandle => 'I know their handle';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'Type the @name they gave you. Works if they claimed one.';
-
-  @override
   String get myKryfoTheLookupAsksFor => 'The lookup sends that one name and nothing about you. Your first message to them still arrives as a request.';
 
   @override
@@ -3609,7 +3648,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myKryfoYourAddressAppearsOnce => 'Your address appears once you are connected';
 
   @override
-  String get myKryfoAPublicHandle => 'A public handle';
+  String get myKryfoAPublicHandle => 'A public @name';
 
   @override
   String get myKryfoPutItInA => 'Put it in a bio. Anyone who knows it can find you.';
@@ -3956,9 +3995,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pairCodeUnreached => 'Couldn\'t reach the relays. Try again in a moment.';
-
-  @override
-  String get fastRoomsWaitForTor => 'Rooms, pairing codes and first contacts always go through Tor, also on Fast. They work as soon as Tor connects.';
 
   @override
   String get pairCodeFailed => 'That didn\'t work. Try again.';
@@ -4376,6 +4412,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'Accepted';
+
+  @override
+  String get requestsDeclinedNotKept => 'Declined. Their new messages won\'t be kept.';
 
   @override
   String requestsBlock(Object id) {
@@ -4909,6 +4948,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppLock => 'App lock';
 
   @override
+  String get settingsCoverTraffic => 'Light cover traffic';
+
+  @override
+  String get settingsCoverTrafficLine => 'Sends small dummy messages to your own inbox while Kryfo is in use.';
+
+  @override
   String get settingsBlockedByAndroid => 'Blocked by Android';
 
   @override
@@ -4964,16 +5009,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typingNow => 'Typing';
 
   @override
+  String get recordingVoiceNow => 'Recording voice message';
+
+  @override
+  String get recordingVoiceShort => 'Recording';
+
+  @override
   String get settingsTypingIndicator => 'Typing indicator';
 
   @override
-  String get settingsTypingIndicatorHint => 'You both see when the other is typing. It goes straight to them over Tor, never through a relay.';
+  String get settingsTypingIndicatorHint => 'You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.';
 
   @override
-  String get settingsTypingOnionOnly => 'Available on the Onion route';
+  String get settingsTypingOnionOnly => 'Available on Private';
 
   @override
   String get settingsTypingBridgesOff => 'Off while bridges are in use: someone watching your connection could match the typing signals. It comes back by itself when bridges are off.';
+
+  @override
+  String get contactTypingPhoneOnly => 'Typing shows on your phone only.';
 
   @override
   String get settingsLightTheme => 'Light theme';
@@ -6567,6 +6621,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsOff => 'Off';
 
   @override
+  String get settingsPaused => 'Paused';
+
+  @override
+  String get settingsCoverFast => 'Paused in Fast mode';
+
+  @override
+  String get settingsCoverAlwaysOn => 'Needs Always on';
+
+  @override
+  String get settingsCoverSaver => 'Paused while data saver is on';
+
+  @override
+  String get settingsCoverPush => 'Paused for a while after push';
+
+  @override
+  String get settingsCoverOffline => 'Paused while offline';
+
+  @override
+  String get settingsCoverStarting => 'Starting…';
+
+  @override
+  String get settingsCoverStartingLine => 'Waiting for our servers to be ready';
+
+  @override
+  String get coverInfoLabel => 'About light cover traffic';
+
+  @override
+  String get coverInfoBody => 'Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.';
+
+  @override
+  String get coverInfoRunsWhen => 'It runs when:';
+
+  @override
+  String get coverInfoPrivate => 'Private mode is on';
+
+  @override
+  String get coverInfoSaverOff => 'Data saver is off';
+
+  @override
+  String get coverInfoOpen => 'Kryfo is open (or in the tray on PC)';
+
+  @override
+  String get coverInfoGotIt => 'Got it';
+
+  @override
+  String get coverInfoMet => 'Yes';
+
+  @override
+  String get coverInfoNotMet => 'Not now';
+
+  @override
   String get settingsNotifications => 'Notifications';
 
   @override
@@ -6709,6 +6814,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bridgesThroughABridge => 'Through a bridge';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'Asking the Tor Project for a fresh bridge';
+
+  @override
   String get bridgesBuiltIn => 'built-in';
 
   @override
@@ -6790,6 +6898,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bridgesSwitchToAutomatic => 'Switch to automatic';
+
+  @override
+  String get bridgesClockWrong => 'Your phone\'s date or time looks wrong';
+
+  @override
+  String get bridgesClockWrongDesk => 'Your computer\'s date or time looks wrong';
+
+  @override
+  String get bridgesClockWrongFix => 'Fix it in your phone\'s settings.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'Fix it in your computer\'s settings.';
 
   @override
   String get torBootSplashTorIsBlockedHere => 'Tor is blocked or watched here';
@@ -7097,7 +7217,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageNamePl => 'Polish';
 
   @override
+  String get languageNameJa => 'Japanese';
+
+  @override
+  String get languageNameKo => 'Korean';
+
+  @override
+  String get languageNameBn => 'Bengali';
+
+  @override
+  String get languageNameMy => 'Burmese';
+
+  @override
+  String get languageNameUr => 'Urdu';
+
+  @override
+  String get languageNameAm => 'Amharic';
+
+  @override
   String get languageLaterLine => 'You can change this any time in settings.';
+
+  @override
+  String get plusAdd => 'Add to the chat';
+
+  @override
+  String get plusPhotos => 'Photos & videos';
+
+  @override
+  String get plusFile => 'File';
+
+  @override
+  String get plusIntroduce => 'Introduce someone';
+
+  @override
+  String get plusSendFile => 'Send a file';
 
   @override
   String get pollAttach => 'Poll';
@@ -7266,9 +7419,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get handleShowInSearch => 'Show me in search';
-
-  @override
-  String get handleShowInSearchLine => 'Anyone can find this handle and message you.';
 
   @override
   String handleShownAs(Object name) {
@@ -7554,10 +7704,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flowVaultDigits => 'Give your PIN six digits or more too, because anyone watching can count the dots.';
 
   @override
-  String get flowVaultReplace => 'This replaces any hidden chats this phone already holds.';
+  String get flowVaultReplace => 'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces them.';
 
   @override
-  String get flowVaultReplaceDesk => 'This replaces any hidden chats this computer already holds.';
+  String get flowVaultReplaceDesk => 'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces the ones this computer holds.';
 
   @override
   String get flowVaultChoose => 'Choose a hidden chats PIN';
@@ -7605,6 +7755,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flowVaultBackupTitle => 'Make a backup now?';
 
   @override
+  String get flowBackupFirst => 'Make a backup first?';
+
+  @override
   String get flowVaultBackupLine => 'A backup made now holds your hidden chats too, under a passphrase of its own. If you forget the hidden chats PIN, it is the only way back to them.';
 
   @override
@@ -7617,7 +7770,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flowVaultDone => 'Hidden chats set up';
 
   @override
-  String get flowVaultDoneLine => 'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.';
+  String get flowVaultDoneLine => 'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again. To hide another chat later, open Kryfo with that PIN and choose Hide chat in its menu.';
 
   @override
   String get flowVaultChanged => 'Hidden chats PIN changed';
@@ -7626,10 +7779,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flowVaultChangedLine => 'Your hidden chats open with the new one. The old one opens nothing now.';
 
   @override
-  String get howVault => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.';
+  String get howVault => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.';
 
   @override
-  String get howVaultDesk => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.';
+  String get howVaultDesk => 'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.';
 
   @override
   String get chatHide => 'Hide chat';
@@ -8175,12 +8328,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'Send this file?';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Send these $count files?',
-      one: 'Send this file?',
     );
     return '$_temp0';
   }
@@ -8246,10 +8401,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'Available in Kryfo for Android';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get chatShotsBothPhones => 'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages.';
 
   @override
-  String get chatShotsBlocksBoth => 'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get chatShotsBlocksBoth => 'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo blocks screenshots in this chat';
@@ -8303,7 +8458,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get roomShotsBlocked => 'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages.';
 
   @override
   String get roomShotsBlockedDesk => 'Copying, forwarding and saving each other’s messages is off in this room. Kryfo for Android also blocks screenshots and screen recording of it.';
@@ -8426,10 +8581,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.';
+  String get fileGoesAsItIs => 'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'Photos and videos are cleaned. Other files go as they are.';
+  String get fileSomeGoAsTheyAre => 'Photos, videos, documents and audio are cleaned. Other files go as they are.';
 
   @override
   String get voiceStoppedAtLimit => 'Voice notes stop at 30 minutes. Listen to it, then send it.';
@@ -8438,7 +8593,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gettingMessagesHelperBody => 'Its server sees your IP address and when messages come.\nNever what they say. Instant and light.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'Switch to Onion';
+  String get gettingMessagesHelperUseOnion => 'Switch to Private';
 
   @override
   String get gettingMessagesHelperSetUp => 'Set up';
@@ -8447,7 +8602,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gettingMessagesHelperNote => 'Fake wake-ups are mixed in, which makes it harder for the helper\'s server to tell when real messages arrive. A helper server of your own tells our relay its address. Hidden chats, rooms past the first few, and now and then an ordinary contact, about one month in five, wait for the check-in Kryfo still makes every 15 minutes.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'Needs the Private route';
+  String get gettingMessagesHelperOnionOnly => 'Needs Private';
 
   @override
   String get gettingMessagesHelperChecking => 'Checking…';
@@ -8618,9 +8773,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translateFailed => 'Couldn\'t translate';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'Translation not available for $language yet';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'Translated from $language';
   }
+
+  @override
+  String get translateViaEnglish => 'Translated via English';
 
   @override
   String get translateLangZh => 'Chinese';
@@ -8643,6 +8806,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'Messages are translated on this computer and never leave it. That needs the $language language pack, about $size, downloaded once over Tor.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'Messages are translated on this phone and never leave it. That needs the $language language pack, about $size, downloaded once from our server.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'Messages are translated on this computer and never leave it. That needs the $language language pack, about $size, downloaded once from our server.';
   }
 
   @override
@@ -8687,7 +8860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translateNeedsWifiDesk => 'Wi-Fi only is on, and this computer isn\'t on Wi-Fi.';
 
   @override
-  String get translateFailNoTor => 'Tor isn\'t connected yet. Packs download over Tor only, so try again once it is.';
+  String get translateFailNoTor => 'Tor isn\'t connected yet. Try again once it is.';
 
   @override
   String get translateFailNetwork => 'The download stopped. Try again and it picks up where it left off.';
@@ -8730,13 +8903,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translateDownloading => 'Downloading over Tor';
 
   @override
+  String get translateDownloadingFast => 'Downloading...';
+
+  @override
   String get translateLanguagesSection => 'Languages';
 
   @override
   String get translateMyLanguages => 'Languages I read';
 
   @override
-  String get translateMyLanguagesHint => 'Messages in these aren\'t offered for translation. The app\'s language is always one of them.';
+  String get translateMyLanguagesHint => 'Messages in these aren\'t offered for translation.';
 
   @override
   String get translateInto => 'Translate into';
@@ -8764,6 +8940,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn\'t learn who asked.';
+
+  @override
+  String get translatePrivacyNoteFast => 'Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.';
 
   @override
   String get translateAutoInChat => 'Translate automatically';
@@ -9030,9 +9212,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockStateUnlockPlain => 'Unlock';
 
   @override
-  String get iconSheetOthers => 'Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.';
-
-  @override
   String get iconSheetSaves => 'While a plain icon is on, new photos, videos and files are saved with ordinary names in your phone’s usual folders. What was saved before stays where it is.';
 
   @override
@@ -9237,10 +9416,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'This chat takes files up to $max until everyone in it updates Kryfo. This one is bigger.';
+  }
+
+  @override
   String get fileDayLimit => 'You have sent a lot of big files today. Try again tomorrow.';
 
   @override
-  String get groupShotsBlocksAll => 'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.';
+  String get groupShotsBlocksAll => 'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages.';
 
   @override
   String get groupShotsBlocksAllDesk => 'Turns off copying, forwarding and saving each other’s messages here. Kryfo for Android also blocks screenshots and screen recording.';
@@ -9387,6 +9571,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesNotUsedYet => 'Not used yet';
 
   @override
+  String get devicesUnlinksToday => 'Unlinks today unless you open it';
+
+  @override
+  String get devicesUnlinksTomorrow => 'Unlinks tomorrow unless you open it';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9395,8 +9585,6 @@ class AppLocalizationsEn extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Unlinks in $daysString days unless you open it',
-      one: 'Unlinks tomorrow unless you open it',
-      zero: 'Unlinks today unless you open it',
     );
     return '$_temp0';
   }
@@ -9440,7 +9628,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online. A device someone has tampered with may keep what it already has.';
+  String get devicesRemoveLine => 'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online.';
 
   @override
   String get devicesRemove => 'Remove';
@@ -9711,9 +9899,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get desktopRunSection => 'On this computer';
 
   @override
-  String get desktopTrayRow => 'Keep running in the tray';
-
-  @override
   String get desktopTrayHint => 'Messages keep arriving with the window closed.';
 
   @override
@@ -9914,33 +10099,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seenIpWhy => 'On Private everything leaves through Tor and our servers see an exit node, never you. On Fast the connection goes straight to our two servers: they see your IP address while you\'re connected and keep no record of it. While the first one is down, Fast also uses public relays, only through Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'This album will be removed from both phones, unless it has already been saved. This can\'t be undone.';
+  String get chatAlbumItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'This album will be removed from both devices, unless it has already been saved. This can\'t be undone.';
+  String get groupChatAlbumItDisappearsWithNo => 'Deleted for everyone.';
 
   @override
-  String get groupChatAlbumItDisappearsWithNo => 'This album will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'This album will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.';
-
-  @override
-  String get homeInviteSomeone => 'Invite someone';
-
-  @override
-  String get onboardingNameHeadline => 'A public *@name*, if you like.';
-
-  @override
-  String get onboardingNameLine => 'A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.';
-
-  @override
-  String get onboardingNameSkip => 'Skip for now →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'Claim @$handle →';
-  }
+  String get homeInviteSomeone => 'Invite a friend to Kryfo';
 
   @override
   String get onboardingInviteHeadline => 'Now, *invite someone*.';
@@ -10022,6 +10187,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String photoOf(Object name) {
     return 'Photo of $name';
   }
+
+  @override
+  String get groupPhotoTitle => 'Group photo';
+
+  @override
+  String get groupPhotoLine => 'Everyone in the group sees it, end to end encrypted.';
 
   @override
   String get historyChatStaysShots => 'This chat stays on your phone because screenshots are blocked in it.';
@@ -10320,6 +10491,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'Waiting for Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => 'Tap to get it';
 
   @override
@@ -10436,10 +10612,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo could not keep its key with your Windows account, so the passphrase stays.';
 
   @override
-  String get desktopBackupCardTitle => 'Keep a Kryfo backup';
+  String get desktopBackupCardTitle => 'Make a backup now and then';
 
   @override
-  String get desktopBackupCardLine => 'Your Windows account on this computer keeps Kryfo\'s key. A Kryfo backup brings everything back if the computer or the account is ever reset.';
+  String get desktopBackupCardLine => 'In case anything happens, a backup brings everything back.';
 
   @override
   String get desktopBackupHint => 'Brings everything back if this computer is ever reset.';
@@ -10605,12 +10781,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceNotNow => 'Not now';
 
   @override
-  String get linkCheckTitle => 'Checking this computer is still linked';
-
-  @override
-  String get linkCheckLine => 'Kryfo reads your phone\'s latest list of devices first. Your chats open right after.';
-
-  @override
   String get linkCheckWaitLine => 'Sending waits until this computer is confirmed as linked.';
 
   @override
@@ -10710,7 +10880,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'Sound';
 
   @override
-  String get notificationsPlaySound => 'Play a sound';
+  String get notificationsDeskSound => 'Notification sound';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Kryfo sounds';
+
+  @override
+  String get notificationsDeskSoundSystem => 'System sound';
 
   @override
   String get notificationsPlaySoundHint => 'With each notification on this computer';
@@ -10746,6 +10922,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'Do this on your phone.';
+
+  @override
+  String get linkedAskSent => 'Sent to your phone. They show up here once it adds them.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name is in your contacts now.';
+  }
+
+  @override
+  String get linkedGroupAskSent => 'Sent to your phone. The group shows up here once your phone makes it.';
+
+  @override
+  String get linkedChangeAskSent => 'Sent to your phone. The change shows up here once your phone makes it.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name is in your groups now.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'Remove people on your phone.';
+
+  @override
+  String get groupMadeFromComputer => 'Made from your computer.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'Made from $name.';
+  }
 
   @override
   String get tipsTitle => 'Support Kryfo';
@@ -10860,9 +11066,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesDropToKeep => 'Drop here to keep it';
-
-  @override
-  String get notesOnAllDevices => 'On all your devices';
 
   @override
   String get notesKeepAnything => 'Keep words, photos and files here. They show on all your devices.';
@@ -11002,6 +11205,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String translateLineNotYet(Object language) {
+    return 'Message translation not available yet for $language';
+  }
+
+  @override
   String get translateWaitsWifi => 'Waiting for Wi-Fi. The download starts by itself once this phone is on Wi-Fi.';
 
   @override
@@ -11011,6 +11219,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translateWaitsWifiShort => 'Waiting for Wi-Fi';
 
   @override
+  String get translateWaitingTor => 'Waiting for Tor';
+
+  @override
+  String get translateStalled => 'Nothing came in for a minute. Still trying.';
+
+  @override
   String translatePackLineTwo(Object language, Object other, Object size) {
     return 'Messages are translated on this phone and never leave it. That needs the $language and $other language packs, about $size together, downloaded once over Tor.';
   }
@@ -11018,6 +11232,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'Messages are translated on this computer and never leave it. That needs the $language and $other language packs, about $size together, downloaded once over Tor.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'Messages are translated on this phone and never leave it. That needs the $language and $other language packs, about $size together, downloaded once from our server.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'Messages are translated on this computer and never leave it. That needs the $language and $other language packs, about $size together, downloaded once from our server.';
   }
 
   @override
@@ -11084,6 +11308,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name tried to delete more than $count of your messages in an hour. If that wasn\'t you, remove it.';
+  }
+
+  @override
   String get fileViewInKryfo => 'View in Kryfo';
 
   @override
@@ -11145,6 +11374,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fileSearchHint => 'Find words in this PDF';
+
+  @override
+  String get fileCopyOutside => 'A copy is saved outside Kryfo.';
+
+  @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n sheets',
+      one: '$n sheet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n slides',
+      one: '$n slide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'Find in this file';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows',
+      one: '$n row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'Show as table';
+
+  @override
+  String get fileShowText => 'Show as text';
+
+  @override
+  String fileTableRow(String n) {
+    return 'Row $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'This shows the first $n rows. Another app can open all of them.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'This shows the first $n columns. Another app can open all of them.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo can\'t draw this picture here. You can save it or open it with another app.';
+
+  @override
+  String get fileSvgSimple => 'Shown in a simple form. Another app can show every detail.';
 
   @override
   String get fileZoomIn => 'Zoom in';
@@ -11395,12 +11690,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String trayMost(String size) {
-    return 'up to $size per file';
+  String get trayTimeSoonDirect => 'Under a minute';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'About $n min';
   }
 
   @override
-  String get trayTooBig => 'Too big to send';
+  String get torNeedsTrying => 'Needs a Tor connection, trying…';
+
+  @override
+  String trayMost(String size) {
+    return 'up to $size per file';
+  }
 
   @override
   String get trayRenameHint => 'Hold to rename';
@@ -11663,4 +11966,1416 @@ class AppLocalizationsEn extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'Favourite GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'Everyone in the group sees it';
+
+  @override
+  String get groupPhotoYouChanged => 'You changed the group photo';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name changed the group photo';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'You removed the group photo';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name removed the group photo';
+  }
+
+  @override
+  String get docTraceNames => 'author names';
+
+  @override
+  String get docTraceDates => 'dates';
+
+  @override
+  String get docTraceApp => 'app and device names';
+
+  @override
+  String get docTraceHistory => 'edit history';
+
+  @override
+  String get docTracePaths => 'folder paths';
+
+  @override
+  String get docTracePreview => 'preview picture';
+
+  @override
+  String get docTraceTags => 'song details';
+
+  @override
+  String get docTracePhotoDetails => 'photo details';
+
+  @override
+  String get docTraceOther => 'other hidden details';
+
+  @override
+  String get docListSep => ', ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'Cleaned before sending: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'Send it as it is?';
+
+  @override
+  String get docCantCleanLine => 'Kryfo can\'t clean this file. It goes exactly as it is.';
+
+  @override
+  String get docCantCleanLocked => 'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.';
+
+  @override
+  String get docCantCleanSigned => 'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo can\'t clean this photo. It goes exactly as it is.';
+
+  @override
+  String get docSendAsItIs => 'Send as it is';
+
+  @override
+  String get deskBarMinimize => 'Minimize';
+
+  @override
+  String get deskBarMaximize => 'Maximize';
+
+  @override
+  String get deskBarRestore => 'Restore down';
+
+  @override
+  String get appearanceSystemBar => 'Use the system title bar';
+
+  @override
+  String get appearanceSystemBarHint => 'Takes effect the next time Kryfo starts';
+
+  @override
+  String get reactHeart => 'Heart';
+
+  @override
+  String get reactThumbsUp => 'Thumbs up';
+
+  @override
+  String get reactLaughing => 'Laughing';
+
+  @override
+  String get reactSurprised => 'Surprised';
+
+  @override
+  String get reactSad => 'Sad';
+
+  @override
+  String get reactFire => 'Fire';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name, yours';
+  }
+
+  @override
+  String get reactHoldHint => 'Play the big effect';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name, $count, yours. Tap to take it back';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name, $count. Tap to add yours';
+  }
+
+  @override
+  String get fmtBarLabel => 'Formatting';
+
+  @override
+  String get fmtBold => 'Bold';
+
+  @override
+  String get fmtItalic => 'Italic';
+
+  @override
+  String get fmtUnderline => 'Underline';
+
+  @override
+  String get fmtStrike => 'Strikethrough';
+
+  @override
+  String get fmtCode => 'Code';
+
+  @override
+  String get fmtSpoiler => 'Spoiler';
+
+  @override
+  String get fmtLink => 'Link';
+
+  @override
+  String get fmtQuote => 'Quote';
+
+  @override
+  String get fmtList => 'List';
+
+  @override
+  String get fmtLinkHint => 'Paste or type a link';
+
+  @override
+  String get fmtLinkAdd => 'Add link';
+
+  @override
+  String get fmtLinkCancel => 'Keep the words as they are';
+
+  @override
+  String get fmtLinkSheetTitle => 'Open this link?';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'The text says “$words”. This is where it really goes:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'Open';
+
+  @override
+  String get fmtLinkCopy => 'Copy the address';
+
+  @override
+  String get fmtLinkCopied => 'Address copied';
+
+  @override
+  String get fmtSpoilerHidden => 'Hidden words, tap to show';
+
+  @override
+  String get fmtCodeLabel => 'Code';
+
+  @override
+  String get fmtCopy => 'Copy';
+
+  @override
+  String get fmtCopied => 'Copied';
+
+  @override
+  String get fmtCopyCode => 'Copy code';
+
+  @override
+  String get reactHoldPill => 'Hold ❤️ 🔥 😂 or Fokia for the big effect';
+
+  @override
+  String get fmtTipLead => 'Select text to format it, or type';
+
+  @override
+  String get fmtTipSamples => '**bold** _italic_ ||spoiler||';
+
+  @override
+  String get backupTipPill => 'Make a backup every now and then, in case anything happens';
+
+  @override
+  String get linkCheckPillChecking => 'Checking link…';
+
+  @override
+  String get linkCheckPillRetrying => 'Couldn\'t check, retrying';
+
+  @override
+  String get sendSheetOpenInGallery => 'Open in Gallery';
+
+  @override
+  String get pickNotOnPhone => 'No photo came through. If it\'s only in the cloud, open it in Google Photos first.';
+
+  @override
+  String get settingsBlockAi => 'Block AI and screenshots';
+
+  @override
+  String get settingsBlockAiLine => 'Stops screenshots, and stops Gemini and other assistants from reading Kryfo.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.';
+
+  @override
+  String get shareOfflineRow => 'Share Kryfo offline';
+
+  @override
+  String get shareOfflineRowHint => 'No internet needed';
+
+  @override
+  String get shareNoKryfoYet => 'They don\'t have Kryfo yet?';
+
+  @override
+  String get shareGiveOffline => 'Give it to them offline, phone to phone';
+
+  @override
+  String get sharePickTitle => 'Share Kryfo';
+
+  @override
+  String get sharePickHead => 'No internet?\n*Pass it on.*';
+
+  @override
+  String get sharePickLine => 'Give Kryfo to someone next to you. No app store, no internet, nobody in between.';
+
+  @override
+  String get shareHow => 'How';
+
+  @override
+  String get sharePhoneToPhone => 'Phone to phone';
+
+  @override
+  String get shareBest => 'Best';
+
+  @override
+  String get sharePhoneHint => 'Your phone makes a small Wi-Fi. They scan, then download.';
+
+  @override
+  String get sharePhoneHintOwn => 'Turn on your hotspot. They scan, then download.';
+
+  @override
+  String get shareSendFileHint => 'Quick Share, Bluetooth or any app';
+
+  @override
+  String get shareUsb => 'Save to a USB stick or SD card';
+
+  @override
+  String get shareUsbHint => 'For someone you meet later';
+
+  @override
+  String get shareYourWords => 'Your Kryfo\'s 4 words';
+
+  @override
+  String get shareTheirsShowSame => 'Their Kryfo shows the same 4 words once it\'s installed.';
+
+  @override
+  String sharePickFoot(String version, String size) {
+    return 'Kryfo $version · $size · for Android phones. iPhones can only install from the App Store.';
+  }
+
+  @override
+  String shareMb(int mb) {
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String mbString = mbNumberFormat.format(mb);
+
+    return '$mbString MB';
+  }
+
+  @override
+  String get shareStepOneTheirs => 'Step 1 of 2 · their phone';
+
+  @override
+  String get shareMakingWifi => 'Making a small Wi-Fi';
+
+  @override
+  String get shareMakingWifiLine => 'Just for this phone and theirs. A few seconds.';
+
+  @override
+  String get shareScanToJoin => 'Scan to join my Wi-Fi';
+
+  @override
+  String get shareQrJoinLabel => 'QR code to join the Wi-Fi';
+
+  @override
+  String get shareNetwork => 'Network';
+
+  @override
+  String get sharePassword => 'Password';
+
+  @override
+  String get shareOnlyTheseTwo => 'Only for this phone and theirs. It isn\'t connected to the internet.';
+
+  @override
+  String get shareLeftWifi => 'Your phone left its own Wi-Fi for this. Kryfo uses mobile data until you stop sharing.';
+
+  @override
+  String get shareTheyreConnected => 'They\'re connected';
+
+  @override
+  String get shareStepOneHotspot => 'Step 1 of 2 · your hotspot';
+
+  @override
+  String get shareTurnOnHotspot => 'Turn on your hotspot';
+
+  @override
+  String get shareOwnLine => 'On this Android version Kryfo can\'t make the Wi-Fi itself. It\'s one switch in settings.';
+
+  @override
+  String get shareOpenHotspotSettings => 'Open hotspot settings';
+
+  @override
+  String get shareOwnStep2 => 'Turn on Wi-Fi hotspot';
+
+  @override
+  String get shareOwnStep3 => 'Come back to Kryfo';
+
+  @override
+  String get shareHotspotOn => 'Your hotspot is on';
+
+  @override
+  String get shareWaitingHotspot => 'Waiting for your hotspot';
+
+  @override
+  String get shareOwnJoinLine => 'They join it from their Wi-Fi settings, with the name and password your settings show. If your mobile data is on, they can use it while they\'re joined.';
+
+  @override
+  String get shareStepTwo => 'Step 2 of 2 · their camera';
+
+  @override
+  String get shareScanToDownload => 'Scan to download';
+
+  @override
+  String get shareQrPageLabel => 'QR code to download Kryfo';
+
+  @override
+  String shareOrOpen(String link) {
+    return 'Or open $link';
+  }
+
+  @override
+  String get shareWhileOpen => 'This code works while this screen is open.';
+
+  @override
+  String shareDownloadsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'downloads done',
+      one: 'download done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareDownloading(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Downloading · $doneString of $totalString MB';
+  }
+
+  @override
+  String get shareReadyNext => 'Ready for the next person';
+
+  @override
+  String get shareWaitingThem => 'Waiting for them';
+
+  @override
+  String get shareTheirsWillShow => 'Their Kryfo will show';
+
+  @override
+  String get shareCheckTogether => 'Check together';
+
+  @override
+  String get shareKeepOpen => 'Keep this screen open until they\'re done.';
+
+  @override
+  String get shareStop => 'Stop sharing';
+
+  @override
+  String get shareCheckTitle => 'Check the 4 words';
+
+  @override
+  String get shareSameWords => 'Same *4 words?*';
+
+  @override
+  String get shareSameOk => 'The 4 words help you spot a mix-up. To be sure it\'s genuine, share it over your own Wi-Fi or a cable.';
+
+  @override
+  String get shareSameBad => 'Different words: tell them not to use it, and to delete it.';
+
+  @override
+  String get shareBackToSharing => 'Back to sharing';
+
+  @override
+  String get shareDoneHead => 'Kryfo *passed on*';
+
+  @override
+  String shareDoneLine(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString people got it from you.',
+      one: '1 person got it from you.',
+    );
+    return '$_temp0 Ask them to check the 4 words before they use it.';
+  }
+
+  @override
+  String get shareDoneOwn => 'Sharing is off. Your hotspot is still on, so turn it off when you\'re done.';
+
+  @override
+  String get shareNothingKept => 'Nothing about who downloaded is kept.';
+
+  @override
+  String get shareWifiOffKept => 'The small Wi-Fi is off again. Nothing about who downloaded is kept.';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return 'Theirs should also say Kryfo $version. An older version? Ask them to delete it.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'This copy is Kryfo $version. Your friend\'s screen should show the same version.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'This is Kryfo $version. It shows the same version when it first opens.';
+  }
+
+  @override
+  String get sharePageAfter => 'After installing, delete the downloaded file and forget this Wi-Fi.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'Not checked against the release yet. Kryfo checks it once Tor is connected.';
+
+  @override
+  String get shareDeskOwnOther => 'Doesn\'t match the release, so Kryfo won\'t hand it out.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo hands out only installers it has checked';
+
+  @override
+  String get shareWifiOffKryfoKept => 'The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.';
+
+  @override
+  String get shareShowMyQr => 'Show my QR to add me';
+
+  @override
+  String get shareStopped => 'Sharing stopped';
+
+  @override
+  String get shareStoppedZero => 'Nobody downloaded this time. The small Wi-Fi is off again.';
+
+  @override
+  String get shareStoppedZeroOwn => 'Nobody downloaded this time. Your hotspot is still on, turn it off in settings when you like.';
+
+  @override
+  String get shareStoppedLeft => 'You left the share screen, so Kryfo stopped sharing. A download that was running got 2 minutes to finish.';
+
+  @override
+  String get shareStoppedLock => 'Kryfo locked, so sharing stopped. A download that was running got 2 minutes to finish.';
+
+  @override
+  String get shareStoppedGuess => 'Someone tried too many wrong links, so Kryfo stopped to be safe. Start again for a new code.';
+
+  @override
+  String get shareStartAgain => 'Start again';
+
+  @override
+  String get shareFailedHead => 'Your phone didn\'t start the Wi-Fi';
+
+  @override
+  String get shareFailedLine => 'This happens when your hotspot or another Wi-Fi share is already on. Turn it off, then try again.';
+
+  @override
+  String get shareFileInstead => 'Send the app file instead';
+
+  @override
+  String shareSignedSize(String size) {
+    return '$size · signed by Kryfo';
+  }
+
+  @override
+  String get shareFileLine => 'Quick Share and Bluetooth work without internet. After they install it, check the 4 words together.';
+
+  @override
+  String get shareChooseApp => 'Choose an app';
+
+  @override
+  String get shareUsbLine => 'Plug in the stick or put in the card, then pick it. Kryfo saves the app file and a short note with the 4 words.';
+
+  @override
+  String get shareUsbNoteHint => 'The 4 words and how to check them';
+
+  @override
+  String get shareChooseWhere => 'Choose where';
+
+  @override
+  String get shareUsbPlace => 'the stick or card';
+
+  @override
+  String get shareSaveToUsb => 'Save to USB';
+
+  @override
+  String shareCopyingTo(String place) {
+    return 'Copying Kryfo to $place';
+  }
+
+  @override
+  String get shareKeepPlugged => 'Keep it plugged in until it\'s done.';
+
+  @override
+  String shareSavedTo(String place) {
+    return 'Saved to *$place*';
+  }
+
+  @override
+  String get shareSavedLater => 'Whoever gets it later: install the app, then check that its 4 words match the note.';
+
+  @override
+  String shareNoSpace(String place) {
+    return 'Not enough space on $place';
+  }
+
+  @override
+  String shareNoSpaceLine(String need, String free) {
+    return 'Kryfo needs $need there. $free is free.';
+  }
+
+  @override
+  String get shareSaveFailed => 'Kryfo couldn\'t save there';
+
+  @override
+  String get shareSaveFailedLine => 'The stick or card may have come out. Try again, or choose another place.';
+
+  @override
+  String get shareChooseAnother => 'Choose another place';
+
+  @override
+  String shareNoteTitle(String version) {
+    return 'Kryfo $version for Android';
+  }
+
+  @override
+  String shareNoteHow(String file) {
+    return 'Install $file, then open it. Kryfo shows 4 words when it first opens. They must be:';
+  }
+
+  @override
+  String get shareNoteSame => 'Every copy from F-Droid, GitHub and kryfo.app shows these same words. Different words? Don\'t use it. Delete it.';
+
+  @override
+  String shareWordsSaid(String words) {
+    return 'The 4 words: $words';
+  }
+
+  @override
+  String get sharePageFriend => 'A friend is sharing Kryfo with you. No internet needed.';
+
+  @override
+  String sharePageDownload(String size) {
+    return 'Download Kryfo · $size';
+  }
+
+  @override
+  String get sharePageForAndroid => 'For Android phones';
+
+  @override
+  String get sharePageForAndroidNewer => 'For Android phones. This file is for newer phones. If an older phone says \"App not installed\", get Kryfo from kryfo.app or F-Droid later.';
+
+  @override
+  String get sharePageThen => 'Then';
+
+  @override
+  String get sharePageStep1 => 'If your browser asks, tap Keep';
+
+  @override
+  String get sharePageStep2 => 'Open the file and allow installs from this browser';
+
+  @override
+  String get sharePageStep3 => 'Open Kryfo and check the 4 words with your friend';
+
+  @override
+  String get sharePageWordsLabel => 'Your friend\'s Kryfo shows these 4 words';
+
+  @override
+  String get sharePageWordsLine => 'Kryfo shows them when you first open it. Different words? Don\'t use it. Delete it.';
+
+  @override
+  String sharePageVerifier(String start, String end) {
+    return 'Have AppVerifier? The fingerprint starts $start and ends $end.';
+  }
+
+  @override
+  String get sharePageIosA => 'This page has Kryfo for Android phones.';
+
+  @override
+  String get sharePageIosB => 'iPhones can only install apps from the App Store.';
+
+  @override
+  String get shareRxIsReal => 'Is this the real Kryfo?';
+
+  @override
+  String get shareRxCompare => 'Compare these *4 words*';
+
+  @override
+  String get shareRxLine => 'Your friend sees the same 4 words. They help you spot a mix-up. To be sure it\'s genuine, get it over your friend\'s own Wi-Fi or a cable.';
+
+  @override
+  String get shareRxSigned => 'Same words on every Android copy from F-Droid, GitHub and kryfo.app';
+
+  @override
+  String get shareRxDifferent => 'Different words? Don\'t use it. Delete it and get Kryfo again.';
+
+  @override
+  String get shareRxTheyDont => 'They don\'t';
+
+  @override
+  String get shareRxTheyMatch => 'They match';
+
+  @override
+  String get shareRxWelcome => 'Welcome to *Kryfo*';
+
+  @override
+  String get shareRxWelcomeLine => 'The words match. Let\'s set it up.';
+
+  @override
+  String get shareRxSetUp => 'Set up Kryfo';
+
+  @override
+  String get shareGiveOfflinePc => 'Give it to them offline, from this computer';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo for Windows';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo for Linux';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo for Android phones';
+
+  @override
+  String get shareDeskPickLine => 'Give Kryfo to people near you, straight from this computer. No app store, nobody in between.';
+
+  @override
+  String get shareDeskSmallWifi => 'Make a small Wi-Fi';
+
+  @override
+  String get shareDeskSmallHintWin => 'Just for this computer and theirs, the safest way in public places. If Windows can\'t make it, we open its hotspot settings.';
+
+  @override
+  String get shareDeskSmallHintLinux => 'Just for this computer and theirs, the safest way in public places.';
+
+  @override
+  String get shareDeskLan => 'On this Wi-Fi or network';
+
+  @override
+  String get shareDeskLanHint => 'For other computers. They open a link, then download.';
+
+  @override
+  String get shareDeskLanPhones => 'Android phones get it from a small Wi-Fi or a USB stick, so nobody on this network can swap the file.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android phones get it from a USB stick, so nobody on this network can swap the file.';
+
+  @override
+  String get sharePageAndroidLan => 'This computer gives out Kryfo for Android only on its own Wi-Fi or a USB stick, so nobody on a shared network can swap the file. Ask your friend for one of those.';
+
+  @override
+  String get shareDeskReplaceHead => 'Replace files with the same name?';
+
+  @override
+  String get shareDeskReplaceLine => 'This folder already has files with these names. Kryfo\'s copies take their place.';
+
+  @override
+  String get shareDeskReplace => 'Replace';
+
+  @override
+  String get shareDeskUsb => 'Save to a USB stick or folder';
+
+  @override
+  String get shareDeskWhat => 'What this computer shares';
+
+  @override
+  String get shareDeskReady => 'Ready';
+
+  @override
+  String get shareDeskNoCopy => 'No copy of its installer on this computer yet';
+
+  @override
+  String get shareDeskAndroidRow => 'Android phones';
+
+  @override
+  String get shareDeskAndroidGet => 'Not on this computer yet. Get it once, over Tor.';
+
+  @override
+  String get shareDeskMakingLine => 'Just for this computer and their phone. A few seconds.';
+
+  @override
+  String get shareDeskOnlyTwo => 'Only for this computer and their phone. It isn\'t connected to the internet.';
+
+  @override
+  String get shareDeskOnlineLine => 'Only for this computer and their phone. While they\'re joined, they can use this computer\'s internet.';
+
+  @override
+  String get shareDeskLeftWifi => 'This computer left its own Wi-Fi for this. It joins it again when you stop sharing.';
+
+  @override
+  String get shareDeskStepWin => 'Step 1 of 2 · Windows hotspot';
+
+  @override
+  String get shareDeskTurnOnWin => 'Turn on Mobile hotspot in Windows';
+
+  @override
+  String get shareDeskWinLine => 'This computer\'s Wi-Fi can\'t make one for Kryfo. Windows can, with one switch.';
+
+  @override
+  String get shareDeskWinStep2 => 'Turn on Mobile hotspot';
+
+  @override
+  String get shareDeskWinOn => 'Mobile hotspot is on';
+
+  @override
+  String get shareDeskWinWaiting => 'Waiting for Mobile hotspot';
+
+  @override
+  String get shareDeskWinJoin => 'They join it with the name and password Windows shows there. If this computer is online, they can use its internet while joined.';
+
+  @override
+  String get shareDeskOnWifi => 'On this Wi-Fi';
+
+  @override
+  String get shareDeskFirewall => 'Windows asks to let Kryfo reach this network. Choose private networks.';
+
+  @override
+  String get shareDeskOnlyNetwork => 'Only on this network. Not reachable from the internet.';
+
+  @override
+  String get shareDeskOnlySmall => 'Only on this small Wi-Fi.';
+
+  @override
+  String get shareDeskNewLink => 'The link is new every time you open this.';
+
+  @override
+  String get shareDeskPublicHint => 'In a café or other public Wi-Fi, make a small Wi-Fi or use a USB stick instead.';
+
+  @override
+  String get shareDeskPublicHintUsb => 'In a café or other public Wi-Fi, use a USB stick instead.';
+
+  @override
+  String get shareDeskCanGet => 'What they can get · check the 4 words';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command starts with $hex';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'Same words on every Android copy from F-Droid, GitHub and kryfo.app';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return 'Phones that open the link see \"This computer has $name only\".';
+  }
+
+  @override
+  String get shareDeskKeepOpen => 'Keep this window open until they\'re done.';
+
+  @override
+  String get shareDeskBlockedHead => 'The other device can\'t reach this computer';
+
+  @override
+  String get shareDeskBlockedWin => 'Check you\'re both on the same Wi-Fi. If Windows asked about Kryfo, allow it on private networks.';
+
+  @override
+  String get shareDeskBlockedLinux => 'A firewall on this computer may be blocking Kryfo. Allow it, or use a USB stick.';
+
+  @override
+  String get shareDeskUseUsb => 'Use a USB stick instead';
+
+  @override
+  String get shareDeskUseUsbShort => 'Use a USB stick';
+
+  @override
+  String get shareDeskPublicHead => 'This network can\'t be used for sharing';
+
+  @override
+  String get shareDeskPublicLine => 'Here this computer can be reached from the internet, so Kryfo won\'t open a page on it. Make a small Wi-Fi or use a USB stick instead.';
+
+  @override
+  String get shareDeskPublicLineUsb => 'Here this computer can be reached from the internet, so Kryfo won\'t open a page on it. Use a USB stick instead.';
+
+  @override
+  String get shareDeskOfflineHead => 'This computer isn\'t on a network';
+
+  @override
+  String get shareDeskOfflineLine => 'Join a Wi-Fi, make a small Wi-Fi, or use a USB stick.';
+
+  @override
+  String get shareDeskOfflineLineUsb => 'Join a Wi-Fi or a network, or use a USB stick.';
+
+  @override
+  String get shareDeskFailedHead => 'This computer didn\'t start the Wi-Fi';
+
+  @override
+  String get shareDeskFailedLine => 'Its Wi-Fi may be busy or switched off. Try again, or share on this Wi-Fi instead.';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo couldn\'t open its page';
+
+  @override
+  String get shareDeskNoPageLine => 'Try again. If it keeps happening, use a USB stick.';
+
+  @override
+  String get shareDeskPageOff => 'The page is off and its port is closed.';
+
+  @override
+  String get shareDeskWinOffLine => 'Kryfo\'s page is off. Turn off Mobile hotspot in Windows settings when you\'re done.';
+
+  @override
+  String get shareDeskStoppedZero => 'Nobody downloaded this time. The page is off and its port is closed.';
+
+  @override
+  String get shareDeskUsbLine => 'Pick what to save, then the stick or folder. A short note with the 4 words goes with it.';
+
+  @override
+  String get shareDeskNoteHint => 'The 4 words and the hash commands';
+
+  @override
+  String get shareDeskTotal => 'Total';
+
+  @override
+  String get shareDeskChooseFolder => 'Choose a folder';
+
+  @override
+  String get shareDeskOpenFolder => 'Open folder';
+
+  @override
+  String get shareDeskSavedLater => 'Whoever gets it later: check the file\'s 4 words or hash against the note before they run it.';
+
+  @override
+  String get shareDeskSpaceFewer => 'Untick a file or pick another place.';
+
+  @override
+  String get shareDeskSpaceOther => 'Pick another place.';
+
+  @override
+  String get shareDeskPickFewer => 'Pick fewer files';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version, passed on offline';
+  }
+
+  @override
+  String get shareDeskNoteCheck => 'Check a file before you run or install it. A computer file\'s SHA-256 hash starts with the same letters as below. An Android file shows its 4 words when Kryfo first opens.';
+
+  @override
+  String get shareDeskNoCopyHead => 'This computer has no copy of its installer yet';
+
+  @override
+  String get shareDeskNoCopyWin => 'Kryfo keeps one when it\'s installed with the setup file. Zip and older installs have none.';
+
+  @override
+  String get shareDeskNoCopyLinux => 'Kryfo keeps one when install.sh is given the tar.gz it came from.';
+
+  @override
+  String get shareDeskStillAndroid => 'It can still hand out Kryfo for Android phones.';
+
+  @override
+  String get shareDeskGetAndroidLine => 'It can hand out Kryfo for Android phones once you get it, over Tor.';
+
+  @override
+  String get shareDeskGetAndroid => 'Get the Android version';
+
+  @override
+  String get shareDeskOtherTitle => 'Get the other versions';
+
+  @override
+  String get shareDeskOtherHead => 'Get them *over Tor*';
+
+  @override
+  String get shareDeskOtherHeadRunning => 'Getting them *over Tor*';
+
+  @override
+  String get shareDeskOtherLine => 'From Kryfo\'s release page. Each file is checked against Kryfo\'s checksums and signing key before it\'s kept.';
+
+  @override
+  String get shareDeskOtherKeep => 'You can keep using Kryfo meanwhile.';
+
+  @override
+  String get shareDeskOtherTor => 'Only the files of this Kryfo version. Nothing starts by itself.';
+
+  @override
+  String shareDeskAlready(String size) {
+    return 'Already on this computer · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · most phones';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · older phones';
+
+  @override
+  String get shareDeskMostHint => 'The smaller file, for most phones';
+
+  @override
+  String get shareDeskChecked => 'Checked';
+
+  @override
+  String get shareDeskNext => 'Next';
+
+  @override
+  String get shareDeskNotKept => 'Not kept';
+
+  @override
+  String get shareDeskConnecting => 'Connecting over Tor';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get shareDeskFetchSig => 'Not signed by Kryfo, so it was deleted';
+
+  @override
+  String get shareDeskFetchHash => 'Didn\'t match Kryfo\'s checksums, so it was deleted';
+
+  @override
+  String get shareDeskFetchSpace => 'Not enough space on this computer';
+
+  @override
+  String get shareDeskFetchNet => 'The connection dropped. Try again to go on from where it stopped.';
+
+  @override
+  String get shareDeskStoppedGetting => 'Stopped. Try again to go on from where it stopped.';
+
+  @override
+  String get shareDeskGetThem => 'Get them';
+
+  @override
+  String get shareDeskStopGetting => 'Stop getting them';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return 'Download $name · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => 'Also here:';
+
+  @override
+  String get sharePageBeforeRun => 'Before you run it';
+
+  @override
+  String get sharePageCheckPs => 'Check the file in PowerShell:';
+
+  @override
+  String get sharePageCheckTerm => 'Check the file in a terminal:';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return 'The hash starts with $hex. Your friend\'s screen shows the same, with these 4 words:';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows may say it protected your PC. Choose More info, then Run anyway.';
+
+  @override
+  String get sharePageDiffStart => 'Different start? Don\'t run it. Delete it.';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return 'This computer has $name only.';
+  }
+
+  @override
+  String get sharePageAskAndroid => 'Ask your friend to get the Android version first, or to send you the app file another way.';
+
+  @override
+  String get shareRxBadHead => 'Don\'t use this copy';
+
+  @override
+  String get shareRxBadLine => 'Delete it now. Then get Kryfo from kryfo.app, F-Droid, or a friend you trust.';
+
+  @override
+  String get shareRxDelete => 'Delete this app';
+
+  @override
+  String get shareRxCompareAgain => 'Compare again';
+
+  @override
+  String get shareRxRedHead => 'This copy isn\'t signed by Kryfo';
+
+  @override
+  String get shareRxRedLine => 'Its 4 words aren\'t Kryfo\'s. Don\'t use it. Delete it and get Kryfo again.';
+
+  @override
+  String shareRxRedCard(String words) {
+    return 'Kryfo\'s own words are $words, on every copy from F-Droid, GitHub and kryfo.app.';
+  }
+
+  @override
+  String get shareAppFile => 'Send the app file';
+
+  @override
+  String get shareWordsAskLine => 'Ask them to read out the 4 words their Kryfo shows. These are yours.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n photos saved',
+      one: '$n photo saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n videos saved',
+      one: '$n video saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n photos and videos saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return 'Saved $saved of $total. Open the others in the viewer to save them.';
+  }
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'about $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'How it works';
+
+  @override
+  String get voiceHowWhat => 'Voice messages turn into text you can read, right under each one.';
+
+  @override
+  String get voiceHowHere => 'It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.';
+
+  @override
+  String get voiceHowHereDesk => 'It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'The speech model, Whisper, is about $size. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'To delete it, tap the bin next to $model. Transcripts already made stay.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n new messages',
+      one: '$n new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m new messages in $c chats',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'When I close the window';
+
+  @override
+  String get desktopCloseKeep => 'Keep running';
+
+  @override
+  String get desktopCloseQuit => 'Quit Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo stays in the tray and messages keep arriving.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo closes. Messages arrive when you open it again.';
+
+  @override
+  String get desktopStartRowWindows => 'Start Kryfo with Windows';
+
+  @override
+  String get shareInChat => 'Send in a Kryfo chat';
+
+  @override
+  String get shareInChatHint => 'To a contact on the latest Kryfo, who can pass it on';
+
+  @override
+  String get shareChatLimit => 'Files stop at 50 MB. Kryfo\'s own app file is the one that may go past it.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version for Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo for Android';
+
+  @override
+  String get shareChatNeedsLatest => 'Needs the latest Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name needs the latest Kryfo to get this. Once they update, try again.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo sees their version once they write to you';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo sees which version $name has once they write to you. Then try again.';
+  }
+
+  @override
+  String get shareChatCantTake => 'Their Kryfo can\'t take app files';
+
+  @override
+  String get shareChatOnPhone => 'Open it on your phone';
+
+  @override
+  String get shareChatNotSent => 'Kryfo couldn\'t confirm this copy\'s signature, so it stays here.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'Sending · $done of $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'Download · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done of $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'Not enough space. It needs $need, $free is free.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return 'Its 4 words: $words';
+  }
+
+  @override
+  String get shareChatSave => 'Save';
+
+  @override
+  String get shareChatPass => 'Pass it on';
+
+  @override
+  String get shareChatInstallLine => 'Saved files install from your Files app.';
+
+  @override
+  String get shareChatRefused => 'This file wasn\'t signed by Kryfo, so Kryfo deleted it.';
+
+  @override
+  String get linkConfirmTitle => 'Confirm on your phone';
+
+  @override
+  String get linkConfirmLine => 'Open Kryfo on your phone. Once it confirms this computer is still linked, your messages send from here.';
+
+  @override
+  String get devicesLinkOwnWarning => 'Only link a computer you own and have in front of you. Anyone you link can read and send all your messages.';
+
+  @override
+  String get devicesNewComputerNotice => 'New computer linked';
+
+  @override
+  String get devicesNewComputerShade => 'It can read and send your messages. If it isn\'t yours, open Kryfo and remove it.';
+
+  @override
+  String get notesSyncedWithDevices => 'Synced with your devices';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version is ready';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'Downloaded and checked. Kryfo restarts to update.';
+
+  @override
+  String get pcUpdateNow => 'Update';
+
+  @override
+  String get pcUpdateLater => 'Later';
+
+  @override
+  String get pcUpdateRefused => 'This download didn\'t match the signed release, so nothing was installed. Get Kryfo from the download page.';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo can\'t update its own folder here. The download page has the new version.';
+
+  @override
+  String get pcUpdateCouldNotStart => 'Couldn\'t start the update. Try again in a moment.';
+
+  @override
+  String get findNameRow => 'Find by @name';
+
+  @override
+  String get findNameRowLine => 'Look someone up by their public name';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'Type at least 3 letters or digits';
+
+  @override
+  String get settingsCantStop => 'What Kryfo can\'t stop';
+
+  @override
+  String get cantStopLede => 'Every feature in Kryfo does what it says. This is where each one ends.';
+
+  @override
+  String get cantStopShotsHead => 'Screenshot blocking in chats, groups and rooms';
+
+  @override
+  String get cantStopShotsA11y => 'Apps you allowed to read the screen (accessibility apps) can still read the chat.';
+
+  @override
+  String get cantStopShotsMod => 'A rooted or modified phone, or a copy of Kryfo changed to ignore the block.';
+
+  @override
+  String get cantStopShotsDesk => 'On Linux computers screenshots can\'t be blocked. On Windows, Block AI and screenshots covers it.';
+
+  @override
+  String get cantStopAiHead => 'Block AI and screenshots';
+
+  @override
+  String get cantStopAiA11y => 'On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.';
+
+  @override
+  String get cantStopAiGemini => 'Gemini\'s newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn\'t one of them. We haven\'t been able to test it yet.';
+
+  @override
+  String get cantStopAiKeyboard => 'Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.';
+
+  @override
+  String get cantStopAiDesk => 'On Windows, Recall and screen capture are blocked. Linux can\'t block them.';
+
+  @override
+  String get cantStopIconHead => 'Hiding the app icon';
+
+  @override
+  String get cantStopIconApps => 'Other apps on your phone can still see that Kryfo is installed.';
+
+  @override
+  String get cantStopIconAndroid => 'Android\'s own dialogs and prompts may show its name.';
+
+  @override
+  String get cantStopDeviceHead => 'Removing a linked device';
+
+  @override
+  String get cantStopDeviceKept => 'A device someone has tampered with may keep the messages it already has.';
+
+  @override
+  String get cantStopCleanHead => 'Cleaning photos and videos';
+
+  @override
+  String get cantStopCleanMarks => 'Invisible watermarks and the camera sensor\'s own fingerprint stay in the picture.';
+
+  @override
+  String get cantStopCleanShown => 'What the picture shows (faces, places, reflections) stays too.';
+
+  @override
+  String get cantStopPassHead => 'Passphrase on a computer';
+
+  @override
+  String get cantStopPassGuess => 'Someone who copies Kryfo\'s folder can try passphrases on their own computer. Four or more random words hold up; a short passphrase doesn\'t.';
+
+  @override
+  String get cantStopOnSite => 'Read it on kryfo.app';
+
+  @override
+  String get trayVideoDeskLine => 'Videos go in full quality from a computer.';
+
+  @override
+  String get fileNeedsTor => 'Big files go over Tor. Tap it to send once Tor is connected.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo for older phones';
+
+  @override
+  String get sharePickFirst => 'Pick the first one. If it won\'t install, try the other.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'Get it first · $size';
+  }
+
+  @override
+  String get shareOlderHint => 'For phones the first one won\'t install on';
+
+  @override
+  String get shareFetchSpacePhone => 'Not enough space on this phone';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'Get it first · about $size';
+  }
+
+  @override
+  String get nameOfferTitle => 'Get an @name';
+
+  @override
+  String get nameOfferLine => 'So people can add you by name';
+
+  @override
+  String get nameOfferYours => 'Your @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'Nobody can claim @$handle for 30 days.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '@$handle removed';
+  }
+
+  @override
+  String get handleListOff => 'Off: people can still add you by typing your exact @name.';
+
+  @override
+  String get handleListOn => 'On: your @name shows up when people type part of it in search.';
+
+  @override
+  String get handleTakeBack => 'You let this go lately. Only you can take it back.';
+
+  @override
+  String get contactWhoTheyAre => 'Who they are';
+
+  @override
+  String get contactWordsAreTheirs => 'Their three words. The safety number proves it is them.';
 }

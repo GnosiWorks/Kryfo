@@ -1,4 +1,11 @@
 {
+ "am": [
+  "notesExportMarkdown",
+  "gifPoweredBy",
+  "voiceSpeedLabel",
+  "handleHintName",
+  "findNameHint"
+ ],
  "ar": [
   "appTor",
   "donateBitcoin",
@@ -13,7 +20,16 @@
   "qrBitcoin",
   "qrSms",
   "qrWiFi",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
+ ],
+ "bn": [
+  "notesExportMarkdown",
+  "gifPoweredBy",
+  "serversMs",
+  "voiceSpeedLabel",
+  "handleHintName",
+  "findNameHint"
  ],
  "de": [
   "sharedTabLinks",
@@ -114,7 +130,13 @@
   "filesTypeVideo",
   "mediaBubblesB",
   "mediaBubblesKb",
-  "mediaBubblesMb"
+  "mediaBubblesMb",
+  "fmtCode",
+  "fmtSpoiler",
+  "fmtLink",
+  "fmtCodeLabel",
+  "languageNameUr",
+  "findNameHint"
  ],
  "es": [
   "a11yVideoOn",
@@ -211,7 +233,11 @@
   "videoBubbleVideo",
   "voiceSpeedLabel",
   "traySpoiler",
-  "filesTypeAudio"
+  "filesTypeAudio",
+  "fmtSpoiler",
+  "languageNameUr",
+  "shareDeskTotal",
+  "findNameHint"
  ],
  "fa": [
   "appTor",
@@ -227,7 +253,8 @@
   "qrBitcoin",
   "qrSms",
   "qrWiFi",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "fr": [
   "a11yPhotoOn",
@@ -312,7 +339,14 @@
   "traySpoiler",
   "filesTypeDocs",
   "filesTypeAudio",
-  "filesTypeArchives"
+  "filesTypeArchives",
+  "docTraceDates",
+  "fmtCode",
+  "fmtSpoiler",
+  "fmtCodeLabel",
+  "languageNameBn",
+  "shareDeskTotal",
+  "findNameHint"
  ],
  "hi": [
   "appTor",
@@ -344,7 +378,8 @@
   "transportMb",
   "videoBubbleKb",
   "videoBubbleMb",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "id": [
   "sharedTabMedia",
@@ -422,7 +457,11 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "filesTypeAudio",
-  "filesTypeVideo"
+  "filesTypeVideo",
+  "plusFile",
+  "fmtSpoiler",
+  "shareDeskTotal",
+  "findNameHint"
  ],
  "it": [
   "sharedTabMedia",
@@ -471,6 +510,7 @@
   "languageNameHi",
   "lockFileFile",
   "lockFilePassword",
+  "sharePassword",
   "mediaBubblesB",
   "mediaBubblesFile",
   "mediaBubblesKb",
@@ -519,7 +559,35 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "filesTypeAudio",
-  "filesTypeVideo"
+  "filesTypeVideo",
+  "plusFile",
+  "fmtSpoiler",
+  "fmtLink",
+  "languageNameUr",
+  "findNameHint"
+ ],
+ "ja": [
+  "gifPoweredBy",
+  "handleHintName",
+  "notesExportMarkdown",
+  "serversMs",
+  "voiceSpeedLabel",
+  "findNameHint"
+ ],
+ "ko": [
+  "gifPoweredBy",
+  "handleHintName",
+  "notesExportMarkdown",
+  "voiceSpeedLabel",
+  "findNameHint"
+ ],
+ "my": [
+  "notesExportMarkdown",
+  "gifPoweredBy",
+  "serversMs",
+  "voiceSpeedLabel",
+  "handleHintName",
+  "findNameHint"
  ],
  "pl": [
   "albumQuoted",
@@ -542,10 +610,15 @@
   "voiceSpeedLabel",
   "traySpoiler",
   "mediaBubblesB",
-  "mediaBubblesMb"
+  "mediaBubblesMb",
+  "fmtSpoiler",
+  "fmtLink",
+  "languageNameUr",
+  "findNameHint"
  ],
  "pt": [
   "sharedTabLinks",
+  "fileSlides",
   "appDev",
   "appOffline",
   "appOk",
@@ -626,7 +699,13 @@
   "videoBubbleKb",
   "videoBubbleMb",
   "voiceSpeedLabel",
-  "traySpoiler"
+  "traySpoiler",
+  "fmtSpoiler",
+  "fmtLink",
+  "languageNameBn",
+  "languageNameUr",
+  "shareDeskTotal",
+  "findNameHint"
  ],
  "ru": [
   "appTor",
@@ -647,7 +726,8 @@
   "qrBitcoin",
   "qrSms",
   "qrWiFi",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "tr": [
   "a11yVideoOn",
@@ -695,7 +775,9 @@
   "videoBubbleMb",
   "videoBubbleVideo",
   "voiceSpeedLabel",
-  "traySpoiler"
+  "traySpoiler",
+  "fmtSpoiler",
+  "findNameHint"
  ],
  "uk": [
   "appTor",
@@ -716,7 +798,16 @@
   "qrBitcoin",
   "qrSms",
   "qrWiFi",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
+ ],
+ "ur": [
+  "notesExportMarkdown",
+  "gifPoweredBy",
+  "serversMs",
+  "voiceSpeedLabel",
+  "handleHintName",
+  "findNameHint"
  ],
  "vi": [
   "a11yVideoOn",
@@ -776,7 +867,8 @@
   "videoBubbleKb",
   "videoBubbleMb",
   "videoBubbleVideo",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ],
  "zh": [
   "appTor",
@@ -805,7 +897,8 @@
   "voiceSpeedLabel",
   "mediaBubblesB",
   "mediaBubblesKb",
-  "mediaBubblesMb"
+  "mediaBubblesMb",
+  "findNameHint"
  ],
  "zh_Hant": [
   "appTor",
@@ -838,6 +931,7 @@
   "transportMb",
   "videoBubbleKb",
   "videoBubbleMb",
-  "voiceSpeedLabel"
+  "voiceSpeedLabel",
+  "findNameHint"
  ]
 }

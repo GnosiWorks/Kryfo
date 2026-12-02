@@ -63,6 +63,10 @@ class _Run extends ChangeNotifier implements DesktopRunView {
       start = on ? StartAnswer.on : StartAnswer.off;
   @override
   Future<void> refresh() async {}
+  @override
+  bool get startAskDue => false;
+  @override
+  Future<void> answerStartAsk(bool on) async {}
 }
 
 const _desk = Size(1280, 800);
@@ -123,7 +127,6 @@ void main() {
     expect(onboardingSteps(desk: true), [
       OnboardStep.welcome,
       OnboardStep.identity,
-      OnboardStep.name,
       OnboardStep.route,
       OnboardStep.desk,
       OnboardStep.invite,
@@ -155,7 +158,7 @@ void main() {
   testWidgets('the tray step offers both switches', (t) async {
     final run = await _world(t);
     final steps = onboardingSteps(desk: true);
-    expect(steps.indexOf(OnboardStep.desk), 4);
+    expect(steps.indexOf(OnboardStep.desk), 3);
     // the step on its own, as the pager shows it
     await t.pumpWidget(
       devApp(
@@ -165,12 +168,14 @@ void main() {
     );
     await _settle(t);
     final pages = t.widget<PageView>(find.byType(PageView)).controller!;
-    pages.jumpToPage(4);
+    pages.jumpToPage(3);
     await _settle(t);
-    expect(find.text(l10n.desktopTrayRow), findsOneWidget);
+    expect(find.text(l10n.desktopCloseRow), findsOneWidget);
     expect(find.text(l10n.desktopStartRow), findsOneWidget);
     expect(find.textContaining('notification'), findsNothing);
-    await t.tap(find.text(l10n.desktopTrayRow));
+    await t.tap(find.text(l10n.desktopCloseRow));
+    await _settle(t);
+    await t.tap(find.byKey(const ValueKey('close-quit')));
     await _settle(t);
     expect(run.trayOn, isFalse);
     await expectLater(
@@ -183,7 +188,7 @@ void main() {
   // a computer has no store: the switch and a check by hand are its only
   // way to hear of a new version, over tor and signed as on the phone
   testWidgets('a computer offers the update check and a check now', (t) async {
-    await _world(t, size: const Size(1280, 2600));
+    await _world(t, size: const Size(1280, 2800));
     final k = ed.generateKey();
     var served = '9.0.0';
     var tor = true;
@@ -335,11 +340,17 @@ void main() {
       for (final k in keys) {
         final at = s.indexOf('l10n.$k');
         expect(at, greaterThan(0), reason: '$f $k');
+        // the send sheet's shortcut is left out; the bar's camera gives
+        // its place to the file button
         expect(
-          s.substring(at - 400, at),
-          contains('if (!onDesktop'),
+          s.substring(at - 900, at),
+          anyOf(contains('if (!onDesktop'), contains('child: onDesktop')),
           reason: '$f $k',
         );
+        if (k.contains('OpenTheCamera')) {
+          final file = s.lastIndexOf('l10n.plusSendFile', at);
+          expect(file, greaterThan(at - 900), reason: '$f $k');
+        }
       }
     }
   });

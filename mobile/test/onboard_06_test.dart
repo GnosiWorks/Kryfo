@@ -77,11 +77,11 @@ Widget _framed(Widget home) => MaterialApp(
 
 void main() {
   group('the steps', () {
-    test('six, in order: the route before the way messages arrive', () {
+    test('five, in order: no @name step, the route before the way messages '
+        'arrive', () {
       expect(onboardingSteps(), [
         OnboardStep.welcome,
         OnboardStep.identity,
-        OnboardStep.name,
         OnboardStep.route,
         OnboardStep.delivery,
         OnboardStep.invite,
@@ -202,7 +202,7 @@ void main() {
     });
   });
 
-  group('the @name step', () {
+  group('the @name', () {
     setUp(() {
       SharedPreferences.setMockInitialValues({});
       FlutterSecureStorage.setMockInitialValues({});
@@ -220,7 +220,7 @@ void main() {
       });
     });
 
-    Future<PageController> toName(WidgetTester t) async {
+    Future<PageController> toIdentity(WidgetTester t) async {
       t.view.physicalSize = const Size(411, 891) * 2;
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
@@ -233,60 +233,29 @@ void main() {
         _framed(OnboardingScreen(appState: appState, onComplete: () {})),
       );
       final pages = t.widget<PageView>(find.byType(PageView)).controller!;
-      pages.jumpToPage(2);
+      pages.jumpToPage(1);
       await t.pump();
       await t.pump(const Duration(seconds: 1));
       return pages;
     }
 
-    testWidgets('skip is the way on, and moves to the next step', (t) async {
-      final pages = await toName(t);
-      expect(find.text(l10n.onboardingNameLine), findsOneWidget);
-      // skip is the main button: the amber one
-      expect(find.text(l10n.onboardingNameSkip), findsOneWidget);
-      expect(find.textContaining('@wren'), findsNothing);
-      await t.tap(find.text(l10n.onboardingNameSkip));
+    testWidgets('the name step leads straight to the route', (t) async {
+      final pages = await toIdentity(t);
+      expect(find.text(l10n.onboardingUseThisName), findsOneWidget);
+      await t.tap(find.text(l10n.onboardingUseThisName));
       await t.pump();
-      await t.pump(const Duration(seconds: 1));
-      expect(pages.page, 3);
-      expect(appState.myHandle, isNull);
-      await t.pumpWidget(const SizedBox());
-    });
-
-    testWidgets('a free name: claiming leads, skipping stays under it', (
-      t,
-    ) async {
-      final pages = await toName(t);
-      await t.enterText(find.byType(TextField), 'Wren');
-      await t.pump();
-      expect(find.text(l10n.handleChecking), findsOneWidget);
-      await t.pump(const Duration(milliseconds: 600));
-      await t.pump();
-      expect(find.text(l10n.handleAvailable), findsOneWidget);
-      expect(find.text(l10n.onboardingNameClaim('wren')), findsOneWidget);
-      expect(find.text(l10n.onboardingNameSkip), findsOneWidget);
-      // the same checks as the handle screen: a bad shape never asks
-      await t.enterText(find.byType(TextField), 'w!');
-      await t.pump();
-      expect(find.text(l10n.handleNameRule), findsOneWidget);
-      expect(find.text(l10n.onboardingNameClaim('w!')), findsNothing);
-      await t.tap(find.text(l10n.onboardingNameSkip));
-      await t.pump();
-      await t.pump(const Duration(seconds: 1));
-      expect(pages.page, 3);
+      await t.pump(const Duration(seconds: 2));
+      expect(pages.page, 2);
       await t.pumpWidget(const SizedBox());
     });
 
     testWidgets('no new key once an @name is claimed, also after a restart', (
       t,
     ) async {
-      final pages = await toName(t);
-      pages.jumpToPage(1);
-      await t.pump();
-      await t.pump(const Duration(seconds: 2));
+      await toIdentity(t);
       expect(find.text(l10n.onboardingTryAnother), findsOneWidget);
-      // claimed on the name step, then back here
-      await appState.setMyHandle('wren');
+      // claimed from the invite step's every way to add, then back here
+      await appState.setMyHandle('wrens');
       addTearDown(() => appState.setMyHandle(null));
       await t.pump();
       expect(find.text(l10n.onboardingTryAnother), findsNothing);
@@ -311,13 +280,16 @@ void main() {
       claimInvite = () => gate.future;
       addTearDown(() => claimInvite = readyInvite);
       addTearDown(() => appState.setMyHandle(null));
-      final pages = await toName(t);
-      await t.enterText(find.byType(TextField), 'wren');
-      await t.pump(const Duration(milliseconds: 600));
+      final pages = await toIdentity(t);
+      // a claim from the invite step's every way to add, still on its way
+      final c = HandleClaimer(TextEditingController(text: 'wrens'))
+        ..state = 'free';
+      final done = c.claim();
       await t.pump();
-      await t.tap(find.text(l10n.onboardingNameClaim('wren')));
+      expect(claimInFlight, isTrue);
+      pages.jumpToPage(2);
       await t.pump();
-      expect(find.text(l10n.handleClaiming), findsOneWidget);
+      await t.pump(const Duration(seconds: 1));
       // system back and the bar's arrow both stay on the step
       await t.binding.handlePopRoute();
       await t.pump(const Duration(seconds: 1));
@@ -334,7 +306,8 @@ void main() {
       gate.complete(_v3);
       await t.pump();
       await t.pump(const Duration(seconds: 1));
-      expect(appState.myHandle, 'wren');
+      expect(await done, 'ok');
+      expect(appState.myHandle, 'wrens');
       expect(claimInFlight, isFalse);
       await t.pumpWidget(const SizedBox());
     });
@@ -346,15 +319,15 @@ void main() {
       addTearDown(() => claimInvite = readyInvite);
       addTearDown(() => appState.setMyHandle(null));
       _Engine.claims.clear();
-      final c = HandleClaimer(TextEditingController(text: 'wren'))
+      final c = HandleClaimer(TextEditingController(text: 'wrens'))
         ..state = 'free';
       var done = c.claim();
       await pumpEventQueue();
       expect(_Engine.claims, isEmpty);
       gate.complete(_v3);
       expect(await done, 'ok');
-      expect(_Engine.claims, ['wren $_v3']);
-      expect(appState.myHandle, 'wren');
+      expect(_Engine.claims, ['wrens $_v3']);
+      expect(appState.myHandle, 'wrens');
       // none in time: nothing goes to the registry
       await appState.setMyHandle(null);
       gate = Completer<String?>();
@@ -407,7 +380,7 @@ void main() {
       await t.pumpWidget(
         _framed(OnboardingScreen(appState: appState, onComplete: () {})),
       );
-      t.widget<PageView>(find.byType(PageView)).controller!.jumpToPage(4);
+      t.widget<PageView>(find.byType(PageView)).controller!.jumpToPage(3);
       await t.pump();
       await t.pump(const Duration(seconds: 1));
     }

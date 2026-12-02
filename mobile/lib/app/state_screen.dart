@@ -3,6 +3,9 @@
 
 part of '../main.dart';
 
+// the app-wide block's switch in the secure store, one for the phone
+const kBlockAiKey = 'kryfo.blockai.on';
+
 extension AppStateScreen on AppState {
   // the lock read, set, up, and the vault open move the flag and the
   // recents picture. only a pin set or not changes what settings show
@@ -19,6 +22,22 @@ extension AppStateScreen on AppState {
   }
 
   Future<void> loadScreenSecure() async {
+    // first, before the lock can move the window: until it is read the
+    // window keeps what the last run left. a store that will not say keeps
+    // it covered. never touched: the platform's default, never written, so
+    // a later choice wins and a computer moved to windows 11 picks it up
+    String? kept;
+    var read = false;
+    try {
+      kept = await secureStore.read(key: kBlockAiKey);
+      read = true;
+    } catch (e) {
+      dlog('block ai: not read (${e.runtimeType})');
+      _blockAi = true;
+    }
+    if (read) {
+      _blockAi = kept == null ? await blockAiDefaultHere() : kept == 'true';
+    }
     _noRecentsSwitch = await _oldAndroid();
     if (_lockWas == null) {
       _lockWas = _lockNow;
@@ -119,11 +138,21 @@ extension AppStateScreen on AppState {
   }
 
   // what a 1:1 envelope says of the chat's block, and of their phone
-  Future<void> _takeShots(String peer, UnwrappedMessage env, HaloDb db) async {
+  Future<void> _takeShots(
+    String peer,
+    UnwrappedMessage env,
+    HaloDb db, {
+    required bool fromDevice,
+  }) async {
     if (env.groupId != null || isDevId(peer)) return;
     // written in the developer chat, whose frames never carry the word: it
     // says nothing of their phone, and must not undo what their chat said
     if (env.supportMarker != null) return;
+    // a device's copy: a contact's computer never carries the word, so
+    // none says nothing of their phone. only a phone's own frames move
+    // what it can, a downgrade's too. one that carries it (their phone's,
+    // passed on to my computer) still sets the block
+    if (fromDevice && env.shots == null) return;
     try {
       final was = (await db.shotsOf(peer)).blocking;
       final changed = await db.takeShots(
@@ -131,6 +160,7 @@ extension AppStateScreen on AppState {
         env.shots,
         counts: AppState._dataFrame(env) && env.msgUid != null,
         written: env.writtenAt,
+        fromDevice: fromDevice,
       );
       if (!changed) return;
       final now = (await db.shotsOf(peer)).blocking;
@@ -202,10 +232,12 @@ extension AppStateScreen on AppState {
   );
   bool get secureForced => _secureHolds > 0;
 
-  /// the window refuses screenshots now: a chat or room that blocks them,
-  /// a viewer's or a pin screen's hold, the lock screen, the hidden chats,
-  /// a pin on android 12 and older or the old switch's card
+  /// the window refuses screenshots now: the app-wide block, a chat or
+  /// room that blocks them, a viewer's or a pin screen's hold, the lock
+  /// screen, the hidden chats, a pin on android 12 and older or the old
+  /// switch's card
   bool get windowSecure =>
+      _blockAi ||
       secureForced ||
       lockState.locked ||
       lockState.inVault ||
@@ -220,6 +252,26 @@ extension AppStateScreen on AppState {
   /// in the decoy is off here too, as anywhere
   bool get recentsHidden => lockState.lockOn || lockState.locked;
 
+  /// the app-wide block: screenshots, the recents picture and what
+  /// assistants read of the window, on every session alike
+  bool get blockAiOn => _blockAi;
+
+  /// kept before the window moves, so a restart finds it. false when the
+  /// store refused it and nothing changed
+  Future<bool> setBlockAi(bool on) async {
+    if (on == _blockAi) return true;
+    try {
+      await secureStore.write(key: kBlockAiKey, value: on ? 'true' : 'false');
+    } catch (e) {
+      dlog('block ai: not kept (${e.runtimeType})');
+      return false;
+    }
+    _blockAi = on;
+    notifyListeners();
+    await _applyScreenSecure();
+    return true;
+  }
+
   Future<void> forceSecure(bool on) async {
     _secureHolds = on ? _secureHolds + 1 : max(0, _secureHolds - 1);
     await _applyScreenSecure();
@@ -232,6 +284,7 @@ extension AppStateScreen on AppState {
   Future<void> windowAttached() async {
     _secureSent = null;
     _recentsSent = null;
+    _blockAiSent = null;
     if (_lockWas == null) return;
     await _applyScreenSecure();
   }
@@ -259,6 +312,7 @@ extension AppStateScreen on AppState {
       }
       if (!ok && _secureSent == on) _secureSent = null;
     }
+    await _sendBlockAi();
     final hide = recentsHidden;
     if (hide == _recentsSent) return;
     _recentsSent = hide;
@@ -276,5 +330,25 @@ extension AppStateScreen on AppState {
       }
     }
     if (!told && _recentsSent == hide) _recentsSent = null;
+  }
+
+  // what assistants may read past the flag: after the flag, so the window
+  // is covered before anything else moves
+  Future<void> _sendBlockAi() async {
+    final on = _blockAi;
+    if (on == _blockAiSent) return;
+    _blockAiSent = on;
+    var told = false;
+    for (var tries = 0; tries < 2; tries++) {
+      try {
+        await AppState._platformChannel.invokeMethod('setBlockAi', {'on': on});
+        told = true;
+        break;
+      } catch (e) {
+        dlog('setBlockAi: $e');
+        if (_blockAiSent != on) break;
+      }
+    }
+    if (!told && _blockAiSent == on) _blockAiSent = null;
   }
 }

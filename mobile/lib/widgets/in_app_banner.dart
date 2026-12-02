@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../theme.dart';
+import 'group_face.dart';
 import 'kryfo_avatar.dart';
 import 'motion.dart' show motionStill;
 
@@ -296,24 +297,32 @@ class _BannerState extends State<_Banner> with SingleTickerProviderStateMixin {
       );
     }
     if (n.group) {
-      return Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          color: HaloColors.amberSoft,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          n.title.isEmpty ? '·' : n.title.characters.first.toUpperCase(),
-          style: HaloType.serif(
-            size: 18,
-            italic: true,
-            color: HaloColors.amberText,
-          ),
-        ),
+      if (!n.chat.startsWith('group:')) return _groupTile(n);
+      return GroupFace(
+        groupId: n.chat.substring('group:'.length),
+        size: 36,
+        radius: 10,
+        child: _groupTile(n),
       );
     }
     return KryfoAvatar(seed: seed, size: 36, choice: n.avatarChoice);
   }
+
+  Widget _groupTile(BannerNote n) => Container(
+    width: 36,
+    height: 36,
+    decoration: BoxDecoration(
+      color: HaloColors.amberSoft,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    alignment: Alignment.center,
+    child: Text(
+      n.title.isEmpty ? '·' : n.title.characters.first.toUpperCase(),
+      style: HaloType.serif(
+        size: 18,
+        italic: true,
+        color: HaloColors.amberText,
+      ),
+    ),
+  );
 }

@@ -336,7 +336,7 @@ void main() {
           expect(l.donateGivesMark, isNot(en.donateGivesMark), reason: tag);
         }
       }
-      expect(AppLocalizations.supportedLocales, hasLength(17));
+      expect(AppLocalizations.supportedLocales, hasLength(23));
     });
   });
 
@@ -354,7 +354,7 @@ void main() {
       await t.ensureVisible(show);
       await t.pump(const Duration(milliseconds: 100));
       // right to left where the language reads that way
-      final rtl = const {'ar', 'fa'}.contains(locale.languageCode);
+      final rtl = const {'ar', 'fa', 'ur'}.contains(locale.languageCode);
       expect(
         Directionality.of(t.element(show)),
         rtl ? TextDirection.rtl : TextDirection.ltr,

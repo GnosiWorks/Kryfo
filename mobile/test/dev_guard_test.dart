@@ -9,6 +9,7 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead;
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
@@ -92,6 +93,17 @@ List<Map<String, Object?>> _kept(MemDb db, String table, String address) => [
 // signal and the engine as the receive side reaches them: what a cipher
 // opens to, and a note of every call
 class _Io implements AppIo {
+  @override
+  Future<({HandleRead read, String? invite})> requestRegistry(
+    String hint,
+  ) async => (read: HandleRead.nobody, invite: null);
+
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async {}
   // nothing here types
   @override
   Future<String> typingSeal(String peer, String plain) =>
@@ -541,6 +553,18 @@ class _Mem implements HaloDb {
             )
             .length,
       );
+  // no delete here takes a slot back: the rows are the count
+  @override
+  Future<int> requestsFrom(String peerId) => countMessagesFrom(peerId);
+  @override
+  Future<bool> takeRequestSlot(String peerId, {int? cap}) async =>
+      cap == null || await countMessagesFrom(peerId) < cap;
+  @override
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {}
+  @override
+  Future<bool> turnedAway(String peerId) async => false;
+  @override
+  Future<bool> countedRequest(String peerId) async => false;
   @override
   Future<Map<String, Object?>?> shieldFor(String haloId) async =>
       _hit('shieldFor', haloId, null);
@@ -592,6 +616,7 @@ class _Mem implements HaloDb {
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {
     _hit('markDelivered', msgUid, null);
     delivered.add(msgUid);
@@ -1590,7 +1615,7 @@ void main() {
       final files = Directory(
         'lib/l10n',
       ).listSync().map((f) => f.path).where((f) => f.endsWith('.arb')).toList();
-      expect(files, hasLength(17));
+      expect(files, hasLength(23));
       for (final f in files) {
         final arb = jsonDecode(File(f).readAsStringSync()) as Map;
         expect(arb['devLinkMismatch'], contains('Marios'), reason: f);

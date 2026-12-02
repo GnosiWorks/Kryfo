@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // generated from lib/l10n/app_en.arb by the l10n tools: every key renders
 // in every language, and prints what the english prints.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/l10n/app_localizations.dart';
@@ -623,7 +626,7 @@ final _calls = <_Call>[
   ('chatMuteNotifications', [], (l) => l.chatMuteNotifications),
   ('chatArchiveChat', [], (l) => l.chatArchiveChat),
   ('chatWallpaper', [], (l) => l.chatWallpaper),
-  ('chatClearConversation', [], (l) => l.chatClearConversation),
+  ('chatClearChatTitle', [], (l) => l.chatClearChatTitle),
   ('chatNoteOnThisContact', [], (l) => l.chatNoteOnThisContact),
   ('chatPinToTop', [], (l) => l.chatPinToTop),
   ('chatBlockContact', [], (l) => l.chatBlockContact),
@@ -632,7 +635,6 @@ final _calls = <_Call>[
   ('chatJustForYouNever', [], (l) => l.chatJustForYouNever),
   ('chatAQuietReminder', [], (l) => l.chatAQuietReminder),
   ('chatNoteSaved', [], (l) => l.chatNoteSaved),
-  ('chatClearThisConversation', [], (l) => l.chatClearThisConversation),
   ('chatEveryMessageHereIs', [], (l) => l.chatEveryMessageHereIs),
   ('chatClear', [], (l) => l.chatClear),
   ('chatBlockThisContact', [], (l) => l.chatBlockThisContact),
@@ -663,7 +665,7 @@ final _calls = <_Call>[
   ('chatIntroduceTo', [], (l) => l.chatIntroduceTo),
   ('chatAcceptThemFirst', [], (l) => l.chatAcceptThemFirst),
   ('chatMessageRequest', [], (l) => l.chatMessageRequest),
-  ('chatTheyNeedToAccept', [], (l) => l.chatTheyNeedToAccept),
+  ('chatSeesInRequests', [], (l) => l.chatSeesInRequests),
   ('chatWaitingForThemTo', [], (l) => l.chatWaitingForThemTo),
   ('chatYouBlockedThisContact', [], (l) => l.chatYouBlockedThisContact),
   ('chatSupporter', [], (l) => l.chatSupporter),
@@ -707,7 +709,11 @@ final _calls = <_Call>[
   ),
   ('chatTimedMessages', [], (l) => l.chatTimedMessages),
   ('chatOpenTheCamera', [], (l) => l.chatOpenTheCamera),
-  ('chatAttachAPhoto', [], (l) => l.chatAttachAPhoto),
+  ('plusAdd', [], (l) => l.plusAdd),
+  ('plusPhotos', [], (l) => l.plusPhotos),
+  ('plusFile', [], (l) => l.plusFile),
+  ('plusIntroduce', [], (l) => l.plusIntroduce),
+  ('plusSendFile', [], (l) => l.plusSendFile),
   ('chatMessage', [], (l) => l.chatMessage),
   ('commonSend', [], (l) => l.commonSend),
   ('chatSecurityCodeChanged', [], (l) => l.chatSecurityCodeChanged),
@@ -1029,11 +1035,8 @@ final _calls = <_Call>[
   ('groupChatSearchThisChat', [], (l) => l.groupChatSearchThisChat),
   ('groupChatReplyingTo', ["⟨name⟩"], (l) => l.groupChatReplyingTo("⟨name⟩")),
   ('groupChatReplyingToYou', [], (l) => l.groupChatReplyingToYou),
-  ('groupChatTimedMessages', [], (l) => l.groupChatTimedMessages),
   ('groupChatOpenTheCamera', [], (l) => l.groupChatOpenTheCamera),
-  ('groupChatAttachAPhoto', [], (l) => l.groupChatAttachAPhoto),
   ('groupChatMessage', [], (l) => l.groupChatMessage),
-  ('groupChatSupporter', [], (l) => l.groupChatSupporter),
   ('groupChatEdited', [], (l) => l.groupChatEdited),
   ('groupChatTapToRetry', [], (l) => l.groupChatTapToRetry),
   ('groupChatReply', [], (l) => l.groupChatReply),
@@ -1058,14 +1061,10 @@ final _calls = <_Call>[
   ('appGroupHoldsUpTo', [], (l) => l.appGroupHoldsUpTo(21)),
   ('appGroupHoldsUpTo', [], (l) => l.appGroupHoldsUpTo(1000)),
   ('commonRemove', [], (l) => l.commonRemove),
-  (
-    'groupInfoClearThisConversation',
-    [],
-    (l) => l.groupInfoClearThisConversation,
-  ),
+  ('groupInfoClearChat', [], (l) => l.groupInfoClearChat),
   ('groupInfoEveryMessageHereIs', [], (l) => l.groupInfoEveryMessageHereIs),
   ('groupInfoClear', [], (l) => l.groupInfoClear),
-  ('groupInfoConversationCleared', [], (l) => l.groupInfoConversationCleared),
+  ('groupInfoChatCleared', [], (l) => l.groupInfoChatCleared),
   ('groupInfoLeaveRoom', [], (l) => l.groupInfoLeaveRoom),
   ('groupInfoLeaveGroup', [], (l) => l.groupInfoLeaveGroup),
   ('groupInfoEverythingInItIs', [], (l) => l.groupInfoEverythingInItIs),
@@ -1093,13 +1092,19 @@ final _calls = <_Call>[
   ('groupInfoRemoveFromGroup', [], (l) => l.groupInfoRemoveFromGroup),
   ('groupInfoWallpaper', [], (l) => l.groupInfoWallpaper),
   ('groupInfoSharedMedia', [], (l) => l.groupInfoSharedMedia),
-  ('groupInfoClearConversation', [], (l) => l.groupInfoClearConversation),
   ('groupInfoLeaveRoom2', [], (l) => l.groupInfoLeaveRoom2),
   ('groupInfoLeaveGroup2', [], (l) => l.groupInfoLeaveGroup2),
   ('groupInfoAddMembers', [], (l) => l.groupInfoAddMembers),
   ('groupInfoAdd', ["⟨pickedLength⟩"], (l) => l.groupInfoAdd("⟨pickedLength⟩")),
   ('handleYouAre', ["⟨h⟩"], (l) => l.handleYouAre("⟨h⟩")),
-  ('handleHandleDeletedThePage', [], (l) => l.handleHandleDeletedThePage),
+  ('handleRemoved', ["⟨handle⟩"], (l) => l.handleRemoved("⟨handle⟩")),
+  ('handleRemoveLock', ["⟨handle⟩"], (l) => l.handleRemoveLock("⟨handle⟩")),
+  ('handleListOff', [], (l) => l.handleListOff),
+  ('handleTakeBack', [], (l) => l.handleTakeBack),
+  ('handleListOn', [], (l) => l.handleListOn),
+  ('nameOfferTitle', [], (l) => l.nameOfferTitle),
+  ('nameOfferLine', [], (l) => l.nameOfferLine),
+  ('nameOfferYours', [], (l) => l.nameOfferYours),
   ('handlePublicHandle', [], (l) => l.handlePublicHandle),
   ('handleOptionalYourThreeWords', [], (l) => l.handleOptionalYourThreeWords),
   ('handleHintName', [], (l) => l.handleHintName),
@@ -1202,7 +1207,6 @@ final _calls = <_Call>[
   ('homeMembers', [], (l) => l.homeMembers(5)),
   ('homeMembers', [], (l) => l.homeMembers(21)),
   ('homeMembers', [], (l) => l.homeMembers(1000)),
-  ('homeSupporter', [], (l) => l.homeSupporter),
   ('homeUnmute', [], (l) => l.homeUnmute),
   ('homeMute', [], (l) => l.homeMute),
   ('homeArchive', [], (l) => l.homeArchive),
@@ -1429,14 +1433,22 @@ final _calls = <_Call>[
   ('myKryfoAddSomeone', [], (l) => l.myKryfoAddSomeone),
   ('myKryfoKryfoDoesnTScan', [], (l) => l.myKryfoKryfoDoesnTScan),
   ('myKryfoIfThisLinkEnds', [], (l) => l.myKryfoIfThisLinkEnds),
+  ('myKryfoWayQr', [], (l) => l.myKryfoWayQr),
+  ('myKryfoWayQrLine', [], (l) => l.myKryfoWayQrLine),
+  ('myKryfoWayCode', [], (l) => l.myKryfoWayCode),
+  ('myKryfoWayCodeLine', [], (l) => l.myKryfoWayCodeLine),
+  ('myKryfoWayLink', [], (l) => l.myKryfoWayLink),
+  ('myKryfoWayLinkLine', [], (l) => l.myKryfoWayLinkLine),
+  ('myKryfoWayIntro', [], (l) => l.myKryfoWayIntro),
+  ('myKryfoWayIntroLine', [], (l) => l.myKryfoWayIntroLine),
+  ('myKryfoWayName', [], (l) => l.myKryfoWayName),
+  ('myKryfoWayNameLine', [], (l) => l.myKryfoWayNameLine),
+  ('myKryfoMakeACode', [], (l) => l.myKryfoMakeACode),
   ('myKryfoAlreadyShareAFriend', [], (l) => l.myKryfoAlreadyShareAFriend),
   ('myKryfoHandleCopied', [], (l) => l.myKryfoHandleCopied),
-  ('myKryfoTheyReHereWith', [], (l) => l.myKryfoTheyReHereWith),
   ('myKryfoPointYourPhonesAt', [], (l) => l.myKryfoPointYourPhonesAt),
   ('myKryfoScanTheirsInstead', [], (l) => l.myKryfoScanTheirsInstead),
   ('myKryfoTheyReadYouA', [], (l) => l.myKryfoTheyReadYouA),
-  ('myKryfoTheyReSomewhereElse', [], (l) => l.myKryfoTheyReSomewhereElse),
-  ('myKryfoSendThemALink', [], (l) => l.myKryfoSendThemALink),
   ('myKryfoYourLinkAppearsOnce', [], (l) => l.myKryfoYourLinkAppearsOnce),
   ('myKryfoTheLinkCarriesYour', [], (l) => l.myKryfoTheLinkCarriesYour),
   ('myKryfoSendTheLink', [], (l) => l.myKryfoSendTheLink),
@@ -1444,8 +1456,6 @@ final _calls = <_Call>[
   ('myKryfoAnImageWithThe', [], (l) => l.myKryfoAnImageWithThe),
   ('myKryfoAsAFile', [], (l) => l.myKryfoAsAFile),
   ('myKryfoContactFile', [], (l) => l.myKryfoContactFile),
-  ('myKryfoIKnowTheirHandle', [], (l) => l.myKryfoIKnowTheirHandle),
-  ('myKryfoTypeTheNameThey', [], (l) => l.myKryfoTypeTheNameThey),
   ('myKryfoTheLookupAsksFor', [], (l) => l.myKryfoTheLookupAsksFor),
   ('myKryfoLooking', [], (l) => l.myKryfoLooking),
   ('myKryfoFindThem', [], (l) => l.myKryfoFindThem),
@@ -1492,14 +1502,6 @@ final _calls = <_Call>[
   ('onboardingUseThisName', [], (l) => l.onboardingUseThisName),
   ('onboardingThreeWords', [], (l) => l.onboardingThreeWords),
   ('onboardingContinue', [], (l) => l.onboardingContinue),
-  ('onboardingNameHeadline', [], (l) => l.onboardingNameHeadline),
-  ('onboardingNameLine', [], (l) => l.onboardingNameLine),
-  ('onboardingNameSkip', [], (l) => l.onboardingNameSkip),
-  (
-    'onboardingNameClaim',
-    ["⟨handle⟩"],
-    (l) => l.onboardingNameClaim("⟨handle⟩"),
-  ),
   ('onboardingInviteHeadline', [], (l) => l.onboardingInviteHeadline),
   ('onboardingInviteLead', [], (l) => l.onboardingInviteLead),
   ('onboardingInviteSomeone', [], (l) => l.onboardingInviteSomeone),
@@ -1717,6 +1719,7 @@ final _calls = <_Call>[
   ('requestsSentAnAttachment', [], (l) => l.requestsSentAnAttachment),
   ('requestsWantsToConnect', [], (l) => l.requestsWantsToConnect),
   ('requestsAccepted', [], (l) => l.requestsAccepted),
+  ('requestsDeclinedNotKept', [], (l) => l.requestsDeclinedNotKept),
   ('requestsBlock', ["⟨id⟩"], (l) => l.requestsBlock("⟨id⟩")),
   ('requestsNothingMoreFromThem', [], (l) => l.requestsNothingMoreFromThem),
   ('requestsRequests', [], (l) => l.requestsRequests),
@@ -3042,6 +3045,8 @@ final _calls = <_Call>[
   ('fileSavedUnchecked', [], (l) => l.fileSavedUnchecked),
   ('fileNotSaved', [], (l) => l.fileNotSaved),
   ('fileTooBig', ["⟨size⟩", "⟨max⟩"], (l) => l.fileTooBig("⟨size⟩", "⟨max⟩")),
+  ('fileOverUntilUpdate', ["⟨max⟩"], (l) => l.fileOverUntilUpdate("⟨max⟩")),
+  ('chatFileEmpty', [], (l) => l.chatFileEmpty),
   ('fileGoesAsItIs', [], (l) => l.fileGoesAsItIs),
   ('voiceStoppedAtLimit', [], (l) => l.voiceStoppedAtLimit),
   ('translateAction', [], (l) => l.translateAction),
@@ -3095,6 +3100,7 @@ final _calls = <_Call>[
     (l) => l.translateNotDownloaded("⟨size⟩"),
   ),
   ('translateDownloading', [], (l) => l.translateDownloading),
+  ('translateDownloadingFast', [], (l) => l.translateDownloadingFast),
   ('translateLanguagesSection', [], (l) => l.translateLanguagesSection),
   ('translateMyLanguages', [], (l) => l.translateMyLanguages),
   ('translateMyLanguagesHint', [], (l) => l.translateMyLanguagesHint),
@@ -3106,6 +3112,8 @@ final _calls = <_Call>[
   ('translateWifiOnly', [], (l) => l.translateWifiOnly),
   ('translatePrivacyTitle', [], (l) => l.translatePrivacyTitle),
   ('translatePrivacyNote', [], (l) => l.translatePrivacyNote),
+  ('translatePrivacyNoteFast', [], (l) => l.translatePrivacyNoteFast),
+  ('translatePrivacyNoteFastDesk', [], (l) => l.translatePrivacyNoteFastDesk),
   ('translateAutoInChat', [], (l) => l.translateAutoInChat),
   ('translateAutoInChatHint', [], (l) => l.translateAutoInChatHint),
   ('translateAlwaysChat', [], (l) => l.translateAlwaysChat),
@@ -3135,6 +3143,11 @@ final _calls = <_Call>[
     ["⟨language⟩"],
     (l) => l.translateLineWaitsWifi("⟨language⟩"),
   ),
+  (
+    'translateLineNotYet',
+    ["⟨language⟩"],
+    (l) => l.translateLineNotYet("⟨language⟩"),
+  ),
   ('translateWaitsWifi', [], (l) => l.translateWaitsWifi),
   ('translateWaitsWifiDesk', [], (l) => l.translateWaitsWifiDesk),
   ('translateWaitsWifiShort', [], (l) => l.translateWaitsWifiShort),
@@ -3147,6 +3160,26 @@ final _calls = <_Call>[
     'translatePackLineTwoDesk',
     ["⟨language⟩", "⟨other⟩", "⟨size⟩"],
     (l) => l.translatePackLineTwoDesk("⟨language⟩", "⟨other⟩", "⟨size⟩"),
+  ),
+  (
+    'translatePackLineFast',
+    ["⟨language⟩", "⟨size⟩"],
+    (l) => l.translatePackLineFast("⟨language⟩", "⟨size⟩"),
+  ),
+  (
+    'translatePackLineFastDesk',
+    ["⟨language⟩", "⟨size⟩"],
+    (l) => l.translatePackLineFastDesk("⟨language⟩", "⟨size⟩"),
+  ),
+  (
+    'translatePackLineTwoFast',
+    ["⟨language⟩", "⟨other⟩", "⟨size⟩"],
+    (l) => l.translatePackLineTwoFast("⟨language⟩", "⟨other⟩", "⟨size⟩"),
+  ),
+  (
+    'translatePackLineTwoFastDesk',
+    ["⟨language⟩", "⟨other⟩", "⟨size⟩"],
+    (l) => l.translatePackLineTwoFastDesk("⟨language⟩", "⟨other⟩", "⟨size⟩"),
   ),
   ('translateLanguagesHint', [], (l) => l.translateLanguagesHint),
   ('translateLanguagesHintDesk', [], (l) => l.translateLanguagesHintDesk),
@@ -3235,7 +3268,6 @@ final _calls = <_Call>[
   ('androidIconNews', [], (l) => l.androidIconNews),
   ('androidServiceTitlePlain', [], (l) => l.androidServiceTitlePlain),
   ('lockStateUnlockPlain', [], (l) => l.lockStateUnlockPlain),
-  ('iconSheetOthers', [], (l) => l.iconSheetOthers),
   ('iconSheetSaves', [], (l) => l.iconSheetSaves),
   ('bridgesShareBridgeN', ["⟨n⟩"], (l) => l.bridgesShareBridgeN("⟨n⟩")),
   ('bridgesShareThisBridge', [], (l) => l.bridgesShareThisBridge),
@@ -3276,12 +3308,56 @@ void main() {
       ((l) => l.bridgesUseTheseBridges(2), 'Использовать эти 2 моста'),
       ((l) => l.bridgesUseTheseBridges(5), 'Использовать эти 5 мостов'),
       ((l) => l.bridgesUseTheseBridges(21), 'Использовать эти 21 мост'),
+      ((l) => l.shareSendFile, 'Отправить этот файл?'),
+      ((l) => l.shareSendFiles(2), 'Отправить эти 2 файла?'),
+      ((l) => l.shareSendFiles(21), 'Отправить эти 21 файл?'),
+      ((l) => l.shareSendFiles(22), 'Отправить эти 22 файла?'),
+      ((l) => l.shareSendFiles(25), 'Отправить эти 25 файлов?'),
+      ((l) => l.shareSendFiles(30), 'Отправить эти 30 файлов?'),
+      (
+        (l) => l.devicesUnlinksTomorrow,
+        'Отвяжется завтра, если его не открыть',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(21),
+        'Отвяжется через 21 день, если его не открыть',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(23),
+        'Отвяжется через 23 дня, если его не открыть',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(27),
+        'Отвяжется через 27 дней, если его не открыть',
+      ),
     ],
     'uk': [
       ((l) => l.bridgesUseThisBridge, 'Використати цей міст'),
       ((l) => l.bridgesUseTheseBridges(2), 'Використати ці 2 мости'),
       ((l) => l.bridgesUseTheseBridges(5), 'Використати ці 5 мостів'),
       ((l) => l.bridgesUseTheseBridges(21), 'Використати ці 21 міст'),
+      ((l) => l.shareSendFile, 'Надіслати цей файл?'),
+      ((l) => l.shareSendFiles(2), 'Надіслати ці 2 файли?'),
+      ((l) => l.shareSendFiles(21), 'Надіслати ці 21 файл?'),
+      ((l) => l.shareSendFiles(22), 'Надіслати ці 22 файли?'),
+      ((l) => l.shareSendFiles(25), 'Надіслати ці 25 файлів?'),
+      ((l) => l.shareSendFiles(30), 'Надіслати ці 30 файлів?'),
+      (
+        (l) => l.devicesUnlinksTomorrow,
+        'Відв’яжеться завтра, якщо його не відкрити',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(21),
+        'Відв’яжеться через 21 день, якщо його не відкрити',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(23),
+        'Відв’яжеться через 23 дні, якщо його не відкрити',
+      ),
+      (
+        (l) => l.devicesUnlinksSoon(27),
+        'Відв’яжеться через 27 днів, якщо його не відкрити',
+      ),
       ((l) => l.bridgesAskTorProject, 'Запитати проєкт Tor'),
     ],
     'ar': [
@@ -3339,12 +3415,48 @@ void main() {
       ]) {
         // the words stay english; the digits are the language's own
         String plain(String s) => s.replaceAllMapped(
-          RegExp('[۰-۹٠-٩]'),
-          (m) => '${'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩'.indexOf(m[0]!) % 10}',
+          RegExp('[۰-۹٠-٩০-৯၀-၉]'),
+          (m) =>
+              '${'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩০১২৩৪৫৬৭৮৯၀၁၂၃၄၅၆၇၈၉'.indexOf(m[0]!) % 10}',
         );
         expect(plain(call(l)), call(en), reason: '$locale');
       }
     }
+  });
+
+  // gen-l10n reads =1 as "one", and one is also 21, 31 and so on in russian
+  // and ukrainian: words for exactly one thing are their own message there
+  test('ru and uk plurals fit 21 as well as 1', () {
+    // its caller passes 1 or 2, never the real count
+    const clamped = {'chatSendThis'};
+    final bad = <String>[];
+    for (final lang in ['ru', 'uk']) {
+      final arb =
+          jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync())
+              as Map<String, dynamic>;
+      for (final e in arb.entries) {
+        final v = e.value;
+        if (e.key.startsWith('@') || v is! String) continue;
+        if (!v.contains('plural,') || clamped.contains(e.key)) continue;
+        if (v.contains(RegExp(r'=1\s*\{'))) bad.add('$lang ${e.key}: =1');
+        final one = RegExp(
+          r'\bone\s*\{((?:[^{}]|\{[^{}]*\})*)\}',
+        ).allMatches(v);
+        // a "one" without its number says the same at 1 and at 21
+        for (final m in one) {
+          if (!m[1]!.contains('{')) bad.add('$lang ${e.key}: one, no number');
+        }
+        // "few" without "one" leaves 21 to the form for 1.5
+        if (v.contains(RegExp(r'\bfew\s*\{')) && one.isEmpty) {
+          bad.add('$lang ${e.key}: few without one');
+        }
+      }
+    }
+    expect(bad, isEmpty);
+    expect(
+      File('lib/screens/chat_screen.dart').readAsStringSync(),
+      contains('l10n.chatSendThis(count > 1 ? 2 : 1)'),
+    );
   });
 
   for (final e in pinned.entries) {

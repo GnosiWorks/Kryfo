@@ -20,7 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'arrival_fakes.dart';
 
 const _f = 'plain-friend-here'; // a contact
-const _s = 'guitar-present-kid'; // a stranger, a request
+const _s = 'violin-current-cat'; // a stranger, a request
 const _m = 'quiet-member-one'; // in a group with me, never added
 const _a = 'admin-of-group';
 const _g = 'grp000000001';

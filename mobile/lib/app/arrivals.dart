@@ -23,8 +23,15 @@ String? shippedPreview(Map<String, String>? pv, {required bool accepted}) {
 /// file it is, never the name a voice note or a camera clip was saved under
 String notifMediaLine(String? fileName, String? mediaPath) {
   if (isVoiceName(fileName)) return l10n.appVoiceMessage;
+  if (fileName != null) return mediaWordOf(fileName);
+  return mediaPath != null ? l10n.appPhoto : '';
+}
+
+/// a video or a picture by its kind, a gif as one, a document by its name
+String mediaWordOf(String fileName) {
   if (nameSaysVideo(fileName)) return l10n.chatVideo;
-  return fileName ?? (mediaPath != null ? l10n.appPhoto : '');
+  if (!nameSaysPicture(fileName)) return fileName;
+  return extOf(fileName) == 'gif' ? l10n.gifBadge : l10n.appPhoto;
 }
 
 // what receiving and reaching someone ask of signal, the engine and
@@ -157,9 +164,14 @@ class AppIo {
     bool silent = false,
     bool request = false,
   }) async {
+    // a wipe under way: its last word may wait on the network a while
+    if (haloWiping) return;
     if (await quietNow()) return;
-    // a linked computer's gate is up: no chat shows yet, here either
-    if (linkCheck.value == LinkCheckStage.checking) return;
+    // a linked computer not confirmed yet: what came lands in its chat,
+    // nothing pops up for it
+    if (linkSendsHeld) return;
+    // a computer catching up at its start: counted, said once after
+    if (deskCatchUp.hold(payload, on, msgUid)) return;
     final id = await showMessageNotification(
       request: request,
       title: title,
@@ -191,9 +203,10 @@ class AppIo {
     required bool hidden,
     bool request = false,
   }) async {
+    if (haloWiping) return false;
     // a message request pops up only with its switch on, here too
     if (request && !await loadRequestPopups()) return false;
-    if (linkCheck.value == LinkCheckStage.checking) return false;
+    if (linkSendsHeld || deskCatchUp.holding) return false;
     final fits = bannerFits(
       inFront:
           WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
@@ -220,17 +233,37 @@ class AppIo {
     return true;
   }
 
+  // a stranger's @name hint, one read at the registry
+  // (requestRegistryRead). the app binds what it gives to the key
+  Future<RegistryAnswer> requestRegistry(String hint) =>
+      requestRegistryRead(hint);
+
+  // a request up in the shade, named once its @name checked out
+  Future<void> retitleRequest(String payload, String title, String body) =>
+      retitleRequestFold(payload, title, body);
+
   // what this process showed for a chat leaves the shade
-  Future<void> unnotify(String payload) => clearNotificationsFor(payload);
+  Future<void> unnotify(String payload) {
+    deskCatchUp.read(payload);
+    return clearNotificationsFor(payload);
+  }
 
   // the same for a chat whose rows went, by the tags read before
   Future<void> unnotifyGone(String payload, Set<String> tags) =>
       clearNotificationsFor(payload, tags: tags);
 
   // one message's notification leaves the shade
-  Future<void> unnotifyMessage(String msgUid) =>
-      clearMessageNotification(msgUid);
+  Future<void> unnotifyMessage(String msgUid) {
+    deskCatchUp.gone(msgUid);
+    return clearMessageNotification(msgUid);
+  }
 }
+
+/// a computer's start: what came while it was off rings once, as a count
+final deskCatchUp = DeskCatchUp(
+  unreadOf: (on, chat) => (on as HaloDb).unreadIn(chat),
+  show: showCatchUpToast,
+);
 
 // the engine's sealing for the router
 class EngineSeal implements VaultSeal {
@@ -378,6 +411,12 @@ Future<({String haloId, String plain, UnwrappedMessage env})?> _openFirst(
         dlog('back-pair: HaloID mismatch');
         throw const FirstRefused('id');
       }
+      // this phone's own words and key only ever go out from here
+      if (_receiving.ownWords(h, e)) {
+        await signalSession.sessionStore.delete(tempPeer);
+        dlog('back-pair: gives my own words, dropped');
+        throw const FirstRefused('claim');
+      }
       // nobody starts a chat as the developer: his three words are only 33
       // bits and his keys are pinned. no session is kept under them
       if (devCardClaim(id: h, xPub: env.senderXPub)) {
@@ -425,9 +464,10 @@ Future<({String haloId, String plain, UnwrappedMessage env})?> _openFirst(
         await appState.releaseName(h);
         dlog('back-pair: a deleted name let go');
       } else if ((bound != null && !_eqBytes(bound, key)) ||
-          (bound == null && await _receiving._tombedArriving(h))) {
-        // bound to another key, or let go by "this isn't them": the words
-        // go to no one who writes first
+          (bound == null && await _receiving._tombedArriving(h)) ||
+          _receiving._decoyWords(h)) {
+        // bound to another key, let go by "this isn't them", or the
+        // decoy's: the words go to no one who writes first
         at = unboundIdOf(key);
         final held = await _boundIdentity(
           at,

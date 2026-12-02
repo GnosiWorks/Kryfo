@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a linked computer whose start check has not confirmed it sends nothing:
-// its texts, edits, pins, reactions and receipts wait, the gate up or the
-// chats read only, and the wire turns anything else down. confirmed, each
+// its texts, edits, pins, reactions and receipts wait, checking or
+// retrying, and the wire turns anything else down. confirmed, each
 // goes once. a removal holds it all again at once, for good. the database
 // methods are the real ones over rows kept in maps; the wire and signal
 // are stand-ins
@@ -31,7 +31,12 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         kFrameReaction,
         AppStateOutbox,
-        AppStateRoute;
+        AppStateRoute,
+        HaloEngine,
+        engineDeviceWireForTest,
+        lastWordWireForTest,
+        checkAskWireForTest,
+        useEngineForTest;
 import 'package:kryfo/message_envelope.dart';
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
@@ -42,6 +47,35 @@ import 'arrival_fakes.dart';
 import 'mem_db.dart';
 
 const _bob = 'bob-who-writes';
+
+// the engine's last word path, noted; nothing else of it runs here
+class _LastSpy implements HaloEngine {
+  final words = <(String, bool)>[];
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+  @override
+  Future<String> nostrSendLast(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) async {
+    words.add((arg, opener));
+    return 'ok';
+  }
+
+  final asks = <(String, bool)>[];
+  @override
+  Future<String> nostrSendAsk(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) async {
+    asks.add((arg, opener));
+    return 'ok';
+  }
+}
 
 class _Rows extends HaloDb {
   _Rows(this.mem);
@@ -156,8 +190,8 @@ void main() {
 
   int tries(String table) => (mem.rows(table).single['tries'] as int?) ?? 0;
 
-  test('the gate up, then the chats read only: nothing goes and no try is '
-      'used; confirmed, each goes once', () async {
+  test('checking, then retrying: nothing goes and no try is used; '
+      'confirmed, each goes once', () async {
     await queued();
     for (final stage in LinkCheckStage.values) {
       linkCheck.value = stage;
@@ -191,6 +225,45 @@ void main() {
     expect(mem.rows('messages').single['sent'], 1);
   });
 
+  test('retrying: every send still held, and a removal read later still '
+      'wipes', () async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    await queued();
+    linkCheck.value = LinkCheckStage.checking;
+    engineSendHold(true);
+    final heldBefore = engineHeld.length;
+    linkCheck.value = LinkCheckStage.retrying;
+    expect(linkSendsHeld, isTrue);
+    expect(app.everydayHeld, isTrue);
+    // the engine's hold is not let go by it
+    expect(engineHeld.skip(heldBefore), everyElement(isTrue));
+    await app.drainOutbox();
+    await app.receiptForTest(_bob, 'm1');
+    await settle();
+    expect(io.sent, isEmpty);
+    expect(await const AppIo().relaySend(0, 'x', 'c'), 'error: held');
+
+    // the check goes on behind it: a removal it reads wipes
+    final removed = <LinkedEnd>[];
+    var turns = 0;
+    await LinkCheck(
+      stage: linkCheck,
+      standing: () async => ++turns >= 3 ? LinkedEnd.removed : null,
+      caught: () async => LinkCaught.none,
+      drained: () async => false,
+      removed: (why) async => removed.add(why),
+      confirmed: () => fail('not confirmed'),
+      over: () => false,
+      online: () => true,
+      routeUp: () => true,
+      wait: (_) async {},
+    ).run();
+    expect(removed, [LinkedEnd.removed]);
+    expect(linkCheck.value, LinkCheckStage.retrying);
+    expect(linkSendsHeld, isTrue);
+  });
+
   test('the wire turns down every send while held, typing too', () async {
     const wire = AppIo();
     linkCheck.value = LinkCheckStage.checking;
@@ -198,7 +271,7 @@ void main() {
     expect(await wire.onionSend('o', 'c'), 'error: held');
     expect(await wire.typingSend('o', 'c'), 'error: held');
     expect(await wire.firstContactSend(0, 'x', 'f', 'c'), 'error: held');
-    linkCheck.value = LinkCheckStage.readOnly;
+    linkCheck.value = LinkCheckStage.retrying;
     expect(await wire.firstContactSend(0, 'x', 'f', 'c'), 'error: held');
     expect(await wire.relaySend(0, 'x', 'c'), 'error: held');
   });
@@ -244,4 +317,76 @@ void main() {
       expect(linkSendsHeld, isFalse);
     },
   );
+
+  // review R1: the last word alone skips the start check's hold, and only
+  // while an end runs; the decoy and a removal still hold it
+  test('the last word goes while the check holds, nothing else, and not in '
+      'the decoy or after a removal', () async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    // no native engine here: the spy stays for the rest of this file
+    final spy = _LastSpy();
+    useEngineForTest(spy);
+    const arg = 'ab/1/4.00';
+    final last = lastWordWireForTest;
+    linkCheck.value = LinkCheckStage.checking;
+    // no end under way: held like the rest
+    expect(await last.send(0, arg, 'c'), 'held');
+    expect(await last.sendOpener(0, arg, 'c'), 'held');
+
+    final wiped = Completer<void>();
+    linkedWipeForTest = () => wiped.future;
+    final end = linkedEndsForTest(LinkedEnd.unused);
+    await settle();
+    expect(deviceUnlinked.value, LinkedEnd.unused);
+    // the everyday wire and the app's sends stay held
+    expect(await engineDeviceWireForTest.send(0, arg, 'c'), 'held');
+    expect(await const AppIo().relaySend(0, 'x', 'c'), 'error: held');
+    expect(linkSendsHeld, isTrue);
+    // the word goes, at every stage of the check
+    expect(await last.send(0, arg, 'c'), 'ok');
+    linkCheck.value = LinkCheckStage.values.last;
+    expect(await last.sendOpener(0, arg, 'c'), 'ok');
+    expect(spy.words, [(arg, false), (arg, true)]);
+    expect(engineHeld, isNot(contains(false)));
+
+    // the decoy open: nothing of the everyday account leaves
+    app.quietMarkedForTest = true;
+    expect(await last.send(0, arg, 'c'), 'held');
+    app.quietMarkedForTest = false;
+    // a removal read meanwhile holds it for good
+    unawaited(linkedEndsForTest(LinkedEnd.removed));
+    expect(linkRemovedForTest, isTrue);
+    expect(await last.send(0, arg, 'c'), 'held');
+    expect(spy.words, hasLength(2));
+    wiped.complete();
+    await end;
+  });
+
+  test('the ask of my phone goes only while the check holds, never in the '
+      'decoy or after a removal', () async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    final spy = _LastSpy();
+    useEngineForTest(spy);
+    const arg = 'ab/1/4.00';
+    final ask = checkAskWireForTest;
+    // confirmed: nothing on this path
+    linkCheck.value = null;
+    expect(await ask.send(0, arg, 'c'), 'held');
+    linkCheck.value = LinkCheckStage.checking;
+    expect(await ask.send(0, arg, 'c'), 'ok');
+    linkCheck.value = LinkCheckStage.retrying;
+    expect(await ask.sendOpener(0, arg, 'c'), 'ok');
+    expect(spy.asks, [(arg, false), (arg, true)]);
+    // the everyday wire stays held all the while
+    expect(await engineDeviceWireForTest.send(0, arg, 'c'), 'held');
+    app.quietMarkedForTest = true;
+    expect(await ask.send(0, arg, 'c'), 'held');
+    app.quietMarkedForTest = false;
+    linkedWipeForTest = () async {};
+    await linkedEndsForTest(LinkedEnd.removed);
+    expect(await ask.send(0, arg, 'c'), 'held');
+    expect(spy.asks, hasLength(2));
+  });
 }

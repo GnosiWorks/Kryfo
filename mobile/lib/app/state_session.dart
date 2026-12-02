@@ -14,6 +14,78 @@ extension AppStateSession on AppState {
   String get sessionEdPub =>
       sessionQuiet ? (_quiet?.edPub ?? '') : engine.myEdPubkey();
   String get pairBox => (_session.vault ?? _session.primary).container.id;
+
+  /// whether [h] is this phone's own words or [ed] its own ed key. they
+  /// only ever go out from here: a frame, card or list from anyone else
+  /// that gives them is never filed under them. other identities have no
+  /// words and no ed key (identities.dart)
+  bool ownWords(String? h, [String? ed]) {
+    if (h != null && h.isNotEmpty && h == myId) return true;
+    if (ed == null || ed.isEmpty) return false;
+    try {
+      final mine = engine.myEdPubkey();
+      return mine.isNotEmpty && mine.toLowerCase() == ed.toLowerCase();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // the decoy's words: it never goes online, so nobody writes as it. on
+  // the everyday side they are a name held elsewhere, and whoever gives
+  // them goes on an id of their own, as for any name held on another key.
+  // a refusal would tell a sender the two live on one phone
+  bool _decoyWords(String h) {
+    final d = _decoyId?.id;
+    return d != null && d.isNotEmpty && h == d;
+  }
+
+  /// once per database, at start: what a first contact filed under this
+  /// phone's own words before ownWords kept them for it: the row, its
+  /// sessions, the keys kept for it and what was queued to it
+  /// (dropOwnWordsRow). groups, rooms, notes, own devices and every other
+  /// row stay. a linked computer's words are its own and nothing is filed
+  /// under them there. a stop half way leaves the mark off, and the next
+  /// start runs it again
+  @visibleForTesting
+  Future<void> tidyOwnWords() async {
+    final me = myId;
+    if (me.isEmpty || linkedRole) return;
+    try {
+      final mine = _xIdentity(myXPub.toLowerCase());
+      if (mine != null && await live.ownWordsOnOwnKey(me, mine)) {
+        dlog('own words: a chat with oneself, kept');
+        return;
+      }
+      // the first-contact keys kept for it, as they are on disk: neither
+      // list is read this early
+      final fc = await secureStore.read(key: 'peer_fc');
+      Map<String, Object?>? fcs;
+      try {
+        if (fc != null && fc.isNotEmpty) {
+          fcs = Map<String, Object?>.from(jsonDecode(fc) as Map);
+        }
+      } catch (e) {
+        dlog('own words: first-contact keys unreadable, kept as they are');
+      }
+      if (fcs != null && fcs.remove(me) != null) {
+        await secureStore.write(key: 'peer_fc', value: jsonEncode(fcs));
+      }
+      _peerFc.remove(me);
+      await _forgetPairSeen({me});
+      final tags = await live.dropOwnWordsRow(me);
+      if (tags == null) return;
+      _xPubToHaloId.removeWhere((_, id) => id == me);
+      if (tags.isNotEmpty) {
+        unawaited(
+          cancelWithRetry(() => _io.unnotifyGone(me, tags), 'own words shade'),
+        );
+      }
+      dlog('own words: tidied');
+    } catch (e) {
+      dlog('own words: left for the next start (${e.runtimeType})');
+    }
+  }
+
   // the link and QR code that say who you are
   Future<String> sessionInvite() async =>
       sessionQuiet ? (_quiet?.invite ?? '') : _everydayInvite();
@@ -430,6 +502,13 @@ extension AppStateSession on AppState {
   }
 
   Future<void> _sessionFor(PinResult r, {String? vaultKey}) async {
+    // the decoy's cover row draws its own switch from the first frame. the
+    // everyday side keeps nothing of it
+    if (r == PinResult.decoy) {
+      await loadCoverDecoyOn(HaloContainer.decoy);
+    } else {
+      coverDecoyForget();
+    }
     // nothing opened under one pin is left for another, not even unlinked
     final from = _lockedIn;
     _lockedIn = null;
@@ -489,10 +568,7 @@ extension AppStateSession on AppState {
     }
     // the book the other side read ahead, or none: never the one leaving
     photoBook.put(coming?.photos ?? const {});
-    if (decoy) {
-      _quietSince = DateTime.now().millisecondsSinceEpoch;
-      _quietJobs = _jobRuns;
-    }
+    if (decoy) _quietStarts();
     expiredRoomName = null;
     renewRootNavigator();
     sessionRev++;
@@ -589,8 +665,7 @@ extension AppStateSession on AppState {
           photoBook.all,
         );
         if (ahead != null) _quietAvatar = ahead.avatar;
-        _quietSince = DateTime.now().millisecondsSinceEpoch;
-        _quietJobs = _jobRuns;
+        _quietStarts();
       }
     } else if (sessionQuiet) {
       // from the decoy: its lists wait for its next unlock, as if read ahead
@@ -617,6 +692,8 @@ extension AppStateSession on AppState {
     photoBook.put(book);
     _vaultFill = (at: 0, to: 0);
     lockState.inVault = true;
+    // hidden chats go through tor on every route: asked for as they open
+    torWanted();
     expiredRoomName = null;
     renewRootNavigator();
     sessionRev++;
@@ -667,11 +744,17 @@ extension AppStateSession on AppState {
       await _vaultDevicesIn(v);
       // what came sealed while it was shut
       await _unseal();
+      if (identical(_openVault, v)) {
+        await _heldAgain(v);
+        await refreshContacts();
+        await refreshGroups();
+      }
       // its groups' screenshot blocks, as what came says
       await _groupShotsAtOpen(v);
       // and what its shelf still holds for people it accepted
       unawaited(letHeldIn(v));
       unawaited(_fillSearch(v));
+      unawaited(_fillFiles(v));
       // what was typed in it and never went, and files half arrived
       unawaited(drainOutbox());
       unawaited(askForMissingSlices());

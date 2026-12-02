@@ -154,6 +154,21 @@ void main() {
       expect(b['token'], _tok);
     });
 
+    test('a hidden chat\'s fetch says tor; another follows the mode', () {
+      final f = DropFrame.fromWire(_wire(t: _tok))!;
+      // a caller that names nothing goes over tor
+      expect((jsonDecode(f.fetchJob('/m/x')) as Map)['tor'], isTrue);
+      expect(
+        (jsonDecode(f.fetchJob('/m/x', tor: false)) as Map).containsKey('tor'),
+        isFalse,
+      );
+      expect((jsonDecode(f.fetchJob('/m/x', tor: true)) as Map)['tor'], isTrue);
+      expect(
+        (jsonDecode(f.fetchJob('/m/x', blind: true)) as Map)['tor'],
+        isTrue,
+      );
+    });
+
     test('each member gets its own token in the one frame', () async {
       final marker = 'tok${'1' * 32}';
       final f = DropFrame.fromWire(_wire(t: _tok))!.withToken(marker);
@@ -475,17 +490,13 @@ void main() {
     expect(mediaPreparing, isNot(contains('p1')));
   });
 
-  test('off the private route, 50 mb only while tor carries the service', () {
+  test('the limit is their phone\'s; a big file waits for the service', () {
     final src = File('lib/app/state_files.dart').readAsStringSync();
+    expect(src, contains('fileLimit(drops: await dropsFor(peer))'));
+    expect(src, contains('fileLimit(drops: await dropsForGroup(groupId))'));
     expect(
-      src,
-      contains(
-        "bool get _dropsRoute => sendMode == 'private' || servicesReady;",
-      ),
-    );
-    expect(
-      src,
-      contains('fileLimit(drops: _dropsRoute && await dropsFor(peer))'),
+      File('lib/media_send.dart').readAsStringSync(),
+      contains('bytes > kOldFileBytes && !await appState.filesLaneUp('),
     );
   });
 }

@@ -46,8 +46,9 @@ void main() {
           found.add('$f: ${line.trim()}');
         }
       }
-      // the one forward, inside startListenerBg itself
-      expect(found, ['app/engine.dart: _startListenerOnIsolate(dataDir);']);
+      // the forwards inside startListenerBg itself: a computer's straight
+      // on, a phone's through its onion seal
+      expect(found, ['app/engine.dart: ? _startListenerOnIsolate(dataDir)']);
     });
 
     test('the boot, the watchdog, the address ask and the dev screen hand '
@@ -61,7 +62,7 @@ void main() {
       );
       expect(
         src['app/dev_screen.dart'],
-        contains('startEngineIn(docsDir.path, _startListenerOnIsolate)'),
+        contains('startEngineIn(docsDir.path, engine.startListenerBg)'),
       );
     });
   });

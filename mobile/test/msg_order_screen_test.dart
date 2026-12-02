@@ -24,6 +24,7 @@ import 'package:kryfo/widgets/row_anchor.dart' show RowAnchor;
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart'
     show
+        ChatHit,
         HaloEngine,
         appState,
         makePreKeyBundleB64,
@@ -200,6 +201,51 @@ class _Db extends DevTestDb {
     return [
       for (final r in all)
         if (_cmp(r, from) >= 0) r,
+    ];
+  }
+
+  // a window around one far up, in the thread's own order
+  @override
+  Future<ChatHit?> chatStartAbove(
+    int id, {
+    String? peerId,
+    String? groupId,
+    int before = 30,
+  }) async {
+    final all = _ordered(peerId!);
+    final i = all.indexWhere((r) => r['id'] == id);
+    if (i < 0) return null;
+    final r = all[i - before < 0 ? 0 : i - before];
+    return (id: r['id'] as int, at: _at(r));
+  }
+
+  @override
+  Future<ChatHit?> chatEndBelow(
+    int id, {
+    String? peerId,
+    String? groupId,
+    int after = 60,
+  }) async {
+    final all = _ordered(peerId!);
+    final i = all.indexWhere((r) => r['id'] == id);
+    if (i < 0 || i + after >= all.length) return null;
+    final r = all[i + after];
+    return (id: r['id'] as int, at: _at(r));
+  }
+
+  @override
+  Future<List<Map<String, Object?>>> messagesBetween(
+    String peerId, {
+    required int fromId,
+    required int fromAt,
+    required int toId,
+    required int toAt,
+  }) async {
+    final from = {'id': fromId, 'sent_at': fromAt};
+    final to = {'id': toId, 'sent_at': toAt};
+    return [
+      for (final r in _ordered(peerId))
+        if (_cmp(r, from) >= 0 && _cmp(r, to) <= 0) r,
     ];
   }
 
@@ -1132,19 +1178,20 @@ void main() {
     });
   }
 
-  testWidgets('opened on a message in the newest page, the whole thread is '
-      'not read', (t) async {
+  testWidgets('opened on a message, in the newest page or far up, the whole '
+      'thread is not read', (t) async {
     await seed(150);
     await devOpen(t, chat(jumpTo: 'uid120'));
     await settle(t, 14);
     expect(seen('note 120'), isTrue);
     expect(db.wholeLoads, 0);
     await devClose(t);
-    // one further up than the newest page brings the whole thread in
+    // one further up than the newest page comes in with a window around
+    // it, never the whole thread
     await devOpen(t, chat(jumpTo: 'uid20'));
     await settle(t, 14);
     expect(seen('note 20'), isTrue);
-    expect(db.wholeLoads, greaterThan(0));
+    expect(db.wholeLoads, 0);
     await devClose(t);
   });
 }

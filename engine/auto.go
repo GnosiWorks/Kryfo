@@ -473,6 +473,8 @@ var autoSt struct {
 	limited    bool
 	errCode    string
 	askConsent bool
+	// asking moat for fresh webtunnel lines after a pass got through
+	refreshing bool
 	// which attempt of the pass this is, from 1, and how many it plans
 	attempt  int
 	attempts int
@@ -637,9 +639,13 @@ func liveWorld() autoWorld {
 			mu.Unlock()
 			return obsOpen(t, autoNow())
 		},
-		poll:   livePoll,
-		close:  obsClose,
-		proven: func(gen int64) bool { return routeProven() && routeGeneration() == gen },
+		poll:  livePoll,
+		close: obsClose,
+		// off private the route is proven by the direct sockets, which say
+		// nothing of tor: there only tor's own circuits judge a step
+		proven: func(gen int64) bool {
+			return modeNeedsTor() && routeProven() && routeGeneration() == gen
+		},
 		moat: func(o moatOpts) ([]moatSetting, error) {
 			out, err := moatSettingsCall(o)
 			if err == nil && len(out.Settings) == 0 {
@@ -723,7 +729,7 @@ func inCheckIn() bool {
 // out until someone signs in, so nothing is tried and nothing is learned.
 func autoIdleWhy() string {
 	switch {
-	case !modeNeedsTor():
+	case !modeNeedsTor() && !torWantedOff.Load():
 		return "not_tor_mode"
 	case torIsPaused(), inCheckIn():
 		return "paused"
@@ -828,6 +834,11 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 		autoSt.attempt, autoSt.attempts = 0, attemptCount(steps)
 	})
 	moatDone, moatAt := false, -1
+	// the moat step ran and moat was not reached: the pass that gets in
+	// asks it again
+	moatMissed := false
+	// moat's webtunnel lines failed in this pass: fresh ones are wanted
+	wtDied := false
 	// direct was found blocked here lately, or ran out on a network
 	// android could not check: either way tor did not get through as is
 	blocked, reordered := false, false
@@ -856,6 +867,7 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 				if r != "" {
 					return r
 				}
+				moatMissed = len(extra) == 0
 				steps = spliceMoat(steps, i, extra)
 				gateExtend(p.id, passBudget(extra))
 				stSet(func() { autoSt.attempts = autoSt.attempt + attemptCount(steps[i+1:]) })
@@ -870,6 +882,11 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 		if s.Method == "direct" && v != seenOK {
 			autoDirectOK.Store(false)
 		}
+		// moat's webtunnel lines that did not get through: fresh ones are
+		// asked for once the pass gets in; these stay until they come
+		if s.Source == "moat" && s.Method == "webtunnel" && v != seenOK && v != passInterrupted {
+			wtDied = true
+		}
 		switch v {
 		case seenOK:
 			memRemember(kind, s, dayOf(autoNow()))
@@ -880,6 +897,7 @@ func runSteps(p passCtx, kind string, validated bool, opts modeOpts, steps []aut
 				autoSt.errCode, autoSt.askConsent = "", false
 			})
 			log.Printf("auto: %s gets through", s.Method)
+			moatRefreshAfter(opts, moatMissed || wtDied)
 			return seenOK
 		case seenBlocked:
 			// with no network said to be there, nothing is learned of it
@@ -1458,6 +1476,10 @@ func checkIn(on bool) string {
 		checkInUntil = time.Time{}
 	}
 	checkInMu.Unlock()
+	if on {
+		// the check-in reads every rotated unit too
+		rotCheckIn()
+	}
 	if mode, _, _ := bridgeMode(); !on || mode != bmAuto {
 		autoKick()
 		return "ok"
@@ -1589,6 +1611,8 @@ type bridgeStatusView struct {
 	LastOKDay  int64  `json:"last_ok_day,omitempty"`
 	ErrorCode  string `json:"error_code,omitempty"`
 	AskConsent bool   `json:"ask_consent,omitempty"`
+	// asking the tor project for fresh webtunnel lines, tor connected
+	Refreshing bool   `json:"refreshing,omitempty"`
 	Network    string `json:"network"`
 	VPN        bool   `json:"vpn"`
 	// inside a tor vpn automatic starts on a bridge, and the app says why
@@ -1596,6 +1620,8 @@ type bridgeStatusView struct {
 	// tor's lines are bridge lines now, whatever step automatic is on: the
 	// one fact the typing indicator goes by
 	OnBridge bool `json:"on_bridge"`
+	// nothing gets through and the phone's date or time is why
+	ClockWrong bool `json:"clock_wrong,omitempty"`
 }
 
 // the transport of the lines in use, "direct" without any
@@ -1629,6 +1655,7 @@ func bridgeStatus() bridgeStatusView {
 	autoSt.Lock()
 	phase, method, source, since := autoSt.phase, autoSt.method, autoSt.source, autoSt.since
 	v.Blocked, v.Limited, v.ErrorCode, v.AskConsent = autoSt.blocked, autoSt.limited, autoSt.errCode, autoSt.askConsent
+	v.Refreshing = autoSt.refreshing
 	attempt, attempts := autoSt.attempt, autoSt.attempts
 	autoSt.Unlock()
 
@@ -1666,11 +1693,17 @@ func bridgeStatus() bridgeStatusView {
 	if c := holdCode(); c != "" && v.ErrorCode == "" && (phase != "connected" || (c == codeWait && !v.CanSend)) {
 		v.ErrorCode = c
 	}
-	switch why := autoIdleWhy(); {
-	// relay and fast use no bridge, whatever tor keeps for later
+	why := autoIdleWhy()
+	// relay and fast show no bridge, whatever tor keeps for their files
+	if !modeNeedsTor() {
+		why = "not_tor_mode"
+	}
+	switch {
 	case why == "not_tor_mode":
 		phase, v.ErrorCode = why, why
 		method, source = "", ""
+		// a pass for fast's files never asks about the tor project there
+		v.AskConsent = false
 	case why == "no_internet":
 		phase, v.ErrorCode = why, why
 	// a portal tor gets through anyway is no portal to sign in to
@@ -1687,6 +1720,10 @@ func bridgeStatus() bridgeStatusView {
 		phase = "trying"
 	}
 	v.Phase = phase
+	// off tor the route always reads usable: the servers' own word stands,
+	// and any server answering clears it
+	torMode := phase != "not_tor_mode"
+	v.ClockWrong = clockLooksWrong(time.Now(), torMode && !v.CanSend)
 	if phase == "connected" || v.CanSend {
 		v.AskConsent = false
 	}
@@ -1709,7 +1746,7 @@ func bridgeStatus() bridgeStatusView {
 	// a decoy sees automatic at work, and nothing of how: connected,
 	// trying or offline, and no more
 	if !decoyClosed() {
-		d := bridgeStatusView{Mode: bmAuto, Progress: v.Progress, CanSend: v.CanSend, Network: v.Network, VPN: v.VPN}
+		d := bridgeStatusView{Mode: bmAuto, Progress: v.Progress, CanSend: v.CanSend, Network: v.Network, VPN: v.VPN, ClockWrong: v.ClockWrong}
 		switch v.Phase {
 		case "connected":
 			d.Phase = "connected"
@@ -1748,6 +1785,25 @@ func HaloBridgeStatus() *C.char {
 		return C.CString("{}")
 	}
 	return C.CString(string(b))
+}
+
+// off private nothing runs a pass, so on automatic tor stays off the
+// network there. hidden chats, rooms, pair codes and the badge service
+// still go through tor: the app says so once one is used, and from then on
+// automatic finds tor a way on every route, for the life of the process
+var torWantedOff atomic.Bool
+
+func wantTorOffPrivate() {
+	if !torWantedOff.Swap(true) {
+		log.Println("auto: tor wanted off private")
+	}
+	autoKick()
+}
+
+//export HaloWantTor
+func HaloWantTor() *C.char {
+	wantTorOffPrivate()
+	return C.CString("ok")
 }
 
 // try again now after automatic gave up, as when the app comes to the

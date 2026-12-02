@@ -31,6 +31,7 @@ import 'package:kryfo/rooms.dart';
 import 'package:kryfo/screens/pin_flow_screen.dart' show PinsHost;
 import 'package:kryfo/screens/new_group_screen.dart' show openNewGroup;
 import 'package:kryfo/screens/pins_screen.dart';
+import 'package:kryfo/screens/room_create_sheet.dart' show showRoomCreateSheet;
 import 'package:kryfo/store.dart' show playBuildForTest;
 import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -43,6 +44,8 @@ class _Engine implements HaloEngine {
   String setTransportMode(String mode) => 'ok';
   @override
   String nostrInit(String relaysCSV) => 'ok';
+  @override
+  List? relayRows() => transportState()['relays'] as List?;
   @override
   Map<String, dynamic> transportState() => const {};
   @override
@@ -182,9 +185,7 @@ void main() {
     expect(eng.calls, isEmpty);
   });
 
-  testWidgets('the new group way in opens nothing on a linked device', (
-    t,
-  ) async {
+  testWidgets('the new group way in says where on a linked device', (t) async {
     phone(t);
     var added = 0;
     await t.pumpWidget(
@@ -210,7 +211,32 @@ void main() {
     await t.tap(find.text('new group'));
     await t.pumpAndSettle();
     expect(find.text(l10n.newGroupNeedsContacts), findsNothing);
+    // never a tap that does nothing: one line says it is the phone's
+    expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
     expect(added, 0);
+  });
+
+  testWidgets('the room way in says where on a linked device', (t) async {
+    phone(t);
+    linkedRoleForTest = true;
+    String? made = 'none';
+    await t.pumpWidget(
+      app(
+        Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () async => made = await showRoomCreateSheet(context),
+              child: const Text('new room'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('new room'));
+    await t.pumpAndSettle();
+    expect(made, isNull);
+    expect(find.text(l10n.roomCreateBurnerRoom), findsNothing);
+    expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
   });
 
   test('no helper app or google push offered on a linked device', () {

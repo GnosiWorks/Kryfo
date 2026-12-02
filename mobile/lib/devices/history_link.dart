@@ -9,6 +9,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
+import 'dart:io' show FileSystemException;
 import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
@@ -173,8 +174,13 @@ class EngineHistoryWire implements HistoryWire {
 
   Future<Map<String, dynamic>> _ask(String op, Map<String, Object?> extra) {
     final args = {'onion': onion, 'key': keyHex, 'bind': bindHex, ...extra};
-    return Isolate.run(() => _call('HaloHistFetch', op, args));
+    return _fetchOff(op, args);
   }
+
+  static Future<Map<String, dynamic>> _fetchOff(
+    String op,
+    Map<String, Object?> args,
+  ) => Isolate.run(() => _call('HaloHistFetch', op, args));
 
   static void _check(Map<String, dynamic> j) {
     final err = j['err'] as String?;
@@ -730,6 +736,10 @@ const kHistoryCopyMeta = 'history_copy';
 /// then it lets the copy go, as the phone does
 const kHistoryDeviceFor = Duration(days: 14);
 
+/// how long one run tries a phone past [kHistoryDeviceFor] before it lets
+/// the copy go
+const kHistoryMissesFor = Duration(hours: 1);
+
 /// the device's copy: asked for record by record over the phone's onion,
 /// taken in, counted, and the tally sent back. [landed] runs once every
 /// record is in, with the lists the phone held, before the tally goes;
@@ -813,6 +823,7 @@ class DeviceHistoryCopy {
   // the phone answered: the wait starts again, kept a minute apart at most
   Future<void> _answered() async {
     _misses = 0;
+    _missFrom = null;
     final now = _now;
     _heard = now;
     if (now - _heardKept >= const Duration(minutes: 1).inMilliseconds) {
@@ -821,10 +832,17 @@ class DeviceHistoryCopy {
   }
 
   // tries in a row the phone could not be reached: further apart, to a
-  // minute. true once it has not answered for kHistoryDeviceFor
+  // minute. true once it has not answered for kHistoryDeviceFor, and this
+  // run tried for kHistoryMissesFor: a computer off for weeks starts before
+  // tor is up, and its first try alone never ends the copy
   int _misses = 0;
+  int? _missFrom;
   Future<bool> _waitPhone({bool show = true}) async {
-    if (_now - _heard > kHistoryDeviceFor.inMilliseconds) return true;
+    final from = _missFrom ??= _now;
+    if (_now - _heard > kHistoryDeviceFor.inMilliseconds &&
+        _now - from >= kHistoryMissesFor.inMilliseconds) {
+      return true;
+    }
     _misses++;
     if (show) stage.value = stage.value.moved(HistoryCopyStep.waiting);
     final s = retry * (1 << (_misses - 1).clamp(0, 4));
@@ -1023,6 +1041,23 @@ class DeviceHistoryCopy {
     return false;
   }
 
+  // a write this computer could not make (its disk full, a file held): not
+  // the copy's fault, never its end
+  bool _spaceOrDisk(Exception e) =>
+      e is FileSystemException || e is DatabaseException;
+
+  // paused a while, then the hello again and the copy opened from where it
+  // stands
+  Future<bool> _diskPause(HistoryImport? imp) async {
+    try {
+      imp?.close();
+    } catch (_) {}
+    _imp = null;
+    stage.value = stage.value.moved(HistoryCopyStep.paused);
+    await _sleep.wait(pause);
+    return false;
+  }
+
   // one generation's copy. true when this run is over, false when the phone
   // made it again and the hello comes first
   Future<bool> _take(HistoryHello h) async {
@@ -1040,6 +1075,10 @@ class DeviceHistoryCopy {
     } on HistoryRefused {
       await _end(const HistoryCopyStage(HistoryCopyStep.failed));
       return true;
+    } on Exception catch (e) {
+      if (!_spaceOrDisk(e)) rethrow;
+      // a full disk, a folder held: paused, opened again after a while
+      return _diskPause(null);
     }
     void show(HistoryCopyStep step) {
       final head = imp.head;
@@ -1101,6 +1140,12 @@ class DeviceHistoryCopy {
           imp.resume();
         }
         continue;
+      } on Exception catch (e) {
+        if (!_spaceOrDisk(e)) rethrow;
+        // the record is taken again from where the copy stands, as after
+        // a restart
+        show(HistoryCopyStep.paused);
+        return _diskPause(imp);
       }
       if (ev.kind == 'chat' || ev.kind == 'messages') rowsIn?.call();
       show(HistoryCopyStep.copying);
@@ -1189,6 +1234,13 @@ class DeviceHistoryCopy {
   Future<bool> _lateTake() async {
     await _end(_late);
     return true;
+  }
+
+  /// the person asked to try again: a wait for the phone ends now, and the
+  /// next miss waits from the start of its gaps
+  void wake() {
+    _misses = 0;
+    _sleep.wake();
   }
 
   /// the app goes (or a test kills it): the place stays as stored

@@ -11,13 +11,17 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/container.dart';
+import 'package:kryfo/file_save.dart' show saveReceivedFileForTest;
+import 'package:kryfo/media_save_set.dart' show MediaOut, saveMediaSetForTest;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart' show HaloDb, useDatabasesForTest;
 import 'package:kryfo/polls.dart' show PollVote;
 import 'package:kryfo/screens/group_chat_screen.dart';
 import 'package:kryfo/session.dart';
+import 'package:kryfo/viewer_rules.dart' show savedPhotoName;
 import 'package:kryfo/widgets/album_grid.dart';
+import 'package:kryfo/widgets/message_menu.dart' show MessageMenuCard;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'pin_flow_fakes.dart' show app, phone;
@@ -80,12 +84,21 @@ class _GroupDb implements HaloDb {
 
   @override
   HaloContainer get container => HaloContainer.everyday;
+  // more of the group's row: its screenshot switch, a room
+  Map<String, Object?> group = const {};
   @override
   Future<Map<String, Object?>?> getGroup(String groupId) async => {
     'group_id': _group,
     'name': 'Friends',
     'is_admin': 0,
+    ...group,
   };
+
+  // a hidden group's vault holds it
+  var holds = false;
+  @override
+  Future<({Map<String, bool> people, Set<String> groups})> heldChats() async =>
+      (people: <String, bool>{}, groups: {if (holds) _group});
   @override
   Future<String?> getGroupAtmosphere(String groupId) async => null;
   @override
@@ -201,13 +214,21 @@ void main() {
     );
   }
 
-  Future<void> open(WidgetTester t, void Function(_GroupDb db) rows) async {
+  Future<void> open(
+    WidgetTester t,
+    void Function(_GroupDb db) rows, {
+    bool hidden = false,
+  }) async {
     phone(t);
     lockState.openForTest();
     db = _GroupDb();
     db.add('hello', 'hello all');
     rows(db);
-    useDatabasesForTest(db, Session(db));
+    db.holds = hidden;
+    useDatabasesForTest(
+      db,
+      hidden ? await Session.withVault(db, db) : Session(db),
+    );
     final m = t.binding.defaultBinaryMessenger;
     m.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
     addTearDown(
@@ -288,8 +309,9 @@ void main() {
     await t.tap(find.text(l10n.groupChatUnsend).last);
     await frames(t, 4);
     expect(find.text(l10n.albumUnsendTitle), findsOneWidget);
+    expect(find.text(l10n.groupChatUnsendMessage), findsNothing);
     expect(find.text(l10n.groupChatAlbumItDisappearsWithNo), findsOneWidget);
-    expect(find.text(l10n.groupChatItDisappearsWithNo), findsNothing);
+    expect(find.textContaining('saved'), findsNothing);
     await close(t);
   });
 
@@ -305,6 +327,112 @@ void main() {
     expect(order(grids[0]), ['amber${_id}0.png', 'amber${_id}1.png']);
     expect(order(grids[1]), ['birch${_id}0.png', 'birch${_id}1.png']);
     await close(t);
+  });
+
+  // save to device on a photo: the viewer's own save, every one of an
+  // album, under the viewer's rules
+  group('save to device', () {
+    final saved = <(String, String?)>[];
+    final savedSets = <List<MediaOut>>[];
+    setUp(() {
+      saved.clear();
+      savedSets.clear();
+      saveReceivedFileForTest = (p, n) async => saved.add((p, n));
+      saveMediaSetForTest = (x) async => savedSets.add(x);
+    });
+    tearDown(() {
+      saveReceivedFileForTest = null;
+      saveMediaSetForTest = null;
+    });
+
+    List<String> offered(WidgetTester t) => [
+      for (final a
+          in t.widget<MessageMenuCard>(find.byType(MessageMenuCard)).actions)
+        if (a.onTap != null) a.label,
+    ];
+
+    Finder tile(int i) => find.descendant(
+      of: find.byType(AlbumGrid),
+      matching: find.byKey(ValueKey(i)),
+    );
+
+    testWidgets('every one of the album, under when each was sent', (t) async {
+      await open(t, (db) {
+        for (var i = 0; i < 3; i++) {
+          item(db, i, 3);
+        }
+      });
+      await t.longPress(tile(2));
+      await frames(t, 4);
+      expect(offered(t), contains(l10n.fileSaveToDevice));
+      await t.tap(find.text(l10n.fileSaveToDevice));
+      await frames(t, 4);
+      expect(saved, isEmpty);
+      final want = <MediaOut>[
+        for (var i = 0; i < 3; i++)
+          (
+            path: '${dir.path}/amber$_id$i.png',
+            name: savedPhotoName(
+              '${dir.path}/amber$_id$i.png',
+              DateTime.fromMillisecondsSinceEpoch(
+                db.rows.firstWhere(
+                      (r) => r['msg_uid'] == 'amber-$_id-$i',
+                    )['sent_at']
+                    as int,
+              ),
+            ),
+          ),
+      ];
+      expect(savedSets, [want]);
+      await close(t);
+    });
+
+    for (final (rule, burn, more) in <(String, int?, Map<String, Object?>)>[
+      ('timed', 300, {}),
+      ('a spoiler', null, {'spoiler': 1}),
+    ]) {
+      testWidgets('$rule: not saved, as the viewer', (t) async {
+        await open(t, (db) {
+          final f = File('${dir.path}/one.png')..writeAsBytesSync(_png);
+          db.add(
+            'one',
+            '',
+            burnSecs: burn,
+            more: {'media_path': f.path, ...more},
+          );
+        });
+        await t.longPress(find.byType(Image).first);
+        await frames(t, 4);
+        expect(offered(t), isNotEmpty);
+        expect(offered(t), isNot(contains(l10n.fileSaveToDevice)));
+        await close(t);
+      });
+    }
+
+    testWidgets('a group that blocks screenshots: not saved', (t) async {
+      await open(t, (db) {
+        db.group = {'shots_on': 1};
+        item(db, 0, 2);
+        item(db, 1, 2);
+      });
+      await t.longPress(tile(0));
+      await frames(t, 4);
+      expect(offered(t), isNotEmpty);
+      expect(offered(t), isNot(contains(l10n.fileSaveToDevice)));
+      await close(t);
+    });
+
+    testWidgets('a hidden group: not saved', (t) async {
+      await open(t, (db) {
+        item(db, 0, 2);
+        item(db, 1, 2);
+      }, hidden: true);
+      await t.longPress(tile(0));
+      await frames(t, 4);
+      expect(offered(t), isNotEmpty);
+      expect(offered(t), isNot(contains(l10n.fileSaveToDevice)));
+      await close(t);
+    });
   });
 
   testWidgets('a timed album is read as one', (t) async {

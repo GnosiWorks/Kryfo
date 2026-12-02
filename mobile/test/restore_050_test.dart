@@ -117,6 +117,17 @@ String _unmark(String row) {
   return jsonEncode(r);
 }
 
+// the photo's row after a restore: the backup came from another documents
+// folder, and the photo landed here (media_names.dart). the voice note and
+// the file never were files in the fixture, so their rows stay as they were
+String _landed(String row, String docs) {
+  final r = jsonDecode(row) as Map<String, Object?>;
+  if (r['msg_uid'] == 'a-6' && r.containsKey('media_path')) {
+    r['media_path'] = p.join(docs, 'media', 'a-6.jpg');
+  }
+  return jsonEncode(r);
+}
+
 Uint8List _bytes(String hex) => Uint8List.fromList([
   for (var i = 0; i < hex.length; i += 2)
     int.parse(hex.substring(i, i + 2), radix: 16),
@@ -245,7 +256,7 @@ void main() {
       final restart = HaloDb();
       useDatabasesForTest(restart, Session(restart));
       final raw = await restart.open();
-      expect(await raw.getVersion(), 98);
+      expect(await raw.getVersion(), 100);
       // the engine is handed the identity in the file
       final id = (await restart.loadIdentity())!;
       expect(id['id'], _me);
@@ -263,10 +274,18 @@ void main() {
           after[t],
           scrubbed
               ? isEmpty
-              : ([for (final r in everydayBefore[t]!) _unmark(r)]..sort()),
+              : ([
+                  for (final r in everydayBefore[t]!)
+                    _landed(_unmark(r), docs.path),
+                ]..sort()),
           reason: t,
         );
       }
+      // the photo's row names it where it landed
+      final photo = (await raw.rawQuery(
+        "SELECT media_path FROM messages WHERE msg_uid = 'a-6'",
+      )).single['media_path'];
+      expect(photo, p.join(docs.path, 'media', 'a-6.jpg'));
       final alice = (await restart.getContact(_alice))!;
       expect(alice['verified'], 1);
       expect(alice['verified_key'], isNotNull);
@@ -297,6 +316,8 @@ void main() {
       // what the file carries applies
       final s = await store();
       expect(s['halo.db.passphrase'], _keys['everyday']);
+      // the held key goes once every step is done
+      expect(s.keys, isNot(contains('halo.db.passphrase.next')));
       expect(s['onboarding_done'], 'true');
       expect(s['my_handle'], 'quietmaple');
       expect(s['my_handle_name'], 'Quiet');
@@ -346,7 +367,7 @@ void main() {
         expect(await lock.verifyPin(_hiddenPin), PinResult.vault);
         final vault = HaloDb.withKey(HaloContainer.vault, key!);
         final v = await vault.open();
-        expect(await v.getVersion(), 98);
+        expect(await v.getVersion(), 100);
         final rows = await _rows(v, only: hiddenCols);
         for (final t in hiddenBefore.keys) {
           expect(rows[t], hiddenBefore[t], reason: 'hidden $t');
@@ -368,6 +389,74 @@ void main() {
       await restart.close();
     });
   }
+
+  test('a restore cut between its files and its key opens on the next '
+      'start, and marks the sessions it brought', () async {
+    if (skip()) return;
+    // the phone's own key, unlike the file's (no cipher on the host: only
+    // which key is kept tells)
+    await secureStore.write(key: 'halo.db.passphrase', value: 'ab' * 32);
+    final cut = Directory.systemTemp.createTempSync('restore_cut');
+    addTearDown(() => cut.deleteSync(recursive: true));
+    late Map<String, String> store0;
+    late Map<String, Object> prefs0;
+    // the phone as a kill leaves it, once the database moved in: files
+    // and both stores as they were
+    restoreCutForTest = (step) async {
+      if (step != 'moved halo.db') return;
+      for (final e in docs.listSync(recursive: true)) {
+        final to = p.join(cut.path, p.relative(e.path, from: docs.path));
+        if (e is Directory) Directory(to).createSync(recursive: true);
+        if (e is File) {
+          File(to).parent.createSync(recursive: true);
+          e.copySync(to);
+        }
+      }
+      // a copy: the stand-in hands out its own map
+      store0 = {...await secureStore.readAll()};
+      final prefs = await SharedPreferences.getInstance();
+      prefs0 = {for (final k in prefs.getKeys()) k: prefs.get(k)!};
+    };
+    addTearDown(() => restoreCutForTest = null);
+    await restoreBackupFile(
+      backup('everyday.backup'),
+      _pass,
+      own: own,
+      lock: lock,
+    );
+    expect(store0['halo.db.passphrase'], 'ab' * 32);
+    expect(store0['halo.db.passphrase.next'], isNotNull);
+    expect(prefs0[kSessionsRestoredPref], isNot(true));
+
+    // the next start, on what the kill left
+    m.setMockMethodCallHandler(paths, (_) async => cut.path);
+    FlutterSecureStorage.setMockInitialValues(store0);
+    SharedPreferences.setMockInitialValues(prefs0);
+    forgetHeldRestoresForTest();
+    // as the start runs it, with the lock this phone has
+    await finishHeldRestores(
+      lock: LockState(engine: MemEngine(), clock: StillClock(), bio: NoBio()),
+    );
+    final restart = HaloDb();
+    useDatabasesForTest(restart, Session(restart));
+    await restart.open();
+    expect((await restart.loadIdentity())!['id'], _me);
+    final s = await store();
+    expect(s['halo.db.passphrase'], _keys['everyday']);
+    expect(s.keys, isNot(contains('halo.db.passphrase.next')));
+    // the rest of the restore, as a whole one leaves it
+    expect(s['my_handle'], 'quietmaple');
+    expect(s['fc_counter'], '3');
+    expect(
+      File(p.join(cut.path, 'onion.key')).readAsBytesSync(),
+      List.generate(64, (i) => i),
+    );
+    expect(File(p.join(cut.path, 'media', 'a-6.jpg')).existsSync(), isTrue);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool(kSessionsRestoredPref), isTrue);
+    expect(prefs.getString('supporter_tier'), 'gold');
+    await restart.close();
+  });
 
   test('the sessions go on after a restore', () async {
     if (skip()) return;

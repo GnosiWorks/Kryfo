@@ -38,6 +38,16 @@ void mediaPreparingSet(String msgUid, bool on) {
   if (on ? mediaPreparing.add(msgUid) : mediaPreparing.remove(msgUid)) _bump();
 }
 
+/// outgoing sends held until the connection is up: the bubble says
+/// connecting instead of a bare clock
+final Set<String> mediaWaitingNet = {};
+
+void mediaWaitingNetSet(String msgUid, bool on) {
+  if (on ? mediaWaitingNet.add(msgUid) : mediaWaitingNet.remove(msgUid)) {
+    _bump();
+  }
+}
+
 /// incoming: chat key (groupId or peer haloId) -> 0..1
 final Map<String, double> incomingMediaProgress = {};
 final Map<String, int> _incomingTouch = {};
@@ -193,7 +203,30 @@ void mediaProgressStart(
   _bump();
 }
 
+/// when a transfer last moved a byte, either way, ms since the epoch: bytes
+/// moving over tor are the connection working, whatever else says
+int _movedAtMs = 0;
+
+/// how long after the last byte moved a transfer still speaks for the route
+const kTransferMovingFor = Duration(seconds: 30);
+
+/// a transfer moved within [kTransferMovingFor] of [now]
+bool transferMovingNow([DateTime? now]) {
+  if (_movedAtMs == 0) return false;
+  final d = (now ?? DateTime.now()).millisecondsSinceEpoch - _movedAtMs;
+  // a stamp after now (a clock set back) says nothing
+  return d >= 0 && d < kTransferMovingFor.inMilliseconds;
+}
+
+/// for the tests
+@visibleForTesting
+void transferMovedAt(DateTime? at) =>
+    _movedAtMs = at?.millisecondsSinceEpoch ?? 0;
+
 void mediaProgressUpdate(String msgUid, double v) {
+  if (v > (mediaSendProgress[msgUid] ?? 0)) {
+    _movedAtMs = DateTime.now().millisecondsSinceEpoch;
+  }
   mediaSendProgress[msgUid] = v;
   _paceAdd(msgUid, v);
   _bump();
@@ -209,6 +242,7 @@ void mediaProgressEnd(String msgUid) {
   _outNearDone.remove(msgUid);
   _quiet.remove(msgUid);
   mediaPreparing.remove(msgUid);
+  if (mediaWaitingNet.remove(msgUid)) _bump();
   _bytes.remove(msgUid);
   _pace.remove(msgUid);
   if (mediaSendProgress.remove(msgUid) != null) _bump();
@@ -224,6 +258,9 @@ void incomingMediaUpdate(
   int? bytes,
 }) {
   if (total <= 0) return;
+  if (received > (_incomingCount[chatKey]?.$1 ?? 0)) {
+    _movedAtMs = DateTime.now().millisecondsSinceEpoch;
+  }
   incomingMediaProgress[chatKey] = received / total;
   _incomingCount[chatKey] = (received, total);
   incomingMediaStalled.remove(chatKey);
@@ -250,25 +287,68 @@ void incomingMediaDone(String chatKey) {
   if (incomingMediaProgress.remove(chatKey) != null) _bump();
 }
 
+// a video being made smaller before it goes (video_shrink.dart), 0 to 1
+final Map<String, double> _shrinking = {};
+
+/// [msgUid]'s video is [v] of the way through being made smaller; null
+/// when it is done
+void mediaShrinkSet(String msgUid, double? v) {
+  if (v == null ? _shrinking.remove(msgUid) == null : _shrinking[msgUid] == v) {
+    return;
+  }
+  if (v != null) _shrinking[msgUid] = v;
+  _bump();
+}
+
+String? _shrinkText(Iterable<String> uids) {
+  for (final u in uids) {
+    final v = _shrinking[u];
+    if (v != null) return '${l10n.mediaProgressPreparingNow} · ${percent(v)}';
+  }
+  return null;
+}
+
+/// what a send's bubble says beside its pill: connecting while it waits for
+/// the connection, "Preparing · 42%" while a video is made smaller,
+/// preparing before a byte goes, then "42%". null: nothing
+@visibleForTesting
+String? sendProgressText(String msgUid, {List<String>? album}) {
+  if (mediaWaitingNet.contains(msgUid)) return l10n.bridgesConnectingDots;
+  final shrink = _shrinkText([msgUid, ...?album]);
+  if (shrink != null) return shrink;
+  if (album != null) {
+    return album.any(mediaWaitingNet.contains)
+        ? l10n.bridgesConnectingDots
+        : null;
+  }
+  final v = mediaSendProgress[msgUid];
+  if (v == null || _quiet.contains(msgUid)) return null;
+  if (mediaPreparing.contains(msgUid) || v == 0) {
+    return l10n.mediaProgressPreparingNow;
+  }
+  return percent(v);
+}
+
 /// "42%" beside the send pill. always mounted for media bubbles; renders
 /// nothing until its msgUid has a live entry.
 class SendProgressLabel extends StatelessWidget {
   final String msgUid;
-  const SendProgressLabel({super.key, required this.msgUid});
+
+  /// an album's sends, whose tiles show their share: only connecting
+  final List<String>? album;
+  const SendProgressLabel({super.key, required this.msgUid, this.album});
 
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<int>(
       valueListenable: mediaProgressTick,
       builder: (_, _, _) {
-        final v = mediaSendProgress[msgUid];
-        if (v == null || _quiet.contains(msgUid)) {
-          return const SizedBox.shrink();
-        }
+        final t = sendProgressText(msgUid, album: album);
+        if (t == null) return const SizedBox.shrink();
         return Padding(
           padding: const EdgeInsetsDirectional.only(end: 6),
           child: Text(
-            percent(v),
+            t,
             style: HaloType.mono(
               size: 10.5,
               weight: FontWeight.w700,
@@ -345,18 +425,20 @@ class IncomingMediaBanner extends StatelessWidget {
             still: still,
           );
         }
+        final shown = KeyedSubtree(
+          key: ValueKey(v == null ? 'none' : (outUid == null ? 'in' : 'out')),
+          child: strip,
+        );
+        // an AnimatedSize given no time trips over its own layout when the
+        // width changes (a tablet turning): still, it is left out
+        if (still) return shown;
         return AnimatedSize(
-          duration: still ? Duration.zero : const Duration(milliseconds: 220),
+          duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
           alignment: Alignment.bottomCenter,
           child: AnimatedSwitcher(
-            duration: still ? Duration.zero : const Duration(milliseconds: 180),
-            child: KeyedSubtree(
-              key: ValueKey(
-                v == null ? 'none' : (outUid == null ? 'in' : 'out'),
-              ),
-              child: strip,
-            ),
+            duration: const Duration(milliseconds: 180),
+            child: shown,
           ),
         );
       },

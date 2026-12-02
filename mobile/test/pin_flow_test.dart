@@ -11,7 +11,10 @@ import 'package:kryfo/screens/hide_picker.dart';
 import 'package:kryfo/screens/lock_screen.dart';
 import 'package:kryfo/screens/pin_flow_screen.dart';
 import 'package:kryfo/screens/pins_screen.dart';
+import 'package:kryfo/pass_rules.dart' show kPassMin;
+import 'package:kryfo/widgets/pass_pad.dart';
 import 'package:kryfo/widgets/pin_pad.dart';
+import 'package:kryfo/widgets/press_scale.dart';
 import 'package:kryfo/widgets/swap.dart';
 
 import 'pin_flow_fakes.dart';
@@ -241,6 +244,29 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text(l10n.flowVaultTitle), findsOneWidget);
       expect(find.text(l10n.flowVaultReplace), findsOneWidget);
+    });
+
+    testWidgets('the whole row opens it: icon, line and empty end', (t) async {
+      phone(t);
+      final lock = await makeLock(withVault);
+      Future<void> at(Offset Function(Rect row) spot) async {
+        await _pins(t, lock, FakeHost(lock: lock.state));
+        final line = find.text(l10n.pinsHiddenLine);
+        await t.ensureVisible(line);
+        await t.pumpAndSettle();
+        final row = t.getRect(
+          find.ancestor(of: line, matching: find.byType(PressScale)).first,
+        );
+        await t.tapAt(spot(row));
+        await t.pumpAndSettle();
+        expect(find.text(l10n.flowVaultTitle), findsOneWidget);
+        await t.pumpWidget(const SizedBox());
+      }
+
+      await at((r) => r.center);
+      await at((r) => Offset(r.left + 30, r.top + 30));
+      await at((r) => Offset(r.right - 8, r.bottom - 8));
+      await at((r) => t.getCenter(find.text(l10n.pinsHiddenLine)));
     });
 
     testWidgets('inside the vault it reads Set and offers change, more and '
@@ -493,6 +519,87 @@ void main() {
       expect(dots().children.length, 6);
     });
 
+    testWidgets('with no backup the intro asks once, softly, and a tap '
+        'opens backup', (t) async {
+      phone(t);
+      for (final flow in PinFlow.values) {
+        final lock = await makeLock(appOnly);
+        final host = FakeHost(lock: lock.state)..made = false;
+        await t.pumpWidget(
+          app(PinFlowScreen(flow: flow, lock: lock.state, host: host)),
+        );
+        await t.pumpAndSettle();
+        expect(
+          find.text(l10n.flowBackupFirst),
+          findsOneWidget,
+          reason: '$flow',
+        );
+        await press(t, find.text(l10n.flowBackupFirst));
+        await t.pumpAndSettle();
+        expect(host.calls, ['backupFirst']);
+        // made now: the line goes, and the flow goes on as before
+        expect(find.text(l10n.flowBackupFirst), findsNothing);
+        expect(find.text(l10n.commonContinue), findsOneWidget);
+        await t.pumpWidget(const SizedBox());
+      }
+      // a backup made before, or a change of a pin: never asked
+      for (final skip in [false, true]) {
+        final lock = await makeLock(appOnly);
+        await t.pumpWidget(
+          app(
+            PinFlowScreen(
+              flow: PinFlow.decoy,
+              skipIntro: skip,
+              lock: lock.state,
+              host: FakeHost(lock: lock.state)..made = !skip,
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(find.text(l10n.flowBackupFirst), findsNothing);
+        await t.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('a letters phrase under twelve says why, and a long one '
+        'goes on', (t) async {
+      phone(t);
+      final lock = await makeLock(appOnly);
+      await _flow(t, lock, FakeHost(lock: lock.state));
+      await press(t, find.text(l10n.commonContinue));
+      await t.pumpAndSettle();
+      await typePin(t, appPin);
+      await enter(t);
+      await t.pumpAndSettle();
+      await t.tap(find.text('abc'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField), 'lanterns');
+      await t.pump();
+      expect(t.widget<PassPad>(find.byType(PassPad)).canEnter, isFalse);
+      final short = l10n.lockWordsTooShortAtLeast(kPassMin);
+      expect(find.text(short), findsNothing);
+      await enter(t);
+      await t.pumpAndSettle();
+      expect(find.text(short), findsOneWidget);
+      expect(find.text(l10n.flowVaultChoose), findsOneWidget);
+      // the keyboard's done says the same
+      await t.testTextInput.receiveAction(TextInputAction.done);
+      await t.pumpAndSettle();
+      expect(find.text(short), findsOneWidget);
+      // typing on brings the hint back
+      await t.enterText(find.byType(TextField), 'lanternsinthefog');
+      await t.pumpAndSettle();
+      expect(find.text(short), findsNothing);
+      await enter(t);
+      await t.pumpAndSettle();
+      expect(find.text(l10n.panicSetupOnceMore), findsOneWidget);
+      await t.enterText(find.byType(TextField), 'lanternsinthefog');
+      await t.pump();
+      await enter(t);
+      await t.pumpAndSettle();
+      expect(find.text(l10n.flowVaultForgetTitle), findsOneWidget);
+    });
+
     testWidgets('a refusal rises in over the hint', (t) async {
       phone(t);
       final lock = await makeLock(appOnly);
@@ -604,7 +711,7 @@ void main() {
         await next();
         expect(find.text(l10n.flowVaultDone), findsOneWidget);
         expect(host.calls, ['createVault', 'hideChats', 'vaultSetupDone']);
-        expect(host.hidden.map((c) => c.id), ['hidden-wreck-tone']);
+        expect(host.hidden.map((c) => c.id), ['silent-crane-bell']);
         pages.add(seen);
         tables.add(lock.entries);
         await t.pumpWidget(const SizedBox());
@@ -640,7 +747,7 @@ void main() {
       await t.pumpAndSettle();
       expect(host.hidden.map((c) => c.id).toSet(), {
         'g2hidden0001',
-        'hidden-wreck-tone',
+        'silent-crane-bell',
       });
       expect(find.text(l10n.flowVaultBackupTitle), findsOneWidget);
       await press(t, find.text(l10n.flowVaultBackupNow));

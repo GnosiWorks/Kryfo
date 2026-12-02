@@ -18,6 +18,11 @@ const pillPatience = Duration(seconds: 30);
 /// spell after which the engine reads an onion route down
 const kRelayDownAfter = Duration(seconds: 20);
 
+/// how long a bounce while no relay answers keeps reading as the wait it
+/// is part of. the engine's own rescue bounces a deaf route several times,
+/// and a guard tor leaves keeps it starting for up to two minutes
+const kBounceHold = Duration(minutes: 2);
+
 enum LinkKind {
   /// no network
   offline,
@@ -59,9 +64,14 @@ class LinkView {
     this.recheckAt,
     this.starting = false,
     this.fetching = false,
+    this.serversDown = false,
+    this.torNeeded = false,
   });
 
   final LinkKind kind;
+
+  /// fast, in hidden chats that need tor, and tor did not come in its grace
+  final bool torNeeded;
 
   /// tor's own status, as the engine said it
   final TorStatus status;
@@ -80,6 +90,10 @@ class LinkView {
   /// ready, and the start's new messages still coming in
   final bool fetching;
 
+  /// a relay wait in which tor carries everything else: our servers are
+  /// the ones not answering
+  final bool serversDown;
+
   /// the pill's words
   String get text => switch (kind) {
     LinkKind.offline => l10n.appOffline,
@@ -87,12 +101,19 @@ class LinkView {
     LinkKind.connecting => l10n.appStartingTor,
     LinkKind.climbing => l10n.appStartingTorPct(percent(pct / 100)),
     LinkKind.relayWait =>
-      starting ? l10n.appConnecting2 : l10n.appWaitingForARelay,
+      starting
+          ? l10n.appConnecting2
+          : serversDown
+          ? l10n.appServersNotAnswering
+          : l10n.appWaitingForARelay,
     LinkKind.ready =>
       fetching && !held ? l10n.appGettingNewMessages : l10n.appTorReady,
     // relay is the fast route now: our two servers
+    // fast is up, but what is open needs tor and it has not come
+    LinkKind.relay when torNeeded => l10n.torNeedsTrying,
     LinkKind.relay => l10n.modesFastConnected,
     LinkKind.relayDown => l10n.appServersNotAnswering,
+    LinkKind.fast when torNeeded => l10n.torNeedsTrying,
     LinkKind.fast => l10n.modesFastConnected,
   };
 
@@ -189,10 +210,21 @@ class LinkView {
       other.pct == pct &&
       other.held == held &&
       other.starting == starting &&
-      other.fetching == fetching;
+      other.fetching == fetching &&
+      other.serversDown == serversDown &&
+      other.torNeeded == torNeeded;
 
   @override
-  int get hashCode => Object.hash(kind, status, pct, held, starting, fetching);
+  int get hashCode => Object.hash(
+    kind,
+    status,
+    pct,
+    held,
+    starting,
+    fetching,
+    serversDown,
+    torNeeded,
+  );
 
   @override
   String toString() =>
@@ -227,15 +259,20 @@ LinkView linkViewOf({
   required DateTime now,
   bool everUsable = true,
   bool caught = true,
+  DateTime? bouncedAt,
+  bool relaysDown = false,
+  bool torNeeded = false,
 }) {
   LinkView v(LinkKind k, {bool held = false, DateTime? at}) => LinkView(
     kind: k,
+    torNeeded: torNeeded,
     status: status,
     pct: pct,
     held: held,
     recheckAt: at,
     starting: !everUsable,
     fetching: !caught,
+    serversDown: relaysDown && k == LinkKind.relayWait,
   );
   final off = status == TorStatus.off;
   // offline is offline in every mode, but tor stopped on purpose says so
@@ -260,6 +297,12 @@ LinkView linkViewOf({
   // tor up and nothing through: exactly that, at once. only a start still
   // climbing waits a while before it shows a percent
   if (status != TorStatus.starting) return v(LinkKind.relayWait);
+  // a bounce in the middle of that wait is part of it: no flap to
+  // starting and back on every rescue the engine makes
+  final hold = bouncedAt?.add(kBounceHold);
+  if (everUsable && hold != null && now.isBefore(hold)) {
+    return v(LinkKind.relayWait, at: hold);
+  }
   // with no clock started there is nothing to count from
   final until = tryingSince?.add(pillPatience);
   if (until == null || now.isBefore(until)) {

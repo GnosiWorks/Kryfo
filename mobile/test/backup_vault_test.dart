@@ -18,6 +18,8 @@ import 'package:kryfo/devchat/dev_gate.dart';
 import 'package:kryfo/devchat/dev_key.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
+import 'package:kryfo/onion_seal.dart' show kOnionKeyStore;
+import 'package:kryfo/secure_store.dart' show secureStore;
 import 'package:kryfo/main.dart'
     show
         AppState,
@@ -41,7 +43,7 @@ import 'package:sqflite_sqlcipher/sqflite.dart';
 import 'pin_flow_fakes.dart';
 
 const _v = 'visible-plain-row';
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _m = 'member-only-one';
 const _x = 'gone-from-before';
 const _g2 = 'g2hidden0001';
@@ -702,6 +704,23 @@ void main() {
       useDatabasesForTest(live, await Session.withVault(live, vault));
 
   group('an everyday backup', () {
+    test('carries the onion key sealed under the keystore, with no plain '
+        'file left', () async {
+      await _phone(docs, hidden: false);
+      File(p.join(docs, 'onion.key')).deleteSync();
+      await secureStore.write(
+        key: kOnionKeyStore,
+        value: List.filled(64, '0b').join(),
+      );
+      final d = await draftBackup(stage, side: side);
+      expect(_names(d.manifest), ['halo.db', 'onion.key', 'media/v1.jpg']);
+      expect(
+        await File(d.sources['onion.key']!).readAsBytes(),
+        List.filled(64, 11),
+      );
+      expect(p.isWithin(stage, d.sources['onion.key']!), isTrue);
+    });
+
     test('holds no vault file, no hidden list and no signal session of a '
         'hidden contact', () async {
       await _phone(docs);
@@ -1136,7 +1155,7 @@ void main() {
       expect(r.nameless, isTrue);
       final k = DevKey(
         keyId: 'm1',
-        threeWords: 'scare-raven-rare',
+        threeWords: 'brave-otter-mild',
         xPub: '0f' * 32,
         bundle: 'b',
         fc: '1e' * 32,

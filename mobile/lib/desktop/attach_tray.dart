@@ -24,6 +24,7 @@ import '../shred.dart' show shredTree;
 import '../theme.dart';
 import '../widgets/media_bubbles.dart' show fileTooBigLine, humanFileSize;
 import '../widgets/motion.dart' show motionStill;
+import '../widgets/photo_viewer.dart' show openPhoto, openPhotoImage;
 import 'desktop_mode.dart' show onDesktop;
 import 'clip_picture.dart' show clipboardPicture;
 import 'desktop_run.dart' show runChannel;
@@ -563,6 +564,13 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) {
     final thumb = item.thumb;
     final size = humanFileSize(item.size);
+    // a picked photo opens full size on a click before it goes
+    final bytes = item.bytes;
+    final VoidCallback? open = item.kind != TrayKind.photo
+        ? null
+        : bytes != null
+        ? () => openPhotoImage(context, MemoryImage(bytes))
+        : () => openPhoto(context, item.path);
     return SizedBox(
       width: 104,
       child: Stack(
@@ -570,34 +578,40 @@ class _Tile extends StatelessWidget {
           Semantics(
             container: true,
             label: '${item.name}, $size',
+            hint: open == null ? null : l10n.photoView,
+            onTap: open,
             child: ExcludeSemantics(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Container(
-                      width: 104,
-                      height: 72,
-                      color: HaloColors.surface2,
-                      alignment: Alignment.center,
-                      child: thumb != null
-                          ? RawImage(
-                              image: thumb,
-                              width: 104,
-                              height: 72,
-                              fit: BoxFit.cover,
-                            )
-                          : Icon(
-                              switch (item.kind) {
-                                TrayKind.photo => Icons.image_outlined,
-                                TrayKind.video => Icons.movie_outlined,
-                                TrayKind.file =>
-                                  Icons.insert_drive_file_outlined,
-                              },
-                              size: 28,
-                              color: HaloColors.amber,
-                            ),
+                  _Opens(
+                    key: ValueKey('tray-open-${item.name}'),
+                    onTap: open,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Container(
+                        width: 104,
+                        height: 72,
+                        color: HaloColors.surface2,
+                        alignment: Alignment.center,
+                        child: thumb != null
+                            ? RawImage(
+                                image: thumb,
+                                width: 104,
+                                height: 72,
+                                fit: BoxFit.cover,
+                              )
+                            : Icon(
+                                switch (item.kind) {
+                                  TrayKind.photo => Icons.image_outlined,
+                                  TrayKind.video => Icons.movie_outlined,
+                                  TrayKind.file =>
+                                    Icons.insert_drive_file_outlined,
+                                },
+                                size: 28,
+                                color: HaloColors.amber,
+                              ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -649,4 +663,20 @@ class _Tile extends StatelessWidget {
       ),
     );
   }
+}
+
+// a click on a tile's picture, with the hand over it
+class _Opens extends StatelessWidget {
+  const _Opens({super.key, required this.onTap, required this.child});
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => onTap == null
+      ? child
+      : MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(onTap: onTap, child: child),
+        );
 }

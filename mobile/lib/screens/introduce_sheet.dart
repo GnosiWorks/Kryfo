@@ -91,7 +91,12 @@ class _IntroduceSheetState extends State<_IntroduceSheet> {
 
   String _nameOf(String id) {
     for (final c in appState.contacts) {
-      if (c.haloId == id) return c.nickname ?? id;
+      // an introduction names them as their words do, or as you named
+      // them: never by an @name, which can change owner
+      if (c.haloId == id) {
+        final n = c.nickname?.trim();
+        return n == null || n.isEmpty ? id : n;
+      }
     }
     return id;
   }

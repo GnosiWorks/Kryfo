@@ -366,7 +366,7 @@ void main() {
       inspectForTest = (_) async => const BackupSummary(
         when: null,
         version: 2,
-        haloId: 'tourist-admit-sun',
+        haloId: 'pilgrim-allow-sky',
         contacts: 1,
         messages: 7,
         bytes: 66 * 1024 * 1024,

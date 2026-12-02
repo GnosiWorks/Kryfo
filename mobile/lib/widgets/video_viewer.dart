@@ -21,10 +21,11 @@ import 'key_ring.dart' show HoverTip;
 import 'motion.dart' show kText2, motionStill;
 import 'press_scale.dart';
 import 'sealed_picture.dart';
+import 'side_band.dart';
 import 'text_ground.dart';
 import '../l10n/l10n.dart';
 import 'shots_line.dart' show KeptIn, keptOpenLine;
-import 'file_actions.dart' show openFileOutside;
+import 'file_actions.dart' show openFileOutside, openWithOffered;
 import 'video_frame.dart';
 import '../lock_guard.dart' show LockGuard, lockGuard;
 import '../video_playback.dart';
@@ -276,45 +277,44 @@ class _VideoViewerState extends State<_VideoViewer>
         // light bar icons while the black is behind them. the swipe down
         // wraps everything, buttons included: a pull that starts on the
         // play mark still pulls
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: dark > 0.5
-              ? haloOverlayOnDark
-              : haloOverlayStyle(
-                  underNav: MediaQuery.viewPaddingOf(context).bottom > 0,
-                ),
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onVerticalDragUpdate: _dragUpdate,
-            onVerticalDragEnd: _dragEnd,
-            child: Stack(
-              children: [
-                // the dark behind it thins as it is pulled down
-                Positioned.fill(
-                  child: GestureDetector(
-                    onTap: _tapVideo,
-                    child: ColoredBox(
-                      color: Colors.black.withValues(alpha: dark),
+        return SideTint(
+          amount: dark,
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: dark > 0.5 ? haloOverlayOnDark : haloOverlayFor(context),
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onVerticalDragUpdate: _dragUpdate,
+              onVerticalDragEnd: _dragEnd,
+              child: Stack(
+                children: [
+                  // the dark behind it thins as it is pulled down
+                  Positioned.fill(
+                    child: GestureDetector(
+                      onTap: _tapVideo,
+                      child: ColoredBox(
+                        color: Colors.black.withValues(alpha: dark),
+                      ),
                     ),
                   ),
-                ),
-                Positioned.fill(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.translucent,
-                    onTap: _tapVideo,
-                    onDoubleTap: _failed ? null : _toggle,
-                    child: Transform.translate(
-                      offset: Offset(0, _drag),
-                      child: Transform.scale(
-                        scale: 1 - pulled * 0.12,
-                        child: Center(
-                          child: _failed ? _cannotPlay() : _video(),
+                  Positioned.fill(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onTap: _tapVideo,
+                      onDoubleTap: _failed ? null : _toggle,
+                      child: Transform.translate(
+                        offset: Offset(0, _drag),
+                        child: Transform.scale(
+                          scale: 1 - pulled * 0.12,
+                          child: Center(
+                            child: _failed ? _cannotPlay() : _video(),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                if (!_failed) ..._chrome(pad, shown * (1 - pulled)),
-              ],
+                  if (!_failed) ..._chrome(pad, shown * (1 - pulled)),
+                ],
+              ),
             ),
           ),
         );
@@ -351,7 +351,11 @@ class _VideoViewerState extends State<_VideoViewer>
       // close
       PositionedDirectional(
         top: pad.top + 8,
-        start: 12,
+        start:
+            12 +
+            (Directionality.of(context) == TextDirection.rtl
+                ? pad.right
+                : pad.left),
         child: _Fade(
           visible: visible,
           opacity: fade,
@@ -400,7 +404,12 @@ class _VideoViewerState extends State<_VideoViewer>
           child: Directionality(
             textDirection: TextDirection.ltr,
             child: Container(
-              padding: EdgeInsets.fromLTRB(8, 28, 16, pad.bottom + 12),
+              padding: EdgeInsets.fromLTRB(
+                8 + pad.left,
+                28,
+                16 + pad.right,
+                pad.bottom + 12,
+              ),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
@@ -492,8 +501,9 @@ class _VideoViewerState extends State<_VideoViewer>
             style: HaloType.sans(size: 14, color: Colors.white, height: 1.45),
           ),
           const SizedBox(height: 18),
-          // the other person's, in a chat that blocks: no other app
-          if (widget.kept)
+          // the other person's, in a chat that blocks: no other app. on a
+          // computer, a hidden chat's or the decoy's: its save, and no more
+          if (widget.kept || !openWithOffered(widget.path))
             Text(
               keptOpenLine(widget.where),
               textAlign: TextAlign.center,

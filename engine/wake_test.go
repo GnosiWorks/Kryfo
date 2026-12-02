@@ -132,6 +132,8 @@ func TestAWakeIsTheBootClockRunningAhead(t *testing.T) {
 // at once, and the rest take turns over a window that grows with the
 // sockets
 func TestAWakeSpreadsTheRedials(t *testing.T) {
+	// its hidden chats all hold their sockets, past the side's 16 places
+	setSide(t, 1<<20, rotSideRound)
 	setLiveCap(t, 1000, 1000*time.Hour)
 	own := newRelayStandIn(t, 0)
 	pub := newRelayStandIn(t, 0)
@@ -342,6 +344,8 @@ func TestOurRelayDownStartsAgainFromAWake(t *testing.T) {
 // the reads past the cap that came due in a sleep go at the wake, as on
 // the boot clock, but over the public relays' window and not all at once
 func TestReadsDueInASleepAreSpreadOverTheWake(t *testing.T) {
+	// its hidden chats all hold their sockets, past the side's 16 places
+	setSide(t, 1<<20, rotSideRound)
 	setLiveCap(t, 1, 1000*time.Hour)
 	own := newRelayStandIn(t, 0)
 	pub := newRelayStandIn(t, 0)
@@ -591,4 +595,23 @@ func TestOurRelayDownIsFoundThroughLightSleeps(t *testing.T) {
 		sleep(200 * time.Second)
 	}
 	t.Fatal("our relay failing through light sleeps was never down")
+}
+
+// linked smoothness: a computer waking with its sockets still open but
+// mute asks its relays at once, not when their quiet timers run out
+func TestAWakeKicksTheRelays(t *testing.T) {
+	sleep := fakeSleep(t)
+	wakeCheck()
+	kickMu.Lock()
+	kc := kickCh
+	kickMu.Unlock()
+	sleep(2 * time.Hour)
+	if !wakeCheck() {
+		t.Fatal("two hours asleep went unseen")
+	}
+	select {
+	case <-kc:
+	default:
+		t.Fatal("no kick at the wake")
+	}
 }

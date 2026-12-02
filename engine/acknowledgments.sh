@@ -46,8 +46,14 @@ def kind(text):
     t = ' '.join(text.split())
     if t.startswith('Additional IP Rights Grant (Patents)'):
         return None
+    apache = 'Apache License' in t and 'Version 2.0' in t
+    mit = 'Permission is hereby granted, free of charge' in t
+    # one file with both texts, the mit first (gozxing: its own, then
+    # zxing's apache)
+    if apache and mit and t.startswith('MIT License'):
+        return 'MIT AND Apache-2.0'
     rules = [
-        ('Apache-2.0', 'Apache License' in t and 'Version 2.0' in t),
+        ('Apache-2.0', apache),
         ('Unlicense', t.startswith('This is free and unencumbered software released into the public domain')),
         ('CC0-1.0', 'CC0 1.0 Universal' in t),
         ('MPL-2.0', 'Mozilla Public License' in t and '2.0' in t),

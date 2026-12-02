@@ -49,6 +49,7 @@ import 'package:kryfo/session.dart';
 import 'package:kryfo/stickers/sticker_sheet.dart' show StickerButton;
 import 'package:kryfo/widgets/dev_avatar.dart';
 import 'package:kryfo/widgets/dev_note.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/kryfo_avatar.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
 import 'package:kryfo/voice_opus.dart' show voiceOggForTest, voiceStopForTest;
@@ -60,6 +61,7 @@ import 'package:kryfo/widgets/voice_mic.dart'
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dev_chat_fakes.dart';
+import 'hand_find.dart';
 import 'mem_db.dart';
 import 'sticker_test_util.dart' show useLibrary;
 
@@ -472,7 +474,7 @@ Future<void> _type(WidgetTester t, String text) async {
 
 // the send button, once there is text
 Future<void> _send(WidgetTester t) async {
-  await t.tap(find.byIcon(Icons.arrow_upward));
+  await t.tap(findHand(Hand.send));
   await _beat(t, 900);
 }
 
@@ -575,8 +577,15 @@ Future<void> _galleryInSheet(WidgetTester t) async {
   await t.tap(send.last);
 }
 
+// the + sheet's photos tile: the sending sheet
+Future<void> _photosTile(WidgetTester t) async {
+  await t.tap(find.byKey(const ValueKey('plus')));
+  await _beat(t, 700);
+  await t.tap(find.byKey(const ValueKey('plus-photos')));
+}
+
 Future<void> _attach(WidgetTester t, String tile, bool Function() done) async {
-  await t.tap(find.byIcon(Icons.add_photo_alternate_outlined));
+  await _photosTile(t);
   await _beat(t, 500);
   // the sending sheet: photos and files are picked in it, then sent
   if (tile == l10n.chatGallery || tile == l10n.chatFile2) {
@@ -711,6 +720,11 @@ Future<void> _loadFonts() async {
     'Noto Naskh Arabic': ['NotoNaskhArabic-Kryfo.ttf'],
     'Noto Sans Arabic': ['NotoSansArabic-Kryfo.ttf'],
     'Noto Sans Devanagari': ['NotoSansDevanagari-Kryfo.ttf'],
+    'Noto Sans Bengali': ['NotoSansBengali-Kryfo.ttf'],
+    'Noto Sans Myanmar': ['NotoSansMyanmar-Kryfo.ttf'],
+    'Noto Sans Ethiopic': ['NotoSansEthiopic-Kryfo.ttf'],
+    'Noto Sans JP': ['NotoSansJP-Kryfo.ttf'],
+    'Noto Sans KR': ['NotoSansKR-Kryfo.ttf'],
   };
   for (final e in families.entries) {
     final loader = FontLoader(e.key);
@@ -798,6 +812,21 @@ void main() {
     } catch (_) {}
   });
 
+  testWidgets('his + sheet offers no introduction, as his menu does not', (
+    t,
+  ) async {
+    await _world();
+    await _open(t);
+    await t.tap(find.byKey(const ValueKey('plus')));
+    await _beat(t, 700);
+    expect(find.byKey(const ValueKey('plus-photos')), findsOneWidget);
+    expect(find.byKey(const ValueKey('plus-introduce')), findsNothing);
+    expect(find.text(l10n.plusIntroduce), findsNothing);
+    await t.tapAt(const Offset(500, 200));
+    await _beat(t, 400);
+    await _close(t);
+  });
+
   group('before the first message', () {
     testWidgets('his first line, the note and his header, and nothing sent '
         'or listened for, whatever is typed, chosen or left', (t) async {
@@ -827,6 +856,8 @@ void main() {
       expect(find.textContaining(_dev), findsNothing);
       // typed, chosen twice, typed again
       await _type(t, 'hello, a bug report');
+      // the note sits over the composer: no formatting tip on top of it
+      expect(find.textContaining(l10n.fmtTipLead), findsNothing);
       await _chooseAnon(t);
       await t.tap(find.text(l10n.devUseMyWords));
       await _beat(t);
@@ -945,7 +976,7 @@ void main() {
         l10n.chatHide,
         l10n.chatShowInList,
         l10n.chatIntroduceTo,
-        l10n.chatClearConversation,
+        l10n.chatClearChatTitle,
         l10n.chatWallpaper,
       ]) {
         expect(find.text(s), findsNothing, reason: s);
@@ -1086,7 +1117,9 @@ void main() {
       await _close(t);
     });
 
-    testWidgets('the lock line comes at five unanswered, not two', (t) async {
+    testWidgets('no lock in the dev chat, at two or at five unanswered', (
+      t,
+    ) async {
       // two, where a stranger's chat would stop
       await _world();
       await _started(out: 2);
@@ -1095,15 +1128,14 @@ void main() {
       expect(find.text(l10n.chatWaitingForThemTo), findsNothing);
       expect(find.byType(TextField), findsOneWidget);
       await _close(t);
-      // five, in his own words
+      // five, and more: the request limit is not his chat's
       await _world();
       await _started(out: kDevCap);
       await _open(t);
       await _beat(t, 1500);
-      expect(find.text(l10n.devLockLine), findsOneWidget);
+      expect(find.text(l10n.devLockLine), findsNothing);
       expect(find.text(l10n.chatWaitingForThemTo), findsNothing);
-      expect(find.byType(TextField).hitTestable(), findsNothing);
-      expect(find.byType(DevNote), findsNothing);
+      expect(find.byType(TextField).hitTestable(), findsOneWidget);
       await _close(t);
     });
 
@@ -1617,7 +1649,7 @@ void main() {
         'a hidden chat, locked while a move holds its save: nothing kept, '
         'and $heard',
         (t) async {
-          const hid = 'hidden-wreck-tone';
+          const hid = 'silent-crane-bell';
           await _world(container: HaloContainer.decoy);
           final decoy = session.primary;
           final vaultMem = MemDb(except: {'devchat'});
@@ -1864,7 +1896,7 @@ void main() {
       expect(find.text(l10n.devAnonymous), findsOneWidget);
       expect(find.text(l10n.devUseMyWords), findsOneWidget);
       await _type(t, 'quietly');
-      await t.tap(find.byIcon(Icons.arrow_upward));
+      await t.tap(findHand(Hand.send));
       await t.pump();
       await t.pump();
       await t.pump();
@@ -1878,7 +1910,7 @@ void main() {
       await _world();
       await _open(t);
       await _type(t, 'hello');
-      await t.tap(find.byIcon(Icons.arrow_upward));
+      await t.tap(findHand(Hand.send));
       await t.pump();
       await t.pump(const Duration(milliseconds: 80));
       // on its way out
@@ -1963,13 +1995,13 @@ void main() {
         _fits(t, '$code, key', skip: {l10n.devPinned});
         await _close(t);
 
-        // the lock line
+        // five unanswered: still the composer, no lock line
         _answer = DevStart.ok;
         await _world();
         await _started(anon: true, out: kDevCap);
         await _open(t, locale: locale, scale: scale, size: small, ratio: 3);
-        _fits(t, '$code, lock', skip: {l10n.devPinned});
-        expect(find.text(l10n.devLockLine), findsOneWidget);
+        _fits(t, '$code, five out', skip: {l10n.devPinned});
+        expect(find.text(l10n.devLockLine), findsNothing);
         await _close(t);
 
         // the chat that only reads, and the sheet that starts a new one
@@ -1993,7 +2025,7 @@ void main() {
       await _open(t);
       expect(find.text('note 0'), findsOneWidget);
       expect(find.text(l10n.devNamelessLine), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_upward), findsNothing);
+      expect(findHand(Hand.send), findsNothing);
       expect(find.byType(TextField), findsNothing);
       expect(find.byType(DevNote), findsNothing);
       // asked first: keep leaves all of it
@@ -2197,7 +2229,7 @@ void main() {
     ) async {
       await _world(container: HaloContainer.decoy);
       await _open(t);
-      await t.tap(find.byIcon(Icons.add_photo_alternate_outlined));
+      await _photosTile(t);
       await _beat(t, 500);
       await _galleryInSheet(t);
       // the sheet is the preview: no second screen
@@ -2220,7 +2252,7 @@ void main() {
     ) async {
       await _world(container: HaloContainer.decoy);
       await _open(t);
-      await t.tap(find.byIcon(Icons.add_photo_alternate_outlined));
+      await _photosTile(t);
       await _beat(t, 500);
       await t.tap(find.text(l10n.chatVideo));
       await _beat(t, 300);

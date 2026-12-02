@@ -16,6 +16,7 @@ import 'package:permission_handler/permission_handler.dart'
 import '../desktop/desktop_mode.dart' show onDesktop;
 import '../bridge_mode.dart' show looksLikeBridges;
 import '../theme.dart';
+import '../widgets/side_band.dart' show SideTint;
 import '../l10n/l10n.dart';
 import '../lock_guard.dart' show lockGuard;
 import '../qr_picture.dart';
@@ -129,7 +130,7 @@ class _ScanScreenState extends State<ScanScreen>
         );
       }
     } catch (_) {
-      // windows has no camera plugin or reader library
+      // windows has no camera plugin
       if (onDesktop) _fail(l10n.desktopNoCamera, denied: false, again: false);
     }
   }
@@ -383,128 +384,131 @@ class _ScanScreenState extends State<ScanScreen>
     // the camera under a dark mask, in both themes
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: haloOverlayOnDark,
-      child: Scaffold(
-        backgroundColor: HaloColors.ink,
-        body: Stack(
-          children: [
-            if (!_reader)
-              const SizedBox.shrink()
-            else
-              scanReaderForTest?.call(_onCreated, _onScan) ??
-                  ReaderWidget(
-                    mayOpen: () => !lockGuard.isLocked(),
-                    onScan: _onScan,
-                    onControllerCreated: _onCreated,
-                    showScannerOverlay: false,
-                    showFlashlight: false,
-                    showGallery: false,
-                    showToggleCamera: false,
-                    // decode almost the whole frame: the default 50% crop
-                    // misses a qr that fills the screen. tryHarder and
-                    // tryInverted read it on the first pass in poorer light.
-                    cropPercent: kReaderCrop,
-                    tryHarder: true,
-                    tryInverted: true,
-                    // the corners follow the code: reads come often, and a
-                    // read does not pause the next one
-                    scanDelay: const Duration(milliseconds: 60),
-                    scanDelaySuccess: const Duration(milliseconds: 60),
-                  ),
-            // dim mask with an even-odd cutout, so the eye goes to the
-            // viewfinder
-            IgnorePointer(
-              child: CustomPaint(
-                size: size,
-                painter: _MaskPainter(boxSize: boxSize),
+      child: SideTint(
+        child: Scaffold(
+          // black to the edge in both themes, as the photo and video viewers
+          backgroundColor: const Color(0xFF000000),
+          body: Stack(
+            children: [
+              if (!_reader)
+                const SizedBox.shrink()
+              else
+                scanReaderForTest?.call(_onCreated, _onScan) ??
+                    ReaderWidget(
+                      mayOpen: () => !lockGuard.isLocked(),
+                      onScan: _onScan,
+                      onControllerCreated: _onCreated,
+                      showScannerOverlay: false,
+                      showFlashlight: false,
+                      showGallery: false,
+                      showToggleCamera: false,
+                      // decode almost the whole frame: the default 50% crop
+                      // misses a qr that fills the screen. tryHarder and
+                      // tryInverted read it on the first pass in poorer light.
+                      cropPercent: kReaderCrop,
+                      tryHarder: true,
+                      tryInverted: true,
+                      // the corners follow the code: reads come often, and a
+                      // read does not pause the next one
+                      scanDelay: const Duration(milliseconds: 60),
+                      scanDelaySuccess: const Duration(milliseconds: 60),
+                    ),
+              // dim mask with an even-odd cutout, so the eye goes to the
+              // viewfinder
+              IgnorePointer(
+                child: CustomPaint(
+                  size: size,
+                  painter: _MaskPainter(boxSize: boxSize),
+                ),
               ),
-            ),
-            Positioned.fill(
-              child: ScanFrame(corners: _corners, failed: _error != null),
-            ),
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 12, 6),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        tooltip: l10n.commonBack,
-                        icon: const Icon(
-                          Icons.chevron_left,
-                          color: Colors.white,
-                          size: 28,
-                        ),
-                        onPressed: () => Navigator.of(context).pop(),
-                      ),
-                      Expanded(
-                        child: Text(
-                          widget.bridges
-                              ? l10n.bridgesScanABridgeCode
-                              : widget.link
-                              ? l10n.scanLinkTitle
-                              : l10n.scanScanAKryfoQr,
-                          style: HaloType.pageTitle().copyWith(
+              Positioned.fill(
+                child: ScanFrame(corners: _corners, failed: _error != null),
+              ),
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 12, 6),
+                    child: Row(
+                      children: [
+                        IconButton(
+                          tooltip: l10n.commonBack,
+                          icon: const Icon(
+                            Icons.chevron_left,
                             color: Colors.white,
+                            size: 28,
+                          ),
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
+                        Expanded(
+                          child: Text(
+                            widget.bridges
+                                ? l10n.bridgesScanABridgeCode
+                                : widget.link
+                                ? l10n.scanLinkTitle
+                                : l10n.scanScanAKryfoQr,
+                            style: HaloType.pageTitle().copyWith(
+                              color: Colors.white,
+                            ),
                           ),
                         ),
-                      ),
-                      IconButton(
-                        tooltip: l10n.scanFlash,
-                        onPressed: () async {
-                          final cam = _cam;
-                          if (cam == null) return;
-                          final on = !_torchOn;
-                          try {
-                            await cam.setFlashMode(
-                              on ? FlashMode.torch : FlashMode.off,
-                            );
-                            setState(() => _torchOn = on);
-                          } catch (_) {
-                            // no flash: leave the icon
-                          }
-                        },
-                        icon: Icon(
-                          _torchOn
-                              ? Icons.flash_on_rounded
-                              : Icons.flash_off_rounded,
-                          color: _torchOn ? HaloColors.amber : Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            // the hint, or a short warning while a non-kryfo qr is in frame,
-            // and under it the way to a picture
-            Positioned(
-              bottom: 0,
-              left: 0,
-              right: 0,
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _hintOrCard(),
-                      if (qrPictureHere) ...[
-                        const SizedBox(height: 12),
-                        _PictureButton(
-                          label: _pictureLabel,
-                          onTap: _fromPicture,
-                          busy: _picking,
+                        IconButton(
+                          tooltip: l10n.scanFlash,
+                          onPressed: () async {
+                            final cam = _cam;
+                            if (cam == null) return;
+                            final on = !_torchOn;
+                            try {
+                              await cam.setFlashMode(
+                                on ? FlashMode.torch : FlashMode.off,
+                              );
+                              setState(() => _torchOn = on);
+                            } catch (_) {
+                              // no flash: leave the icon
+                            }
+                          },
+                          icon: Icon(
+                            _torchOn
+                                ? Icons.flash_on_rounded
+                                : Icons.flash_off_rounded,
+                            color: _torchOn ? HaloColors.amber : Colors.white,
+                          ),
                         ),
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+              // the hint, or a short warning while a non-kryfo qr is in frame,
+              // and under it the way to a picture
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _hintOrCard(),
+                        ...[
+                          const SizedBox(height: 12),
+                          _PictureButton(
+                            label: _pictureLabel,
+                            onTap: _fromPicture,
+                            busy: _picking,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

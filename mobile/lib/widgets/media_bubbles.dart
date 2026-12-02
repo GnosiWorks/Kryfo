@@ -10,6 +10,7 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../screen_awake.dart';
 import '../theme.dart';
 import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
@@ -42,21 +43,24 @@ String humanFileSize(int bytes) {
   return l10n.mediaBubblesMb(decimal((bytes / (1024 * 1024)), 1));
 }
 
+/// a limit as it is said: whole megabytes when it is some
+String limitSize(int max) => max >= 1024 * 1024 && max % (1024 * 1024) == 0
+    ? l10n.mediaBubblesMb(whole(max ~/ (1024 * 1024)))
+    : humanFileSize(max);
+
 /// the line for a file over the limit. a size that would read the same as
-/// the limit is given in whole kb, rounded up, so the two never match. a
-/// limit under the full one is a chat with a phone not yet updated, and
-/// the line says so
+/// the limit only says it is bigger. a limit under the full one is a chat
+/// with a phone not yet updated, and the line says so
 String fileTooBigLine(int bytes, [int max = kMaxFileBytes]) {
-  final line = max < kMaxFileBytes
-      ? l10n.fileTooBigUntilUpdate
-      : l10n.fileTooBig;
+  final old = max < kMaxFileBytes;
+  final most = limitSize(max);
   final size = humanFileSize(bytes);
-  final most = humanFileSize(max);
-  if (size != most) return line(size, most);
-  return line(
-    l10n.mediaBubblesKb(whole((bytes / 1024).ceil())),
-    l10n.mediaBubblesKb(whole(max ~/ 1024)),
-  );
+  if (size == humanFileSize(max)) {
+    return old ? l10n.fileOverUntilUpdate(most) : l10n.shareFileOverLimit(most);
+  }
+  return old
+      ? l10n.fileTooBigUntilUpdate(size, most)
+      : l10n.fileTooBig(size, most);
 }
 
 IconData fileGlyph(FileKind k) => switch (k) {
@@ -72,8 +76,8 @@ IconData fileGlyph(FileKind k) => switch (k) {
 };
 
 // a picture sent through the file picker arrives as a file. one whose
-// bytes or name say picture is shown as one with the name underneath; a
-// picture that cannot be decoded falls back to the plain card.
+// bytes or name say picture is shown as the picture alone, as a photo is;
+// a picture that cannot be decoded falls back to the plain card.
 Widget fileCard(
   String? filePath,
   String? fileName,
@@ -127,8 +131,7 @@ Widget fileCard(
     );
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 230),
-      // its blur, the picture fading up over it, the name underneath. a
-      // card that replaced it has no name under it
+      // its blur, the picture fading up over it, and no name under it
       child: SealedPicture(
         path: filePath,
         shaped: true,
@@ -136,32 +139,23 @@ Widget fileCard(
         image: mediaImage(filePath, 460),
         filterQuality: FilterQuality.low,
         errorBuilder: (_, _, _) => fallback,
-        framed: (picture) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // out to the bubble's edges, as a photo is
-            Builder(
-              builder: (context) => bleedPreview(
-                context,
-                ClipRRect(borderRadius: previewRadius(context), child: picture),
-              ),
+        // said as a photo from the start, before it has faded up; the
+        // card it falls back to says its own name
+        framed: (picture) => Semantics(
+          image: true,
+          label: l10n.appPhoto,
+          // out to the bubble's edges, as a photo is
+          child: Builder(
+            builder: (context) => bleedPreview(
+              context,
+              ClipRRect(borderRadius: previewRadius(context), child: picture),
             ),
-            const SizedBox(height: 4),
-            Text(
-              safeFileName(fileName),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: HaloType.mono(
-                size: 9,
-                color: isOut ? HaloColors.onAmber : HaloColors.text,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+
   return FileCard(
     path: filePath,
     name: fileName,
@@ -309,6 +303,12 @@ class VoiceBubbleState extends State<VoiceBubble> {
     if (!_coming) _checkExists();
     _player.playerStateStream.listen((st) {
       if (!mounted) return;
+      // the screen stays on while the note plays, and sleeps after
+      st.playing &&
+              st.processingState != ProcessingState.completed &&
+              st.processingState != ProcessingState.idle
+          ? holdScreenAwake(this)
+          : letScreenSleep(this);
       setState(() => _playing = st.playing);
       // android takes the codec back when it wants it, and other audio can
       // stop us too. a lost source has to be loaded again, and _toggle puts
@@ -354,6 +354,7 @@ class VoiceBubbleState extends State<VoiceBubble> {
     _unguard?.call();
     _unguard = null;
     VoiceTurn.letGo(this);
+    letScreenSleep(this);
     // the next tap loads it again and carries on from here
     _ready = false;
     _player.stop();
@@ -498,6 +499,7 @@ class VoiceBubbleState extends State<VoiceBubble> {
     VoiceSpeed.now.removeListener(_speedChanged);
     historyFilesComing.removeListener(_comingChanged);
     VoiceTurn.letGo(this);
+    letScreenSleep(this);
     _unguard?.call();
     // a player let go while it was still coming up can fail to close its
     // streams: the bubble is gone either way
@@ -721,6 +723,7 @@ class VoiceBubbleState extends State<VoiceBubble> {
                                     played: fg,
                                     rest: rest,
                                     scrubbing: _dragAt != null,
+                                    playing: _playing,
                                   ),
                                 );
                               },

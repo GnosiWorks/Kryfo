@@ -3,7 +3,11 @@
 // waits for wi-fi when told to, shows how far it got, stops and resumes,
 // and says why it failed. the engine is a stand-in moved along by hand
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/translate/downloads.dart';
+import 'package:kryfo/translate/pack_sheet.dart' show failLine;
+import 'package:kryfo/translate/pack_words.dart' show packNoteLine;
+import 'package:kryfo/voice/ui/model_sheet.dart' show voiceFailLine;
 import 'package:kryfo/translate/engine_bridge.dart';
 
 import 'translate_fakes.dart';
@@ -89,6 +93,54 @@ void main() {
     expect(be.started, ['zh']);
   });
 
+  test('waiting for tor and a stall say so; bytes again clear it', () async {
+    await dl.start('zh');
+    be.status = const FetchStatus(
+      'running',
+      done: 10,
+      total: 100,
+      route: 'tor',
+      wait: 'tor',
+    );
+    await until(() => dl.of('zh').note == DlNote.waitingTor);
+    expect(packNoteLine(dl.of('zh')), l10n.translateWaitingTor);
+    expect(dl.of('zh').phase, DlPhase.running);
+    // the engine says stalled: a minute with no byte
+    be.status = const FetchStatus(
+      'running',
+      done: 10,
+      total: 100,
+      route: 'direct',
+      stalled: true,
+    );
+    await until(() => dl.of('zh').note == DlNote.stalled);
+    expect(packNoteLine(dl.of('zh')), l10n.translateStalled);
+    // fast on the direct way, bytes coming: the count alone
+    be.status = const FetchStatus(
+      'running',
+      done: 20,
+      total: 100,
+      route: 'direct',
+    );
+    await until(() => dl.of('zh').done == 20);
+    expect(dl.of('zh').note, isNull);
+    expect(packNoteLine(dl.of('zh')), isNull);
+    // a stop drops it
+    be.status = const FetchStatus('running', done: 20, total: 100, wait: 'tor');
+    await until(() => dl.of('zh').note == DlNote.waitingTor);
+    dl.cancel('zh');
+    await until(() => dl.of('zh').phase == DlPhase.paused);
+    expect(dl.of('zh').note, isNull);
+    // as the engine writes it
+    final p = FetchStatus.parse(
+      '{"state":"running","done":1,"total":2,"route":"tor","wait":"tor",'
+      '"stalled":true}',
+    );
+    expect((p.route, p.wait, p.stalled), ('tor', 'tor', true));
+    final q = FetchStatus.parse('{"state":"running","done":1,"total":2}');
+    expect((q.route, q.wait, q.stalled), ('', '', false));
+  });
+
   test('cancel pauses; a start resumes from there', () async {
     await dl.start('zh');
     be.status = const FetchStatus('running', done: 40, total: 100);
@@ -150,6 +202,23 @@ void main() {
     be.status = const FetchStatus('failed', kind: 'hash');
     await until(() => dl.of('zh').phase == DlPhase.failed);
     expect(dl.of('zh').fail, DlFail.badFile);
+  });
+
+  test('fast, its direct way blocked and tor never up: no tor', () async {
+    await dl.start('zh');
+    expect(dl.of('zh').fail, isNull);
+    be.status = const FetchStatus('failed', kind: 'tor');
+    await until(() => dl.of('zh').phase == DlPhase.failed);
+    expect(dl.of('zh').fail, DlFail.noTor);
+  });
+
+  test('a full disk says the phone is full, not that it stopped', () async {
+    await dl.start('zh');
+    be.status = const FetchStatus('failed', kind: 'disk', err: 'no room');
+    await until(() => dl.of('zh').phase == DlPhase.failed);
+    expect(dl.of('zh').fail, DlFail.noSpace);
+    expect(failLine(DlFail.noSpace), l10n.commonPhoneFull);
+    expect(voiceFailLine(DlFail.noSpace), l10n.commonPhoneFull);
   });
 
   test('a part download left from before reads as paused', () async {

@@ -11,6 +11,7 @@ import 'package:flutter_local_notifications_platform_interface/flutter_local_not
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
+import 'package:kryfo/desktop/desk_knock.dart' show DeskKnock, deskKnock;
 import 'package:kryfo/desktop/desktop_start.dart';
 import 'package:kryfo/desktop/desktop_toasts.dart' show toastWords;
 import 'package:kryfo/l10n/l10n.dart';
@@ -19,6 +20,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class _Caught extends QuietLinuxNotifications {
   final posted = <(String, String, String?)>[];
+  // the quiet each post went with
+  final quiets = <bool>[];
   // what the post asked for, before the desktop's words
   final asked = <(String?, String?)>[];
 
@@ -46,7 +49,11 @@ class _Caught extends QuietLinuxNotifications {
     required String title,
     required String body,
     String? payload,
-  }) async => posted.add((title, body, payload));
+    bool quiet = false,
+  }) async {
+    posted.add((title, body, payload));
+    quiets.add(quiet);
+  }
 }
 
 // the phone's preview setting as stored, and a decoy open or not
@@ -65,13 +72,15 @@ _Caught _desk({bool? hide, bool plain = false, bool quiet = false}) {
   return n;
 }
 
-Future<void> _ring({bool hidden = false}) => showMessageNotification(
-  title: 'Wren',
-  body: 'meet at the north gate',
-  chat: 'abc',
-  tag: 't-abc',
-  hidden: hidden,
-);
+Future<void> _ring({bool hidden = false, bool silent = false}) =>
+    showMessageNotification(
+      title: 'Wren',
+      body: 'meet at the north gate',
+      chat: 'abc',
+      tag: 't-abc',
+      hidden: hidden,
+      silent: silent,
+    );
 
 // what a windows toast would say for the same post
 (String?, String) _toast(_Caught n) =>
@@ -90,6 +99,7 @@ class _Slow extends QuietLinuxNotifications {
     required String title,
     required String body,
     String? payload,
+    bool quiet = false,
   }) async {
     events.add('post $id');
     if (hang) await Completer<void>().future;
@@ -150,6 +160,42 @@ void main() {
     final n = _desk(hide: false, quiet: true);
     await _ring();
     expect(n.posted, isEmpty);
+  });
+
+  test('the knock goes with posts that sound, in every preview mode', () async {
+    var knocks = 0;
+    deskKnock = DeskKnock(
+      pipe: () => throw StateError('counted before'),
+      quiet: () async {
+        knocks++;
+        return true;
+      },
+      gap: Duration.zero,
+    );
+    addTearDown(() => deskKnock = null);
+    for (final (hide, plain, hidden) in [
+      (false, false, false),
+      (true, false, false),
+      (false, true, false),
+      (false, false, true),
+    ]) {
+      final n = _desk(hide: hide, plain: plain);
+      await _ring(hidden: hidden);
+      await pumpEventQueue();
+      expect(n.quiets.single, isFalse);
+    }
+    expect(knocks, 4);
+    // sent without sound, or said by the banner: silent, no knock
+    final n = _desk(hide: false);
+    await _ring(silent: true);
+    await pumpEventQueue();
+    expect(n.quiets.single, isTrue);
+    // a decoy: no post, no knock
+    final d = _desk(hide: false, quiet: true);
+    await _ring();
+    await pumpEventQueue();
+    expect(d.posted, isEmpty);
+    expect(knocks, 4);
   });
 
   test('a post with a name keeps it and its tap target', () async {

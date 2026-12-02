@@ -350,7 +350,7 @@ void main() {
     expect(l.appAddSomeone, "Add someone");
     expect(
       l.appScanTheirCodeOr,
-      "Scan their code, or paste what they gave you: a link, an @handle, or a room link.",
+      "Scan their code, or paste what they gave you: a link, an @name, or a room link.",
     );
     expect(l.appScanTheirCode, "Scan their code");
     expect(l.appAKryfoLinkA, "A Kryfo link, a room link or @name");
@@ -358,7 +358,7 @@ void main() {
     expect(l.appEveryWayToAdd, "Every way to add someone");
     expect(
       l.appShowYourCodeSend,
-      "Show your code, send a link, claim a handle",
+      "Show your code, send a link, claim an @name",
     );
     expect(l.appHelloFromTheOther, "Hello from the other side");
     expect(l.appIdentityRestored, "Identity restored");
@@ -656,14 +656,8 @@ void main() {
     expect(l.commonEdit, "Edit");
     expect(l.chatYou, "You");
     expect(l.chatUnsendMessage, "Unsend message");
-    expect(
-      l.chatItDisappearsWithNo,
-      "It will be removed from both phones, unless it has already been saved. This can't be undone.",
-    );
-    expect(
-      l.chatAlbumItDisappearsWithNo,
-      "This album will be removed from both phones, unless it has already been saved. This can't be undone.",
-    );
+    expect(l.chatItDisappearsWithNo, "Deleted for everyone.");
+    expect(l.chatAlbumItDisappearsWithNo, "Deleted for everyone.");
     expect(l.chatThisChatHasPins(0), "This chat has 0 pins already");
     expect(l.chatThisChatHasPins(1), "This chat has 1 pin already");
     expect(l.chatThisChatHasPins(2), "This chat has 2 pins already");
@@ -719,7 +713,7 @@ void main() {
     expect(l.chatMuteNotifications, "Mute notifications");
     expect(l.chatArchiveChat, "Archive chat");
     expect(l.chatWallpaper, "Wallpaper");
-    expect(l.chatClearConversation, "Clear conversation");
+    expect(l.chatClearChatTitle, "Clear chat");
     expect(l.chatNoteOnThisContact, "Note on this contact");
     expect(l.chatPinToTop, "Pin to top");
     expect(l.chatBlockContact, "Block contact");
@@ -731,7 +725,6 @@ void main() {
     );
     expect(l.chatAQuietReminder, "A quiet reminder…");
     expect(l.chatNoteSaved, "Note saved");
-    expect(l.chatClearThisConversation, "Clear this conversation?");
     expect(
       l.chatEveryMessageHereIs,
       "Every message here is erased from this phone. This only clears your copy. It does not touch their device.",
@@ -776,8 +769,8 @@ void main() {
     expect(l.chatAcceptThemFirst, "Accept them first");
     expect(l.chatMessageRequest, "Message request");
     expect(
-      l.chatTheyNeedToAccept,
-      "They need to accept before you can keep chatting.",
+      l.chatSeesInRequests,
+      "They see it in their requests and can accept.",
     );
     expect(l.chatWaitingForThemTo, "Waiting for them to accept your request");
     expect(l.chatTheyMayNotKnow, "They may not know you accepted");
@@ -832,7 +825,11 @@ void main() {
     expect(l.chatMessagesBurnAfter("<humanBurn>"), "burn after <humanBurn>");
     expect(l.chatTimedMessages, "Timed messages");
     expect(l.chatOpenTheCamera, "Open the camera");
-    expect(l.chatAttachAPhoto, "Attach a photo");
+    expect(l.plusAdd, "Add to the chat");
+    expect(l.plusPhotos, "Photos & videos");
+    expect(l.plusFile, "File");
+    expect(l.plusIntroduce, "Introduce someone");
+    expect(l.plusSendFile, "Send a file");
     expect(l.chatMessage, "Message");
     expect(l.commonSend, "Send");
     expect(l.chatSecurityCodeChanged, "Security code changed");
@@ -1035,8 +1032,8 @@ void main() {
       l.donateWeCanTVerify,
       "We can't verify this chain without asking an outside service about you, so we don't. Send it if you like. It won't unlock a badge.",
     );
-    expect(l.donateBitcoinBadgesNeedOnion, "Bitcoin badges need onion mode");
-    expect(l.donateSwitchToOnion, "Switch to onion");
+    expect(l.donateBitcoinBadgesNeedOnion, "Bitcoin badges need Private");
+    expect(l.donateSwitchToOnion, "Switch to Private");
     expect(l.donatePayWithBitcoin, "Pay with bitcoin  →");
     expect(l.donateBadgesStartAt20, "Badges start at \$20");
     expect(
@@ -1051,7 +1048,7 @@ void main() {
     expect(l.donateUseTheAddressInstead, "Use the address instead");
     expect(
       l.donateThePaymentServiceIs,
-      "The payment service is an onion, and only onion mode can reach it. Nothing was sent.",
+      "The payment service is an onion, and only Private can reach it. Nothing was sent.",
     );
     expect(
       l.donateTorWasSlowTo,
@@ -1185,14 +1182,8 @@ void main() {
     expect(l.groupChatNoContactsToForward, "No contacts to forward to");
     expect(l.groupChatEditMessage, "Edit message");
     expect(l.groupChatUnsendMessage, "Unsend message");
-    expect(
-      l.groupChatItDisappearsWithNo,
-      "It will be removed from everyone's phones, unless it has already been saved. This can't be undone.",
-    );
-    expect(
-      l.groupChatAlbumItDisappearsWithNo,
-      "This album will be removed from everyone's phones, unless it has already been saved. This can't be undone.",
-    );
+    expect(l.groupChatItDisappearsWithNo, "Deleted for everyone.");
+    expect(l.groupChatAlbumItDisappearsWithNo, "Deleted for everyone.");
     expect(l.groupChatUnsend, "Unsend");
     expect(
       l.groupChatThisRoomAndEverything("<expiryWords>"),
@@ -1220,11 +1211,8 @@ void main() {
     expect(l.groupChatSearchThisChat, "Search this chat");
     expect(l.groupChatReplyingTo("<name>"), "Replying to <name>");
     expect(l.groupChatReplyingToYou, "Replying to you");
-    expect(l.groupChatTimedMessages, "Timed messages");
     expect(l.groupChatOpenTheCamera, "Open the camera");
-    expect(l.groupChatAttachAPhoto, "Attach a photo");
     expect(l.groupChatMessage, "Message");
-    expect(l.groupChatSupporter, "Supporter");
     expect(l.groupChatEdited, "Edited");
     expect(l.groupChatTapToRetry, "! Tap to retry");
     expect(l.groupChatReply, "Reply");
@@ -1259,13 +1247,13 @@ void main() {
     expect(l.appGroupHoldsUpTo(2), "A group holds up to 2 people");
     expect(l.appGroupHoldsUpTo(5), "A group holds up to 5 people");
     expect(l.commonRemove, "Remove");
-    expect(l.groupInfoClearThisConversation, "Clear this conversation?");
+    expect(l.groupInfoClearChat, "Clear chat?");
     expect(
       l.groupInfoEveryMessageHereIs,
       "Every message here is erased from this phone. This only clears your copy, other members keep theirs.",
     );
     expect(l.groupInfoClear, "Clear");
-    expect(l.groupInfoConversationCleared, "Conversation cleared");
+    expect(l.groupInfoChatCleared, "Chat cleared");
     expect(l.groupInfoLeaveRoom, "Leave room?");
     expect(l.groupInfoLeaveGroup, "Leave group?");
     expect(
@@ -1302,13 +1290,12 @@ void main() {
     expect(l.groupInfoRemoveFromGroup, "Remove from group");
     expect(l.groupInfoWallpaper, "Wallpaper");
     expect(l.groupInfoSharedMedia, "Shared media");
-    expect(l.groupInfoClearConversation, "Clear conversation");
     expect(l.groupInfoLeaveRoom2, "Leave room");
     expect(l.groupInfoLeaveGroup2, "Leave group");
     expect(l.groupInfoAddMembers, "Add members");
     expect(l.groupInfoAdd("<pickedLength>"), "Add <pickedLength>");
     expect(l.handleYouAre("<h>"), "You are @<h>");
-    expect(l.handleHandleDeletedThePage, "Handle deleted · the page is gone");
+    expect(l.handleRemoved("<x>"), "@<x> removed");
     expect(l.handlePublicHandle, "Public handle");
     expect(
       l.handleOptionalYourThreeWords,
@@ -1323,14 +1310,30 @@ void main() {
       "Anyone with this link can start a private chat with you. It carries your invite and nothing else.",
     );
     expect(l.handleLinkCopied, "Link copied");
-    expect(l.handleDeleteThisHandle, "Delete this handle");
-    expect(l.handleDeleteTitle("<x>"), "Delete @<x>?");
+    expect(l.handleDeleteThisHandle, "Remove my @name");
+    expect(l.handleDeleteTitle("<x>"), "Remove @<x>?");
     expect(
       l.handleDeleteLine,
-      "Your public page goes away and anyone can claim the name. Chats you already have stay as they are.",
+      "Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.",
     );
-    expect(l.handleDeleteYes, "Delete handle");
-    expect(l.handleDeleting, "Deleting…");
+    expect(l.handleRemoveLock("<x>"), "Nobody can claim @<x> for 30 days.");
+    expect(l.handleDeleteYes, "Remove my @name");
+    expect(l.handleDeleting, "Removing…");
+    expect(
+      l.handleListOff,
+      "Off: people can still add you by typing your exact @name.",
+    );
+    expect(
+      l.handleListOn,
+      "On: your @name shows up when people type part of it in search.",
+    );
+    expect(
+      l.handleTakeBack,
+      "You let this go lately. Only you can take it back.",
+    );
+    expect(l.nameOfferTitle, "Get an @name");
+    expect(l.nameOfferLine, "So people can add you by name");
+    expect(l.nameOfferYours, "Your @name");
     expect(l.handleChecking, "Checking…");
     expect(l.handleAvailable, "Available");
     expect(l.handleAlreadyTaken, "Already taken");
@@ -1404,13 +1407,13 @@ void main() {
     expect(l.homeWaitingState(1, "<state>"), "1 waiting · <state>");
     expect(l.homeWaitingState(2, "<state>"), "2 waiting · <state>");
     expect(l.homeWaitingState(5, "<state>"), "5 waiting · <state>");
-    expect(l.homeNoKryfosYet, "No Kryfos yet.");
+    expect(l.homeNoKryfosYet, "Your chats will appear here");
     expect(
       l.homeScanTheirCodeSend,
-      "Scan their code, send them a link, or type the @handle they gave you.",
+      "Scan their code, send them a link, or type the @name they gave you.",
     );
     expect(l.homeAddSomeone, "Add someone");
-    expect(l.homeInviteSomeone, "Invite someone");
+    expect(l.homeInviteSomeone, "Invite a friend to Kryfo");
     expect(l.homeArchived, "Archived");
     expect(l.home1Chat(0), "0 chats");
     expect(l.home1Chat(1), "1 chat");
@@ -1428,7 +1431,6 @@ void main() {
     expect(l.homeMembers(1), "1 member");
     expect(l.homeMembers(2), "2 members");
     expect(l.homeMembers(5), "5 members");
-    expect(l.homeSupporter, "Supporter");
     expect(l.homeUnmute, "Unmute");
     expect(l.homeMute, "Mute");
     expect(l.homeArchive, "Archive");
@@ -1728,19 +1730,24 @@ void main() {
       l.myKryfoAlreadyShareAFriend,
       "Already share a friend on Kryfo? They can introduce you both from their chat, and you skip the request.",
     );
+    expect(l.myKryfoWayQr, "Show a QR code");
+    expect(l.myKryfoWayQrLine, "Best when you're together");
+    expect(l.myKryfoWayCode, "Read out a code");
+    expect(l.myKryfoWayCodeLine, "Eight digits, ten minutes");
+    expect(l.myKryfoWayLink, "Send a link");
+    expect(l.myKryfoWayLinkLine, "In any messenger");
+    expect(l.myKryfoWayIntro, "Get introduced");
+    expect(l.myKryfoWayIntroLine, "A friend you both know");
+    expect(l.myKryfoWayName, "Type their @name");
+    expect(l.myKryfoWayNameLine, "Works if they claimed one");
+    expect(l.myKryfoMakeACode, "Make a code");
     expect(l.myKryfoHandleCopied, "Handle copied");
-    expect(l.myKryfoTheyReHereWith, "They're here with me");
     expect(
       l.myKryfoPointYourPhonesAt,
       "Point your phones at each other. Nothing goes through a server.",
     );
     expect(l.myKryfoScanTheirsInstead, "Scan theirs instead");
     expect(l.myKryfoTheyReadYouA, "They read you a code");
-    expect(l.myKryfoTheyReSomewhereElse, "They're somewhere else");
-    expect(
-      l.myKryfoSendThemALink,
-      "Send them a link. It opens straight into add.",
-    );
     expect(
       l.myKryfoYourLinkAppearsOnce,
       "Your link appears once you are connected",
@@ -1754,11 +1761,6 @@ void main() {
     expect(l.myKryfoAnImageWithThe, "An image with the qr");
     expect(l.myKryfoAsAFile, "As a file");
     expect(l.myKryfoContactFile, "Contact file");
-    expect(l.myKryfoIKnowTheirHandle, "I know their handle");
-    expect(
-      l.myKryfoTypeTheNameThey,
-      "Type the @name they gave you. Works if they claimed one.",
-    );
     expect(
       l.myKryfoTheLookupAsksFor,
       "The lookup sends that one name and nothing about you. Your first message to them still arrives as a request.",
@@ -1769,7 +1771,7 @@ void main() {
       l.myKryfoYourAddressAppearsOnce,
       "Your address appears once you are connected",
     );
-    expect(l.myKryfoAPublicHandle, "A public handle");
+    expect(l.myKryfoAPublicHandle, "A public @name");
     expect(
       l.myKryfoPutItInA,
       "Put it in a bio. Anyone who knows it can find you.",
@@ -1832,13 +1834,6 @@ void main() {
     expect(l.onboardingUseThisName, "Use this name →");
     expect(l.onboardingThreeWords, "Three words. *Yours alone.*");
     expect(l.onboardingContinue, "Continue →");
-    expect(l.onboardingNameHeadline, "A public *@name*, if you like.");
-    expect(
-      l.onboardingNameLine,
-      "A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.",
-    );
-    expect(l.onboardingNameSkip, "Skip for now →");
-    expect(l.onboardingNameClaim("<handle>"), "Claim @<handle> →");
     expect(l.onboardingInviteHeadline, "Now, *invite someone*.");
     expect(
       l.onboardingInviteLead,
@@ -2109,6 +2104,10 @@ void main() {
     expect(l.requestsSentAnAttachment, "Sent an attachment");
     expect(l.requestsWantsToConnect, "Wants to connect");
     expect(l.requestsAccepted, "Accepted");
+    expect(
+      l.requestsDeclinedNotKept,
+      "Declined. Their new messages won't be kept.",
+    );
     expect(l.requestsBlock("<id>"), "Block <id>?");
     expect(
       l.requestsNothingMoreFromThem,
@@ -2385,6 +2384,22 @@ void main() {
     expect(l.settingsYourProtections, "Your protections");
     expect(l.settingsTorRouting, "Tor routing");
     expect(l.settingsOffFastMode, "Off · fast mode");
+    expect(l.settingsCoverFast, "Paused in Fast mode");
+    expect(l.settingsCoverAlwaysOn, "Needs Always on");
+    expect(l.settingsCoverSaver, "Paused while data saver is on");
+    expect(l.settingsCoverPush, "Paused for a while after push");
+    expect(l.settingsCoverOffline, "Paused while offline");
+    expect(l.settingsCoverStarting, "Starting…");
+    expect(l.settingsCoverStartingLine, "Waiting for our servers to be ready");
+    expect(l.coverInfoLabel, "About light cover traffic");
+    expect(l.coverInfoBody, "Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.");
+    expect(l.coverInfoRunsWhen, "It runs when:");
+    expect(l.coverInfoPrivate, "Private mode is on");
+    expect(l.coverInfoSaverOff, "Data saver is off");
+    expect(l.coverInfoOpen, "Kryfo is open (or in the tray on PC)");
+    expect(l.coverInfoGotIt, "Got it");
+    expect(l.coverInfoMet, "Yes");
+    expect(l.coverInfoNotMet, "Not now");
     expect(l.settingsAppLock, "App lock");
     expect(l.settingsBlockedByAndroid, "Blocked by Android");
     expect(l.settingsSpeedPrivacy, "Speed & privacy");
@@ -3354,11 +3369,11 @@ void main() {
     expect(l.chatShotsWhenTheyUpdateDesk, "Available in Kryfo for Android");
     expect(
       l.chatShotsBothPhones,
-      "Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+      "Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages.",
     );
     expect(
       l.chatShotsBlocksBoth,
-      "Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+      "Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages.",
     );
     expect(l.chatShotsBlockedHere, "Kryfo blocks screenshots in this chat");
     expect(
@@ -3398,7 +3413,7 @@ void main() {
     );
     expect(
       l.roomShotsBlocked,
-      "Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+      "Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages.",
     );
     expect(l.roomShotsAlwaysOn, "Always on in a room, on every phone in it");
     expect(l.homeShotsPerChat, "Screenshot blocking is now per chat.");
@@ -3606,7 +3621,7 @@ void main() {
     );
     expect(
       l.fileGoesAsItIs,
-      "This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.",
+      "This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.",
     );
     expect(
       l.voiceStoppedAtLimit,
@@ -3616,12 +3631,12 @@ void main() {
       l.gettingMessagesHelperBody,
       "Its server sees your IP address and when messages come.\nNever what they say. Instant and light.",
     );
-    expect(l.gettingMessagesHelperOnionOnly, "Needs the Private route");
+    expect(l.gettingMessagesHelperOnionOnly, "Needs Private");
     expect(
       l.gettingMessagesHelperRelayNotYet,
       "Our relay does not offer this yet",
     );
-    expect(l.gettingMessagesHelperUseOnion, "Switch to Onion");
+    expect(l.gettingMessagesHelperUseOnion, "Switch to Private");
     expect(l.gettingMessagesHelperSetUp, "Set up");
     expect(l.gettingMessagesHelperChecking, "Checking…");
     expect(l.translateAction, "Translate");
@@ -3655,7 +3670,7 @@ void main() {
     );
     expect(
       l.translateFailNoTor,
-      "Tor isn't connected yet. Packs download over Tor only, so try again once it is.",
+      "Tor isn't connected yet. Try again once it is.",
     );
     expect(
       l.translateFailNetwork,
@@ -3676,11 +3691,14 @@ void main() {
     expect(l.translatePacksSection, "Language packs");
     expect(l.translateNotDownloaded("<size>"), "Not downloaded · about <size>");
     expect(l.translateDownloading, "Downloading over Tor");
+    expect(l.translateDownloadingFast, "Downloading...");
+    expect(l.translateWaitingTor, "Waiting for Tor");
+    expect(l.translateStalled, "Nothing came in for a minute. Still trying.");
     expect(l.translateLanguagesSection, "Languages");
     expect(l.translateMyLanguages, "Languages I read");
     expect(
       l.translateMyLanguagesHint,
-      "Messages in these aren't offered for translation. The app's language is always one of them.",
+      "Messages in these aren't offered for translation.",
     );
     expect(l.translateInto, "Translate into");
     expect(l.translateAppLanguage, "The app's language");
@@ -3695,6 +3713,14 @@ void main() {
     expect(
       l.translatePrivacyNote,
       "Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn't learn who asked.",
+    );
+    expect(
+      l.translatePrivacyNoteFast,
+      "Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.",
+    );
+    expect(
+      l.translatePrivacyNoteFastDesk,
+      "Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.",
     );
     expect(l.translateAutoInChat, "Translate automatically");
     expect(
@@ -3728,6 +3754,10 @@ void main() {
       "Waiting for Wi-Fi to download <language>",
     );
     expect(
+      l.translateLineNotYet("<language>"),
+      "Message translation not available yet for <language>",
+    );
+    expect(
       l.translateWaitsWifi,
       "Waiting for Wi-Fi. The download starts by itself once this phone is on Wi-Fi.",
     );
@@ -3743,6 +3773,22 @@ void main() {
     expect(
       l.translatePackLineTwoDesk("<language>", "<other>", "<size>"),
       "Messages are translated on this computer and never leave it. That needs the <language> and <other> language packs, about <size> together, downloaded once over Tor.",
+    );
+    expect(
+      l.translatePackLineFast("<language>", "<size>"),
+      "Messages are translated on this phone and never leave it. That needs the <language> language pack, about <size>, downloaded once from our server.",
+    );
+    expect(
+      l.translatePackLineFastDesk("<language>", "<size>"),
+      "Messages are translated on this computer and never leave it. That needs the <language> language pack, about <size>, downloaded once from our server.",
+    );
+    expect(
+      l.translatePackLineTwoFast("<language>", "<other>", "<size>"),
+      "Messages are translated on this phone and never leave it. That needs the <language> and <other> language packs, about <size> together, downloaded once from our server.",
+    );
+    expect(
+      l.translatePackLineTwoFastDesk("<language>", "<other>", "<size>"),
+      "Messages are translated on this computer and never leave it. That needs the <language> and <other> language packs, about <size> together, downloaded once from our server.",
     );
     expect(
       l.translateLanguagesHint,
@@ -3912,10 +3958,6 @@ void main() {
     expect(l.deliveryModeStateLast("<state>", "<last>"), "<state> · <last>");
     expect(l.lockStateUnlockPlain, "Unlock");
     expect(
-      l.iconSheetOthers,
-      "Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.",
-    );
-    expect(
       l.iconSheetSaves,
       "While a plain icon is on, new photos, videos and files are saved with ordinary names in your phone’s usual folders. What was saved before stays where it is.",
     );
@@ -3979,5 +4021,34 @@ void main() {
     expect(l.bridgesCopyBridge, "Copy bridge");
     expect(l.bridgesBridgeCopied, "Bridge copied");
     expect(l.bridgesSendBridgeTo, "Send the bridge to");
+    expect(l.deskBarMinimize, "Minimize");
+    expect(l.deskBarMaximize, "Maximize");
+    expect(l.deskBarRestore, "Restore down");
+    expect(l.appearanceSystemBar, "Use the system title bar");
+    expect(
+      l.appearanceSystemBarHint,
+      "Takes effect the next time Kryfo starts",
+    );
+    expect(
+      l.commonPhoneFull,
+      "Your phone is full. Free up some space, then try again.",
+    );
+    expect(
+      l.commonPhoneFullDesk,
+      "This computer is out of space. Free up some space, then try again.",
+    );
+    expect(l.bridgesClockWrong, "Your phone's date or time looks wrong");
+    expect(l.bridgesClockWrongDesk, "Your computer's date or time looks wrong");
+    expect(l.bridgesClockWrongFix, "Fix it in your phone's settings.");
+    expect(l.bridgesClockWrongFixDesk, "Fix it in your computer's settings.");
+    expect(l.settingsBlockAi, "Block AI and screenshots");
+    expect(
+      l.settingsBlockAiLine,
+      "Stops screenshots, and stops Gemini and other assistants from reading Kryfo.",
+    );
+    expect(
+      l.settingsBlockAiLineDesk,
+      "Stops screenshots and screen recording of Kryfo's window, and keeps it out of Windows Recall.",
+    );
   });
 }

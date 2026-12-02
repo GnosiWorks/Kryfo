@@ -389,7 +389,15 @@ class PhoneLinkFlow extends _EngineFlow {
     final id = _link;
     if (value.step != LinkStep.digits || id == null) return;
     show(const LinkStage(LinkStep.linking));
-    // the app's limit, before any list is made: the engine caps higher
+    // the list first, unsigned and kept nowhere: a computer listed already
+    // says so, even on a phone at its limit
+    final l = calls.call('list', {
+      'link': id,
+      'ident': 0,
+      'reg': await hooks.phoneReg(),
+    });
+    if (l['err'] != null) return fail(linkEndOf(l['err'] as String));
+    // the app's limit, before anything is signed: the engine caps higher
     final bool isFull;
     try {
       isFull = await hooks.full();
@@ -398,12 +406,6 @@ class PhoneLinkFlow extends _EngineFlow {
     }
     if (isFull) return fail(LinkEnd.full);
     if (over) return;
-    final l = calls.call('list', {
-      'link': id,
-      'ident': 0,
-      'reg': await hooks.phoneReg(),
-    });
-    if (l['err'] != null) return fail(linkEndOf(l['err'] as String));
     final Uint8List sig;
     try {
       sig = await hooks.sign(base64Decode(l['body'] as String));
@@ -654,6 +656,15 @@ class JoinLinkFlow extends _EngineFlow {
         }
         finish(LinkStage(LinkStep.done, keyNumber: p.keyNumber));
       case 'failed':
+        // a phone's try ended before the digits: its code is spent, a new
+        // one shows in its place
+        if (s['why'] == 'gone' &&
+            _place == null &&
+            (value.step == LinkStep.showing ||
+                value.step == LinkStep.preparing)) {
+          show(const LinkStage(LinkStep.preparing));
+          return _again();
+        }
         fail(linkEndOf(s['why'] as String?));
     }
   }

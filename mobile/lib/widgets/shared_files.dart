@@ -5,6 +5,7 @@
 // when, or until when one still waiting can be got. a hold opens a small
 // menu that grows out of the row: open, forward, save, show in chat, and
 // remove download. nothing ever comes without a tap
+import '../desktop/desktop_mode.dart' show onDesktop;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -26,6 +27,7 @@ import 'halo_hero.dart';
 import 'media_bubbles.dart' show humanFileSize, splitFileName;
 import 'motion.dart' show kHouseCurve, motionStill;
 import 'press_scale.dart';
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 /// what kinds the type filter offers
 enum FileKindFilter { all, docs, code, audio, video, archives, other }
@@ -52,7 +54,11 @@ String fileOrderName(FileOrder o) => switch (o) {
 FileKindFilter fileKindFilterOf(String? name) {
   final tone = fileToneOf(FileFacts(kindOfName(name), extOf(name)));
   return switch (tone) {
-    FileTone.pdf || FileTone.doc || FileTone.sheet => FileKindFilter.docs,
+    FileTone.pdf ||
+    FileTone.doc ||
+    FileTone.sheet ||
+    FileTone.slides ||
+    FileTone.book => FileKindFilter.docs,
     FileTone.code => FileKindFilter.code,
     FileTone.audio => FileKindFilter.audio,
     FileTone.video => FileKindFilter.video,
@@ -763,17 +769,22 @@ class _HoldMenu extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onLongPress: () => showFileRowMenu(
+  Widget build(BuildContext context) {
+    void menu() => showFileRowMenu(
       context,
       title: title,
       sub: sub,
       facts: facts,
       actions: actions(),
-    ),
-    child: child,
-  );
+    );
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onLongPress: menu,
+      // a computer's right click is the phone's long press
+      onSecondaryTap: onDesktop ? menu : null,
+      child: child,
+    );
+  }
 }
 
 /// the row's menu, from where the row is on the screen
@@ -788,7 +799,7 @@ Future<void> showFileRowMenu(
   if (box == null || !box.attached) return;
   // nothing comes back up when the menu goes: the keyboard stays down
   FocusManager.instance.primaryFocus?.unfocus();
-  final rect = box.localToGlobal(Offset.zero) & box.size;
+  final rect = deskBoxRect(box);
   HapticFeedback.mediumImpact();
   await showGeneralDialog<void>(
     context: rowContext,

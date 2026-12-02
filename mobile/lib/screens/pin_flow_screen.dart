@@ -10,9 +10,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart' hide LockState;
 import 'package:flutter/services.dart';
 
+import '../contact_name.dart';
 import '../backup.dart' show sealRestoredHidden;
 import '../desktop/desktop_mode.dart' show onDesktop;
 import '../l10n/l10n.dart';
+import '../last_backup.dart' show loadLastBackup;
 import '../lock_state.dart';
 import '../main.dart'
     show appState, session, linkedRole, AppStateVault, AppStateSession;
@@ -82,7 +84,7 @@ class PinsHost {
       if (!c.blocked && !session.isHidden(c.haloId))
         HideChoice(
           id: c.haloId,
-          name: c.nickname ?? c.haloId,
+          name: contactName(c.haloId, c.nickname).main,
           avatar: c.avatar,
         ),
   ];
@@ -91,6 +93,21 @@ class PinsHost {
   Future<void> backup(BuildContext context) => Navigator.of(
     context,
   ).push(haloRoute(const BackupScreen(withHiddenChats: true)));
+
+  // whether this side ever handed a backup out. a linked device makes
+  // none, and one that cannot tell asks nothing
+  Future<bool> backedUp() async {
+    if (linkedRole) return true;
+    try {
+      return await loadLastBackup(session.container) != null;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  // the backup, from the line that offers one before a pin is set
+  Future<void> backupFirst(BuildContext context) =>
+      Navigator.of(context).push(haloRoute(const BackupScreen()));
 
   // hidden chats a restore brought, sealed under the pin just chosen
   Future<bool> sealRestored(LockState lock, String pin) =>
@@ -137,6 +154,8 @@ class _PinFlowScreenState extends State<PinFlowScreen>
   // on digits but confirm, which keeps what choose used
   bool _letters = false;
   late final AnimationController _shake;
+  // no backup yet: the intro offers one, once, softly
+  bool _noBackup = false;
 
   LockState get _lock => widget.lock ?? lockState;
   bool get _wipe => widget.flow == PinFlow.wipe;
@@ -175,6 +194,19 @@ class _PinFlowScreenState extends State<PinFlowScreen>
       vsync: this,
       duration: const Duration(milliseconds: 280),
     );
+    if (!widget.skipIntro && !widget.restoring) unawaited(_readBackup());
+  }
+
+  Future<void> _readBackup() async {
+    final made = await widget.host.backedUp();
+    if (mounted && made == _noBackup) setState(() => _noBackup = !made);
+  }
+
+  Future<void> _backupFirst() async {
+    if (_busy) return;
+    HapticFeedback.selectionClick();
+    await widget.host.backupFirst(context);
+    if (mounted) await _readBackup();
   }
 
   @override
@@ -223,6 +255,14 @@ class _PinFlowScreenState extends State<PinFlowScreen>
   void _back() {
     if (_busy || _pin.isEmpty) return;
     setState(() => _pin = _pin.substring(0, _pin.length - 1));
+  }
+
+  // a phrase under the minimum: the reason, where the hint was
+  void _short() {
+    if (_busy) return;
+    HapticFeedback.heavyImpact();
+    setState(() => _error = l10n.lockWordsTooShortAtLeast(kPassMin));
+    if (!_still) _shake.forward(from: 0);
   }
 
   void _onText(String t) {
@@ -521,6 +561,22 @@ class _PinFlowScreenState extends State<PinFlowScreen>
           const SizedBox(height: 14),
         ],
         const Spacer(),
+        if (_noBackup)
+          Semantics(
+            button: true,
+            child: PressScale(
+              onTap: _backupFirst,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Text(
+                  l10n.flowBackupFirst,
+                  key: const ValueKey('backupFirst'),
+                  textAlign: TextAlign.center,
+                  style: HaloType.sans(size: 14, color: HaloColors.amberText),
+                ),
+              ),
+            ),
+          ),
         const SizedBox(height: 12),
         _button(l10n.commonContinue, () {
           HapticFeedback.selectionClick();
@@ -635,6 +691,7 @@ class _PinFlowScreenState extends State<PinFlowScreen>
             onEnter: _submit,
             canEnter: passLength(_pin) >= _min,
             enabled: !_busy,
+            onShort: _choosingPhrase ? _short : null,
           )
         else
           PinPad(

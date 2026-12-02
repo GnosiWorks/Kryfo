@@ -9,6 +9,7 @@ require (
 	github.com/alexballas/go-libtor v1.0.8
 	github.com/cretz/bine v0.2.0
 	github.com/mailru/easyjson v0.9.2
+	github.com/makiuchi-d/gozxing v0.1.1
 	github.com/nbd-wtf/go-nostr v0.52.3
 	github.com/tyler-smith/go-bip39 v1.1.0
 	gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird v0.0.0-20260115133752-0b10edbb61e0
@@ -57,6 +58,7 @@ require (
 	golang.org/x/text v0.42.0 // indirect
 	golang.org/x/time v0.14.0 // indirect
 	golang.org/x/tools v0.49.0 // indirect
+	golang.org/x/xerrors v0.0.0-20200804184101-5ec99f83aff1 // indirect
 )
 
 require (

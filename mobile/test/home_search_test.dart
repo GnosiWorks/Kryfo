@@ -56,6 +56,8 @@ class _Db implements HaloDb {
 
 class _Engine implements HaloEngine {
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': []};
   @override
   dynamic noSuchMethod(Invocation i) =>
@@ -75,6 +77,11 @@ Future<void> _loadFonts() async {
     'Noto Naskh Arabic': ['NotoNaskhArabic-Kryfo.ttf'],
     'Noto Sans Arabic': ['NotoSansArabic-Kryfo.ttf'],
     'Noto Sans Devanagari': ['NotoSansDevanagari-Kryfo.ttf'],
+    'Noto Sans Bengali': ['NotoSansBengali-Kryfo.ttf'],
+    'Noto Sans Myanmar': ['NotoSansMyanmar-Kryfo.ttf'],
+    'Noto Sans Ethiopic': ['NotoSansEthiopic-Kryfo.ttf'],
+    'Noto Sans JP': ['NotoSansJP-Kryfo.ttf'],
+    'Noto Sans KR': ['NotoSansKR-Kryfo.ttf'],
   };
   for (final e in families.entries) {
     final loader = FontLoader(e.key);
@@ -286,9 +293,11 @@ void main() {
             expect(node.height, greaterThanOrEqualTo(48), reason: label);
             expect(r.top, door.top, reason: label);
           }
-          // in reading order, mirrored right to left
+          // tor's state over the buttons, the buttons in reading order,
+          // mirrored right to left
+          expect(tor.bottom, lessThanOrEqualTo(door.top + 1));
           final rtl = code == 'fa' || code == 'ar';
-          final order = [door, gear, add, tor];
+          final order = [door, gear, add];
           for (var i = 0; i + 1 < order.length; i++) {
             if (rtl) {
               expect(order[i].left, greaterThanOrEqualTo(order[i + 1].right));

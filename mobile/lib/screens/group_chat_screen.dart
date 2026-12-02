@@ -4,6 +4,8 @@
 
 import 'dart:async';
 import 'dart:math' as math;
+import '../contact_name.dart';
+import '../widgets/paced_edit_scroll.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/tick_mark.dart';
 import '../lock_state.dart';
@@ -22,7 +24,7 @@ import '../widgets/sealed_picture.dart';
 import '../widgets/photo_shape.dart';
 import 'forward_sheet.dart';
 import '../picked.dart';
-import '../picture_convert.dart' show photoLaneBytes;
+import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../album.dart';
 import '../widgets/file_stack.dart';
 import '../widgets/preview_bleed.dart' show BubbleWidth;
@@ -38,6 +40,7 @@ import '../widgets/album_grid.dart';
 import '../widgets/album_viewer.dart';
 import 'media_send_screen.dart';
 import '../sent_name.dart';
+import '../video_shrink.dart' show shrinkVideo;
 import '../widgets/press_scale.dart';
 import '../widgets/confirm_sheet.dart';
 import '../widgets/pins.dart';
@@ -45,7 +48,7 @@ import '../widgets/owned_text.dart';
 import '../widgets/video_bubble.dart';
 import '../widgets/kryfo_link_text.dart';
 import '../open_file.dart';
-import '../file_drop.dart' show dropDayDone, dropTryLater;
+import '../file_drop.dart' show dropDayDone, dropNeedsTor, dropTryLater;
 import '../file_kind.dart'
     show
         FileShape,
@@ -55,14 +58,17 @@ import '../file_kind.dart'
         knownInstaller,
         readFileFactsFresh;
 import '../file_save.dart' show saveReceivedFile;
+import '../media_save_set.dart' show MediaOut, saveMediaSet;
 import '../sound_player.dart' show SoundItem, SoundPlayer;
 import '../recent_files.dart';
 import '../widgets/send_sheet.dart';
+import '../widgets/plus_sheet.dart';
 import '../widgets/file_viewer_parts.dart' show openWithAside;
 import '../widgets/file_actions.dart'
     show
         FileView,
         canForwardFile,
+        openWithOffered,
         fileHeroTag,
         fileFactsOrName,
         fileViewAt,
@@ -104,11 +110,15 @@ import '../gifs/gif_engine.dart' show appGifTabs, keepGifOf;
 import '../gifs/gif_picture.dart';
 import '../stickers/sticker_view.dart' show StickerBudget;
 import '../stickers/sticker_wire.dart' show StickerWire;
+import '../backup.dart' show outOfSpace;
 import '../main.dart'
     show
+        AppStateNames,
         ChatHit,
+        GroupPhotoLine,
         typeLeaf,
         linkedRole,
+        deviceGroupWaits,
         appState,
         AppStateFiles,
         kNotSent,
@@ -123,6 +133,7 @@ import '../main.dart'
         kAdminGone,
         themeRevision,
         AppStateOutbox,
+        AppStateAsks,
         AppStateOldPeers,
         kOldPeerWait,
         AppStateMessages,
@@ -146,9 +157,13 @@ import '../widgets/file_wait.dart';
 import '../msg_order.dart';
 import '../widgets/earlier_chip.dart';
 import '../group_send_watch.dart';
+import '../devices/own_answer.dart' show kAnswerPhoneLate;
 import '../media_send.dart' show cancelMediaSend, mediaInflight;
 import '../clean_media.dart';
+import '../doc_clean/doc_kinds.dart' show DocTrace;
+import '../doc_clean/doc_words.dart' show askSendAsItIs, docCleanedLine;
 import '../image_strip.dart';
+import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import '../widgets/burn_fade.dart';
 import '../seen_timers.dart';
@@ -182,6 +197,8 @@ import '../widgets/enter_sends.dart';
 import '../widgets/shift_tap_guard.dart';
 import '../widgets/held_menu.dart';
 import '../widgets/menu_backdrop.dart';
+import '../widgets/tick_swap.dart';
+import '../widgets/menu_place.dart';
 import '../mentions.dart';
 import '../widgets/link_stub.dart';
 import '../widgets/place_stub.dart';
@@ -189,7 +206,6 @@ import 'camera_screen.dart';
 import '../link_preview.dart' show titleFromHtml, senderPreview, WordLinks;
 import '../widgets/preview_strip.dart';
 import '../widgets/halo_sheet.dart';
-import '../widgets/link_wait_strip.dart';
 import '../widgets/moved_strip.dart';
 import '../widgets/empty_chat.dart';
 import '../widgets/swap.dart' show FadeSwap, RiseSwap;
@@ -209,6 +225,8 @@ import '../widgets/halo_hero.dart';
 import '../widgets/new_poll_sheet.dart';
 import '../widgets/poll_card.dart';
 import '../widgets/stroke_icon.dart';
+import '../widgets/hand_icons.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/written_field.dart';
 import '../bidi_safe.dart';
 import '../container.dart' show HaloContainer;
@@ -218,6 +236,10 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../widgets/row_ticks.dart';
+import '../format/format_lane.dart';
+import '../reactions/react_hint.dart';
+import '../widgets/once_told.dart';
 import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../desktop/desktop_mode.dart' show canShareOut, onDesktop;
@@ -225,11 +247,17 @@ import '../desktop/attach_tray.dart';
 import '../desktop/drag_in.dart' show DragInZone;
 import '../wide/read_width.dart';
 import '../wide/wide_pane.dart' show PaneBack, PaneFind;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 // our nickname for a member, or nothing so the id shows. a room member is a
 // key, not a person we know, so it gets the short tag instead.
 String? _senderLabel(Map<String, String> nickById, String peer) =>
-    nickById[peer] ?? (looksLikeRoomKey(peer) ? roomTag(peer) : null);
+    nickById[peer] ??
+    (looksLikeRoomKey(peer)
+        ? roomTag(peer)
+        : handleFor(peer) == null
+        ? null
+        : '@${handleFor(peer)}');
 
 /// the widest a group bubble is drawn: the 1:1 cap, so a long line leaves
 /// a gap on the start side, or what its media is drawn at if that is wider
@@ -475,7 +503,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         WidgetsBindingObserver,
         BackOnTop<GroupChatScreen>,
         HeldMenu<GroupChatScreen> {
-  final _msgCtrl = TextEditingController();
+  final _msgCtrl = FormatController();
   // the people @ can offer, refreshed with the roster
   List<MentionCandidate> _mentionable = const [];
   final _scrollCtrl = HoldScrollController();
@@ -621,8 +649,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   String _nameOf(String id) {
     for (final c in appState.contacts) {
-      final n = c.nickname;
-      if (c.haloId == id && n != null && n.isNotEmpty) return n;
+      final n = contactName(id, c.nickname);
+      if (c.haloId == id && n.named) return n.main;
     }
     return _senderLabel(const {}, id) ?? id;
   }
@@ -645,6 +673,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // its admin was taken off this phone ("this isn't them"): no change to
   // the group reaches it any more
   bool _adminGone = false;
+  // on the phone: a linked computer had it made. the line says so until
+  // the person closes it
+  String? _madeFrom;
   // members on an older Kryfo whom no session here reaches: they get
   // nothing from this phone until they update
   List<String> _needUpdate = const [];
@@ -662,6 +693,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // its screenshot block, and this screen's hold on the window's flag:
   // from the list before the first frame, a room's or a group's
   GroupShots _shots = const GroupShots();
+  // where the group's photo last changed, for its quiet line
+  GroupPhotoLine? _photoLine;
   late final _shotsHold = ShotsPacer(appState.forceSecure);
   // who its lines name: the admin on record
   String? _adminId;
@@ -685,6 +718,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   final GlobalKey _jumpKey = GlobalKey();
   String? _jumpUid;
   String? _rippleUid;
+  // a bubble drawn again alone: a reaction and its ring
+  final _rowTicks = RowTicks();
   // keyed by the uid of the row each divider precedes. index keys reparent
   // when rows shift (burns), and dayMs keys repeat when a late older message
   // splits a day into two runs: two dividers, one GlobalKey. the anchor uid
@@ -750,6 +785,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   static const _pageSize = 60;
   bool _hasMore = true;
   bool _loadingOlder = false;
+  // the whole thread fit the first page: a reload reads it whole, it is
+  // small. paging up or a jump never sets it
   bool _pagedOut = false;
   // ghost mode, kept as the 1:1 chats keep it. when on, new messages carry
   // a burn timer; receivers compute the burn deadline locally.
@@ -812,10 +849,38 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     showHaloToast(context, captureLine(what));
   }
 
+  // a quote's words wait for its spoilers to be read: shown once they are
+  bool _formatsWait = false;
+  void _formatsIn() {
+    if (!_formatsWait || !mounted) return;
+    _formatsWait = false;
+    setState(() {});
+  }
+
+  // the lock let go of every range: read the chat's again at once, so its
+  // bubbles do not wait one by one
+  void _formatsAgain() {
+    if (!lockState.locked && mounted) {
+      unawaited(formatCache.loadChat(formatChatOf('', widget.groupId)));
+    }
+  }
+
+  // [text] of [m] with its spoilers hidden, or a wait until they are read
+  String _spoilerSafe(FormatKey? k, String text) {
+    final shown = formatCache.masked(k, text);
+    if (shown != null) return shown;
+    _formatsWait = true;
+    return '\u2026';
+  }
+
   @override
   void initState() {
     super.initState();
     _unwatchCaptures = captureWatch.watch(_captured);
+    // the hold menu's first-time pill asks without waiting
+    OnceTold.warm(kReactHoldTold);
+    formatCache.addListener(_formatsIn);
+    lockState.addListener(_formatsAgain);
     _memo = session.chatKey(widget.groupId);
     _tray.addListener(_trayMoved);
     chatShown(widget.groupId);
@@ -841,6 +906,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       break;
     }
+    // a room goes through tor on every route: asked for as it opens
+    if (_isRoom) appState.torWanted();
     // never drawn uncovered: the read below settles it
     _shotsHold.want(appState.shotsBlocksGroup(widget.groupId), now: true);
 
@@ -1179,7 +1246,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (_hasMore && rows.isNotEmpty && rows.length == rows0.length) {
         rows.removeAt(0);
       }
-      if (!_hasMore && _windowEnd == null) _pagedOut = true;
       if (rows.isEmpty) return;
       final uids = rows
           .map((r) => r['msg_uid'] as String?)
@@ -1286,6 +1352,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     try {
       _dayKeys.clear();
       _dayMsOf.clear();
+      // its formatted messages with its first page: no other bubble waits
+      await formatCache.loadChat(formatChatOf('', widget.groupId));
       final g = await session.getGroup(widget.groupId);
       // a room that ended, or a group this phone was taken out of, is gone,
       // so is the screen
@@ -1307,6 +1375,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         return;
       }
       final members = await session.getGroupMembers(widget.groupId);
+      // members on screen: a name they sent may be read now
+      unawaited(appState.askNamesOf(widget.groupId, members, opening: this));
       _me = await appState.meIn(widget.groupId);
       // keep the pages the user has scrolled in from their oldest, so a
       // mid-scroll reaction does not collapse the list back to one page; a
@@ -1322,6 +1392,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _unseenNew = 0;
         _pagedOut = false;
       }
+      // a long thread is never read whole: from the oldest row held, which
+      // is all of it only once it was all paged in
       final held = !_loaded || wantAll || fresh ? null : _oldestHeld();
       final windowEnd = _windowEnd;
       final keepFrom =
@@ -1329,9 +1401,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           (held == null
               ? null
               : (id: held.rowid, at: held.when.millisecondsSinceEpoch));
-      // opened on a message: the newest page, and the whole thread only
-      // when it is further up than that
-      final jumpTo = _didJump ? null : widget.jumpToUid;
       _blocked = await session.blockedIds();
       var rows0 = wantAll
           ? await session.loadGroupMessages(widget.groupId)
@@ -1351,11 +1420,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _hasMore = rows0.length > _pageSize;
         if (_hasMore) rows0.removeAt(0);
         if (!_hasMore) _pagedOut = true;
-        if (jumpTo != null && !rows0.any((r) => r['msg_uid'] == jumpTo)) {
-          rows0 = await session.loadGroupMessages(widget.groupId);
-          _hasMore = false;
-          _pagedOut = true;
-        }
       }
       final rows = _withoutBlocked(rows0);
       // gather reactions for every uid we have
@@ -1367,7 +1431,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       final reactions = await session.loadReactionsFor(uids);
       final votes = await session.pollVotesFor(uids);
       final reach = await session.groupFileReach(widget.groupId);
+      await _readWaits(_unsentOut(rows));
       final needUpdate = await appState.groupWaitsForUpdate(widget.groupId);
+      final madeFrom = await appState.groupMadeFrom(widget.groupId);
       // local nickname is the display source of truth. fall back to the 3-word
       // id when we have no nickname for that member.
       final nickById = <String, String>{};
@@ -1376,6 +1442,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         final n = c.nickname;
         if (n != null && n.isNotEmpty) nickById[c.haloId] = n;
         faceById[c.haloId] = c.avatar;
+      }
+      // a room has none. a store that cannot say shows none
+      GroupPhotoLine? photoLine;
+      if (g['room_pub'] == null) {
+        try {
+          photoLine = await session
+              .groupDb(widget.groupId)
+              .groupPhotoLineOf(widget.groupId);
+        } catch (_) {
+          photoLine = null;
+        }
       }
       _mentionable = mentionable(
         members,
@@ -1400,9 +1477,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         _joiningAt = joining;
         _isAdmin = ((g['is_admin'] as int?) ?? 0) == 1;
         _adminGone = g['admin_id'] == kAdminGone && g['room_pub'] == null;
+        _madeFrom = madeFrom;
         _needUpdate = needUpdate;
         _end = groupEndOf(g);
         _shots = GroupShots.ofRow(g, quiet: sessionQuiet);
+        _photoLine = photoLine;
         _adminId = g['admin_id'] as String?;
         _reach = reach;
         // a reload rebuilds every row; the retry count rides across, or a
@@ -1473,7 +1552,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       final target = !_didJump && widget.jumpToUid != null
           ? _messages.indexWhere((m) => m.msgUid == widget.jumpToUid)
           : -1;
+      // opened on a message further up than the newest page: it comes in
+      // with a window around it once this load is done
+      final far = !_didJump && target < 0 ? widget.jumpToUid : null;
       if (widget.jumpToUid != null) _didJump = true;
+      if (far != null) unawaited(_jumpFar(far));
       if (target >= 0) {
         _jumpWhenReady(target, 0);
       } else if (!_loaded ||
@@ -1496,7 +1579,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       _loaded = true;
       // the search asked again over the fresh rows, staying where it is
       if (_searching && _query.isNotEmpty) {
-        unawaited(_onQueryChanged(_query, land: false));
+        // a window brought in around a hit: the hits stand as they are, and
+        // nothing is looked through again
+        if (_reachFrom == null) {
+          unawaited(_onQueryChanged(_query, land: false));
+        }
       }
       // a block turned on goes at once, one turned off five seconds after
       // the last change, so a fast flipper cannot flash the window
@@ -1639,6 +1726,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   bool _deadSend(_GMsg m) =>
       m.direction == 'out' &&
       m.sending &&
+      !_waitsHere(m) &&
       appState.sendLooksDead(m.when, msgUid: m.msgUid);
 
   // append-fast-path: pull only rows newer than our max rowid and add the
@@ -1724,7 +1812,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       // except while one of our own sends is in flight. a reload then
       // orphans the optimistic row and freezes its send pill, so it waits.
       // a group that ended or was left meanwhile closes the screen anyway
-      final sendInFlight = _messages.any((m) => m.sending);
+      final sendInFlight = _messages.any((m) => m.sending && !_waitsHere(m));
       if (!sendInFlight || !await session.groupExists(widget.groupId)) {
         if (mounted) _load();
       }
@@ -1742,6 +1830,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         .toList();
     final reactions = await session.loadReactionsFor(uids);
     final votes = await session.pollVotesFor(uids);
+    await _readWaits([
+      for (final m in _messages)
+        if (m.sending) m.msgUid,
+      ..._unsentOut(brandNew),
+    ]);
     if (!mounted) return;
     final fresh = <_GMsg>[];
     for (final r in brandNew) {
@@ -1939,11 +2032,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final uid = _earlier.first;
     if (uid == null) return;
     setState(() => _earlier.drop(uid));
-    if (!_messages.any((m) => m.msgUid == uid)) {
-      _pagedOut = true;
-      await _load();
-      if (!mounted) return;
-    }
+    // one above the pages held comes in with a window around it
+    if (!_messages.any((m) => m.msgUid == uid)) return _toQuoted(uid);
     final at = _messages.indexWhere((m) => m.msgUid == uid);
     if (at >= 0) _scrollToIndex(at);
   }
@@ -2129,7 +2219,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       } else if (orig.poll != null) {
         quoted = l10n.pollPreview(orig.text);
       } else if (orig.text.isNotEmpty) {
-        quoted = orig.text;
+        quoted = _spoilerSafe(
+          bubbleFormatKey(
+            orig.msgUid,
+            widget.groupId,
+            out: orig.direction == 'out',
+            from: orig.sender,
+            group: true,
+          ),
+          orig.text,
+        );
       } else if (_albums.runOf(orig) != null) {
         quoted = l10n.albumQuoted;
       } else if (orig.mediaPath != null) {
@@ -2182,7 +2281,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       mainAxisSize: MainAxisSize.min,
       children: [
         if (showDate) _dateDivider(m.when, row.msgUid ?? 'r${row.rowid}'),
-        ?_shotsLineAt(i, below: false),
+        ..._linesAt(i, below: false),
         // the bubble alone: what says it has been read
         RowAnchor(
           anchors: _anchors,
@@ -2216,6 +2315,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       opacity: lifted ? 0.0 : 1.0,
                       child: _GroupBubble(
                         m: m,
+                        groupId: widget.groupId,
                         transcripts: _transcripts,
                         translation: _translation,
                         album: run,
@@ -2331,7 +2431,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             ),
           ),
         ),
-        ?_shotsLineAt(i, below: true),
+        ..._linesAt(i, below: true),
       ],
     );
   }
@@ -2348,13 +2448,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     void go() {
       if (!_scrollReady) return;
       final max = _maxScroll;
-      if (instant) {
+      if (instant || motionStill(context)) {
         _scrollCtrl.jumpTo(max);
       } else {
         _scrollCtrl.animateTo(
           max,
           duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOut,
+          curve: Curves.easeOutCubic,
         );
       }
     }
@@ -2428,11 +2528,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // the words stay in the field until someone is here
     if (_nobodyToRead()) return;
     setState(() => _sending = true);
+    // its formatting, before the composer is cleared
+    final format = _msgCtrl.forSend();
     _msgCtrl.clear();
     // a computer: the next words go straight on, the send button's click
     // took the field's focus
     if (onDesktop) _composerFocus.requestFocus();
     final uid = newMsgUid();
+    keepFormat(widget.groupId, uid, text, format, group: true);
     final replyToUid = _takeQuote(words: true);
     final burnSeconds = _ghost ? _burnSeconds : null;
     final url = firstUrl(text);
@@ -2458,6 +2561,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
     _scrollToEnd();
     var ok = false;
+    var waits = false;
     int? burnAt;
     final sendFut = _watch.owning(
       uid,
@@ -2473,9 +2577,15 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     );
     try {
       ok = await sendFut;
-      burnAt = await _burnFrom(uid, ok);
+      waits = ok && await _stillWaits(uid);
+      burnAt = await _burnFrom(uid, ok && !waits);
     } catch (e) {
       dlog('group send failed: $e');
+      // once a screen: the auto retries would say it six times
+      if (outOfSpace(e) && mounted && !_fullSaid) {
+        _fullSaid = true;
+        showHaloToast(context, l10n.commonPhoneFullShown);
+      }
     } finally {
       // always release the composer: a throw must not leave _sending stuck
       // true and kill every later send
@@ -2486,7 +2596,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         final live = _liveMsg(uid) ?? optimistic;
         setState(() {
           _sending = false;
-          live.sending = false;
+          // on a computer: its clock, until a relay or the phone sends it
+          live.sending = waits;
           live.failed = !ok; // no member acknowledged -> tap-to-retry
           if (burnAt != null) live.burnAt = burnAt;
         });
@@ -2566,6 +2677,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     final uid = m.msgUid!;
     var ok = false;
+    var waits = false;
     int? burnAt;
     try {
       ok = await _watch.owning(
@@ -2580,14 +2692,15 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           writtenAt: m.when.millisecondsSinceEpoch,
         ),
       );
-      burnAt = await _burnFrom(uid, ok);
+      waits = ok && await _stillWaits(uid);
+      burnAt = await _burnFrom(uid, ok && !waits);
     } catch (e) {
       dlog('group retry failed: $e');
     } finally {
       if (mounted) {
         final live = _liveMsg(uid) ?? m;
         setState(() {
-          live.sending = false;
+          live.sending = waits;
           live.failed = !ok;
           if (burnAt != null) live.burnAt = burnAt;
         });
@@ -2735,7 +2848,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   Rect? _landingGuess(bool rtl) {
     final box = _listKey.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return null;
-    final r = box.localToGlobal(Offset.zero) & box.size;
+    final r = deskBoxRect(box);
     const side = kStickerBubble, pad = 14.0;
     return Rect.fromLTWH(
       rtl ? r.left + pad : r.right - pad - side,
@@ -2747,7 +2860,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   // what goes into the group, in one sheet: the gallery, the phone's
   // files, and files already in this container's chats
-  Future<void> _showAttachSheet() async {
+  Future<void> _showAttachSheet({SendTab start = SendTab.gallery}) async {
     if (_nobodyToRead()) return;
     FocusManager.instance.primaryFocus?.unfocus();
     final most = await appState.fileLimitForGroup(widget.groupId);
@@ -2758,7 +2871,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       most: most,
       spoilers: spoilers,
       to: _groupName,
-      pickGallery: galleryPicksForSheet,
+      start: start,
+      pickGallery: () => galleryPicksForSheet(quiet: !onDesktop),
+      pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () =>
           recentFilesIn(session.groupDb(widget.groupId), homeOf: sessionHomeOf),
@@ -2783,12 +2898,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           l10n.pollAttach,
           HaloColors.green,
           _newPoll,
-        ),
-        SendShortcut(
-          (c) => Icon(Icons.gif_box_outlined, color: c),
-          l10n.groupChatGifFromPhoneShown,
-          HaloColors.violet,
-          _pickGroupGif,
         ),
       ],
     );
@@ -2841,8 +2950,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   }
 
   // a poll goes out like a message: timed when the chat is, into a room as
-  // into a group
+  // into a group. nobody to read it, or a room still letting us in: no
+  // sheet, from any way in
   Future<void> _newPoll() async {
+    if (_nobodyToRead()) return;
     final d = await showNewPollSheet(context);
     if (d == null || !mounted) return;
     final uid = newMsgUid();
@@ -2977,9 +3088,21 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
+      // smaller first, to about 720p (video_shrink.dart)
+      final shrunk = v == null
+          ? null
+          : await shrinkVideo(v.path, uid: m.msgUid);
+      final small = shrunk?.path;
+      // stopped on its bubble while it was made smaller: it does not go
+      if (shrunk?.stopped ?? false) continue;
       final one = v != null
-          ? await _readyGroupFile(v.path, madeVideoName(v.name), uid: m.msgUid)
+          ? await _readyGroupFile(
+              small ?? v.path,
+              madeVideoName(small != null ? 'v.mp4' : v.name),
+              uid: m.msgUid,
+            )
           : await _readyGroupPhoto(go.item.photo!, uid: m.msgUid);
+      if (small != null) await shredFile(small);
       if (one != null) ready.add((m, one));
     }
     if (!mounted) {
@@ -3036,7 +3159,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final data = path == null ? null : await File(path).readAsBytes();
     await shredPicked([res]);
     if (data == null) return;
-    if (data.length > 8 * 1024 * 1024) {
+    if (data.length > kGifMostBytes) {
       if (mounted) showHaloToast(context, l10n.groupChatGifTooBig8);
       return;
     }
@@ -3064,6 +3187,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final bytes = await photoLaneBytes(raw);
     if (bytes == null) {
       if (mounted) showHaloToast(context, l10n.cameraCouldNotStripThat);
+      return null;
+    }
+    // a gif from the gallery goes as one, animated, under the gif picker's
+    // own cap: it is never drawn again, so its size is what goes
+    if (pictureKind(bytes) == PictureKind.gif && bytes.length > kGifMostBytes) {
+      if (mounted) showHaloToast(context, l10n.groupChatGifTooBig8);
       return null;
     }
     // ended while it was picked: nothing is written
@@ -3376,8 +3505,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // preview; the clip's private copy is shredded once it is done with
   Future<void> _openGroupCamera() async {
     if (_nobodyToRead()) return;
+    // over the whole app, as on a phone: never in a tablet's pane
     final r = await Navigator.of(
       context,
+      rootNavigator: true,
     ).push<CaptureResult>(haloRoute<CaptureResult>(const CameraScreen()));
     if (r == null || !mounted) return;
     if (r.photo != null) {
@@ -3418,9 +3549,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       return;
     }
     final ready = <_GReady>[];
+    final cleaned = <DocTrace>{};
     for (final (path, name) in files) {
       if (!mounted || lockState.locked) break;
-      if (await _readyGroupFile(path, name) case final r?) {
+      if (await _readyGroupFile(path, name, cleaned: cleaned) case final r?) {
         ready.add(
           spoilers.contains(path)
               ? _GReady(r.uid, r.path, fileName: r.fileName, spoiler: true)
@@ -3434,10 +3566,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       }
       return;
     }
+    if (ready.isNotEmpty) _sayCleaned(cleaned);
     for (final x in albumPlan(ready, caption, files: true)) {
       if (!mounted) break;
       await _sendGroupReady(x.item, x.caption, album: x.album);
     }
+  }
+
+  // the one toast for what came off a file, or a set of them
+  void _sayCleaned(Set<DocTrace> removed) {
+    final line = docCleanedLine(removed);
+    if (line != null && mounted) showHaloToast(context, line);
   }
 
   // true when it went. [caption]: the words under it
@@ -3460,6 +3599,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     String picked, {
     // its bubble's, when it shows before it is ready
     String? uid,
+    // one of a set: what came off is gathered here for one toast after
+    Set<DocTrace>? cleaned,
   }) async {
     final name = sentFileName(picked);
     final int size;
@@ -3471,7 +3612,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     // an empty file would read as sent with nothing gone
     if (size == 0) {
-      if (mounted) showHaloToast(context, l10n.groupChatCouldNotReadThat);
+      if (mounted) showHaloToast(context, l10n.chatFileEmpty);
       return null;
     }
     final most = await appState.fileLimitForGroup(widget.groupId);
@@ -3479,8 +3620,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (mounted) showHaloToast(context, fileTooBigLine(size, most));
       return null;
     }
-    // a picture the lane cannot clean is drawn again as a clean jpeg, or
-    // goes as it is, never asked about (copyForSend)
+    // a picture the lane cannot clean is drawn again as a clean jpeg
+    // (copyForSend)
     final raw = (await readFileFactsFresh(src, name))?.raw ?? false;
     // ended while it was picked: nothing is copied
     if (!await _stillHere()) return null;
@@ -3494,7 +3635,17 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     // one that cannot be read through, or still reads as anything after,
     // is not sent. a raw picture is never walked as a video. the copy is
     // made and cleaned out of the media folder and only moved in clean
-    final done = await copyForSend(src, dest.path, name: name, raw: raw);
+    var done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // a document, a song or a picture that cannot be cleaned goes only
+    // when asked
+    if (done.asks) {
+      if (!mounted ||
+          !await askSendAsItIs(context, done.fail, photo: done.photo)) {
+        return null;
+      }
+      if (!await _stillHere()) return null;
+      done = await copyForSend(src, dest.path, name: name, asItIs: true);
+    }
     final at = done.path;
     if (at == null) {
       if (mounted) {
@@ -3506,6 +3657,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         );
       }
       return null;
+    }
+    if (cleaned != null) {
+      cleaned.addAll(done.removed);
+    } else {
+      _sayCleaned(done.removed);
     }
     makeBlurSoon(at);
     // its glance ready before its bubble draws: no stand-in on our side
@@ -3537,6 +3693,23 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   // a timed message's clock, started by the send that went. null for one
   // that did not go or has no timer
+  // on a computer: whether my [uid], gone to a member, still waits for a
+  // relay or for the phone
+  Future<bool> _stillWaits(String uid) async {
+    if (!linkedRole) return false;
+    try {
+      if ((await session.sendState(uid)).sent) return false;
+    } catch (_) {
+      return false;
+    }
+    await _readWaits([
+      for (final m in _messages)
+        if (m.sending) m.msgUid,
+      uid,
+    ]);
+    return _waitRelay.contains(uid) || _waitPhone.contains(uid);
+  }
+
   Future<int?> _burnFrom(String uid, bool ok) async {
     if (!ok) return null;
     try {
@@ -3620,6 +3793,70 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   final _watch = GroupSendWatch();
 
+  // on a computer: my rows whose copies wait for a relay, and the ones
+  // handed to the phone. they show their clock, never failed
+  var _waitRelay = <String>{};
+  var _waitPhone = <String>{};
+
+  bool _waitsHere(_GMsg m) =>
+      m.msgUid != null &&
+      (_waitRelay.contains(m.msgUid) || _waitPhone.contains(m.msgUid));
+
+  Future<void> _readWaits(Iterable<String?> uids) async {
+    if (!linkedRole) return;
+    final w = await deviceGroupWaits(uids.whereType<String>());
+    _waitRelay = w.relay;
+    _waitPhone = w.phone;
+  }
+
+  // the unsent rows of mine in [rows]
+  static Iterable<String?> _unsentOut(Iterable<Map<String, Object?>> rows) => [
+    for (final r in rows)
+      if (r['direction'] == 'out' && (r['sent'] as int? ?? 1) == 0)
+        r['msg_uid'] as String?,
+  ];
+
+  // a row of mine handed to the phone that it has not sent after
+  // kAnswerPhoneLate. the timer's turn marks the next ones late
+  final _phoneLate = <String>{};
+  var _phoneNext = <String>{};
+  Timer? _phoneLateTimer;
+
+  bool _phoneWait() {
+    final now = DateTime.now();
+    var late = false;
+    Duration? next;
+    final young = <String, Duration>{};
+    for (final m in _messages) {
+      final uid = m.msgUid;
+      if (m.direction != 'out' ||
+          !m.sending ||
+          uid == null ||
+          !_waitPhone.contains(uid)) {
+        continue;
+      }
+      final left = kAnswerPhoneLate - now.difference(m.when);
+      if (left <= Duration.zero || _phoneLate.contains(uid)) {
+        late = true;
+        continue;
+      }
+      young[uid] = left;
+      if (next == null || left < next) next = left;
+    }
+    if (next != null && !(_phoneLateTimer?.isActive ?? false)) {
+      final at = next;
+      _phoneNext = {
+        for (final e in young.entries)
+          if (e.value - at < const Duration(seconds: 1)) e.key,
+      };
+      _phoneLateTimer = Timer(at, () {
+        if (!mounted) return;
+        setState(() => _phoneLate.addAll(_phoneNext));
+      });
+    }
+    return late;
+  }
+
   // a photo, voice note or file of this screen's, settled by it once done
   Future<void> _sendGroupMedia(_GMsg m, Future<String> Function() send) =>
       _watch.owning(m.msgUid!, () async {
@@ -3657,6 +3894,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
   }
 
+  // the phone-full toast was shown on this screen
+  bool _fullSaid = false;
   bool _settling = false;
   bool _settleAgain = false;
   Future<void> _settleOthersSends() async {
@@ -3667,6 +3906,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     _settling = true;
     var changed = false;
     try {
+      // a relay's copies let go, or the phone's copy come: read again
+      await _readWaits([
+        for (final m in _messages)
+          if (m.sending) m.msgUid,
+      ]);
+      if (!mounted) return;
       for (final m in List<_GMsg>.of(_messages)) {
         final uid = m.msgUid;
         if (uid == null || m.direction != 'out') continue;
@@ -3732,6 +3977,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     }
     if (dropTryLater(result)) showHaloToast(context, l10n.fileServerTryLater);
     if (dropDayDone(result)) showHaloToast(context, l10n.fileDayLimit);
+    if (dropNeedsTor(result)) showHaloToast(context, l10n.fileNeedsTor);
     // re-find the on-screen object; a reload may have replaced m.
     final live = _liveMsg(uid) ?? m;
     setState(() {
@@ -3747,29 +3993,53 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // a one-shot amber ring on a bubble when a reaction lands on it
   void _flashReaction(_GMsg msg) {
     HapticFeedback.selectionClick();
-    if (msg.msgUid == null) return;
-    setState(() => _rippleUid = msg.msgUid);
+    final uid = msg.msgUid;
+    if (uid == null) return;
+    final was = _rippleUid == null
+        ? null
+        : _messages.where((x) => x.msgUid == _rippleUid).firstOrNull;
+    _rippleUid = uid;
+    if (was != null && !identical(was, msg)) _redrawRow(was);
+    _redrawRow(msg);
     Future.delayed(const Duration(milliseconds: 650), () {
-      if (!mounted) return;
-      if (_rippleUid == msg.msgUid) setState(() => _rippleUid = null);
+      if (!mounted || _rippleUid != uid) return;
+      _rippleUid = null;
+      _redrawRow(msg);
     });
   }
 
-  Future<void> _toggleReaction(_GMsg target, String emoji) async {
+  // only [m]'s bubble changed: it alone is built again. one whose row is
+  // not built takes the whole thread
+  void _redrawRow(_GMsg m) {
+    if (!mounted) return;
+    if (!_rowTicks.redraw(_leadKey(m))) setState(() {});
+  }
+
+  // [big]: held for its effect, which the others play once. it puts the
+  // reaction on, never takes it off
+  Future<void> _toggleReaction(
+    _GMsg target,
+    String emoji, {
+    bool big = false,
+  }) async {
     if (target.msgUid == null) return;
     final current = target.reactions[''];
-    final isUnreact = current == emoji;
+    final isUnreact = current == emoji && !big;
     final newEmoji = isUnreact ? '' : emoji;
     // land the chip now, not after the db write and the send come back
     // through a full reload. '' is our own reaction slot.
-    setState(() {
-      if (newEmoji.isEmpty) {
-        target.reactions.remove('');
-      } else {
-        target.reactions[''] = newEmoji;
-      }
-    });
-    await appState.reactInGroup(widget.groupId, target.msgUid!, newEmoji);
+    if (newEmoji.isEmpty) {
+      target.reactions.remove('');
+    } else {
+      target.reactions[''] = newEmoji;
+    }
+    _redrawRow(target);
+    await appState.reactInGroup(
+      widget.groupId,
+      target.msgUid!,
+      newEmoji,
+      big: big,
+    );
   }
 
   // the flame: a tap picks how long, and while one is set "Off" is on top.
@@ -3801,6 +4071,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     String? quotedAuthor,
     StickerWire? quotedSticker,
   }) async {
+    // a menu reads its message's language afresh
+    _asked = null;
     for (final x in album?.present ?? [target]) {
       _touched(x);
     }
@@ -3861,13 +4133,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       );
       return;
     }
-    final pos = renderBox.localToGlobal(Offset.zero);
+    // in the overlay's own terms: the window's bar or a side inset moves
+    // it from the screen's
+    final over = Overlay.of(context).context.findRenderObject();
+    Offset inOverlay(RenderBox b) => over is RenderBox
+        ? b.localToGlobal(Offset.zero, ancestor: over)
+        : deskBoxRect(b).topLeft;
+    final pos = inOverlay(renderBox);
     final size = renderBox.size;
     // the row that holds the bubble, avatar and sender line: the lifted copy
     // is drawn over it at the same width so it lines up exactly
     final rowBox = bubbleCtx
         .findAncestorRenderObjectOfType<RenderRepaintBoundary>();
-    final rowPos = rowBox?.localToGlobal(Offset.zero) ?? pos;
+    final rowPos = rowBox == null ? pos : inOverlay(rowBox);
     final rowW = rowBox?.size.width ?? size.width;
     final isOut = target.direction == 'out';
     final mq = MediaQuery.of(context);
@@ -3878,7 +4156,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final rows =
         3 +
         (words ? 2 : 0) +
-        (_trOffer(target) != null ? 3 : 0) +
+        (_trOffer(target) != null
+            ? 3
+            : _canAsk(target)
+            ? 1
+            : 0) +
         (target.filePath != null && !isVoiceName(target.fileName) ? 5 : 0) +
         (isOut ? (words ? 2 : 1) : 0);
     final rowH = 20 + math.max(17.0, mq.textScaler.scale(13.5) * 1.3);
@@ -3892,29 +4174,20 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         screenH - math.max(mq.padding.bottom, mq.viewInsets.bottom) - 12;
     final bubbleBottom = pos.dy + size.height;
     final aboveTop = pos.dy - pickerH - 10;
-    double reactTop;
-    double? menuTop;
-    double? menuBottom;
-    if (aboveTop >= safeTop && safeBottom - bubbleBottom >= menuH + 10) {
-      reactTop = aboveTop;
-      menuTop = bubbleBottom + 10;
-    } else if (aboveTop >= safeTop) {
-      reactTop = aboveTop;
-      menuBottom = screenH - (reactTop - 8);
-    } else {
-      reactTop = bubbleBottom + 10;
-      menuTop = reactTop + pickerH + 8;
-    }
-    // a bubble taller than the room either side: the card keeps to the
-    // bottom of the screen and the reactions sit on it, over the bubble
-    final menuOffTop =
-        menuBottom != null && screenH - menuBottom - menuH < safeTop;
-    if (menuOffTop || (menuTop != null && menuTop + menuH > safeBottom)) {
-      menuBottom = null;
-      menuTop = math.max(safeTop + pickerH + 8, safeBottom - menuH);
-      reactTop = math.max(safeTop, math.min(reactTop, menuTop - pickerH - 8));
-    }
+    // a first guess at the bar's place, for the pill over it: the bar and
+    // the card themselves are placed from their measured sizes (MenuPlace)
+    final reactTop = aboveTop >= safeTop ? aboveTop : bubbleBottom + 10;
+    final cardAbove =
+        aboveTop >= safeTop && safeBottom - bubbleBottom < menuH + 10;
     final still = motionStill(context);
+    // the first time, with room: the pill over the bar
+    final barKey = GlobalKey();
+    final holdHint = reactHintNow(
+      still: still,
+      barTop: reactTop,
+      safeTop: safeTop,
+      cardAbove: cardAbove,
+    );
     final overlay = Overlay.of(context);
     HapticFeedback.selectionClick();
     if (mounted) setState(() => _liftedUid = target.msgUid);
@@ -3987,12 +4260,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                           tween: Tween(begin: 0.0, end: still || out ? 0 : 1),
                           duration: out
                               ? const Duration(milliseconds: 160)
-                              : kHouseTime,
-                          curve: out ? Curves.easeOut : kHouseCurve,
+                              : kLiftTime,
+                          curve: out ? Curves.easeOut : Curves.easeOutCubic,
                           child: Material(
                             type: MaterialType.transparency,
                             child: _GroupBubble(
                               m: target,
+                              groupId: widget.groupId,
                               transcripts: _transcripts,
                               translation: _translation,
                               album: album,
@@ -4015,51 +4289,70 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       ),
                     ),
                   ),
-                  PositionedDirectional(
-                    key: const ValueKey('group-menu-reactions'),
-                    start: isOut ? null : 12,
-                    end: isOut ? 12 : null,
-                    top: reactTop,
-                    child: fading(
-                      MenuPop(
-                        fromRight: isOut,
-                        child: ReactionPicker(
-                          replyLabel: l10n.groupChatReply,
-                          emojis: kQuickReactions,
-                          selected: target.reactions[''],
-                          onPick: (e) {
-                            dismiss();
-                            final added = reactOn.reactions[''] != e;
-                            _toggleReaction(reactOn, e);
-                            if (added) _flashReaction(reactOn);
-                          },
-                          onReply: () {
-                            dismiss();
-                            _hiddenQuote = null;
-                            setState(() => _replyTo = anchor);
-                            _keepDraft();
-                          },
+                  // the bar and the card, measured and kept inside the
+                  // safe part of the screen
+                  Positioned.fill(
+                    child: MenuPlace(
+                      bubble: pos & size,
+                      atEnd: isOut,
+                      barSlot: pickerH,
+                      rise: 10,
+                      bar: KeyedSubtree(
+                        key: const ValueKey('group-menu-reactions'),
+                        child: fading(
+                          MenuPop(
+                            key: barKey,
+                            fromRight: isOut,
+                            rise: kBarRise,
+                            child: ReactionPicker(
+                              replyLabel: l10n.groupChatReply,
+                              emojis: kQuickReactions,
+                              selected: target.reactions[''],
+                              onPick: (e) {
+                                dismiss();
+                                final added = reactOn.reactions[''] != e;
+                                _toggleReaction(reactOn, e);
+                                if (added) _flashReaction(reactOn);
+                              },
+                              // held for its big effect: it stays on
+                              onHold: (e) {
+                                dismiss();
+                                _toggleReaction(reactOn, e, big: true);
+                                _flashReaction(reactOn);
+                              },
+                              onReply: () {
+                                dismiss();
+                                _hiddenQuote = null;
+                                setState(() => _replyTo = anchor);
+                                _keepDraft();
+                              },
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                  PositionedDirectional(
-                    key: const ValueKey('group-menu-actions'),
-                    start: isOut ? null : 12,
-                    end: isOut ? 12 : null,
-                    top: menuTop,
-                    bottom: menuBottom,
-                    child: fading(
-                      MenuPop(
-                        fromRight: isOut,
-                        child: Material(
-                          color: Colors.transparent,
-                          child: _menuCard(
-                            target,
-                            isOut,
-                            dismiss,
-                            album: album,
-                            held: held,
+                      hint: holdHint
+                          ? ValueListenableBuilder<bool>(
+                              valueListenable: closing,
+                              builder: (_, c, _) =>
+                                  ReactHoldHint(bar: barKey, closing: c),
+                            )
+                          : null,
+                      onHintShown: reactHintSeen,
+                      card: KeyedSubtree(
+                        key: const ValueKey('group-menu-actions'),
+                        child: fading(
+                          MenuPop(
+                            fromRight: isOut,
+                            child: Material(
+                              color: Colors.transparent,
+                              child: _menuCard(
+                                target,
+                                isOut,
+                                dismiss,
+                                album: album,
+                                held: held,
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -4124,6 +4417,51 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     );
   }
 
+  // the quiet lines over row [ix], or under it, the older first
+  List<Widget> _linesAt(int ix, {required bool below}) {
+    final shots = _shotsLineAt(ix, below: below);
+    final photo = _photoLineAt(ix, below: below);
+    if (photo == null) return [?shots];
+    if (shots == null) return [photo];
+    return _shots.when <= _photoLine!.at ? [shots, photo] : [photo, shots];
+  }
+
+  // where its admin last set or took back the group's photo, placed as
+  // the screenshot line is. a room has none, an ended group says so alone
+  Widget? _photoLineAt(int ix, {required bool below}) {
+    final p = _photoLine;
+    if (_isRoom || p == null || p.at <= 0) return null;
+    if (_messages.isEmpty || _end != null) return null;
+    final at = DateTime.fromMillisecondsSinceEpoch(p.at);
+    final run = _albums.runOf(_messages[ix]);
+    final here = run == null
+        ? _shotsLineBy(ix, at, below: below)
+        : run.present.any(
+            (x) => _shotsLineBy(
+              _messages.lastIndexWhere((m) => identical(m, x)),
+              at,
+              below: below,
+            ),
+          );
+    if (!here) return null;
+    final admin = _adminId;
+    final who = admin == null ? '' : _nameOf(admin);
+    return ShotsLine(
+      key: const ValueKey('photo-line'),
+      on: true,
+      icon: p.removed
+          ? Icons.hide_image_outlined
+          : Icons.add_photo_alternate_outlined,
+      text: p.removed
+          ? (p.mine
+                ? l10n.groupPhotoYouRemoved
+                : l10n.groupPhotoTheyRemoved(who))
+          : (p.mine
+                ? l10n.groupPhotoYouChanged
+                : l10n.groupPhotoTheyChanged(who)),
+    );
+  }
+
   // whether the line falls over row [ix], or under it
   bool _shotsLineBy(int ix, DateTime at, {required bool below}) {
     if (ix < 0) return false;
@@ -4158,8 +4496,71 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     final tr = _translation;
     if (tr == null || t.direction == 'out' || t.sticker != null) return null;
     if (t.text.isEmpty) return null;
-    return tr.offer(t.text);
+    final words = _trText(t);
+    return words == null ? null : tr.offer(words);
   }
+
+  // any message with words, ours too, while translation runs: the menu's
+  // Translate, hidden for one already in the language translations go into
+  // or in one the person reads
+  bool _canAsk(_GMsg t) => _menuAsk(t) != null;
+
+  // the message the open menu is for, so its size and rows read it once
+  (_GMsg, MenuAsk?)? _asked;
+
+  // a short message reads as the language its sender mostly writes here
+  MenuAsk? _menuAsk(_GMsg t) {
+    final was = _asked;
+    if (was != null && identical(was.$1, t)) return was.$2;
+    final tr = _translation;
+    MenuAsk? a;
+    final w = _trText(t);
+    if (tr != null &&
+        t.sticker == null &&
+        t.text.isNotEmpty &&
+        tr.hub.on &&
+        !tr.hub.locked &&
+        w != null &&
+        w.trim().isNotEmpty) {
+      a = tr.shown(trKeyOf(t.msgUid, t.came), w)
+          ? const MenuAsk(null, null)
+          : tr.menuAsk(w, [
+              for (final m in _messages)
+                if (m.direction == t.direction && m.sender == t.sender)
+                  ?_trText(m),
+            ]);
+    }
+    _asked = (t, a);
+    return a;
+  }
+
+  // the menu's Translate
+  Future<void> _translateAsked(ChatTranslation tr, _GMsg t, String key) async {
+    final words = _trText(t);
+    if (words == null) return;
+    if (tr.shown(key, words)) return askTranslate(context, tr, key, words);
+    final now = tr.offer(words);
+    final ask = _menuAsk(t) ?? MenuAsk(now?.seen, now);
+    final o = ask.offer;
+    if (o == null) {
+      showHaloToast(context, notTranslated(ask.lang));
+      return;
+    }
+    await askTranslate(context, tr, key, words, asked: o);
+  }
+
+  // the words a translation is made from: no spoiler's, as the bubble's line.
+  // null while they are not read
+  String? _trText(_GMsg t) => formatCache.masked(
+    bubbleFormatKey(
+      t.msgUid,
+      widget.groupId,
+      out: t.direction == 'out',
+      from: t.sender,
+      group: true,
+    ),
+    t.text,
+  );
 
   // what the menu can do, the phone's card and the computer's menu alike
   List<MenuAction> _menuActions(
@@ -4200,6 +4601,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
+    // a photo or video saved to the device as the viewer saves it. an
+    // album saves all of its own
+    final mediaSave = kept
+        ? null
+        : (album == null ? null : _albumSave(album)) ??
+              (shareOn == null || !_isMedia(shareOn)
+                  ? null
+                  : _mediaSave(shareOn));
     // a gif, anyone's, can be kept in the favourites, never one under the
     // group's rules
     final gifPath = shareOn?.mediaPath;
@@ -4278,17 +4687,18 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           _pick(target);
         },
       ),
-      if (translation != null && trOffer != null) ...[
+      if (translation != null && (trOffer != null || _canAsk(target)))
         MenuAction(
           icon: Icons.translate_rounded,
-          label: translation.shown(trKey, target.text)
+          label: translation.shown(trKey, _trText(target)!)
               ? l10n.translateShowOriginal
               : l10n.translateAction,
           onTap: () {
             dismiss();
-            unawaited(askTranslate(context, translation, trKey, target.text));
+            unawaited(_translateAsked(translation, target, trKey));
           },
         ),
+      if (translation != null && trOffer != null) ...[
         // the translate line's own menu, in rows of their own here
         MenuAction(
           icon: Icons.all_inclusive_rounded,
@@ -4335,13 +4745,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       MenuAction(
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
-        // in an album, the one held. nothing a room keeps leaves it
-        onTap:
-            (kept ||
-                shareOn == null ||
-                shareOn.filePath == null ||
-                shareOn.fileName == null ||
-                isVoiceName(shareOn.fileName))
+        // in an album, all of it. nothing a room keeps leaves it. a
+        // photo or video goes as the viewer saves it
+        onTap: mediaSave != null
+            ? () {
+                dismiss();
+                mediaSave();
+              }
+            : (kept ||
+                  shareOn == null ||
+                  _isMedia(shareOn) ||
+                  shareOn.filePath == null ||
+                  shareOn.fileName == null ||
+                  isVoiceName(shareOn.fileName))
             ? null
             : () {
                 dismiss();
@@ -4381,7 +4797,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                 shareOn == null ||
                 shareOn.filePath == null ||
                 isVoiceName(shareOn.fileName) ||
-                knownInstaller(shareOn.filePath!, shareOn.fileName))
+                knownInstaller(shareOn.filePath!, shareOn.fileName) ||
+                !openWithOffered(shareOn.filePath))
             ? null
             : () {
                 dismiss();
@@ -4607,6 +5024,37 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     });
   }
 
+  // the message the screen was opened on, once the load that found it
+  // missing is done
+  Future<void> _jumpFar(String uid) async {
+    for (var i = 0; mounted && _loading && i < 200; i++) {
+      await Future.delayed(const Duration(milliseconds: 20));
+    }
+    if (!mounted || _loading) return;
+    if (!_messages.any((m) => m.msgUid == uid)) {
+      Map<String, Object?>? r;
+      try {
+        r = await session.groupMessageIn(widget.groupId, uid);
+      } catch (e) {
+        dlog('jump: not read (${e.runtimeType})');
+        return;
+      }
+      final id = (r?['rowid'] as num?)?.toInt();
+      if (!mounted) return;
+      final here = id == null ? false : await _bringIn(id);
+      if (!mounted || here == null) return;
+      if (!here) {
+        // the newest page stays, and says why
+        showHaloToast(context, l10n.chatMessageGone);
+        return;
+      }
+    }
+    if (!mounted) return;
+    // the list may not be laid out yet on a screen just opened
+    final at = _messages.indexWhere((m) => m.msgUid == uid);
+    if (at >= 0) _jumpWhenReady(at, 0);
+  }
+
   // a quote's message, wherever it is in the group
   Future<void> _toQuoted(String uid) async {
     var held = _messages.where((x) => x.msgUid == uid).firstOrNull;
@@ -4670,6 +5118,25 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   // the rows picked, by the key of the row that draws each
   final Set<String> _picked = {};
   bool get _selecting => _picked.isNotEmpty;
+
+  // one unbuildable message must not cost the whole conversation: a stub,
+  // and the rest carries on. a row drawn again alone lands here too
+  Widget _groupRowSafe(int i) {
+    try {
+      return _buildGroupRow(i);
+    } catch (e) {
+      dlog('group bubble failed: \$e');
+      return _brokenRow();
+    }
+  }
+
+  Widget _brokenRow() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Text(
+      l10n.groupChatThisMessageCanT,
+      style: HaloType.sans(size: 12, color: HaloColors.text),
+    ),
+  );
 
   static String _keyOf(_GMsg x) => x.msgUid ?? 'r${x.rowid}';
 
@@ -4749,10 +5216,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     if (id == null || !mounted) return;
     setState(_picked.clear);
     if (words) {
-      final route = await wordsRoute(
-        id,
-        rows.map((x) => x.text.trim()).join('\n\n'),
-      );
+      final text = [
+        for (final x in rows) (await _forwardWords(x)).trim(),
+      ].join('\n\n');
+      if (!mounted) return;
+      final route = await wordsRoute(id, text);
       if (route == null || !mounted) return;
       await Navigator.of(context).push(route);
       return;
@@ -4780,6 +5248,49 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           (m.filePath != null &&
               !isVoiceName(m.fileName) &&
               fileShapeNow(m.filePath, m.fileName) == FileShape.video));
+
+  // a photo or video of the group as itself, not a voice note, a sticker
+  // or a poll: what the viewer shows once it is here
+  bool _isMedia(_GMsg m) =>
+      m.sticker == null &&
+      m.poll == null &&
+      (m.mediaPath != null ||
+          (m.filePath != null &&
+              !isVoiceName(m.fileName) &&
+              fileShapeNow(m.filePath, m.fileName) == FileShape.video));
+
+  // a photo or video saved to the device, from the viewer or a long press:
+  // only one the viewer shows, under its rules (viewer_rules.dart)
+  MediaOut? _mediaOut(_GMsg x) {
+    if (!_swipes(x) || _blocked.contains(x.sender)) return null;
+    return mediaSaveOf(
+      mediaPath: x.mediaPath,
+      filePath: x.filePath,
+      fileName: x.fileName,
+      when: x.when,
+      blocking: _shots.blocking,
+      room: _isRoom,
+      timed: x.burnSecs != null,
+      spoiler: x.spoiler,
+      hidden: session.isHidden(widget.groupId),
+    );
+  }
+
+  // an album saves every photo and video in it that may leave
+  VoidCallback? _albumSave(AlbumRun<_GMsg> album) {
+    final outs = [
+      for (final x in album.present)
+        if (_isMedia(x)) ?_mediaOut(x),
+    ];
+    if (outs.length < 2) return null;
+    return () => saveMediaSet(context, outs);
+  }
+
+  VoidCallback? _mediaSave(_GMsg x) {
+    final out = _mediaOut(x);
+    if (out == null) return null;
+    return () => saveReceivedFile(context, out.path, out.name);
+  }
 
   // every photo and video of the group in the viewer, from [m], with save,
   // forward and unsend where the group lets them leave (viewer_rules.dart)
@@ -4813,16 +5324,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       start: at,
       secure: _isRoom || _shots.blocking,
       actions: ViewerActions(
-        save: (i) {
-          final x = rows[i];
-          if (!leaves(x)) return null;
-          final path = x.mediaPath ?? x.filePath!;
-          return () => saveReceivedFile(
-            context,
-            path,
-            x.fileName ?? savedPhotoName(path, x.when),
-          );
-        },
+        save: (i) => _mediaSave(rows[i]),
         forward: (i) {
           final x = rows[i];
           if (!leaves(x)) return null;
@@ -5051,10 +5553,25 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       dev: devForwardTarget,
     );
     if (id == null || !mounted) return;
-    final route = await wordsRoute(id, m.text);
+    // its words go on plain: a spoiler's stay hidden
+    final words = await _forwardWords(m);
+    if (!mounted) return;
+    final route = await wordsRoute(id, words);
     if (route == null || !mounted) return;
     Navigator.of(context).push(route);
   }
+
+  // [m]'s words as they go on to another chat: no spoiler's
+  Future<String> _forwardWords(_GMsg m) => formatCache.maskedNow(
+    bubbleFormatKey(
+      m.msgUid,
+      widget.groupId,
+      out: m.direction == 'out',
+      from: m.sender,
+      group: true,
+    ),
+    m.text,
+  );
 
   // a page title only while the words still lead with its link: an edit
   // to another link leaves it behind
@@ -5135,8 +5652,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
               child: Text(
                 album
-                    ? l10n.groupChatAlbumItDisappearsWithNoShown
-                    : l10n.groupChatItDisappearsWithNoShown,
+                    ? l10n.groupChatAlbumItDisappearsWithNo
+                    : l10n.groupChatItDisappearsWithNo,
                 style: HaloType.sans(size: 13, color: HaloColors.text),
               ),
             ),
@@ -5402,6 +5919,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   @override
   void dispose() {
+    _rowTicks.dispose();
+    _phoneLateTimer?.cancel();
+    formatCache.removeListener(_formatsIn);
+    lockState.removeListener(_formatsAgain);
     chatGone(widget.groupId);
     showInChat.removeListener(_showAsked);
     _slow.dispose();
@@ -5678,6 +6199,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                       )
                     : const SizedBox(width: double.infinity, height: 0),
               ),
+              // a linked computer had this phone make it
+              EaseSize(
+                child: _madeFrom != null && _end == null
+                    ? _MadeFromLine(
+                        key: const ValueKey('made-from'),
+                        line: _madeFrom!,
+                        onClose: () {
+                          setState(() => _madeFrom = null);
+                          unawaited(appState.dropGroupMadeFrom(widget.groupId));
+                        },
+                      )
+                    : const SizedBox(width: double.infinity, height: 0),
+              ),
               // a send that has waited on tor a minute gets a way out
               ReconnectValve(
                 valve: torValve,
@@ -5766,21 +6300,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                                         // one unbuildable message must not cost the
                                         // whole conversation.
                                         try {
-                                          return _buildGroupRow(i);
-                                        } catch (e) {
-                                          dlog('group bubble failed: \$e');
-                                          return Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 6,
-                                            ),
-                                            child: Text(
-                                              l10n.groupChatThisMessageCanT,
-                                              style: HaloType.sans(
-                                                size: 12,
-                                                color: HaloColors.text,
-                                              ),
+                                          final row = _messages[i];
+                                          final id = _keyOf(row);
+                                          return KeyedSubtree(
+                                            key: ValueKey(id),
+                                            child: ListenableBuilder(
+                                              listenable: _rowTicks.of(id),
+                                              builder: (_, _) =>
+                                                  _groupRowSafe(i),
                                             ),
                                           );
+                                        } catch (e) {
+                                          dlog('group bubble failed: \$e');
+                                          return _brokenRow();
                                         }
                                       },
                                     ),
@@ -5820,12 +6352,43 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                         ),
                 ),
               ),
+              // on a computer: words handed to the phone, not sent by it yet
+              GrowSwap(
+                alignment: Alignment.topCenter,
+                child: _phoneWait()
+                    ? Padding(
+                        key: const ValueKey('answers-wait'),
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                        child: Text(
+                          l10n.chatInboxSendsWhenPhoneOnline,
+                          textAlign: TextAlign.center,
+                          style: HaloType.mono(
+                            size: 10,
+                            color: HaloColors.amberText,
+                          ),
+                        ),
+                      )
+                    : const SizedBox(
+                        key: ValueKey('answers-wait-none'),
+                        width: 0,
+                      ),
+              ),
               // grows in over the composer and folds away, as in the 1:1 chat
               GrowSwap(
                 alignment: Alignment.topCenter,
                 child: _replyTo != null
                     ? _ReplyQuoteBar(
                         target: _replyTo!,
+                        shown: _spoilerSafe(
+                          bubbleFormatKey(
+                            _replyTo!.msgUid,
+                            widget.groupId,
+                            out: _replyTo!.direction == 'out',
+                            from: _replyTo!.sender,
+                            group: true,
+                          ),
+                          _replyTo!.text,
+                        ),
                         onCancel: () {
                           setState(() => _replyTo = null);
                           _keepDraft();
@@ -5870,6 +6433,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             TrayStrip(tray: _tray),
+                            FormatBarAnchor(
+                              controller: _msgCtrl,
+                              focusNode: _composerFocus,
+                            ),
                             PasteFiles(
                               onFiles: _stage,
                               onPicture: _stagePicture,
@@ -5882,11 +6449,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                                 ghost: _ghost,
                                 burnSeconds: _burnSeconds,
                                 disguise: _disguise,
-                                onToggleGhost: _showBurnPicker,
-                                onLongPressGhost: _showBurnPicker,
+                                onTimer: _showBurnPicker,
                                 onSend: _send,
                                 onSendSilent: () => _send(silent: true),
                                 onAttach: _showAttachSheet,
+                                onFile: () =>
+                                    _showAttachSheet(start: SendTab.files),
+                                onPoll: _newPoll,
                                 onStickers: _showStickers,
                                 onCamera: _openGroupCamera,
                                 onVoice: _onVoice,
@@ -6146,7 +6715,12 @@ class _Header extends StatelessWidget {
           PaneBack(
             child: IconButton(
               tooltip: l10n.commonBack,
-              icon: Icon(Icons.chevron_left, color: HaloColors.text, size: 26),
+              icon: HandIcon(
+                Hand.back,
+                color: HaloColors.text,
+                size: 26,
+                pointing: true,
+              ),
               onPressed: onBack,
             ),
           ),
@@ -6162,31 +6736,38 @@ class _Header extends StatelessWidget {
                     // flies from: known from that list before the load
                     HaloHero(
                       tag: 'group-$groupId',
-                      child: Container(
-                        width: onDesktop ? 40 : 36,
-                        height: onDesktop ? 40 : 36,
-                        decoration: BoxDecoration(
-                          color: room
-                              ? HaloColors.violet.withValues(alpha: 0.14)
-                              : HaloColors.amberSoft,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: (room ? HaloColors.violet : HaloColors.amber)
-                                .withValues(alpha: 0.35),
-                            width: 0.6,
-                          ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          name.isEmpty
-                              ? '·'
-                              : name.characters.first.toUpperCase(),
-                          style: HaloType.serif(
-                            size: onDesktop ? 20 : 18,
-                            italic: true,
+                      child: GroupFace(
+                        groupId: groupId,
+                        size: onDesktop ? 40 : 36,
+                        radius: 10,
+                        on: !room && !ended,
+                        child: Container(
+                          width: onDesktop ? 40 : 36,
+                          height: onDesktop ? 40 : 36,
+                          decoration: BoxDecoration(
                             color: room
-                                ? HaloColors.violetText
-                                : HaloColors.amberText,
+                                ? HaloColors.violet.withValues(alpha: 0.14)
+                                : HaloColors.amberSoft,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color:
+                                  (room ? HaloColors.violet : HaloColors.amber)
+                                      .withValues(alpha: 0.35),
+                              width: 0.6,
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            name.isEmpty
+                                ? '·'
+                                : name.characters.first.toUpperCase(),
+                            style: HaloType.serif(
+                              size: onDesktop ? 20 : 18,
+                              italic: true,
+                              color: room
+                                  ? HaloColors.violetText
+                                  : HaloColors.amberText,
+                            ),
                           ),
                         ),
                       ),
@@ -6301,8 +6882,8 @@ class _Header extends StatelessWidget {
                     PinHeaderButton(count: pinnedCount, onTap: onPinned),
                     IconButton(
                       tooltip: l10n.groupChatSearchThisChat,
-                      icon: Icon(
-                        Icons.search,
+                      icon: HandIcon(
+                        Hand.search,
                         color: HaloColors.text2,
                         size: 21,
                       ),
@@ -6324,7 +6905,13 @@ class _Header extends StatelessWidget {
 class _ReplyQuoteBar extends StatelessWidget {
   final _GMsg target;
   final VoidCallback onCancel;
-  const _ReplyQuoteBar({required this.target, required this.onCancel});
+  // its words as they may show: no spoiler's
+  final String? shown;
+  const _ReplyQuoteBar({
+    required this.target,
+    required this.onCancel,
+    this.shown,
+  });
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -6360,7 +6947,7 @@ class _ReplyQuoteBar extends StatelessWidget {
                   )
                 else
                   Text(
-                    target.text,
+                    shown ?? target.text,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: HaloType.sans(size: 12.5, color: HaloColors.text),
@@ -6386,12 +6973,15 @@ class _Composer extends StatelessWidget {
   final bool ghost;
   final int burnSeconds;
   final bool disguise;
-  final VoidCallback onToggleGhost;
-  final VoidCallback onLongPressGhost;
+  final VoidCallback onTimer;
   final VoidCallback onSend;
   // held send: posted without sound on the members' phones
   final VoidCallback? onSendSilent;
+  // photos and videos: the send sheet on its gallery
   final VoidCallback onAttach;
+  // the send sheet on its files
+  final VoidCallback onFile;
+  final VoidCallback onPoll;
   final VoidCallback onStickers;
   final VoidCallback onCamera;
   final void Function(VoiceTake take) onVoice;
@@ -6409,11 +6999,12 @@ class _Composer extends StatelessWidget {
     required this.ghost,
     this.burnSeconds = 300,
     required this.disguise,
-    required this.onToggleGhost,
-    required this.onLongPressGhost,
+    required this.onTimer,
     required this.onSend,
     this.onSendSilent,
     required this.onAttach,
+    required this.onFile,
+    required this.onPoll,
     required this.onStickers,
     required this.onCamera,
     required this.onVoice,
@@ -6424,11 +7015,24 @@ class _Composer extends StatelessWidget {
     // a phone whose identity has moved has no engine running: a message
     // typed here would sit in the outbox for good. nowhere to type it.
     if (appState.movedAway) return const MovedStrip();
-    // a linked computer not confirmed as linked yet sends nothing
-    return LinkHeldSwap(child: Builder(builder: _composer));
+    // a linked computer not confirmed as linked yet types as ever: what is
+    // sent waits in the outbox until it is
+    return Builder(builder: _composer);
   }
 
-  Widget _composer(BuildContext context) {
+  Widget _composer(BuildContext context) => PlusBar(child: _bar(context));
+
+  // what the + sheet holds in a group
+  List<PlusTile> _tiles() => [
+    for (final k in plusKinds(group: true, desktop: onDesktop))
+      PlusTile(k, switch (k) {
+        PlusKind.photos => onAttach,
+        PlusKind.file => onFile,
+        _ => onPoll,
+      }),
+  ];
+
+  Widget _bar(BuildContext context) {
     final still = motionStill(context);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -6493,76 +7097,55 @@ class _Composer extends StatelessWidget {
           _MentionPicker(controller: controller, members: members),
           Row(
             children: [
-              PressScale(
-                label: ghost
-                    ? '${l10n.groupChatTimedMessages}, ${burnShort(burnSeconds)}'
-                    : l10n.groupChatTimedMessages,
-                onTap: onToggleGhost,
-                onLongPress: onLongPressGhost,
-                scale: 0.88,
-                child: SizedBox(
-                  width: 38,
-                  height: 38,
-                  child: Center(
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: ghost ? HaloColors.amber : HaloColors.surface3,
-                        boxShadow: ghost
-                            ? [
-                                BoxShadow(
-                                  color: HaloColors.amber.withValues(
-                                    alpha: 0.45,
-                                  ),
-                                  blurRadius: 12,
-                                  spreadRadius: 1,
-                                ),
-                              ]
-                            : null,
-                      ),
-                      alignment: Alignment.center,
-                      child: Icon(
-                        Icons.local_fire_department_outlined,
-                        size: 18,
-                        color: ghost ? HaloColors.onAmber : HaloColors.text2,
-                      ),
-                    ),
+              // the + takes the flame's circle: a tap opens its sheet, a
+              // hold the timer
+              SizedBox(
+                width: 38,
+                height: 38,
+                child: Center(
+                  child: ComposerPlus(
+                    timerOn: ghost,
+                    secs: burnSeconds,
+                    onTimer: onTimer,
+                    tiles: _tiles,
                   ),
                 ),
               ),
-              // how long, beside the flame while it is on
+              // how long, beside the + while a timer is on
               FlameTime(on: ghost, secs: burnSeconds),
               const SizedBox(width: 4),
-              // the camera that keeps its photos inside kryfo
-              if (!onDesktop)
-                PressScale(
-                  label: l10n.groupChatOpenTheCamera,
-                  onTap: onCamera,
-                  scale: 0.86,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 10),
-                    child: Icon(
-                      Icons.photo_camera_outlined,
-                      size: 22,
-                      color: HaloColors.text2,
-                    ),
-                  ),
-                ),
-              PressScale(
-                label: l10n.groupChatAttachAPhoto,
-                onTap: onAttach,
-                scale: 0.86,
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 10),
-                  child: Icon(
-                    Icons.add_photo_alternate_outlined,
-                    size: 22,
-                    color: HaloColors.text2,
-                  ),
-                ),
+              // the camera that keeps its photos inside kryfo. a computer
+              // has none: its file button sits here. either folds away
+              // while typing
+              FoldWhileTyping(
+                controller: controller,
+                child: onDesktop
+                    ? PressScale(
+                        label: l10n.plusSendFile,
+                        onTap: onFile,
+                        scale: 0.86,
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 10),
+                          child: HandIcon(
+                            Hand.file,
+                            size: 22,
+                            color: HaloColors.text2,
+                          ),
+                        ),
+                      )
+                    : PressScale(
+                        label: l10n.groupChatOpenTheCamera,
+                        onTap: onCamera,
+                        scale: 0.86,
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 10),
+                          child: HandIcon(
+                            Hand.camera,
+                            size: 22,
+                            color: HaloColors.text2,
+                          ),
+                        ),
+                      ),
               ),
               Expanded(
                 child: Container(
@@ -6592,31 +7175,35 @@ class _Composer extends StatelessWidget {
                             onSend: onSend,
                             child: ShiftTapGuard(
                               controller: controller,
-                              child: TextField(
-                                textDirection: dir,
-                                inputFormatters: const [UnmarkedInput()],
+                              child: PacedEditScroll(
                                 controller: controller,
-                                focusNode: focusNode,
-                                enableIMEPersonalizedLearning: false,
-                                style:
-                                    HaloType.sans(
-                                      size: 14,
-                                      color: HaloColors.text,
-                                    ).copyWith(
-                                      locale: hanLocaleOf(controller.text),
+                                builder: (scroll) => TextField(
+                                  scrollController: scroll,
+                                  textDirection: dir,
+                                  inputFormatters: const [UnmarkedInput()],
+                                  controller: controller,
+                                  focusNode: focusNode,
+                                  enableIMEPersonalizedLearning: false,
+                                  style:
+                                      HaloType.sans(
+                                        size: 14,
+                                        color: HaloColors.text,
+                                      ).copyWith(
+                                        locale: hanLocaleOf(controller.text),
+                                      ),
+                                  cursorColor: HaloColors.amber,
+                                  decoration: InputDecoration(
+                                    hint: ComposerHint(l10n.groupChatMessage),
+                                    border: InputBorder.none,
+                                    isCollapsed: true,
+                                    contentPadding: EdgeInsets.symmetric(
+                                      vertical: onDesktop ? 15 : 12,
                                     ),
-                                cursorColor: HaloColors.amber,
-                                decoration: InputDecoration(
-                                  hint: ComposerHint(l10n.groupChatMessage),
-                                  border: InputBorder.none,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.symmetric(
-                                    vertical: onDesktop ? 15 : 12,
                                   ),
+                                  minLines: 1,
+                                  maxLines: 5,
+                                  onSubmitted: (_) => onSend(),
                                 ),
-                                minLines: 1,
-                                maxLines: 5,
-                                onSubmitted: (_) => onSend(),
                               ),
                             ),
                           ),
@@ -6697,8 +7284,8 @@ class _Composer extends StatelessWidget {
                 : null,
           ),
           alignment: Alignment.center,
-          child: Icon(
-            Icons.arrow_upward_rounded,
+          child: HandIcon(
+            Hand.send,
             color: canSend ? HaloColors.onAmber : HaloColors.text3,
             size: 20,
           ),
@@ -6846,6 +7433,17 @@ class _MentionPicker extends StatelessWidget {
 
 class _GroupBubble extends StatelessWidget {
   final _GMsg m;
+  // the group's id, for the formatting's key
+  final String groupId;
+
+  // whose ranges the words are drawn with
+  FormatKey? get _fkey => bubbleFormatKey(
+    m.msgUid,
+    groupId,
+    out: m.direction == 'out',
+    from: m.sender,
+    group: true,
+  );
   final bool showSender;
   final String? senderBadge;
   final String? quotedText;
@@ -6905,6 +7503,7 @@ class _GroupBubble extends StatelessWidget {
   final ChatTranslation? translation;
   const _GroupBubble({
     required this.m,
+    this.groupId = '',
     this.lastInRun = true,
     this.transcripts,
     this.translation,
@@ -7050,34 +7649,18 @@ class _GroupBubble extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            if (senderBadge != null) ...[
-                              const SizedBox(width: 5),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 4,
-                                  vertical: 1,
+                            if (senderBadge != null)
+                              Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  start: 4,
                                 ),
-                                decoration: BoxDecoration(
-                                  color: HaloColors.amber.withValues(
-                                    alpha: 0.18,
-                                  ),
-                                  borderRadius: BorderRadius.circular(5),
-                                  border: Border.all(
-                                    color: HaloColors.amber.withValues(
-                                      alpha: 0.4,
-                                    ),
-                                  ),
-                                ),
-                                child: Text(
-                                  l10n.groupChatSupporter,
-                                  maxLines: 1,
-                                  style: HaloType.mono(
-                                    size: 9,
-                                    color: HaloColors.amberText,
-                                  ),
+                                // sized to this smaller name line; drawn a
+                                // tenth bigger without growing the line
+                                child: Transform.scale(
+                                  scale: 1.1,
+                                  child: const SupporterMark(size: 13),
                                 ),
                               ),
-                            ],
                           ],
                         ),
                       ),
@@ -7366,47 +7949,59 @@ class _GroupBubble extends StatelessWidget {
                                                       const EdgeInsets.symmetric(
                                                         vertical: 2,
                                                       ),
-                                                  child: VoiceMakingBubble(
-                                                    progress: m.making!,
-                                                    isOut: isOut,
+                                                  child: Align(
+                                                    alignment:
+                                                        AlignmentDirectional
+                                                            .centerStart,
+                                                    child: VoiceMakingBubble(
+                                                      progress: m.making!,
+                                                      isOut: isOut,
+                                                    ),
                                                   ),
                                                 )
                                               else if (isVoiceName(
                                                     m.fileName,
                                                   ) &&
                                                   m.filePath != null)
+                                                // at the start under a wider
+                                                // quote or name
                                                 Padding(
                                                   padding:
                                                       const EdgeInsets.symmetric(
                                                         vertical: 2,
                                                       ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      VoiceBubble(
-                                                        key: ValueKey(
-                                                          'gvb_${m.msgUid ?? m.filePath}',
-                                                        ),
-                                                        path: m.filePath!,
-                                                        isOut: isOut,
-                                                        disguised:
-                                                            m.voiceDisguised,
-                                                        onPlay: onAct,
-                                                        playKey:
+                                                  child: Align(
+                                                    alignment:
+                                                        AlignmentDirectional
+                                                            .centerStart,
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        VoiceBubble(
+                                                          key: ValueKey(
                                                             'gvb_${m.msgUid ?? m.filePath}',
-                                                        next: voiceAfter,
-                                                      ),
-                                                      VoiceTranscript(
-                                                        chat: transcripts,
-                                                        uid: m.msgUid,
-                                                        path: m.filePath!,
-                                                        isOut: isOut,
-                                                      ),
-                                                    ],
+                                                          ),
+                                                          path: m.filePath!,
+                                                          isOut: isOut,
+                                                          disguised:
+                                                              m.voiceDisguised,
+                                                          onPlay: onAct,
+                                                          playKey:
+                                                              'gvb_${m.msgUid ?? m.filePath}',
+                                                          next: voiceAfter,
+                                                        ),
+                                                        VoiceTranscript(
+                                                          chat: transcripts,
+                                                          uid: m.msgUid,
+                                                          path: m.filePath!,
+                                                          isOut: isOut,
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ),
                                                 )
                                               else if (m.filePath != null &&
@@ -7648,25 +8243,38 @@ class _GroupBubble extends StatelessWidget {
                                                       : () => onLongPress!(ctx),
                                                   child: writtenStart(
                                                     m.text,
-                                                    TranslatedBody(
-                                                      chat: translation,
-                                                      msgKey: trKeyOf(
-                                                        m.msgUid,
-                                                        m.came,
+                                                    spoilerFree(
+                                                      _fkey,
+                                                      m.text,
+                                                      (src) => TranslatedBody(
+                                                        chat: translation,
+                                                        msgKey: trKeyOf(
+                                                          m.msgUid,
+                                                          m.came,
+                                                        ),
+                                                        came: m.came,
+                                                        text: src ?? m.text,
+                                                        // not while a search marks its hits
+                                                        enabled:
+                                                            src != null &&
+                                                            query.isEmpty &&
+                                                            m.sticker == null,
+                                                        // ours only once the menu asked
+                                                        offers: !isOut,
+                                                        onAmber:
+                                                            isOut &&
+                                                            m.mediaPath == null,
+                                                        original: _words(
+                                                          m.text,
+                                                          isOut,
+                                                        ),
+                                                        translated: (t) =>
+                                                            _words(
+                                                              t,
+                                                              isOut,
+                                                              translated: true,
+                                                            ),
                                                       ),
-                                                      came: m.came,
-                                                      text: m.text,
-                                                      // theirs only, and not while a search marks its hits
-                                                      enabled:
-                                                          !isOut &&
-                                                          query.isEmpty &&
-                                                          m.sticker == null,
-                                                      original: _words(
-                                                        m.text,
-                                                        isOut,
-                                                      ),
-                                                      translated: (t) =>
-                                                          _words(t, isOut),
                                                     ),
                                                   ),
                                                 ),
@@ -7787,28 +8395,7 @@ class _GroupBubble extends StatelessWidget {
                                                   // it pops in when the send ends
                                                   // with the chat open
                                                   if (isOut)
-                                                    AnimatedSwitcher(
-                                                      duration:
-                                                          motionStill(context)
-                                                          ? Duration.zero
-                                                          : const Duration(
-                                                              milliseconds: 260,
-                                                            ),
-                                                      transitionBuilder:
-                                                          (
-                                                            c,
-                                                            a,
-                                                          ) => FadeTransition(
-                                                            opacity: a,
-                                                            child:
-                                                                ScaleTransition(
-                                                                  scale: Tween(
-                                                                    begin: 0.4,
-                                                                    end: 1.0,
-                                                                  ).animate(a),
-                                                                  child: c,
-                                                                ),
-                                                          ),
+                                                    TickSwap(
                                                       child:
                                                           !m.pending &&
                                                               !m.looksFailed &&
@@ -7990,8 +8577,11 @@ class _GroupBubble extends StatelessWidget {
   }
 
   // the words of a message, or of its translation in their place
-  Widget _words(String text, bool isOut) {
+  // [translated]: the words of a translation, drawn plain, as the ranges
+  // were put on other words
+  Widget _words(String text, bool isOut, {bool translated = false}) {
     final onAmberText = isOut && m.mediaPath == null;
+    final fkey = translated ? null : _fkey;
     return Padding(
       padding: m.mediaPath != null
           ? const EdgeInsets.fromLTRB(4, 6, 4, 0)
@@ -8000,31 +8590,45 @@ class _GroupBubble extends StatelessWidget {
       // a kryfo link is drawn as one,
       // otherwise @three-words in amber
       child: query.isNotEmpty
-          ? Text.rich(
-              TextSpan(
-                style: withHan(_bodyStyle(isOut), text),
-                children: searchLit(text, query, onAmber: onAmberText),
-              ),
-              textDirection: writtenDir(text),
+          ? ListenableBuilder(
+              listenable: formatCache,
+              builder: (context, _) {
+                // a hit shows no spoiler's words
+                final shown = formatCache.masked(fkey, text) ?? '';
+                return Text.rich(
+                  TextSpan(
+                    style: withHan(_bodyStyle(isOut), shown),
+                    children: searchLit(shown, query, onAmber: onAmberText),
+                  ),
+                  textDirection: writtenDir(shown),
+                );
+              },
             )
-          : text.contains('kryfo://')
-          ? KryfoLinkText(
+          : FormattedBody(
+              fkey: fkey,
               text: text,
               style: _bodyStyle(isOut),
-              onAmber: isOut && m.mediaPath == null,
-              linkColor: (isOut && m.mediaPath == null)
-                  ? HaloColors.onAmber
-                  : HaloColors.amber,
-            )
-          : Text.rich(
-              mentionRich(
-                text,
-                withHan(_bodyStyle(isOut), text),
-                accent: (isOut && m.mediaPath == null)
-                    ? HaloColors.onAmber
-                    : null,
-              ),
-              textDirection: writtenDir(text),
+              onAmber: onAmberText,
+              linkColor: onAmberText ? HaloColors.onAmber : HaloColors.amber,
+              plain: text.contains('kryfo://')
+                  ? KryfoLinkText(
+                      text: text,
+                      style: _bodyStyle(isOut),
+                      onAmber: isOut && m.mediaPath == null,
+                      linkColor: (isOut && m.mediaPath == null)
+                          ? HaloColors.onAmber
+                          : HaloColors.amber,
+                    )
+                  : Text.rich(
+                      mentionRich(
+                        text,
+                        withHan(_bodyStyle(isOut), text),
+                        accent: (isOut && m.mediaPath == null)
+                            ? HaloColors.onAmber
+                            : null,
+                      ),
+                      textDirection: writtenDir(text),
+                    ),
             ),
     );
   }
@@ -8326,7 +8930,7 @@ class _GroupBubble extends StatelessWidget {
       ),
       child: !reacted
           ? const SizedBox.shrink(key: ValueKey('no-chips'))
-          : Wrap(
+          : ReactionChipWrap(
               key: const ValueKey('chips'),
               spacing: 3,
               children: _buildReactionChips(m),
@@ -8366,6 +8970,66 @@ class _MissingPhoto extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: HaloType.mono(size: 11, color: HaloColors.text),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// the line in a group a linked computer had this phone make, and a way to
+// close it
+class _MadeFromLine extends StatelessWidget {
+  final String line;
+  final VoidCallback onClose;
+  const _MadeFromLine({super.key, required this.line, required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
+      decoration: BoxDecoration(
+        color: HaloColors.amber.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: HaloColors.amber.withValues(alpha: 0.3),
+          width: 0.5,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.computer_outlined, size: 15, color: HaloColors.amber),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text(
+                line,
+                style: HaloType.sans(
+                  size: 12.5,
+                  color: HaloColors.text,
+                  height: 1.4,
+                ),
+              ),
+            ),
+          ),
+          Semantics(
+            button: true,
+            label: l10n.commonClose,
+            child: PressScale(
+              onTap: onClose,
+              child: Container(
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                alignment: Alignment.center,
+                color: Colors.transparent,
+                child: Icon(
+                  Icons.close_rounded,
+                  size: 16,
+                  color: HaloColors.text2,
+                ),
+              ),
+            ),
           ),
         ],
       ),

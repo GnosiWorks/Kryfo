@@ -246,6 +246,39 @@ void main() {
       await _gone(t);
     });
 
+    // linked audit L4: the wipe on a linked computer tells its phone, by
+    // its own unlink's path
+    testWidgets('a linked computer\'s wipe goes the unlink\'s way', (t) async {
+      await _world(t);
+      linkedRoleForTest = true;
+      var wiped = 0;
+      deskWipeHere = () async => wiped++;
+      addTearDown(
+        () => deskWipeHere = () async {
+          throw StateError('test only');
+        },
+      );
+      await t.pumpWidget(devApp(const SettingsScreen(), still: true));
+      await _settle(t);
+      final row = find.text(l10n.settingsWipeKryfoFromThisShown);
+      await t.scrollUntilVisible(
+        row,
+        400,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await _settle(t);
+      await t.tap(row);
+      await _settle(t);
+      await t.tap(find.text(l10n.commonContinue));
+      await _settle(t);
+      await t.enterText(find.byType(TextField).last, l10n.settingsWipeWord);
+      await t.pump();
+      await t.tap(find.text(l10n.settingsWipeKryfo2));
+      await _settle(t);
+      expect(wiped, 1);
+      await _gone(t);
+    });
+
     testWidgets('a phone shows neither row', (t) async {
       await _world(t, desk: false);
       await t.pumpWidget(devApp(const SettingsScreen(), still: true));
@@ -304,10 +337,11 @@ void main() {
       final before = folder();
       // an erase would empty the folder, a wipe would ask the host
       final erases = _erases();
-      deskLinkErase = ({bool releaseHandle = false, bool thenLink = false}) async {
-        erases.add('erase');
-        data.deleteSync(recursive: true);
-      };
+      deskLinkErase =
+          ({bool releaseHandle = false, bool thenLink = false}) async {
+            erases.add('erase');
+            data.deleteSync(recursive: true);
+          };
       final calls = <String>[];
       t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         const MethodChannel('halo/platform'),
@@ -580,9 +614,8 @@ void main() {
     test('the channel carries the link to the host', () async {
       TestWidgetsFlutterBinding.ensureInitialized();
       final asked = <Object?>[];
-      final m = TestDefaultBinaryMessengerBinding
-          .instance
-          .defaultBinaryMessenger;
+      final m =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       m.setMockMethodCallHandler(const MethodChannel('halo/platform'), (
         c,
       ) async {

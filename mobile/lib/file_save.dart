@@ -36,21 +36,30 @@ String? saveAnswerLine(SaveAnswer a) => switch (a.state) {
   SaveState.full => l10n.fileNotSavedNoSpace,
 };
 
+/// a test's stand-in for the whole save
+@visibleForTesting
+Future<void> Function(String path, String? name)? saveReceivedFileForTest;
+
 Future<void> saveReceivedFile(
   BuildContext context,
   String path,
   String? name,
 ) async {
+  if (saveReceivedFileForTest case final f?) return f(path, name);
   if (savingFiles.value.contains(path)) return;
   _saving(path, true);
   SaveAnswer? answer;
   String? copy;
   try {
     final facts = await readFileFacts(path, name);
-    final shown = safeFileName(name, facts: facts);
+    final shown = safeFileName(
+      name == null ? null : await pictureNameByBytes(path, name),
+      facts: facts,
+    );
     String? from = path;
     // an app installer is never media, whatever it is called
-    if (!facts.installer && await sendLaneCleans(path, name ?? '')) {
+    if (!facts.installer &&
+        await sendLaneCleans(path, name ?? '', docs: false)) {
       final out = await cleanedForSave(
         path,
         name,

@@ -13,6 +13,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/foundation.dart';
 
 import 'album.dart' show AlbumTag;
@@ -22,6 +23,7 @@ import 'image_strip.dart' show cleanSavedPhoto;
 import 'main.dart'
     show
         DeviceSent,
+        DeviceHanded,
         DeviceCannotReach,
         kNotFromDevice,
         appState,
@@ -35,9 +37,11 @@ import 'main.dart'
         AppStateContacts,
         AppStateFiles,
         AppStateRefresh;
-import 'file_drop.dart' show DropFrame, dropFits, dropFallsBack, kOldFileBytes;
+import 'file_drop.dart'
+    show DropFrame, dropFits, dropFallsBack, kFreeFileBytes, kOldFileBytes;
 import 'media_progress.dart';
 import 'media_resend.dart' show kMaxFileSlices;
+import 'share_offline/app_file.dart' show isAppFileName;
 import 'message_envelope.dart';
 import 'signal_session.dart';
 import 'text_send.dart' show kSendBlocked;
@@ -99,22 +103,32 @@ Future<void> whenMediaFree(String msgUid) {
 int _mediaGrind(String seed) => grindPow(seed, powBits);
 
 // a nonce depends on its seed alone, and a photo's seed is its caption,
-// mostly none: one ground is kept, not ground again for every photo of an
-// album or every pass of the outbox
-final Map<String, int> _powKept = {};
+// mostly none: one grind is kept, not run again for every photo of an
+// album or every pass of the outbox. the grind itself is kept, so an
+// album's sends that start together wait on one. keyed by the caption's
+// hash: no caption stays in memory as text
+final Map<String, Future<int>> _powKept = {};
+
+String _powKey(String seed) => sha256.convert(utf8.encode(seed)).toString();
 
 /// the stranger's nonce for [seed], ground once per process
-Future<int> mediaPow(
-  String seed, {
-  Future<int> Function(String seed)? grind,
-}) async {
-  final kept = _powKept[seed];
+Future<int> mediaPow(String seed, {Future<int> Function(String seed)? grind}) {
+  final key = _powKey(seed);
+  final kept = _powKept[key];
   if (kept != null) return kept;
-  final n = await (grind ?? (s) => compute(_mediaGrind, s))(seed);
   if (_powKept.length >= 32) _powKept.remove(_powKept.keys.first);
-  _powKept[seed] = n;
-  return n;
+  final f = (grind ?? (s) => compute(_mediaGrind, s))(seed);
+  _powKept[key] = f;
+  // a grind that failed is not kept: the next send grinds again
+  f.catchError((Object _) {
+    if (identical(_powKept[key], f)) _powKept.remove(key);
+    return 0;
+  });
+  return f;
 }
+
+@visibleForTesting
+Iterable<String> get mediaPowKeys => _powKept.keys;
 
 // base64 characters per slice on the wire. 12288 bytes of file make
 // exactly 16384 characters, so slicing the file and slicing its base64
@@ -232,14 +246,26 @@ Future<String> _sendChunkedMediaInner({
   Future<bool> Function()? blockedHere,
 }) async {
   var torWait = 0;
-  while (!appState.torReady && torWait < 300000) {
-    // a stop while tor is down lets go of the row at once
-    if (mediaCancelled.contains(msgUid)) return 'cancelled';
-    await Future.delayed(const Duration(milliseconds: 400));
-    torWait += 400;
+  // the bubble says why it waits, not a bare clock
+  if (!appState.torReady) mediaWaitingNetSet(msgUid, true);
+  try {
+    while (!appState.torReady && torWait < 300000) {
+      // a stop while tor is down lets go of the row at once
+      if (mediaCancelled.contains(msgUid)) return 'cancelled';
+      await Future.delayed(const Duration(milliseconds: 400));
+      torWait += 400;
+    }
+  } finally {
+    mediaWaitingNetSet(msgUid, false);
   }
   if (mediaCancelled.contains(msgUid)) return 'cancelled';
   if (!appState.torReady) return 'error: tor not ready';
+  // the proof a stranger's gate asks is ground while the photo is cleaned
+  // and goes up, so the label never steps back to preparing after the
+  // upload. a send that ends early leaves it kept for the next
+  var powDone = false;
+  final powF = needPow ? mediaPow(caption) : null;
+  powF?.then<void>((_) => powDone = true, onError: (Object _) {});
   // a gif or a voice note shows no share on either side: it just appears
   final gif = quietMedia(path, fileName: fileName, voice: voice);
   // a photo is cleaned on every send, retries and the outbox included
@@ -267,6 +293,14 @@ Future<String> _sendChunkedMediaInner({
   if (total > 1 && only == null && await appState.dropsFor(peerId)) {
     final bytes = await File(path).length();
     if (dropFits(bytes)) {
+      // past the slices only the files service carries it: off the private
+      // route tor may be asleep or still starting, and it is waited for,
+      // never refused. a smaller one falls back to slices at once
+      if (bytes > kOldFileBytes && !await appState.filesLaneUp(msgUid)) {
+        return mediaCancelled.contains(msgUid)
+            ? 'cancelled'
+            : 'error: drop tor';
+      }
       mediaProgressStart(
         msgUid,
         chatKey: progressKey,
@@ -289,6 +323,24 @@ Future<String> _sendChunkedMediaInner({
       } else {
         return 'error: drop ${r.replaceFirst('error: ', '')}';
       }
+    } else if (bytes > kFreeFileBytes &&
+        !voice &&
+        isAppFileName(fileName) &&
+        await appState.appFileFor(peerId)) {
+      // kryfo's own app file, to a phone that takes it: in parts, and only
+      // once its signature checks out against the pinned key
+      mediaProgressStart(msgUid, chatKey: progressKey, bytes: bytes);
+      final (whole, r) = await appState.sendAppFileDrop(
+        path: path,
+        uid: msgUid,
+        peer: peerId,
+      );
+      if (mediaCancelled.contains(msgUid) || r == 'error: cancelled') {
+        return 'cancelled';
+      }
+      if (whole == null) return 'error: drop ${r.replaceFirst('error: ', '')}';
+      drop = whole;
+      total = 1;
     }
   }
   // a phone that takes slices only takes so many of a file: past that it
@@ -311,8 +363,14 @@ Future<String> _sendChunkedMediaInner({
     );
   }
   int? pow;
-  if (needPow) {
-    pow = await mediaPow(caption);
+  if (powF != null) {
+    // a proof still being ground: preparing, not 0%
+    if (!powDone) mediaPreparingSet(msgUid, true);
+    try {
+      pow = await powF;
+    } finally {
+      mediaPreparingSet(msgUid, false);
+    }
   }
   final now = DateTime.now().millisecondsSinceEpoch;
   final written = writtenAt ?? now;
@@ -346,6 +404,9 @@ Future<String> _sendChunkedMediaInner({
   bool? pairWay;
   String? failure;
   var parked = false;
+  // a linked device's slices handed to its phone, which sends them: the
+  // row waits for the phone's copy, as a handed text does
+  var handed = false;
   // parked by a decoy opening, not by a route
   var held = false;
   var blocked = false;
@@ -441,8 +502,10 @@ Future<String> _sendChunkedMediaInner({
         final sealed = await signalSeal(peerId, wrapped);
         cipher = sealed.cipher;
         sealedOn = sealed.ident;
-      } on DeviceSent {
-        // a linked device: this slice's copies went from here
+      } on DeviceSent catch (e) {
+        // a linked device: this slice's copies went from here, or to the
+        // phone
+        if (e is DeviceHanded) handed = true;
         done.add(i);
         if (ended) return;
         quiet = 0;
@@ -603,5 +666,5 @@ Future<String> _sendChunkedMediaInner({
     chunkDone.remove(msgUid);
     chunkDoneAt.remove(msgUid);
   }
-  return 'ok';
+  return handed ? 'parked' : 'ok';
 }

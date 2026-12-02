@@ -252,12 +252,11 @@ SharedLists _sortApart(
 Future<SharedLists> loadShared(String chatId, {bool group = false}) async {
   if (!group) return sortSharedSoon(await session.mediaFor(chatId));
   final both = await Future.wait([
-    session.loadGroupMessages(chatId),
+    session.groupMediaFor(chatId),
     session.blockedIds(),
   ]);
-  final rows = both[0] as List<Map<String, Object?>>;
   return sortSharedSoon(
-    rows.reversed.toList(),
+    both[0] as List<Map<String, Object?>>,
     blocked: both[1] as Set<String>,
   );
 }

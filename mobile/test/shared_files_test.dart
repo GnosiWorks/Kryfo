@@ -4,9 +4,11 @@
 // that opens kryfo's own viewer, and the contact page's rows that lead there
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
 import 'package:kryfo/l10n/dates.dart' show monthMaybeYear;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
@@ -470,6 +472,37 @@ void main() {
         await t.tap(find.text(l10n.filesRemoveDownloadYes));
         await t.pumpAndSettle();
         expect(gone, ['u1']);
+      });
+
+      testWidgets('on a computer a right click opens the same menu', (t) async {
+        chatShown('p');
+        addTearDown(() => chatGone('p'));
+        Future<void> rightClick() async {
+          final g = await t.startGesture(
+            t.getCenter(find.text('route')),
+            kind: PointerDeviceKind.mouse,
+            buttons: kSecondaryMouseButton,
+          );
+          await g.up();
+          await t.pumpAndSettle();
+        }
+
+        await openFiles(t, [file('route.pdf', when, path: '/f/1', uid: 'u1')]);
+        await rightClick();
+        expect(find.text(l10n.filesShowInChat), findsNothing);
+        onDesktop = true;
+        addTearDown(() => onDesktop = false);
+        await t.pumpWidget(const SizedBox());
+        await openFiles(t, [file('route.pdf', when, path: '/f/1', uid: 'u1')]);
+        await rightClick();
+        for (final w in [
+          l10n.filesOpen,
+          l10n.chatForward,
+          l10n.filesShowInChat,
+          l10n.filesRemoveDownload,
+        ]) {
+          expect(find.text(w), findsOneWidget, reason: w);
+        }
       });
 
       testWidgets('two of one name say which is ours and which came', (

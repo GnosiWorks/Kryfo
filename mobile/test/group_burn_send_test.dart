@@ -231,7 +231,12 @@ void main() {
     ]) {
       final body = bodyOf(screen, fn);
       expect(body, isNot(contains('millisecondsSinceEpoch +')), reason: fn);
-      expect(body, contains('await _burnFrom(uid, ok)'), reason: fn);
+      // a computer's words waiting for a relay or the phone light nothing
+      expect(
+        body,
+        matches(RegExp(r'await _burnFrom\(uid, ok( && !waits)?\)')),
+        reason: fn,
+      );
       expect(body, contains('live.burnAt = burnAt'), reason: fn);
     }
   });

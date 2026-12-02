@@ -23,6 +23,8 @@ import 'pin_flow_fakes.dart' show app;
 
 class _Engine implements HaloEngine {
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {};
   @override
   String setTransportMode(String mode) => mode;
@@ -92,10 +94,10 @@ void main() {
 
   group('the app', () {
     setUp(() {
-    // a relay answered before in this process, and the start's new
-    // messages are in: a quiet relay is waited for, not still connecting
-    appState.everUsableForTest = true;
-    appState.startCaughtForTest = true;
+      // a relay answered before in this process, and the start's new
+      // messages are in: a quiet relay is waited for, not still connecting
+      appState.everUsableForTest = true;
+      appState.startCaughtForTest = true;
       SharedPreferences.setMockInitialValues({});
       FlutterSecureStorage.setMockInitialValues({});
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -164,10 +166,10 @@ void main() {
 
   group('the pill', () {
     setUp(() {
-    // a relay answered before in this process, and the start's new
-    // messages are in: a quiet relay is waited for, not still connecting
-    appState.everUsableForTest = true;
-    appState.startCaughtForTest = true;
+      // a relay answered before in this process, and the start's new
+      // messages are in: a quiet relay is waited for, not still connecting
+      appState.everUsableForTest = true;
+      appState.startCaughtForTest = true;
       SharedPreferences.setMockInitialValues({});
       FlutterSecureStorage.setMockInitialValues({});
       appState.sendModeForTest = 'private';

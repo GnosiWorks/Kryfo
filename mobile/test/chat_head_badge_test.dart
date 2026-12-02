@@ -8,7 +8,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
 import 'package:kryfo/devchat/dev_chat.dart' show devChatTables;
-import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/main.dart'
     show
         appState,
@@ -22,6 +21,8 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
+import 'package:kryfo/supporter.dart' show SupporterTier;
+import 'package:kryfo/widgets/supporter_mark.dart';
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -126,11 +127,17 @@ void main() {
       ),
     );
     await settle(t);
-    expect(find.text(l10n.chatSupporter), findsNothing);
+    expect(find.byType(SupporterMark), findsNothing);
     await badge(t, 'guardian');
-    expect(find.text(l10n.chatSupporter), findsOneWidget);
+    // not proved yet: a supporter's mark whatever the word says
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is SupporterMark && w.tier == SupporterTier.supporter,
+      ),
+      findsOneWidget,
+    );
     await badge(t, null);
-    expect(find.text(l10n.chatSupporter), findsNothing);
+    expect(find.byType(SupporterMark), findsNothing);
     await devClose(t);
   });
 }

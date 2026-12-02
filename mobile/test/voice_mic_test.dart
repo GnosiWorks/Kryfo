@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show SemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/screen_awake.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_guard.dart' show lockGuard;
 import 'package:kryfo/lock_state.dart' show lockState;
@@ -23,12 +24,14 @@ import 'package:kryfo/picked.dart' show voiceFreeBytes;
 import 'package:kryfo/voice_length.dart' show kVoiceMax;
 import 'package:kryfo/voice_live.dart' show voiceRecording;
 import 'package:kryfo/voice_mask.dart' show LiveMask, MaskJob;
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/media_bubbles.dart' show VoiceMakingBubble;
 import 'package:kryfo/widgets/voice_mic.dart';
 import 'package:kryfo/widgets/voice_parts.dart' show VoiceRecordBar;
 
 import 'a11y_fakes.dart' show hearAnnouncements;
 import 'dev_chat_fakes.dart';
+import 'hand_find.dart';
 
 void _mock(String channel, Future<Object?> Function(MethodCall c)? h) =>
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -246,6 +249,8 @@ void main() {
     double scale = 1,
     Size size = const Size(1000, 1800),
     bool reader = false,
+    void Function(bool on)? onRecording,
+    VoidCallback? onRecordingTick,
   }) => devOpen(
     t,
     Scaffold(
@@ -257,7 +262,12 @@ void main() {
             child: Builder(
               builder: (ctx) => MediaQuery(
                 data: MediaQuery.of(ctx).copyWith(accessibleNavigation: reader),
-                child: HoldToTalkMic(disguise: disguise, onSend: sent.add),
+                child: HoldToTalkMic(
+                  disguise: disguise,
+                  onSend: sent.add,
+                  onRecording: onRecording,
+                  onRecordingTick: onRecordingTick,
+                ),
               ),
             ),
           ),
@@ -313,6 +323,138 @@ void main() {
     await devClose(t);
     await settle(t);
   }
+
+  group('the screen while it records', () {
+    final told = <bool>[];
+    setUp(() {
+      told.clear();
+      resetScreenAwakeForTest();
+      screenAwakeSet = (on) async => told.add(on);
+    });
+    tearDown(() {
+      resetScreenAwakeForTest();
+      screenAwakeSet = (_) async {};
+    });
+
+    testWidgets('on from the hold to the send, then let sleep', (t) async {
+      await open(t);
+      expect(screenHeldAwake, isFalse);
+      final g = await hold(t);
+      expect(screenHeldAwake, isTrue);
+      await g.moveBy(const Offset(0, -100));
+      await t.pump();
+      await g.up();
+      await settle(t);
+      // locked, no finger on it: still on
+      expect(screenHeldAwake, isTrue);
+      await t.tap(find.bySemanticsLabel(l10n.commonSend));
+      await settle(t);
+      expect(screenHeldAwake, isFalse);
+      expect(told, [true, false]);
+      await close(t);
+    });
+
+    testWidgets('thrown away: let sleep too', (t) async {
+      await open(t);
+      final g = await hold(t);
+      await g.moveBy(const Offset(0, -100));
+      await t.pump();
+      await g.up();
+      await t.pump();
+      await t.tap(find.bySemanticsLabel(l10n.voiceDeleteNote));
+      await shredded(t, recording!);
+      expect(screenHeldAwake, isFalse);
+      await close(t);
+    });
+
+    testWidgets('the chat closed while it records: let sleep', (t) async {
+      await open(t);
+      final g = await hold(t);
+      expect(screenHeldAwake, isTrue);
+      await g.up();
+      await close(t);
+      expect(screenHeldAwake, isFalse);
+    });
+  });
+
+  group('the recording indicator', () {
+    final said = <bool>[];
+    var ticks = 0;
+    setUp(() {
+      said.clear();
+      ticks = 0;
+    });
+    Future<void> openTold(WidgetTester t) =>
+        open(t, onRecording: said.add, onRecordingTick: () => ticks++);
+
+    testWidgets('told as it records and once as the note goes', (t) async {
+      await openTold(t);
+      final g = await hold(t);
+      expect(said, [true]);
+      await t.pump(const Duration(seconds: 3));
+      expect(ticks, greaterThanOrEqualTo(2));
+      await g.up();
+      await settle(t);
+      expect(sent, hasLength(1));
+      expect(said, [true, false]);
+      await close(t);
+      expect(said, [true, false]);
+    });
+
+    testWidgets('thrown away, it stops', (t) async {
+      await openTold(t);
+      final g = await hold(t);
+      await g.moveBy(const Offset(-60, 0));
+      await t.pump();
+      await g.moveBy(const Offset(-60, 0));
+      await t.pump();
+      await g.up();
+      await shredded(t, recording!);
+      expect(said, [true, false]);
+      await close(t);
+    });
+
+    testWidgets('stopped into the preview it stops, and the send says '
+        'nothing more', (t) async {
+      await openTold(t);
+      await toPreview(t);
+      expect(said, [true, false]);
+      final n = ticks;
+      await t.pump(const Duration(seconds: 3));
+      expect(ticks, n);
+      await t.tap(find.bySemanticsLabel(l10n.commonSend));
+      await settle(t);
+      expect(said, [true, false]);
+      await close(t);
+    });
+
+    testWidgets('the chat closed while it records: it stops', (t) async {
+      await openTold(t);
+      final g = await hold(t);
+      await g.moveBy(const Offset(0, -100));
+      await t.pump();
+      await g.up();
+      await t.pump();
+      expect(said, [true]);
+      await close(t);
+      expect(sent, isEmpty);
+      expect(said.last, isFalse);
+      expect(said.where((x) => !x), hasLength(1));
+    });
+
+    testWidgets('the app lock while it records: it stops', (t) async {
+      await openTold(t);
+      final g = await hold(t);
+      await g.moveBy(const Offset(0, -100));
+      await t.pump();
+      await g.up();
+      await t.pump();
+      lockGuard.locking();
+      await settle(t);
+      expect(said, [true, false]);
+      await close(t);
+    });
+  });
 
   group('the longest note', () {
     tearDown(() => HoldToTalkMicState.maxLength = kVoiceMax);
@@ -1006,7 +1148,7 @@ void main() {
       expect(box.width, greaterThanOrEqualTo(48));
       expect(box.height, greaterThanOrEqualTo(48));
       // the icon sits in the middle, well in from the screen's edge
-      final icon = t.getRect(find.byIcon(Icons.mic_none_rounded));
+      final icon = t.getRect(findHand(Hand.mic));
       expect(icon.center.dx, closeTo(box.center.dx, 0.5));
       expect(500 - icon.right, greaterThanOrEqualTo(24));
       await close(t);

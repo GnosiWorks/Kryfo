@@ -154,6 +154,9 @@ class AppState extends ChangeNotifier {
   // uids being processed right now, to dedup near-simultaneous arrivals
   // (preview re-send racing a manual retry) before the db write lands.
   final Set<String> _inflightUids = <String>{};
+  // a plain message being filed, by sender, chat and uid: a second copy
+  // waits for the first (_fileArrival)
+  final Map<String, Future<void>> _uidArriving = {};
   // fetch rows a pass or an open's seal of left files is on: one at a time
   final Set<String> _fetchRowsBusy = <String>{};
   // messages their sender took back, by sender and uid, with when. a
@@ -323,6 +326,9 @@ class AppState extends ChangeNotifier {
     write: (k, v) => v == null
         ? secureStore.delete(key: k)
         : secureStore.write(key: k, value: v),
+    newer: (i, landed) => _newerInviteOfMine(i, landed),
+    renew: (i) => _renewAfterRestore(i),
+    gone: () => setMyHandle(null),
   );
 
   // one switch at a time: two quick taps must not leave the engine in one
@@ -370,6 +376,12 @@ class AppState extends ChangeNotifier {
   String _docsPath = '';
   // tor is down because this side took it down
   bool _torHeld = false;
+  // the first ask for tor off private (torWanted), and the one rebuild at
+  // the end of its grace
+  DateTime? _torAskedAt;
+  Timer? _torAskTimer;
+  // how long a feature that needs tor waits on fast before it says so
+  static const torAskGrace = Duration(seconds: 25);
   bool _checking = false;
   bool _inFront = false;
   Timer? _sleepTimer;
@@ -389,6 +401,10 @@ class AppState extends ChangeNotifier {
   // would show
   int _quietSince = 0;
   int _quietJobs = 0;
+  // tor's counts and its last reconnect as they stood when the decoy
+  // opened: it shows only what came after
+  Map<String, dynamic> _quietTor = const {};
+  String _quietReconnect = '';
 
   // when an arrival was last sealed for the hidden chats, in this process
   int _lastSealAt = 0;
@@ -543,6 +559,12 @@ class AppState extends ChangeNotifier {
   // under another key
   bool _handleForeign = false;
 
+  // the strangers whose @name hint this run asked the registry about
+  final _requestLookups = RequestLookups();
+
+  // every read of someone's @name, one at a time and far apart
+  final _registryPace = RegistryPace();
+
   // one claim at a time: the registry takes one a second, so two never
   // share one
   Future<void>? _repointRun;
@@ -558,6 +580,11 @@ class AppState extends ChangeNotifier {
   // in a session switch would otherwise hold the decoy's reveal alone
   bool? _secureSent;
   bool? _recentsSent;
+  bool? _blockAiSent;
+
+  // the app-wide block of screenshots and assistants, one for the phone:
+  // the decoy and the hidden chats see the same
+  bool _blockAi = false;
 
   // the first fill of the search index for a history from before it: a
   // batch, a pause, the next, so the app never waits on it. each container
@@ -681,6 +708,12 @@ class AppState extends ChangeNotifier {
   // bumped whenever something changes for a peer's thread. open chats
   // compare against this instead of reloading on every notify.
   final Map<String, int> _chatRev = {};
+  // the last few bumps of each chat's rev, each with the rows it was about
+  // (null: any row). an open chat reads only those rows (chatTouchedSince)
+  final Map<String, List<(int, Set<String>?)>> _chatTouch = {};
+  // the rows a payload under way changed, for its bump once all is
+  // written. null: rows it did not name
+  final Map<String, Set<String>?> _touchPending = {};
 
   bool _draining = false;
   bool _polling = false;
@@ -693,6 +726,8 @@ class AppState extends ChangeNotifier {
   // how many times it has been torn down on purpose. see engine/route.go.
   bool _routeOK = true;
   int _routeGen = 0;
+  // the engine says our relays are down while tor carries
+  bool _relaysDown = false;
   // the last time a relay answered (the transport rows' up), for the
   // linked devices' clocks: a network alone is not being in touch
   int? _relayUpAt;
@@ -739,6 +774,9 @@ class AppState extends ChangeNotifier {
   // network; a stuck one under half way is a blocked one.
   int _pctBest = -1;
   DateTime? _pctMovedAt;
+  // when tor last went from up back to starting (a bounce), null once it
+  // left starting again
+  DateTime? _bounceAt;
 
   // neither of our servers answers, and fast uses nothing else.
   DateTime? _relayDownSince;
@@ -851,6 +889,9 @@ class AppState extends ChangeNotifier {
   String? bootError;
   // the key store stopped answering: a new process is what clears it
   bool bootStuck = false;
+  // the phone had no room for a write: freeing space is the way out, never
+  // a fresh start
+  bool bootFull = false;
 
   AppLifecycleListener? _seen;
   AppLifecycleListener? _fcResume;
@@ -1020,6 +1061,8 @@ class AppState extends ChangeNotifier {
   // rooms whose creator said this phone's join found no seat, by the
   // container they are in, until it knocks again, is let in or leaves
   final Set<String> _roomsFull = {};
+  // the member list each group's admin texts last carried, and when
+  final Map<String, ({String sum, int at})> _rosterRode = {};
   static String _fullKey(HaloContainer c, String groupId) => '${c.id} $groupId';
 
   // how long a key taken out is still heard while messages it sent before

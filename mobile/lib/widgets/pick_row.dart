@@ -3,6 +3,7 @@
 // were given with the id under it, the face they chose, a tick that fills
 import 'package:flutter/material.dart';
 
+import '../contact_name.dart';
 import '../theme.dart';
 import 'kryfo_avatar.dart';
 import 'motion.dart' show motionStill;
@@ -31,7 +32,7 @@ class PickRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = nickname ?? id;
+    final n = contactName(id, nickname);
     final d = motionStill(context)
         ? Duration.zero
         : const Duration(milliseconds: 160);
@@ -40,7 +41,7 @@ class PickRow extends StatelessWidget {
       container: true,
       button: true,
       selected: picked,
-      label: name,
+      label: n.main,
       child: PressScale(
         scale: 0.98,
         onTap: onTap,
@@ -56,7 +57,7 @@ class PickRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        name,
+                        n.main,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: HaloType.sans(
@@ -65,9 +66,9 @@ class PickRow extends StatelessWidget {
                           color: HaloColors.text,
                         ),
                       ),
-                      if (nickname != null)
+                      if (n.under case final u?)
                         Text(
-                          id,
+                          u,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: HaloType.mono(

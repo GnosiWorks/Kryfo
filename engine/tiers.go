@@ -106,19 +106,20 @@ func setTransportMode(m string) string {
 }
 
 // the mode lands, and what was bound to the old route lets go. the route
-// ends before the mode is stored: a relay connection dialled after that
-// has its list and its client from the same mode
+// ends before the mode is stored, and the new route is taken only after
+// it: a connection on the new route has its list and its client from the
+// new mode
 func switchMode(m string) (prev string) {
 	prev = currentMode()
 	if prev == m {
 		return prev
 	}
-	endRoute()
-	transportMode.Store(m)
+	endRouteThen(func() { transportMode.Store(m) })
 	// what answered the old way proves nothing about this one
 	routeBump()
 	// every runner starts again: the public relays' list is chosen anew
 	liveNewRun()
+	rotNewRun()
 	log.Printf("transport: mode %s -> %s", prev, m)
 	// the cached client is bound to one route; drop it so the next
 	// connection is built the new way.

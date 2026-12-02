@@ -21,6 +21,7 @@ import 'message_menu.dart' show AsideNote;
 import 'motion.dart' show kHouseCurve, motionStill;
 import 'press_scale.dart';
 import 'text_ground.dart';
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 /// the tag a file's tile shares with its viewer's head, so it flies between
 /// them. [id] tells the chat's copy from the files tab's
@@ -55,7 +56,7 @@ Future<void> openFileViewer(
     // where it opens from: the bubble the tap was in, when it is on screen
     final box = context.findRenderObject();
     final tapped = box is RenderBox && box.attached && box.hasSize
-        ? box.localToGlobal(Offset.zero) & box.size
+        ? deskBoxRect(box)
         : null;
     final shown = landing == null ? null : shownAt?.call(tapped);
     final from = shown ?? tapped;
@@ -238,7 +239,7 @@ Rect? _laidOut(GlobalKey landing) {
   final ro = landing.currentContext?.findRenderObject();
   if (ro is! RenderBox || !ro.attached || !ro.hasSize) return null;
   try {
-    return ro.localToGlobal(Offset.zero) & ro.size;
+    return deskBoxRect(ro);
   } catch (_) {
     return null;
   }
@@ -454,27 +455,53 @@ class FileNameLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (stem, ext) = splitFileName(shown);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      textDirection: fileNameDir(stem),
-      children: [
-        Flexible(
-          child: Text(
-            stem,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textDirection: fileNameDir(stem),
-            style: style,
+    // the extension never runs past the line: on a narrow line at a large
+    // text size it is cut too
+    return LayoutBuilder(
+      builder: (_, c) => Row(
+        mainAxisSize: MainAxisSize.min,
+        textDirection: fileNameDir(stem),
+        children: [
+          Flexible(
+            child: Text(
+              stem,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textDirection: fileNameDir(stem),
+              style: style,
+            ),
           ),
-        ),
-        if (ext.isNotEmpty)
-          Text(
-            ext,
-            maxLines: 1,
-            textDirection: TextDirection.ltr,
-            style: style,
-          ),
-      ],
+          if (ext.isNotEmpty)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: c.maxWidth),
+              child: Text(
+                ext,
+                maxLines: 1,
+                textDirection: TextDirection.ltr,
+                style: style,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// a viewer's head or bar on a short screen: it keeps at most [share] of
+/// the height and scrolls inside it, so the lines keep their room. a screen
+/// 700 dp tall or more lays it out as it is
+class ViewerShortFit extends StatelessWidget {
+  final double share;
+  final Widget child;
+  const ViewerShortFit({super.key, required this.share, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.sizeOf(context).height;
+    if (h >= 700) return child;
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: h * share),
+      child: SingleChildScrollView(child: child),
     );
   }
 }

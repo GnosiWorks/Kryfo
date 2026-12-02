@@ -15,14 +15,20 @@ const _owner = {
   'lib/devices/own_devices.dart',
   // linking one, and the notice of a new one: the owner's alone
   'lib/screens/link_screens.dart',
+  'lib/notifications.dart',
   'lib/devices/own_device_store.dart',
   'lib/app/link_app.dart',
   // removing them and a linked device's own end: the owner's devices alone
   'lib/devices/own_unlink.dart',
   'lib/devices/linked_lock.dart',
   'lib/main.dart',
+  // a linked computer's own start check, its unlink there
+  'lib/screens/link_check_screen.dart',
   // the notice card, shown only to the owner, never on a contact's page
   'lib/screens/home_screen.dart',
+  // what a computer of mine asked the phone for, and the "made from your
+  // computer" line it leaves: on my own phone only, never sent to members
+  'lib/app/devices_ask_app.dart',
 };
 
 // the one devices message with a number: days left, about your own device

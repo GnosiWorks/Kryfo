@@ -40,7 +40,7 @@ func TestPinnedParses(t *testing.T) {
 	if b := m.Bundle("de-fr"); len(b) != 0 {
 		t.Fatalf("pack for a direction with no model: %+v", b)
 	}
-	if len(m.Packs()) != 32 {
+	if len(m.Packs()) != 40 {
 		t.Fatalf("packs %v", m.Packs())
 	}
 }

@@ -488,7 +488,7 @@ class _AliveState extends State<_Alive> {
     // look current.
     await appState.refreshFromDisk();
     final exempt = await appState.isBatteryExempt();
-    final up = await appState.processUptimeMs();
+    final up = appState.shownUptime(await appState.processUptimeMs());
     final exit = await appState.lastExit();
     final mem = engine.memStats();
     if (!mounted) return;
@@ -531,7 +531,11 @@ class _AliveState extends State<_Alive> {
     final exit = _exit;
     final exitAt = exit?['at'] as int?;
     final rss = ProcessInfo.currentRss;
-    final ctrl = engine.transportState();
+    final ctrl = appState.shownTor(engine.transportState());
+    final reconnect = appState.shownReconnect(
+      engine.lastReconnect(),
+      engine.transportState(),
+    );
     return Column(
       children: [
         _Line(
@@ -618,12 +622,10 @@ class _AliveState extends State<_Alive> {
         ),
         _Line(
           l10n.transportLastTorReconnect,
-          engine.lastReconnect().isEmpty
-              ? l10n.transportNoneYet
-              : engine.lastReconnect(),
-          engine.lastReconnect().startsWith('ok')
+          reconnect.isEmpty ? l10n.transportNoneYet : reconnect,
+          reconnect.startsWith('ok')
               ? HaloColors.greenText
-              : engine.lastReconnect().isEmpty
+              : reconnect.isEmpty
               ? HaloColors.warm
               : HaloColors.roseText,
         ),

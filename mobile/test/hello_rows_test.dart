@@ -15,6 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
+import 'package:kryfo/devices/device_state.dart' show linkedDevicesForTest;
 import 'package:kryfo/devchat/dev_key.dart'
     show DevKey, currentDevKey, useDevKeysForTest;
 import 'package:kryfo/first_contact.dart' show firstFails;
@@ -33,8 +34,15 @@ import 'package:kryfo/main.dart'
         AppStateProfile,
         AppStateReceive,
         AppStateRoute,
+        AppStateDoor,
+        HaloDb,
         HaloEngine,
+        appState,
+        linkedRoleForTest,
+        newMsgUid,
+        signalSeal,
         handleFetchForTest,
+        registryOnionForTest,
         handleHaloUriAdded,
         hasSessionWith,
         LinkKin,
@@ -53,9 +61,11 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         useEngineForTest;
 import 'package:kryfo/message_envelope.dart';
+import 'package:kryfo/request_name.dart' show requestReadWaitForTest;
 import 'package:kryfo/router.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
+import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/widgets/motion.dart' show TorStatus;
 import 'package:kryfo/wire_pad.dart' show unpad;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -196,6 +206,10 @@ class _Engine implements HaloEngine {
       throw UnimplementedError('engine: ${i.memberName}');
 }
 
+// what rang in the shade and what the app's banner was asked to show
+final _rings = <({String title, String body, String chat, bool request})>[];
+final _banners = <({String chat, bool request})>[];
+
 class _Io extends AppIo {
   const _Io();
   @override
@@ -233,7 +247,22 @@ class _Io extends AppIo {
     int? burnAt,
     bool silent = false,
     bool request = false,
-  }) async {}
+  }) async => _rings.add((
+    title: title,
+    body: body,
+    chat: payload ?? '',
+    request: request,
+  ));
+  @override
+  Future<bool> banner(
+    BannerNote note, {
+    required bool hidden,
+    bool request = false,
+  }) async {
+    _banners.add((chat: note.chat, request: request));
+    return false;
+  }
+
   @override
   Future<void> unnotify(String payload) async {}
   @override
@@ -247,6 +276,14 @@ class _Io extends AppIo {
 // the everyday rows in maps, with the invite tables and a copy of each
 // contact (its key claimed) in a file of rows, as the real container
 // keeps them side by side
+// the app's own sql over the same rows: what the seal reads of a contact
+class _Sql extends HaloDb {
+  _Sql(this.db, [super.container]);
+  final MemDb db;
+  @override
+  Future<Database> open() async => db;
+}
+
 class _Rows extends ArrivalRows {
   _Rows(this.db, [HaloContainer c = HaloContainer.everyday]) : super(c);
   final MemDb db;
@@ -366,17 +403,21 @@ class _Phone {
 
   // the opener of a session built from my invite [at], with the pair's seed
   // and a face signature, as a v4 first contact sends it
-  Future<String> openerTo(InviteRow at, String uid) async {
+  Future<String> openerTo(InviteRow at, String uid, {String? handle}) async {
     final inv = readInvite(ss.lib, at.link);
     await ss.processBundle('me', inv.block!.bundle);
     final frame = await wrapMessage(
       'hi',
       msgUid: uid,
+      // a stranger's first word pays its proof
+      powNonce: handle == null ? null : _hiPow,
+      powBitsUsed: handle == null ? null : powBits,
       sender: SenderInfo(
         haloId: words,
         edPub: _hex(face.face),
         onion: 'o-$words',
         xPub: x,
+        handle: handle,
       ),
     );
     final j =
@@ -389,6 +430,8 @@ class _Phone {
     return '${_sealOf(x)}|$c';
   }
 }
+
+final _hiPow = grindPow('hi', powBits);
 
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 30));
@@ -457,6 +500,8 @@ void main() {
     engine.hellos.clear();
     engine.helloAnswers.clear();
     engine.seeded.clear();
+    _rings.clear();
+    _banners.clear();
     live = _Rows(db);
     await world();
     opened.clear();
@@ -700,6 +745,72 @@ void main() {
     await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
     await _settle();
     expect(await hellosOf('in', q.keyHex), hasLength(1));
+  });
+
+  test('a hello filed as a request rings once on the requests channel, as '
+      'a stranger\'s first message does; a copy of it or one sent again '
+      'rings no more', () async {
+    final main = await myMain();
+    final p = await _Phone.make('ring-hello-one', 71);
+    final h = await p.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
+    await _settle();
+    expect(await hellosOf('in', p.keyHex), hasLength(1));
+    expect(live.people[p.words]?['accepted'], 0);
+    // the stranger chose the words: the shade says only that one came
+    expect(_rings, [
+      (
+        title: l10n.appNewRequest,
+        body: l10n.home1PersonWantsTo(1),
+        chat: p.words,
+        request: true,
+      ),
+    ]);
+    expect(_banners, [(chat: p.words, request: true)]);
+    // the same hello from a second store, and the one their phone sends
+    // again while this one waits
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
+    final again = await p.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: again.line)]);
+    await _settle();
+    expect(_rings, hasLength(1));
+  });
+
+  test('a hello from someone whose request was declined is filed and stays '
+      'declined, quietly: their phone may send it again on a timer', () async {
+    final main = await myMain();
+    final p = await _Phone.make('ring-declined-one', 73);
+    await live.upsertContact(p.words, '', p.x, accepted: 0);
+    live.people[p.words]!['archived'] = 1;
+    final h = await p.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: h.line)]);
+    await _settle();
+    expect(await hellosOf('in', p.keyHex), hasLength(1));
+    expect(live.people[p.words]?['archived'], 1);
+    expect(_rings, isEmpty);
+    expect(_banners, isEmpty);
+  });
+
+  test('a hello dropped on its proof of work, or from someone accepted on '
+      'that key, rings nothing', () async {
+    final main = await myMain();
+    final p = await _Phone.make('ring-no-work', 77);
+    final h = await p.helloTo(main.id);
+    final bar = h.line.indexOf('|');
+    final hw = helloOfWire(h.line.substring(bar + 1))!;
+    final bad =
+        '${h.line.substring(0, bar)}|${helloWireOf(hw.hello, hw.nonce + 1)}';
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: bad)]);
+    await _settle();
+    expect(await hellosOf('in', p.keyHex), isEmpty);
+    final k = await _Phone.make('ring-known-one', 79);
+    await live.upsertContact(k.words, '', k.x);
+    live.people[k.words]!['ikey'] = k.keyHex;
+    final kh = await k.helloTo(main.id);
+    await app.receiveRelay([(peer: 'f0:${main.id}', cipher: kh.line)]);
+    await _settle();
+    expect(_rings, isEmpty);
+    expect(_banners, isEmpty);
   });
 
   test('a qr add with their hello waiting sends none of mine', () async {
@@ -1464,6 +1575,8 @@ void main() {
         true,
       ));
       expect(live.people[q.words], containsPair('accepted', 1));
+      // the @name it was added by is kept, for the key the registry named
+      expect(live.people[q.words], containsPair('handle', 'newcard'));
     });
 
     test('no answer: the hello goes again soon at first, then twice a day '
@@ -1619,6 +1732,204 @@ void main() {
       ));
       expect((await app.helloWaitOf(id)).update, isTrue);
       expect(await hasSessionWith(id), isFalse);
+    });
+  });
+
+  group('my @name rides on a request of mine only, as the seal sends it', () {
+    late _Sql sql;
+    setUp(() {
+      sql = _Sql(db);
+      useDatabasesForTest(sql, Session(sql));
+    });
+
+    Future<String> named() => wrapMessage(
+      'hi',
+      msgUid: newMsgUid(),
+      sender: SenderInfo(
+        haloId: 'my-own-words',
+        edPub: _hex(ed.public(_myFace).bytes),
+        onion: _onionOf(_onionKey),
+        xPub: engine.x,
+        handle: 'wren_k',
+      ),
+    );
+
+    // [p] added from their invite, my session made from it
+    Future<_Phone> added(
+      String words,
+      int seed, {
+      bool row = true,
+      int accepted = 1,
+      bool pair = false,
+    }) async {
+      final p = await _Phone.make(words, seed);
+      if (row) await sql.upsertContact(p.words, '', p.x, accepted: accepted);
+      final inv = pair ? await p.pairInvite() : await p.mainInvite();
+      await app.startFromInvite(p.words, readInvite(p.ss.lib, inv.link));
+      return p;
+    }
+
+    // what [p] reads of a frame the seal sends them
+    Future<String?> theyRead(_Phone p) async {
+      final c = await signalSeal(p.words, await named());
+      final plain = await openWire(p.ss, 'me', c.cipher);
+      expect(unwrapMessage(plain).message, 'hi');
+      return unwrapMessage(plain).senderHandle;
+    }
+
+    test('to someone I added who has not answered: it goes', () async {
+      final p = await added('hint-asked-one', 151);
+      expect(await theyRead(p), 'wren_k');
+    });
+
+    test('a stranger\'s request I did not accept: never', () async {
+      final p = await added('hint-stranger', 153, accepted: 0);
+      expect(await theyRead(p), isNull);
+    });
+
+    test('no row in an open container, a hidden chat\'s with the vault shut '
+        'say: never', () async {
+      final p = await added('hint-no-row', 155, row: false);
+      expect(await sql.getContact(p.words), isNull);
+      expect(await theyRead(p), isNull);
+    });
+
+    test('once they answered: never, and a pair made again does not bring '
+        'it back', () async {
+      final p = await added('hint-answered', 157);
+      expect(await theyRead(p), 'wren_k');
+      // their accept's ack
+      await sql.markBackPaired(p.words);
+      expect(await theyRead(p), isNull);
+      // re-added from their invite, the chat empty: back_paired starts over
+      await app.startFromInvite(
+        p.words,
+        readInvite(p.ss.lib, (await p.mainInvite()).link),
+      );
+      expect((await sql.getContact(p.words))!['back_paired'], 0);
+      expect(await sql.countMessagesFrom(p.words), 0);
+      expect(await theyRead(p), isNull);
+    });
+
+    test('once they wrote, and after the chat was cleared and the pair made '
+        'again: never', () async {
+      final p = await added('hint-wrote', 159);
+      await db.insert('messages', {
+        'peer_id': p.words,
+        'direction': 'in',
+        'plaintext': 'hey',
+        'sent_at': 1,
+        'msg_uid': 'in-1',
+      });
+      expect(await theyRead(p), isNull);
+      await db.delete('messages');
+      await db.update('contacts', {'back_paired': 0});
+      await app.startFromInvite(
+        p.words,
+        readInvite(p.ss.lib, (await p.mainInvite()).link),
+      );
+      expect(await theyRead(p), isNull);
+    });
+
+    test('back-paired by their message alone, nothing of mine sealed since, '
+        'then the chat cleared and the pair made again: never', () async {
+      final p = await added('hint-quiet-answer', 167);
+      // what a message of theirs writes as it is stored
+      await db.update('contacts', {'back_paired': 1});
+      await app.startFromInvite(
+        p.words,
+        readInvite(p.ss.lib, (await p.mainInvite()).link),
+      );
+      expect((await sql.getContact(p.words))!['back_paired'], 0);
+      expect(await theyRead(p), isNull);
+    });
+
+    test('they asked first: never, read off the hellos', () async {
+      final p = await added('hint-asked-me', 161, pair: true);
+      expect(await sql.theyAsked(p.words), isTrue);
+      expect(await theyRead(p), isNull);
+    });
+
+    test('a quiet session: never', () async {
+      final p = await added('hint-quiet', 163);
+      final quiet = _Sql(db, HaloContainer.decoy);
+      useDatabasesForTest(quiet, Session(quiet));
+      expect(await theyRead(p), isNull);
+    });
+
+    test('a linked computer: never', () async {
+      final p = await added('hint-linked', 165);
+      linkedDevicesForTest = true;
+      linkedRoleForTest = true;
+      addTearDown(() {
+        linkedDevicesForTest = null;
+        linkedRoleForTest = false;
+      });
+      // its seal goes to device sessions this test has none of: the door's
+      // own answer is read instead
+      final out = await appState.handleHintOnWire(p.words, await named());
+      expect(unwrapMessage(out).senderHandle, isNull);
+      expect(unwrapMessage(out).message, 'hi');
+    });
+  });
+
+  group('a stranger\'s @name, checked against the key their session is on', () {
+    setUp(() {
+      requestReadWaitForTest = () => Duration.zero;
+      app.sendModeForTest = 'fast';
+      // fast reads go straight here; the onion lane has its own tests
+      registryOnionForTest = '';
+    });
+    tearDown(() {
+      requestReadWaitForTest = null;
+      handleFetchForTest = null;
+      registryOnionForTest = null;
+    });
+
+    // the registry's answer for @[h]: [owner]'s own invite, as claimed
+    Future<void> registry(String h, _Phone owner) async {
+      final link = inviteLink((await owner.mainInvite()).link);
+      handleFetchForTest = (url) async => jsonEncode({
+        'names': {h: _hex(owner.face.face)},
+        'invite': link,
+      });
+    }
+
+    Future<void> writes(_Phone p, String h) async {
+      final main = await myMain();
+      await app.receiveRelay([
+        (
+          peer: 'f0:${main.id}',
+          cipher: await p.openerTo(main, newMsgUid(), handle: h),
+        ),
+      ]);
+      for (var i = 0; i < 5; i++) {
+        await _settle();
+      }
+    }
+
+    test('their own invite: the @name shows', () async {
+      final p = await _Phone.make('real-name-own', 181);
+      await registry('wren_k', p);
+      await writes(p, 'wren_k');
+      expect(live.people[p.words]?['accepted'], 0);
+      expect(live.people[p.words]?['handle'], 'wren_k');
+    });
+
+    test('the same three words on another key, with that key\'s real '
+        'invite: their words stay', () async {
+      // 33 bits: two keys that share the words, as a few hours of trying
+      // finds one
+      final famous = await _Phone.make('same-three-words', 183);
+      final mallory = await _Phone.make('same-three-words', 185);
+      expect(
+        linkPartsOf(inviteLink((await famous.mainInvite()).link))?['id'],
+        mallory.words,
+      );
+      await registry('famous_one', famous);
+      await writes(mallory, 'famous_one');
+      expect(live.people[mallory.words]?['accepted'], 0);
+      expect(live.people[mallory.words]?['handle'], isNull);
     });
   });
 }

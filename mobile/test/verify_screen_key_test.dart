@@ -3,9 +3,11 @@
 // one the page under it was opened with, and follows a change while open:
 // the number assembles again and a line says so. a tap marks the number on
 // screen only: a key that moved under it is refused, and the page shows the
-// new number. the rows are the app's own tables, kept in maps
+// new number. copy takes the number in its groups. the rows are the app's
+// own tables, kept in maps
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -142,5 +144,50 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text(l10n.keyVerificationNoKeyYet('Lena')), findsOneWidget);
     expect(find.text(l10n.keyVerificationMarkAsVerified), findsNothing);
+    expect(find.text(l10n.commonCopy), findsNothing);
+    expect(find.text(l10n.keyVerificationOtherChannel), findsNothing);
+  });
+
+  testWidgets('copy puts the number on screen on the clipboard, in its '
+      'groups, and says so', (t) async {
+    String? copied;
+    final m = t.binding.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+    // the app's own sensitive copy, which keeps it out of keyboard history
+    const halo = MethodChannel('halo/platform');
+    m.setMockMethodCallHandler(halo, (c) async {
+      if (c.method != 'copySensitive') return null;
+      copied = (c.arguments as Map)['text'] as String?;
+      return true;
+    });
+    addTearDown(() => m.setMockMethodCallHandler(halo, null));
+    await t.pumpWidget(_page());
+    await t.pumpAndSettle();
+    expect(find.text(l10n.keyVerificationOtherChannel), findsOneWidget);
+    await t.ensureVisible(find.text(l10n.commonCopy));
+    await t.pumpAndSettle();
+    await t.tap(find.text(l10n.commonCopy));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    final number = haloSafetyNumber(_mine, _hex(_keyA));
+    expect(copied, number);
+    expect(number.split(' '), hasLength(12));
+    expect(
+      find.text(l10n.profileCopied(l10n.keyVerificationSafetyNumber)),
+      findsOneWidget,
+    );
+    await t.pump(const Duration(seconds: 70));
+
+    // a screen reader hears it as a button, and can press it
+    final h = t.ensureSemantics();
+    copied = null;
+    final node = t.getSemantics(find.bySemanticsLabel(l10n.commonCopy).first);
+    expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    t.semantics.tap(find.semantics.byLabel(l10n.commonCopy));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(copied, number);
+    await t.pump(const Duration(seconds: 70));
+    h.dispose();
   });
 }

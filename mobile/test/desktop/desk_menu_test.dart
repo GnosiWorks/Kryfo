@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
+import 'package:kryfo/desktop/title_bar.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/theme.dart';
@@ -53,16 +54,20 @@ List<List<DeskMenuItem>> _groups() => [
 Widget _app({
   bool still = false,
   bool full = false,
+  bool bar = false,
   TextDirection dir = TextDirection.ltr,
 }) => MaterialApp(
   theme: buildHaloTheme(),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   locale: const Locale('en'),
-  builder: (ctx, c) => MediaQuery(
-    data: MediaQuery.of(ctx).copyWith(disableAnimations: still),
-    child: Directionality(textDirection: dir, child: c!),
-  ),
+  builder: (ctx, c) {
+    final app = MediaQuery(
+      data: MediaQuery.of(ctx).copyWith(disableAnimations: still),
+      child: Directionality(textDirection: dir, child: c!),
+    );
+    return bar ? deskFramed(app) : app;
+  },
   home: Scaffold(
     body: Builder(
       builder: (context) {
@@ -121,6 +126,7 @@ void main() {
   tearDown(() {
     onDesktop = false;
     HaloColors.setLight(false);
+    deskWindow.heard({'custom': false});
   });
 
   group('the spot', () {
@@ -281,6 +287,68 @@ void main() {
       expect(_picked, isEmpty);
     });
   }
+
+  for (final style in ['windows', 'gnome']) {
+    testWidgets(
+      'under kryfo\'s $style bar it opens at the mouse and the item',
+      (t) async {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+              const MethodChannel('kryfo/desktop'),
+              (_) async => null,
+            );
+        addTearDown(
+          () => TestDefaultBinaryMessengerBinding
+              .instance
+              .defaultBinaryMessenger
+              .setMockMethodCallHandler(
+                const MethodChannel('kryfo/desktop'),
+                null,
+              ),
+        );
+        deskWindow.heard({
+          'custom': true,
+          'style': style,
+          'layout': 'appmenu:close',
+        });
+        await t.pumpWidget(_app(bar: true));
+        await t.pumpAndSettle();
+        final item = t.getRect(find.byKey(const ValueKey('target')));
+        expect(item.top, greaterThan(40), reason: 'the row sits under the bar');
+        await _rightClick(t, item.center);
+        expect(_menuRect(t).topLeft, item.center);
+        await t.sendKeyEvent(LogicalKeyboardKey.escape);
+        await t.pumpAndSettle();
+        // the menu key: just under the focused item
+        await t.sendKeyEvent(LogicalKeyboardKey.tab);
+        await t.pumpAndSettle();
+        await t.sendKeyEvent(LogicalKeyboardKey.contextMenu);
+        await t.pumpAndSettle();
+        final r = _menuRect(t);
+        expect(r.left, item.left);
+        expect(r.top, item.bottom + 4);
+        await t.sendKeyEvent(LogicalKeyboardKey.escape);
+        await t.pumpAndSettle();
+        // near the bottom it flips up at the mouse, not a bar's height late
+        await t.pumpWidget(_app(bar: true, full: true));
+        await t.pumpAndSettle();
+        final size = t.view.physicalSize / t.view.devicePixelRatio;
+        final low = Offset(100, size.height - 20);
+        await _rightClick(t, low);
+        expect(_menuRect(t).bottom, low.dy);
+        await t.sendKeyEvent(LogicalKeyboardKey.escape);
+        await t.pumpAndSettle();
+      },
+    );
+  }
+
+  test('window points become the app\'s only under kryfo\'s bar', () {
+    expect(deskToApp(const Offset(10, 100)), const Offset(10, 100));
+    deskWindow.heard({'custom': true, 'style': 'windows'});
+    expect(deskToApp(const Offset(10, 100)), const Offset(10, 68));
+    deskWindow.heard({'custom': true, 'style': 'gnome'});
+    expect(deskToApp(const Offset(10, 100)), const Offset(10, 54));
+  });
 
   testWidgets('arrows move through it and enter picks', (t) async {
     await t.pumpWidget(_app());

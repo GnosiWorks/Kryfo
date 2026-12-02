@@ -3,6 +3,7 @@
 // words, and a check that pops in on the house curve
 import 'package:flutter/material.dart';
 
+import '../contact_name.dart';
 import '../screens/home_screen.dart' show ContactPreview;
 import '../theme.dart';
 import 'kryfo_avatar.dart';
@@ -26,12 +27,12 @@ class ContactPickRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = contact.nickname;
+    final n = contactName(contact.haloId, contact.nickname);
     final still = MediaQuery.of(context).disableAnimations;
     return Semantics(
       button: true,
       selected: picked,
-      label: name ?? contact.haloId,
+      label: n.main,
       value: note,
       excludeSemantics: true,
       onTap: onTap,
@@ -72,10 +73,10 @@ class ContactPickRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name ?? contact.haloId,
+                      n.main,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: name == null
+                      style: !n.named
                           ? HaloType.mono(
                               size: 12,
                               weight: FontWeight.w500,
@@ -87,9 +88,9 @@ class ContactPickRow extends StatelessWidget {
                               color: HaloColors.text,
                             ),
                     ),
-                    if (name != null)
+                    if (n.under case final u?)
                       Text(
-                        contact.haloId,
+                        u,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: HaloType.mono(size: 10, color: HaloColors.text),

@@ -47,12 +47,15 @@ void main() {
     expect(init, contains('_burnSeconds = p.\$2'));
   });
 
-  test('a tap on the flame picks, and the pick is kept', () {
-    expect(_src, contains('onToggleGhost: _showBurnPicker,'));
+  test('the + picks the time, and the pick is kept', () {
+    expect(_src, contains('onTimer: _showBurnPicker,'));
     // a time turns timed messages on, "Off" turns them off; either is kept
     final pick = _body('Future<void> _showBurnPicker() async {', '_keepDraft');
     expect(pick, contains('_ghost = on;'));
-    expect(pick, contains('appState.saveChatBurn(widget.groupId, on, _burnSeconds'));
+    expect(
+      pick,
+      contains('appState.saveChatBurn(widget.groupId, on, _burnSeconds'),
+    );
   });
 
   group('a group gone from here', () {

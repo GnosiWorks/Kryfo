@@ -19,6 +19,8 @@ import 'package:kryfo/widgets/motion.dart' show TorStatus;
 
 class _Engine implements HaloEngine {
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => const {};
   @override
   void networkChanged({bool online = true}) {}

@@ -16,6 +16,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"syscall"
 	"testing"
 	"time"
 )
@@ -346,7 +347,7 @@ func TestFetchBundleUnknownLanguage(t *testing.T) {
 
 func TestPinnedLangsAndSizes(t *testing.T) {
 	m, _ := Pinned()
-	want := "ar de es fa fr hi id it pl pt ru tr uk vi zh zh_hant"
+	want := "ar bn de es fa fr hi id it ja ko pl pt ru tr uk ur vi zh zh_hant"
 	if l := strings.Join(m.Langs(), " "); l != want {
 		t.Fatalf("langs %v", l)
 	}
@@ -509,5 +510,21 @@ func TestMirrorBases(t *testing.T) {
 	}
 	if !strings.HasPrefix(p.Source, "https://") {
 		t.Fatalf("source %q", p.Source)
+	}
+}
+
+// a disk with no room left is said as such: a retry will not get past it
+func TestJobsDiskFull(t *testing.T) {
+	var j Jobs
+	j.Start("a", func(context.Context, Progress) error {
+		return fmt.Errorf("t.bin: %w", &os.PathError{Op: "write", Path: "t.bin", Err: syscall.ENOSPC})
+	})
+	j.Start("b", func(context.Context, Progress) error {
+		return errors.New("write t.bin: There is not enough space on the disk.")
+	})
+	for _, key := range []string{"a", "b"} {
+		if st := waitState(t, &j, key, StateFailed); st.Kind != "disk" {
+			t.Errorf("%s: %+v", key, st)
+		}
 	}
 }

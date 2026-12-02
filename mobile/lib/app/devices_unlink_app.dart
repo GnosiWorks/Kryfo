@@ -30,6 +30,7 @@ LinkedLock get linkedLock => _linkedLock ??= LinkedLock(
   dir: () async => (await getApplicationSupportDirectory()).path,
   readKey: (k) => secureStore.read(key: k),
   writeKey: (k, v) => secureStore.write(key: k, value: v),
+  log: dlog,
 );
 
 @visibleForTesting
@@ -52,8 +53,7 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     },
     historyEnd: _historyUnlinked,
     allowed: () => _ownSends && !linkedRole,
-    // the push book lets the removed devices' addresses go at its next round
-    removed: (_, _) => _madeApp?._helperSoon(),
+    removed: _ownRemovedHere,
   );
   recv.ownLeft = (ident, device, key, why) async =>
       _ownUnlink?.left(ident, device, key);
@@ -63,21 +63,7 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
     if (linkedRole) _linkRemovedNow();
     unawaited(_linkedEnds(LinkedEnd.removed));
   };
-  recv.ownGoneHere = (ident, gone) async {
-    final db = await live.open();
-    final uids = await ownDevicesWithKeys(db, ident, [
-      for (final g in gone) (id: g.id, key: g.key),
-    ]);
-    if (uids.isEmpty) return;
-    await markOwnDevicesGone(
-      db,
-      uids,
-      why: kGoneRemoved,
-      at: DateTime.now().millisecondsSinceEpoch,
-      notice: true,
-    );
-    await readLinkNotices(db);
-  };
+  recv.ownGoneHere = _ownGoneHere;
   recv.alarms.listen((a) {
     if (a.kind != 'unknown_device') return;
     unawaited(() async {
@@ -121,6 +107,51 @@ void _bootUnlink(DeviceState ds, DeviceSend send, DeviceReceive recv) {
   }
 }
 
+// a removal finished on the phone, whichever way it came: the devices page,
+// a device that unlinked itself, one unused. the push book lets the removed
+// devices' addresses go at its next round and with the last device gone no
+// answer waits for its chat to open. note to self's line is read again
+void _ownRemovedHere(List<String> uids, String why) {
+  _madeApp?._helperSoon();
+  unawaited(_madeApp?.answersUnseenGo());
+  unawaited(notesSyncedRead());
+}
+
+// a linked device: my devices [gone] left my list, removed on another one.
+// note to self's line is read again
+Future<void> _ownGoneHere(
+  int ident,
+  List<({int id, String key, int reg})> gone,
+) async {
+  try {
+    final db = await live.open();
+    final uids = await ownDevicesWithKeys(db, ident, [
+      for (final g in gone) (id: g.id, key: g.key),
+    ]);
+    if (uids.isEmpty) return;
+    await markOwnDevicesGone(
+      db,
+      uids,
+      why: kGoneRemoved,
+      at: DateTime.now().millisecondsSinceEpoch,
+      notice: true,
+    );
+    await readLinkNotices(db);
+  } finally {
+    unawaited(notesSyncedRead());
+  }
+}
+
+@visibleForTesting
+void ownRemovedHereForTest(List<String> uids, String why) =>
+    _ownRemovedHere(uids, why);
+
+@visibleForTesting
+Future<void> ownGoneHereForTest(
+  int ident,
+  List<({int id, String key, int reg})> gone,
+) => _ownGoneHere(ident, gone);
+
 // the phone's time in touch with a relay since the last tick counts for
 // every device; one past 30 days of it is removed, from the everyday side
 // alone. a removal owed goes with it
@@ -162,6 +193,14 @@ Future<void> _quietTick() async {
 
 /// the devices page's removal: from the everyday side of the phone alone
 Future<void> _unlinkOwn(List<String> uids) async {
+  try {
+    await _unlinkOwnNow(uids);
+  } finally {
+    unawaited(notesSyncedRead());
+  }
+}
+
+Future<void> _unlinkOwnNow(List<String> uids) async {
   await _ownUnlink?.remove(uids, why: kGoneRemoved);
 }
 
@@ -185,8 +224,10 @@ void linkedUsed() {
     final LinkedEnd? end;
     try {
       end = await linkedLock.check();
-    } catch (_) {
-      return _linkedEnds(LinkedEnd.broken);
+    } catch (e) {
+      // not read for now: never an end, the next check asks again
+      dlog('devices: the lock state waits (${e.runtimeType})');
+      return;
     }
     if (end != null) return _linkedEnds(end);
     try {
@@ -203,8 +244,10 @@ Future<LinkedEnd?> _linkedPeek() async {
   if (!linkedRole) return null;
   try {
     return await _linkedStanding() ?? await linkedLock.check();
-  } catch (_) {
-    return LinkedEnd.broken;
+  } catch (e) {
+    // not read for now: the start goes on, the hourly check asks again
+    dlog('devices: the lock state waits (${e.runtimeType})');
+    return null;
   }
 }
 
@@ -214,6 +257,11 @@ Future<LinkedEnd?> linkedStandingForTest() => _linkedStanding();
 /// a test's stand-in for a linked device's erase
 @visibleForTesting
 Future<void> Function()? linkedWipeForTest;
+
+/// the same, given what the erase hands on its way (the last word)
+@visibleForTesting
+Future<void> Function(Future<void> Function()? afterErase)?
+linkedWipeHandsForTest;
 
 /// a linked device's 5-minute tick, as its timer runs it
 @visibleForTesting
@@ -225,6 +273,7 @@ void linkedEndResetForTest() {
   _linkRemoved = false;
   _linkedEnding = false;
   _linkedWipe = null;
+  _linkedClosed = null;
   deviceUnlinked.value = null;
 }
 
@@ -262,8 +311,9 @@ Future<void> _linkedCheck() async {
   final LinkedEnd? end;
   try {
     end = await _linkedStanding() ?? await linkedLock.check();
-  } catch (_) {
-    return _linkedEnds(LinkedEnd.broken);
+  } catch (e) {
+    dlog('devices: the lock state waits (${e.runtimeType})');
+    return;
   }
   if (end != null) await _linkedEnds(end);
 }
@@ -279,10 +329,20 @@ Future<void>? _linkedWipe;
 /// goes on without it
 const kLinkedWordMost = Duration(seconds: 2);
 
+/// how long a linked device's last word is handed again, the erase done,
+/// until a relay takes it: at a start tor is often not up yet. the page's
+/// close cuts it short
+const kLinkedWordWait = Duration(seconds: 60);
+
+// completed by the unlinked page's close: the last word waits no more
+Completer<void>? _linkedClosed;
+
 /// this linked device ends: its last word to the phone sealed first (but
 /// for a removal, which the phone made), then everything erased, then the
-/// word handed to the relay, and the page says what happened
-Future<void> _linkedEnds(LinkedEnd why) async {
+/// word handed to a relay until one takes it, and the page says what
+/// happened. [page] false: no page, the app ends once the word went (the
+/// settings wipe on a linked computer)
+Future<void> _linkedEnds(LinkedEnd why, {bool page = true}) async {
   // a removal holds every send at once, a second end too
   if (why == LinkedEnd.removed && linkedRole) _linkRemovedNow();
   if (!linkedRole || haloWiping || deviceUnlinked.value != null) return;
@@ -302,22 +362,37 @@ Future<void> _linkedEnds(LinkedEnd why) async {
   }
   _linkedTimer?.cancel();
   _onlineTimer?.cancel();
-  deviceUnlinked.value = why;
+  if (page) deviceUnlinked.value = why;
   final told = last;
+  final closed = _linkedClosed = Completer<void>();
+  final wait = page ? kLinkedWordWait : kWipeTellWait;
+  // on the last word's own wire: the start check's hold lets it by
+  final Future<void> Function()? hand = told == null || send == null
+      ? null
+      : () async {
+          final went = await send.handLastUntil(
+            kMainIdent,
+            told,
+            most: wait,
+            stop: closed.future,
+            via: _LastWordWire(),
+          );
+          if (!went) dlog('devices: the last word did not go');
+        };
   final fake = linkedWipeForTest;
-  final wipe = fake != null
+  final fakeHands = linkedWipeHandsForTest;
+  final wipe = fakeHands != null
+      ? fakeHands(hand)
+      : fake != null
       ? fake()
-      : wipeHalo(
-          stay: true,
-          afterErase: told == null || send == null
-              ? null
-              : () async {
-                  await send.handLast(kMainIdent, told);
-                },
-        );
+      : wipeHalo(stay: page, tellWait: wait, afterErase: hand);
   _linkedWipe = wipe;
   await wipe;
 }
+
+/// a linked computer's wipe from settings: the same last word as its own
+/// unlink, then the erase, and the app ends as a wipe does
+Future<void> linkedWipeHere() => _linkedEnds(LinkedEnd.self, page: false);
 
 // a send loop for a linked device's last word alone: no listens, no pump
 DeviceSend _wordSend(DeviceState ds) {
@@ -334,6 +409,8 @@ DeviceSend _wordSend(DeviceState ds) {
 
 /// the page's close: once the erase is done, the app ends
 Future<void> _closeUnlinked() async {
+  final c = _linkedClosed;
+  if (c != null && !c.isCompleted) c.complete();
   try {
     await _linkedWipe;
   } catch (_) {
@@ -344,6 +421,24 @@ Future<void> _closeUnlinked() async {
 
 // the 'ou' word to my phone, sealed on its own session
 Future<DevLast?> _sealWord(DeviceSend send, DeviceState ds, String word) async {
+  final m = await _devMeOf(kMainIdent);
+  if (m == null) return null;
+  return _sealToPhone(
+    send,
+    ds,
+    '$kEnvelopePrefix${jsonEncode({
+      'u': 'ou:${m.device}',
+      'ou': {'w': word},
+    })}',
+  );
+}
+
+// [frame] sealed on my phone's session now, kept nowhere
+Future<DevLast?> _sealToPhone(
+  DeviceSend send,
+  DeviceState ds,
+  String frame,
+) async {
   final m = await _devMeOf(kMainIdent);
   final cur = await ds.call(await live.open(), 'current', {
     'ident': kMainIdent,
@@ -360,11 +455,7 @@ Future<DevLast?> _sealWord(DeviceSend send, DeviceState ds, String word) async {
     addr: kOwnDevices,
     pin: phone.first['key'] as String,
     reg: (phone.first['reg'] as num?)?.toInt() ?? 0,
-    frame:
-        '$kEnvelopePrefix${jsonEncode({
-          'u': 'ou:${m.device}',
-          'ou': {'w': word},
-        })}',
+    frame: frame,
   );
 }
 

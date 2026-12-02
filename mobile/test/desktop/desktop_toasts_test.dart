@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/notifications.dart' show notifDetails;
-import 'package:kryfo/desktop/desktop_mode.dart' show deskSound;
+import 'package:kryfo/desktop/desktop_mode.dart' show DeskSound, deskSound;
 import 'package:kryfo/desktop/desktop_toasts.dart';
 import 'package:kryfo/l10n/l10n.dart';
 
@@ -41,11 +41,14 @@ void main() {
     );
   });
 
-  test('the sound switch off makes every toast silent', () {
-    addTearDown(() => deskSound.value = true);
-    deskSound.value = true;
+  test('only the system sound gives a toast its sound', () {
+    addTearDown(() => deskSound.value = DeskSound.kryfo);
+    deskSound.value = DeskSound.system;
     expect(toastDetails(), isNull);
-    deskSound.value = false;
+    // kryfo's own: the toast is silent, the app knocks beside it
+    deskSound.value = DeskSound.kryfo;
+    expect(toastDetails()!.audio!.isSilent, isTrue);
+    deskSound.value = DeskSound.off;
     expect(toastDetails()!.audio!.isSilent, isTrue);
   });
 
@@ -56,9 +59,9 @@ void main() {
     expect(notifDetails(a, alert: false).linux!.suppressSound, isTrue);
   });
 
-  test('one asked to be quiet stays quiet with the sound on', () {
-    addTearDown(() => deskSound.value = true);
-    deskSound.value = true;
+  test('one asked to be quiet stays quiet with the system sound', () {
+    addTearDown(() => deskSound.value = DeskSound.kryfo);
+    deskSound.value = DeskSound.system;
     expect(toastDetails(quiet: true)!.audio!.isSilent, isTrue);
   });
 

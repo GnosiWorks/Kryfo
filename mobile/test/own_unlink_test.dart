@@ -48,14 +48,19 @@ import 'package:kryfo/main.dart'
         deviceReceiveForTest,
         deviceSendForTest,
         deviceStateForTest,
-        devAddedForTest,
-        devForgetForTest,
+        devDeleteForTest,
         devMineOf,
         bootDevices,
         deviceReceive,
         deviceUnlinked,
         devicesBootedForTest,
+        engine,
+        engineDeviceWireForTest,
         engineSendHold,
+        HaloEngine,
+        kLastWordMost,
+        useEngineForTest,
+        linkedWipeHandsForTest,
         linkCheckForTest,
         linkCheckResetForTest,
         linkSendsHeld,
@@ -72,7 +77,7 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/session.dart' show Session;
 import 'package:kryfo/signal_ffi/kryfo_signal.dart';
 import 'package:kryfo/signal_session.dart';
-import 'package:kryfo/wire_pad.dart' show unpad;
+import 'package:kryfo/wire_pad.dart' show padRumor, unpad;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
@@ -144,6 +149,42 @@ class _Wire implements DeviceWire {
   Future<String> sendOpener(int ident, String arg, String cipher) {
     openers.add(arg);
     return send(ident, arg, cipher);
+  }
+}
+
+// a second container's file as an everyday side, for one process standing
+// in for both a phone and its computer
+class _AsEveryday extends HaloDb {
+  _AsEveryday(this.file) : super(HaloContainer.everyday);
+  final HaloDb file;
+  @override
+  Future<Database> open() => file.open();
+}
+
+// the engine as it is, but a last word is noted and taken, as a relay would
+class _LastSpy extends HaloEngine {
+  final words = <(String, String, bool)>[];
+  int plain = 0;
+  @override
+  Future<String> nostrSendLast(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) async {
+    words.add((arg, b64Cipher, opener));
+    return 'ok';
+  }
+
+  @override
+  Future<String> nostrSendDevice(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) async {
+    plain++;
+    return 'ok';
   }
 }
 
@@ -1293,7 +1334,8 @@ void main() {
     expect(await w.count('SELECT COUNT(*) FROM dev_pushes'), 0);
   });
 
-  test('a removal no phone ever answers is let go after two months', () async {
+  test('a removal no phone ever answers goes no more after two months, '
+      'kept for when they are heard from', () async {
     if (skip()) return;
     final w = await phone();
     await w.unlink.remove(['u4'], why: kGoneRemoved);
@@ -1303,12 +1345,21 @@ void main() {
     expect(await w.count('SELECT COUNT(*) FROM dev_pushes'), 1);
     w.clock += 2 * _day;
     await pushNow(w);
-    expect(await w.count('SELECT COUNT(*) FROM dev_pushes'), 0);
+    expect(
+      await w.count("SELECT COUNT(*) FROM dev_pushes WHERE kind = 'remove'"),
+      0,
+    );
+    expect(
+      await w.count("SELECT COUNT(*) FROM dev_pushes WHERE kind = 'kept'"),
+      1,
+    );
+    w.clock += 30 * _day;
+    expect(await pushNow(w), isEmpty);
   });
 
-  test('a contact I deleted gets no removal and no list: one owed a removal '
-      'gets nothing more, the delete itself sends nothing, and a request\'s '
-      'list waits for the accept', () async {
+  test('a contact I deleted gets my removal on their phone alone, only my '
+      'list, until their phone holds it; the delete sends nothing, a request '
+      'never gets one, and a list waits for the accept', () async {
     if (skip()) return;
     final w = await phone();
     final carolStore = await testStore();
@@ -1325,15 +1376,30 @@ void main() {
       'caps': 'dv,pq,ty',
       'accepted': 1,
     });
+    // a request I declined: never a contact, never sent my list
+    final dave = devHex((await testStore()).identity.public);
+    await w.db.insert('contacts', {
+      'halo_id': 'dave-low-moon',
+      'onion': '',
+      'xpub': dave.substring(2),
+      'first_seen': 0,
+      'last_seen': 0,
+      'ident': kMainIdent,
+      'ikey': dave,
+      'caps': 'dv,pq,ty',
+      'accepted': 0,
+      'archived': 1,
+    });
     // a mark an earlier build left at a delete brings no one back
     await w.db.insert('dev_marks', {
       'ident': kMainIdent,
-      'peer': carol,
+      'peer': dave,
       'kind': 'deleted_reader',
       'key': '',
       'at': w.clock,
     });
     await w.unlink.remove(['u4'], why: kGoneRemoved);
+    final v = listVersionOf(await currentList(w));
     Future<Set<String>> owed() async => {
       for (final r in await w.db.query('dev_pushes')) r['peer'] as String,
     };
@@ -1349,7 +1415,7 @@ void main() {
     });
     await w.settle();
     final wired = w.wire.sent.length;
-    await devForgetForTest(carolId);
+    await devDeleteForTest(carolId);
     await w.db.update(
       'contacts',
       {'accepted': 0, 'archived': 1},
@@ -1357,40 +1423,66 @@ void main() {
       whereArgs: [carolId],
     );
     expect(w.wire.sent, hasLength(wired));
-    // no mark of her is written, and none is left
-    expect(
-      await w.count('SELECT COUNT(*) FROM dev_marks WHERE peer = ?', [carol]),
-      0,
-    );
-    expect(await owed(), {w.bob});
-    // the send loop, with whom each phone's copy went to
+    expect(await owed(), {w.bob, carol});
+    DevContact carolOf(String id) =>
+        (peer: carolId, identity: id, devices: true, phoneClassic: false);
+    // the send loop, with whom each phone's copy went to: a current contact
+    // as the app's lookup finds one, accepted and not blocked
+    final frames = <String, String>{};
     Future<List<String>> pushTo() async {
       final to = <String>[];
       await w.send.pushes(
-        contact: (_, id) async => (
-          me: meOf(w),
-          c: id == w.bob
-              ? bobOf(w)
-              : (
-                  peer: carolId,
-                  identity: id,
-                  devices: true,
-                  phoneClassic: false,
-                ),
-        ),
+        contact: (_, id) async {
+          if (id == w.bob) return (me: meOf(w), c: bobOf(w));
+          final r = await w.db.query(
+            'contacts',
+            where: 'ikey = ? AND accepted = 1 AND blocked = 0',
+            whereArgs: [id],
+          );
+          return r.isEmpty ? null : (me: meOf(w), c: carolOf(id));
+        },
+        apart: (_, id) async => (me: meOf(w), c: carolOf(id)),
         phone: (_, _) =>
             (measure: (f) async => f.length, seal: (f, _) async => f),
-        send: (_, c, _) async {
+        send: (_, c, f) async {
           to.add(c.peer);
+          frames[c.peer] = f;
           return true;
         },
       );
       return to;
     }
 
-    expect(await pushTo(), [bobPeer]);
+    expect(await pushTo(), unorderedEquals([bobPeer, carolId]));
+    expect(_json(frames[carolId]!).keys.toSet(), {'u', 'dl'});
+    // her phone says it holds it: nothing of her is owed or kept
+    final r = DeviceReceive(
+      state: w.ds,
+      db: () async => w.db,
+      sessions: (_) async => w.anaDs,
+      send: w.send,
+      listener: w.listen,
+      open: deviceOpenAt,
+      me: (_) async => meOf(w),
+      contact: (_, _) async => null,
+      apart: (_, id) async => (me: meOf(w), c: carolOf(id)),
+      phone: (_, _, _) async => false,
+      sign: (_, body) async =>
+          shim!.sign(w.anaId, LsSigContext.deviceList, body),
+      clock: () => w.clock,
+    );
+    await r.takePhone(
+      kMainIdent,
+      carol,
+      _frame({'dy': v}),
+      SessionRemote.opened(carolStore.identity.public),
+    );
     expect(await owed(), {w.bob});
-    // the next change of my list: bob alone
+    expect(
+      await w.count('SELECT COUNT(*) FROM dev_marks WHERE peer = ?', [carol]),
+      0,
+    );
+    // the next change of my list: bob alone, never the request
     await w.send.listsChanged([
       (ident: kMainIdent, version: 9000, added: const [], removed: true),
       (ident: kMainIdent, version: 9001, added: const [7], removed: false),
@@ -1433,43 +1525,66 @@ void main() {
       )).map((r) => (r['kind'], r['sent_at'])).toList(),
       [('add', 0)],
     );
-    // deleted again, then added back: my list as it is now goes to her at
-    // once, so her phone stops copying to a device I removed meanwhile
-    await devForgetForTest(carolId);
-    expect(await owed(), isNot(contains(carol)));
-    await w.db.update(
-      'contacts',
-      {'accepted': 1, 'archived': 0},
-      where: 'halo_id = ?',
-      whereArgs: [carolId],
+  });
+
+  test('a contact I blocked gets my removal on their phone alone, only my '
+      'list; their answer ends it', () async {
+    if (skip()) return;
+    final w = await phone();
+    final b = withBob(w);
+    await w.db.update('contacts', {'blocked': 1});
+    await w.unlink.remove(['u4'], why: kGoneRemoved);
+    final v = listVersionOf(await currentList(w));
+    final sent = <String>[];
+    await w.send.pushes(
+      contact: (_, _) async => null,
+      apart: (_, id) async => id == w.bob ? (me: meOf(w), c: bobOf(w)) : null,
+      phone: (_, _) =>
+          (measure: (f) async => f.length, seal: (f, _) async => f),
+      send: (_, _, f) async {
+        sent.add(f);
+        return true;
+      },
     );
-    await devAddedForTest(carolId);
-    final mine = await w.db.query(
-      'dev_lists',
-      columns: ['version'],
-      where: "ident = ? AND owner = 'me'",
-      whereArgs: [kMainIdent],
-    );
+    expect(sent, hasLength(1));
+    expect(_json(sent.single).keys.toSet(), {'u', 'dl'});
+    // no copy waits for any device of his
     expect(
-      (await w.db.query(
-        'dev_pushes',
-        columns: ['kind', 'version'],
-        where: 'peer = ?',
-        whereArgs: [carol],
-      )).map((r) => (r['kind'], r['version'])).toList(),
-      [('add', mine.single['version'])],
+      await w.count('SELECT COUNT(*) FROM dev_out WHERE peer = ?', [w.bob]),
+      0,
     );
-    // it goes once her phone is heard again
-    w.clock += _day;
-    expect(await pushTo(), isNot(contains(carolId)));
-    await w.ds.session(w.db, 'opened', {
-      'ident': kMainIdent,
-      'identity': carol,
-      'device': 1,
-      'pq': true,
-    }, SessionRemote.opened(carolStore.identity.public));
-    w.clock += _day;
-    expect(await pushTo(), contains(carolId));
+    final r = DeviceReceive(
+      state: w.ds,
+      db: () async => w.db,
+      sessions: (_) async => w.anaDs,
+      send: w.send,
+      listener: w.listen,
+      open: deviceOpenAt,
+      me: (_) async => meOf(w),
+      contact: (_, _) async => null,
+      apart: (_, id) async => (me: meOf(w), c: bobOf(w)),
+      phone: (_, _, f) async {
+        b.toBob.add(f);
+        return true;
+      },
+      sign: (_, body) async =>
+          shim!.sign(w.anaId, LsSigContext.deviceList, body),
+      clock: () => w.clock,
+    );
+    // his list, an ask and his answer: only the answer is taken, and
+    // nothing goes back
+    await r.takePhone(
+      kMainIdent,
+      w.bob,
+      _frame({
+        'dy': v,
+        'dq': [5],
+        'dw': 1,
+      }),
+      w.bobRemote,
+    );
+    expect(await w.count('SELECT COUNT(*) FROM dev_pushes'), 0);
+    expect(b.toBob, isEmpty);
   });
 
   // what a restore leaves of bob's devices once [cut] ran on the store that
@@ -2430,7 +2545,7 @@ void main() {
     expect(wipes, 1);
     expect(deviceUnlinked.value, LinkedEnd.removed);
     expect(await linkedStandingForTest(), LinkedEnd.removed);
-    // the gate stood until the wipe, and nothing was let go
+    // checking until the wipe, and nothing was let go
     expect(seen, everyElement(LinkCheckStage.checking));
     expect(linkCheck.value, LinkCheckStage.checking);
     expect(linkSendsHeld, isTrue);
@@ -2438,6 +2553,127 @@ void main() {
     expect(engineHeld.first, isFalse);
     expect(engineHeld.skip(1), isNotEmpty);
     expect(engineHeld.skip(1), everyElement(isTrue));
+  });
+
+  // review R1: an end found at a start, the start check still holding
+  // every send: its last word goes all the same, on its own wire, and my
+  // phone takes it. the everyday wire stays held
+  test('a computer past its 30 days at a start, the check not done: its '
+      'last word reaches my phone, nothing else leaves', () async {
+    if (skip()) return;
+    final w = await phone();
+    final anaHex = devHex(w.ana.identity.public);
+    final shimPath = KryfoSignal.loadedFrom!;
+    final phoneList = await currentList(w);
+    final deskHome = HaloDb(HaloContainer.decoy);
+    opened.add(deskHome);
+    final deskDb = await deskHome.open();
+    await putMainIdentity(deskDb, w.deskKp.privateKey.serialize());
+    final deskState = DeviceState(DeviceEngine());
+    await deskState.load(deskDb, [
+      (
+        ident: kMainIdent,
+        identity: w.ana.identity.public,
+        key: w.desk.identity.public,
+        dev: 4,
+      ),
+    ], shimPath: shimPath);
+    List<dynamic> linkRows = const [];
+    try {
+      await deskDb.transaction((t) async {
+        final j = await deskState.session(t, 'own_set', {
+          'ident': kMainIdent,
+          'identity': anaHex,
+          'list': base64Encode(phoneList),
+        }, SessionRemote.opened(w.ana.identity.public));
+        linkRows = j['rows'] as List;
+        throw StateError('kept for the join');
+      });
+    } on StateError {
+      // rolled back: the join writes them
+    }
+    await joinedRows(
+      deskDb,
+      identity: w.ana.identity.public,
+      device: 4,
+      rows: linkRows,
+      stream: Uint8List(32),
+    );
+    // the computer's own everyday side: no quiet session holds the word
+    final deskLive = _AsEveryday(deskHome);
+    useDatabasesForTest(deskLive, Session(deskLive));
+    linkedRoleForTest = true;
+    final lockDir = Directory('${docs.path}/lock')..createSync();
+    final keys = <String, String>{};
+    var lockNow = DateTime(2026, 10, 1).millisecondsSinceEpoch;
+    linkedLockForTest = LinkedLock(
+      dir: () async => lockDir.path,
+      readKey: (k) async => keys[k],
+      writeKey: (k, v) async => keys[k] = v,
+      clock: () => lockNow,
+    );
+    await linkedLock.start();
+    final spy = _LastSpy();
+    final was = engine;
+    useEngineForTest(spy);
+    final engineHeld = <bool>[];
+    final hold = engineSendHold;
+    engineSendHold = engineHeld.add;
+    // the send loop as the app runs it: the everyday wire
+    deviceSendForTest(
+      DeviceSend(
+        state: deskState,
+        db: () async => deskDb,
+        sessions: (_) async => w.deskDs,
+        wire: engineDeviceWireForTest,
+      ),
+    );
+    var wipes = 0;
+    linkedWipeHandsForTest = (hand) async {
+      await hand?.call();
+      wipes++;
+    };
+    linkedEndResetForTest();
+    linkCheckResetForTest();
+    addTearDown(() {
+      useEngineForTest(was);
+      engineSendHold = hold;
+      deviceSendForTest(null);
+      linkedRoleForTest = false;
+      linkedWipeHandsForTest = null;
+      linkedLockForTest = null;
+      linkedEndResetForTest();
+      linkCheckResetForTest();
+    });
+    // the start: held, and the lock says 31 days unused
+    linkCheck.value = LinkCheckStage.checking;
+    engineSendHold(true);
+    lockNow += 31 * _day;
+    await bootDevices();
+    expect(deviceUnlinked.value, LinkedEnd.unused);
+    expect(wipes, 1);
+    // one word, to my phone, on the last word's wire alone
+    expect(spy.words, hasLength(1));
+    final (arg, cipher, opener) = spy.words.single;
+    expect(arg, startsWith('${w.anaX}/1/4.'));
+    // the first word on the pair is its opener, the largest form: padded as
+    // the engine gets it, inside what the engine takes as a last word
+    expect(opener, isTrue);
+    expect(padRumor(cipher).length, lessThanOrEqualTo(kLastWordMost));
+    // the engine's lastWordMost, as its test names it too
+    expect(kLastWordMost, 8192);
+    expect(spy.plain, 0);
+    // nothing let go: the check still holds, here and in the engine
+    expect(linkCheck.value, LinkCheckStage.checking);
+    expect(linkSendsHeld, isTrue);
+    expect(engineHeld, everyElement(isTrue));
+    expect(await engineDeviceWireForTest.send(kMainIdent, arg, cipher), 'held');
+    // my phone takes it: the computer is gone, and why
+    await DeviceState(
+      DeviceEngine(),
+    ).load(w.db, await devMineOf(w.db, shim!), shimPath: shimPath);
+    await w.recv.receive(w.deskTag(opener: opener), cipher);
+    expect(w.left, [(4, w.deskKey, 'unused')]);
   });
 
   test('a removal whose phone has no relay for hours is tried on, goes once '

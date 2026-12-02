@@ -1,0 +1,11 @@
+# the fokia that walks across a chat when someone holds the fokia
+# reaction (lib/reactions). not a sticker in the picker: the app loads
+# this pack on its own. its motion here is the front flipper; the walk,
+# the rock and the hop are drawn by the effect.
+
+pivot root 256,440
+
+sticker 01 walk loop=2000 emoji=🦭 since=1
+  # the front flipper paddles four times a crossing
+  node fl  flipper_left  @262,300  pivot=262,300
+  rot fl 0:0 125:-14:sine 375:14:sine 500:0:sine 625:-14:sine 875:14:sine 1000:0:sine 1125:-14:sine 1375:14:sine 1500:0:sine 1625:-14:sine 1875:14:sine 2000:0:sine !

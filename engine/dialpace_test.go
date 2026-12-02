@@ -176,15 +176,20 @@ func TestPaceOnlyForTheClear(t *testing.T) {
 	if paceJoin(paceLane, "wss://relay2.kryfo.app", paceRest) == nil {
 		t.Fatal("a batch socket to our second store in fast mode took no place")
 	}
-	if paceJoin(laneHidden, "wss://relay2.kryfo.app", paceRest) != nil {
-		t.Fatal("a hidden chat's socket goes through tor and needs no place")
+	// through tor: the tor line's, never the direct one's
+	torOnly := func(tk *paceTicket) bool {
+		defer tk.done()
+		return tk != nil && tk.tor
 	}
-	if paceJoin(paceLane, "wss://nos.lol", paceRest) != nil {
-		t.Fatal("a public relay goes through tor in fast mode and needs no place")
+	if !torOnly(paceJoin(laneHidden, "wss://relay2.kryfo.app", paceRest)) {
+		t.Fatal("a hidden chat's socket goes through tor and takes no direct place")
+	}
+	if !torOnly(paceJoin(paceLane, "wss://nos.lol", paceRest)) {
+		t.Fatal("a public relay goes through tor in fast mode and takes no direct place")
 	}
 	transportMode.Store(modePrivate)
-	if paceJoin(paceLane, u, paceRest) != nil {
-		t.Fatal("in private mode every socket goes through tor and needs no place")
+	if !torOnly(paceJoin(paceLane, u, paceRest)) {
+		t.Fatal("in private mode every socket goes through tor and takes no direct place")
 	}
 }
 
@@ -495,6 +500,41 @@ func TestPaceDialTimeIsThePlace(t *testing.T) {
 		cancel()
 		if d := at.Sub(start); d < gap-20*time.Millisecond {
 			t.Fatalf("group %q: the dial counts from %v after the join, want its place a gap on", group, d)
+		}
+	}
+}
+
+// after a network change the direct line goes quicker for a while, never
+// more than seven in a second, then back to its usual gap
+func TestPaceQuickerAfterANetworkChange(t *testing.T) {
+	u := paceStore(t)
+	paceForTest(t)
+	oldFor := paceQuickFor
+	paceQuickFor = 2 * time.Second
+	t.Cleanup(func() { paceQuickFor = oldFor; paceQuickAt.Store(0) })
+	gaps := func() []time.Duration {
+		var ts []*paceTicket
+		for i := range 8 {
+			ts = append(ts, paceJoin(fmt.Sprintf("everyday:0:%d", i), u, paceRest))
+		}
+		at := paceGrants(t, ts)
+		sort.Slice(at, func(i, j int) bool { return at[i].Before(at[j]) })
+		var out []time.Duration
+		for i := 1; i < len(at); i++ {
+			out = append(out, at[i].Sub(at[i-1]))
+		}
+		return out
+	}
+	paceNetChanged()
+	for _, g := range gaps() {
+		if g < 125*time.Millisecond || g > 200*time.Millisecond {
+			t.Fatalf("a gap of %s right after a network change", g)
+		}
+	}
+	time.Sleep(time.Until(time.Unix(0, paceQuickAt.Load()).Add(paceQuickFor + 100*time.Millisecond)))
+	for _, g := range gaps()[1:] {
+		if g < 255*time.Millisecond {
+			t.Fatalf("a gap of %s after the quick spell", g)
 		}
 	}
 }

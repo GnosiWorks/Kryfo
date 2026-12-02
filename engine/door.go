@@ -33,11 +33,12 @@ import (
 // next line, so the sender is the one to close it.
 var doorKeep = 5 * time.Second
 
-// how long the door waits for the next line on a stream, and how long one
-// stream may hold a slot at all
+// how long the door waits for a stream's first line, for the next line on
+// it, and how long one stream may hold a slot at all
 var (
-	doorNextLine = 10 * time.Second
-	doorLife     = time.Minute
+	doorFirstLine = 10 * time.Second
+	doorNextLine  = 10 * time.Second
+	doorLife      = time.Minute
 )
 
 // lines one stream may carry before the door closes it
@@ -251,7 +252,7 @@ func doorDial(ctx context.Context, t *tor.Tor, onion string) (net.Conn, error) {
 	if err != nil {
 		return nil, fmt.Errorf("dialer: %v", err)
 	}
-	conn, err := dialer.DialContext(ctx, "tcp", onion+":80")
+	conn, err := torDialCtx(dialer)(ctx, "tcp", onion+":80")
 	if err != nil {
 		return nil, fmt.Errorf("dial: %v", err)
 	}

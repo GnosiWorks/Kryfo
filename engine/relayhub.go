@@ -176,6 +176,18 @@ func (c *hubConn) heardWithin(d time.Duration) bool {
 	return time.Since(time.UnixMilli(c.heard.Load())) < d
 }
 
+// the socket proved itself within d: something came on it, or a ping got
+// its pong (it crossed the whole way to the relay)
+func (c *hubConn) aliveWithin(d time.Duration) bool {
+	return c.heardWithin(d) || (c.relay != nil && time.Since(c.relay.PongAt()) < d)
+}
+
+// a probe is skipped on a socket that proved itself this lately: every
+// address on it runs its own quiet timer, and the socket's need is one
+// probe per quiet span, not one per address (hunt d1). the shortest span
+// our relay's timer draws (quietFor of 75 s)
+var hubProbeFresh = 75 * time.Second * 3 / 4
+
 // the socket goes, and every join on it with it
 func (c *hubConn) close() {
 	c.cancel()
@@ -210,6 +222,8 @@ func (c *hubConn) dial(client *http.Client) {
 	rctx, rcancel := onRoute(c.ctx, c.routeC)
 	dctx, dcancel := relayDialCtx(rctx, c.url)
 	err = r.ConnectWithClient(dctx, client)
+	noteRelayDialResult(c.url, err)
+	c.place.done()
 	dcancel()
 	rcancel()
 	if err == nil && c.ctx.Err() != nil {
@@ -767,7 +781,7 @@ func (m *hubMember) feed(f nostr.Filter, win *nostr.Subscription, events chan no
 // ask while one is out wait for its answer
 func (m *hubMember) probe(ctx context.Context, rcvPk string) bool {
 	c := m.c
-	if c.heardWithin(hubFresh) {
+	if c.aliveWithin(hubProbeFresh) {
 		return true
 	}
 	c.mu.Lock()
@@ -882,6 +896,10 @@ func (s soloLink) byIDs(ctx context.Context, rcvPk string, ids []nostr.ID, take 
 }
 
 func (s soloLink) probe(ctx context.Context, rcvPk string) bool {
+	// a pong this lately proved the socket already
+	if time.Since(s.r.PongAt()) < hubProbeFresh {
+		return true
+	}
 	return relayResponds(ctx, s.r, rcvPk)
 }
 
@@ -909,11 +927,15 @@ func relayJoin(conn context.Context, k hubKey, addr string, client *http.Client,
 		noteRelayDial(k.url)
 		dctx, dcancel := relayDialCtx(rctx, k.url)
 		err = r.ConnectWithClient(dctx, client)
+		noteRelayDialResult(k.url, err)
+		t.done()
 		dcancel()
 		rcancel()
 		if err != nil {
 			return nil, false, at, err
 		}
+		soloUp.Add(1)
+		context.AfterFunc(r.Context(), func() { soloUp.Add(-1) })
 		return soloLink{conn, r}, true, at, nil
 	}
 	m, dialed, at, err := hubJoin(conn, k, addr, client, routeC, paced, rank)
@@ -950,6 +972,12 @@ func hiddenOf(ctx context.Context) bool {
 
 // the group of an identity's addresses on a lane
 func identGroup(ident int) string { return "i" + strconv.Itoa(ident) }
+
+// sockets of their own up now
+var soloUp atomic.Int64
+
+// relay sockets up now, shared ones counted once
+func liveSockets() int { return hubSockets() + int(soloUp.Load()) }
 
 // sockets open now, shared ones counted once, for the tests
 func hubSockets() int {

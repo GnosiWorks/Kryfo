@@ -5,6 +5,7 @@
 // the recent tab offers nothing a chat that blocks keeps, no voice note,
 // no app and nothing timed
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ import 'package:kryfo/theme.dart';
 import 'package:kryfo/transfers.dart' show torTimeLine;
 import 'package:kryfo/widgets/send_sheet.dart';
 import 'package:kryfo/widgets/send_tray.dart';
+import 'package:kryfo/widgets/photo_viewer.dart' show PhotoViewer;
 import 'package:kryfo/widgets/media_bubbles.dart' show humanFileSize;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -187,6 +189,39 @@ void main() {
     expect(released, ['z.mp4']);
     await r.release();
     expect(released, ['z.mp4', 'a.jpg']);
+  });
+
+  testWidgets('one size for every photo and video: no choice to make', (
+    t,
+  ) async {
+    // a size kept by an earlier test build is not read
+    SharedPreferences.setMockInitialValues({'kryfo.photo.quality': 'original'});
+    final v = pick('z.mp4', SendTab.gallery, media: true);
+    final pv = SendPick(
+      path: v.path,
+      name: v.name,
+      size: v.size,
+      from: v.from,
+      media: true,
+      video: true,
+    );
+    final a = pick('a.jpg', SendTab.gallery, media: true);
+    await open(t, gallery: [pv, a]);
+    await t.tap(find.text(l10n.sendSheetChoosePhotos));
+    await t.pumpAndSettle();
+    expect(sheet(t).chosen, hasLength(2));
+    final pill = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('quality-'),
+    );
+    expect(pill, findsNothing);
+    for (final w in ['Original', 'Standard', 'Light']) {
+      expect(find.text(w), findsNothing);
+    }
+    await t.tap(find.text(l10n.sendSheetSend(2, '2')));
+    await t.pumpAndSettle();
+    expect(result!.media, hasLength(2));
   });
 
   group('the tray', () {
@@ -436,6 +471,57 @@ void main() {
       expect(result!.spoilers, isEmpty);
     });
 
+    testWidgets('a tap on a picked photo opens it full size', (t) async {
+      final dir = Directory.systemTemp.createTempSync('tray-open');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final f = File('${dir.path}/a.png')
+        ..writeAsBytesSync(
+          base64Decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEElEQVR4nGP4Oo8bjhhwcgCFmhNpSPXr6AAAAABJRU5ErkJggg==',
+          ),
+        );
+      var removed = 0;
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SendTray(
+              most: 50 << 20,
+              onRemove: (_) => removed++,
+              onRename: (_) {},
+              onSpoiler: null,
+              cards: [
+                TrayCard(
+                  key: 'a',
+                  name: 'a.png',
+                  size: 100,
+                  path: f.path,
+                  photo: true,
+                ),
+                const TrayCard(
+                  key: 'b',
+                  name: 'b.pdf',
+                  size: 10,
+                  path: '/x/b.pdf',
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      // a file's card opens nothing
+      await t.tap(find.text('b.pdf'));
+      await t.pumpAndSettle();
+      expect(find.byType(PhotoViewer), findsNothing);
+      await t.runAsync(() async {
+        await t.tap(find.byType(Image).first);
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+      });
+      await t.pumpAndSettle();
+      expect(find.byType(PhotoViewer), findsOneWidget);
+      expect(removed, 0);
+    });
+
     testWidgets('a photo can be a spoiler, and as a file it is none', (
       t,
     ) async {
@@ -484,6 +570,48 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(SendSheet), findsNothing);
     expect(released, ['b.pdf']);
+  });
+
+  testWidgets('the lock closes a photo opened from the tray, and the sheet', (
+    t,
+  ) async {
+    final dir = Directory.systemTemp.createTempSync('tray-lock');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final f = File('${dir.path}/a.png')
+      ..writeAsBytesSync(
+        base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEElEQVR4nGP4Oo8bjhhwcgCFmhNpSPXr6AAAAABJRU5ErkJggg==',
+        ),
+      );
+    final a = SendPick(
+      path: f.path,
+      name: 'a.png',
+      size: 100,
+      from: SendTab.gallery,
+      media: true,
+      when: DateTime.now(),
+      release: () async => released.add('a.png'),
+    );
+    await open(t, gallery: [a]);
+    await t.tap(find.text(l10n.sendSheetChoosePhotos));
+    await t.pumpAndSettle();
+    await t.runAsync(() async {
+      await t.tap(
+        find
+            .descendant(of: find.byType(SendTray), matching: find.byType(Image))
+            .first,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+    });
+    await t.pumpAndSettle();
+    expect(find.byType(PhotoViewer), findsOneWidget);
+    locked = true;
+    guard.locking();
+    await t.pumpAndSettle();
+    expect(find.byType(PhotoViewer), findsNothing);
+    expect(find.byType(SendSheet), findsNothing);
+    expect(released, ['a.png']);
+    expect(find.text('open'), findsOneWidget);
   });
 
   testWidgets('large text and right to left cut nothing', (t) async {

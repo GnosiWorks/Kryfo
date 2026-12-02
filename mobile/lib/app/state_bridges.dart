@@ -23,6 +23,8 @@ extension AppStateBridges on AppState {
   // chats
   String? get homeBridgeCard {
     if (inDecoyView || lockState.inVault) return null;
+    // a wrong clock first: it is why the rest would show
+    if (_bridgeStatus.clockWrong) return 'auto';
     if (autoStruggling || captiveWait || firstAutoStuck) return 'auto';
     if (suggestBridgesOff) return 'stuck';
     if (suggestBridges) return 'hint';

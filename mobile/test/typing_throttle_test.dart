@@ -130,4 +130,26 @@ void main() {
       expect(composerEdit('hi', 'hi', byApp: false, focused: true), isNull);
     });
   });
+
+  group('a voice note', () {
+    test('its start and stop go past the gap, never past one in flight or '
+        'a held peer', () {
+      expect(go(), isTrue);
+      now = now.add(const Duration(seconds: 1));
+      expect(pace.wouldWait('c'), isTrue);
+      expect(pace.take('c', peer: 'p', now: true), isTrue);
+      expect(pace.take('c', peer: 'p', now: true), isFalse);
+      pace.done('c', peer: 'p', ok: false);
+      expect(pace.take('c', peer: 'p', now: true), isFalse);
+    });
+
+    test('its beat waits for the gap', () {
+      expect(pace.wouldWait('c'), isFalse);
+      expect(go(), isTrue);
+      now = now.add(const Duration(milliseconds: 4999));
+      expect(pace.wouldWait('c'), isTrue);
+      now = now.add(const Duration(milliseconds: 1));
+      expect(pace.wouldWait('c'), isFalse);
+    });
+  });
 }

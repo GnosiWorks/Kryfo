@@ -16,6 +16,7 @@ import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/qr_picture.dart';
 import 'package:kryfo/screens/scan_screen.dart';
 import 'package:kryfo/theme.dart';
+import 'package:kryfo/widgets/side_band.dart' show sideBands;
 
 import 'bars_check.dart';
 
@@ -114,6 +115,20 @@ void main() {
       () => m.setMockMethodCallHandler(SystemChannels.platform, null),
     );
   }
+
+  testWidgets('black to the edge in the light theme too', (t) async {
+    listen(t);
+    HaloColors.setLight(true);
+    addTearDown(() => HaloColors.setLight(false));
+    await t.pumpWidget(framed(still: true));
+    await t.pump(const Duration(milliseconds: 500));
+    final scaffold = t.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.backgroundColor, const Color(0xFF000000));
+    expect(sideBands.tint?.$1, const Color(0xFF000000));
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(milliseconds: 500));
+    expect(sideBands.tint, isNull);
+  });
 
   testWidgets('camera denied: says so, offers settings, and tries again', (
     t,
@@ -445,6 +460,20 @@ void main() {
       expectClearOfBars(t, reason: 'nav $nav top $top');
       await t.pumpWidget(const SizedBox());
     }
+  });
+
+  testWidgets('the scanner clears the bars at every edge size', (t) async {
+    final sem = t.ensureSemantics();
+    for (final s in edgeSizesNoKeyboard) {
+      barsEdge(t, s);
+      listen(t);
+      await t.pumpWidget(framed(still: true));
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text(l10n.scanPointAtAKryfo), findsOneWidget);
+      expectClearOfBars(t, reason: s.name);
+      await t.pumpWidget(const SizedBox());
+    }
+    sem.dispose();
   });
 }
 

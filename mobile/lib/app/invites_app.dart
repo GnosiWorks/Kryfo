@@ -966,6 +966,15 @@ extension AppStateInvites on AppState {
       return;
     }
     if (roster) await _rosterHelloTaken(db, senderKey);
+    // whether this hello makes a new request, read before its row makes
+    // them one: one shown already rang, and one declined stays declined
+    // (a hello sent again by their phone would bring it back on a timer)
+    final was = await live.getContact(id);
+    final newRequest =
+        was == null ||
+        ((was['accepted'] as int? ?? 0) == 0 &&
+            (was['archived'] as int? ?? 0) == 0 &&
+            !await live.askedBefore(id));
     await db.insert('hellos', {
       'ident': ident,
       'way': kHelloIn,
@@ -992,21 +1001,55 @@ extension AppStateInvites on AppState {
       // a member of a group of mine: answered without a request, and they
       // stay a member, not a contact
       await _answerRosterHello(id, group, senderKey);
+    } else if (newRequest) {
+      await _ringHelloRequest(id);
     }
     await refreshContacts();
     notifyListeners();
     arrived();
   }
 
+  // a new request from a hello rings as a stranger's first message does:
+  // the requests channel, nothing of what they chose to say, the banner in
+  // the app only with its switch on
+  Future<void> _ringHelloRequest(String id) async {
+    try {
+      if (readingIn(id, live.container) || await live.isMuted(id)) return;
+      final title = l10n.appNewRequest;
+      // they wrote nothing yet: only that someone wants to reach them
+      final body = l10n.home1PersonWantsTo(1);
+      final shown = await _io.banner(
+        BannerNote(chat: id, title: title, body: body),
+        hidden: false,
+        request: true,
+      );
+      await _io.notify(
+        title: title,
+        body: body,
+        payload: id,
+        on: live,
+        silent: shown,
+        request: true,
+      );
+    } catch (e) {
+      dlog('hello: request not rung (${e.runtimeType})');
+    }
+  }
+
   // where a hello from [key] giving [fields] is filed, as a first contact
   // is (_openFirst): the words of their face, unless they are bound here to
-  // another key or let go by "this isn't them", then an id of its own. null
-  // drops it: the developer's words or key, a key blocked here or by a shut
-  // vault, someone blocked, and anyone a vault keeps, shut or open, who is
-  // never filed on the everyday side
+  // another key, let go by "this isn't them" or the decoy's, then an id of
+  // its own. null drops it: my own words, the developer's words or key, a
+  // key blocked here or by a shut vault, someone blocked, and anyone a
+  // vault keeps, shut or open, who is never filed on the everyday side
   Future<String?> _helloIdOf(List<int> key, Map<String, String> fields) async {
     final said = fields['id']!;
     if (devCardClaim(id: said, xPub: fields['xpub'])) {
+      firstFails.note('claim');
+      return null;
+    }
+    // this phone's own words only ever go out from here
+    if (ownWords(said)) {
       firstFails.note('claim');
       return null;
     }
@@ -1021,7 +1064,8 @@ extension AppStateInvites on AppState {
       row: live.getContact,
     );
     if ((bound != null && !_eqBytes(bound, key)) ||
-        (bound == null && await _tombedArriving(said))) {
+        (bound == null && await _tombedArriving(said)) ||
+        _decoyWords(said)) {
       id = unboundIdOf(key);
       final held = await _boundIdentity(
         id,
@@ -1041,6 +1085,10 @@ extension AppStateInvites on AppState {
     }
     return id;
   }
+
+  @visibleForTesting
+  Future<String?> helloIdOfForTest(List<int> key, Map<String, String> fields) =>
+      _helloIdOf(key, fields);
 
   /// the person accepted [haloId]: a hello of theirs waiting here is
   /// answered, the session started from the one-time invite inside it and
@@ -1066,6 +1114,8 @@ extension AppStateInvites on AppState {
     if (rows.isEmpty) return;
     final hl = signalSession.lib.parseHello(rows.first['hello'] as List<int>);
     await startFromInvite(haloId, hl.invite);
+    // their words come once this answer reaches them
+    noteAcceptWait(haloId);
     await rememberPeerFc(haloId, _hexOf(hl.invite.firstContact));
     // theirs answered: one of mine still owed to them goes nowhere
     await db.delete(
@@ -1097,6 +1147,19 @@ extension AppStateInvites on AppState {
   /// and the pair seeded afresh, so the first message goes to the invite's
   /// first-contact address sealed with the hello seal key and carries the
   /// seed (the caller keeps the address once the contact is written)
+  // [id] answered me once: back-paired, asked first or wrote
+  Future<void> _hintOffIfAnswered(String id) async {
+    try {
+      if (await live.isBackPaired(id) ||
+          await live.theyAsked(id) ||
+          await live.countMessagesFrom(id) > 0) {
+        await live.setHintOff(id);
+      }
+    } catch (e) {
+      dlog('hint: not set off (${e.runtimeType})');
+    }
+  }
+
   Future<void> startFromInvite(String id, LsInvite inv) async {
     final bundle = inv.block!.bundle;
     final key = _hexOf(inv.identity);
@@ -1110,6 +1173,9 @@ extension AppStateInvites on AppState {
       bundle,
       also: (t) => seedPairIn(t, kMainIdent, key, seed),
     );
+    // what says they answered goes with the reset below: my @name stays
+    // off their frames for good first
+    await _hintOffIfAnswered(id);
     // a pair made again: its frames carry the seed until they answer
     await db.update(
       'contacts',

@@ -47,6 +47,12 @@ I'm one person. If I'm away, a reply can take longer, but it won't get lost.
 
 There is no bug bounty yet. I can credit you in the changelog and the release notes.
 
+## Thanks
+
+Thank you to everyone who reported a problem responsibly:
+
+- 陈永桔 (Chen Yongju): missing length checks on Nostr tag reads, in the relay and the app (November 2026).
+
 ## Safe harbour
 
 I won't take legal action against good faith research that keeps to this page:

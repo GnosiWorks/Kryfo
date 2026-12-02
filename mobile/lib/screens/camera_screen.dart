@@ -27,6 +27,7 @@ import '../widgets/ease_size.dart';
 import '../widgets/halo_buttons.dart';
 import '../widgets/motion.dart' show BreathDot, motionStill;
 import '../widgets/press_scale.dart';
+import '../widgets/side_band.dart' show SideTint;
 import '../widgets/swap.dart';
 import '../widgets/decode_px.dart';
 import '../l10n/l10n.dart';
@@ -43,6 +44,13 @@ class CaptureResult {
   final String? videoPath; // an mp4 in app-private storage, caller shreds
   const CaptureResult({this.photo, this.videoPath});
 }
+
+// the camera is black in both themes: what sits on that black wears the
+// dark theme's colours
+const _black = Color(0xFF000000);
+const _words = Color(0xFFF5F1EA);
+const _words2 = Color(0xFFC8C0B5);
+const _edge = Color(0xFF3D3629);
 
 /// a clip done with: its frame out of memory, the file shredded
 Future<void> shredCapture(String path) {
@@ -131,11 +139,8 @@ class _CameraScreenState extends State<CameraScreen>
     _unguard = lockGuard.closeOnLock(_closeForLock);
     // portrait however the phone is held, as other camera apps are. the
     // icons turn instead, and the capture is told the real way up
-    unawaited(
-      SystemChrome.setPreferredOrientations(const [
-        DeviceOrientation.portraitUp,
-      ]),
-    );
+    // a tablet too: the preview and the tilt are worked out for upright
+    holdUpright();
     _tilt = tilts().listen(_tilted);
     _setup();
   }
@@ -278,6 +283,7 @@ class _CameraScreenState extends State<CameraScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) reaskUpright();
     // let the camera go when the app is in the background; take it back on
     // return. a capture in flight is dropped, nothing of it is kept.
     if (state == AppLifecycleState.inactive ||
@@ -298,7 +304,7 @@ class _CameraScreenState extends State<CameraScreen>
     _unguard?.call();
     _recTick?.cancel();
     _tilt?.cancel();
-    unawaited(SystemChrome.setPreferredOrientations(appOrientations));
+    letGoUpright();
     WidgetsBinding.instance.removeObserver(this);
     _cam?.dispose();
     // a clip that was never used is shredded on the way out
@@ -559,7 +565,7 @@ class _CameraScreenState extends State<CameraScreen>
     final note = Text(
       _video ? l10n.cameraNeverSavedToYour : l10n.cameraNoExifNeverSaved,
       textAlign: TextAlign.center,
-      style: HaloType.mono(size: 10.5, color: HaloColors.text, letter: 0.06),
+      style: HaloType.mono(size: 10.5, color: _words, letter: 0.06),
     );
     // the bars cross with the picture
     final bars = EaseSize(
@@ -575,59 +581,67 @@ class _CameraScreenState extends State<CameraScreen>
               ),
       ),
     );
-    return Scaffold(
-      backgroundColor: HaloColors.ink,
-      body: SafeArea(
-        child: wide
-            // beside the picture, never under a strip of it
-            ? Row(
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        12,
-                        8,
-                        0,
-                        8,
-                      ),
-                      child: picture,
-                    ),
-                  ),
-                  SizedBox(
-                    width: 196,
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            child: note,
+    // black to the edge in both themes, as the photo and video viewers
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: haloOverlayOnDark,
+      child: SideTint(
+        child: Scaffold(
+          backgroundColor: _black,
+          body: SafeArea(
+            child: wide
+                // beside the picture, never under a strip of it
+                ? Row(
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            12,
+                            8,
+                            0,
+                            8,
                           ),
-                          const SizedBox(height: 14),
-                          bars,
-                        ],
+                          child: picture,
+                        ),
                       ),
-                    ),
+                      SizedBox(
+                        width: 196,
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                child: note,
+                              ),
+                              const SizedBox(height: 14),
+                              bars,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      Expanded(
+                        // the margin sits outside the clip, so all four corners
+                        // round
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                          child: picture,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      note,
+                      const SizedBox(height: 14),
+                      bars,
+                      const SizedBox(height: 18),
+                    ],
                   ),
-                ],
-              )
-            : Column(
-                children: [
-                  Expanded(
-                    // the margin sits outside the clip, so all four corners
-                    // round
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                      child: picture,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  note,
-                  const SizedBox(height: 14),
-                  bars,
-                  const SizedBox(height: 18),
-                ],
-              ),
+          ),
+        ),
       ),
     );
   }
@@ -895,7 +909,7 @@ class _CameraScreenState extends State<CameraScreen>
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: _recording ? HaloColors.rose : HaloColors.text,
+                color: _recording ? HaloColors.rose : _words,
                 width: 3,
               ),
             ),
@@ -909,8 +923,8 @@ class _CameraScreenState extends State<CameraScreen>
                   color: _video
                       ? HaloColors.rose
                       : _busy
-                      ? HaloColors.text2
-                      : HaloColors.text,
+                      ? _words2
+                      : _words,
                   borderRadius: BorderRadius.circular(_recording ? 6 : 999),
                 ),
               ),
@@ -959,7 +973,7 @@ class _CameraScreenState extends State<CameraScreen>
                     size: 11,
                     letter: 0.12,
                     weight: FontWeight.w600,
-                    color: on ? HaloColors.amberText : HaloColors.text,
+                    color: on ? HaloColors.accent.tones(false).text : _words,
                   ),
                   child: ExcludeSemantics(child: Text(label)),
                 ),
@@ -1033,12 +1047,9 @@ class _CameraScreenState extends State<CameraScreen>
       alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(13),
-        border: Border.all(color: HaloColors.line),
+        border: Border.all(color: _edge),
       ),
-      child: Text(
-        label,
-        style: HaloType.sans(size: 13, color: HaloColors.text),
-      ),
+      child: Text(label, style: HaloType.sans(size: 13, color: _words)),
     ),
   );
 }

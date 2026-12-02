@@ -23,6 +23,8 @@ import 'dev_chat_fakes.dart' show devApp, devHome, devWorld;
 class _Engine implements HaloEngine {
   List<Object?> relays = const [];
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': relays};
   @override
   void networkDetail(String json) {}

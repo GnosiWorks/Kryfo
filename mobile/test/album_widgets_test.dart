@@ -294,6 +294,32 @@ void main() {
       expect(hero(), findsNothing);
     });
 
+    testWidgets('a photo flies as itself: it lands where it shows, so it '
+        'never fills the screen and snaps back', (t) async {
+      await open(t, three());
+      final hero = find.descendant(
+        of: find.byType(AlbumViewer),
+        matching: find.byType(Hero),
+      );
+      expect(hero, findsOneWidget);
+      final screen = t.getSize(find.byType(AlbumViewer));
+      final box = t.getSize(hero);
+      // the photo's own box, never the whole page around it
+      expect(box.height, lessThan(screen.height * 0.8));
+      expect(
+        find.ancestor(of: hero, matching: find.byType(SafeArea)),
+        findsWidgets,
+      );
+      // it zooms inside a viewer as big as the page, so a zoomed photo
+      // fills the screen and not only its own box
+      final viewer = find.ancestor(
+        of: hero,
+        matching: find.byType(InteractiveViewer),
+      );
+      expect(viewer, findsOneWidget);
+      expect(t.getSize(viewer), screen);
+    });
+
     testWidgets('a video plays where it is, and stops when swiped from', (
       t,
     ) async {

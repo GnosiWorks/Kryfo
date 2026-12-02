@@ -13,6 +13,10 @@ import 'desktop_posix.dart' as posix show ownerOf;
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
+/// a test build (--dart-define=KRYFO_TEST_BUILD=true, never a release):
+/// its own folder, so it starts as a fresh kryfo next to the real one
+const kTestBuild = bool.fromEnvironment('KRYFO_TEST_BUILD');
+
 /// the app's folder: $XDG_DATA_HOME/kryfo (inside a flatpak that is the
 /// sandbox's own data dir), else ~/.local/share/kryfo, %LOCALAPPDATA%\Kryfo
 /// on windows
@@ -22,13 +26,13 @@ String desktopDataDir({Map<String, String>? env}) {
     final local =
         e['LOCALAPPDATA'] ??
         p.join(e['USERPROFILE'] ?? '.', 'AppData', 'Local');
-    return p.join(local, 'Kryfo');
+    return p.join(local, kTestBuild ? 'KryfoTest' : 'Kryfo');
   }
   final xdg = e['XDG_DATA_HOME'];
   final base = xdg != null && p.isAbsolute(xdg)
       ? xdg
       : p.join(e['HOME'] ?? '/nonexistent', '.local', 'share');
-  return p.join(base, 'kryfo');
+  return p.join(base, kTestBuild ? 'kryfo-test' : 'kryfo');
 }
 
 typedef _ModeC = Int32 Function(Pointer<Utf8>, Uint32);

@@ -97,7 +97,20 @@ func (p *torProc) Start() error {
 	}
 	defer windows.CloseHandle(h)
 	joinTorJob(h)
-	return p.untilUp(h)
+	if err := p.untilUp(h); err != nil {
+		return err
+	}
+	// from here an exit is tor.exe gone under the app: a new one starts
+	gen := torProcGen.Add(1)
+	if w, err := windows.OpenProcess(windows.SYNCHRONIZE, false, uint32(p.Process.Pid)); err == nil {
+		go func() {
+			defer windows.CloseHandle(w)
+			windows.WaitForSingleObject(w, windows.INFINITE)
+			log.Println("tor.exe: exited")
+			torProcessGone(gen)
+		}()
+	}
+	return nil
 }
 
 // up once its control port is written; an exit before that is the start's
@@ -281,3 +294,23 @@ func stopLeftoverTor(pidPath, exePath string) {
 
 // tor.exe is a process of its own: every start is a fresh one
 func torMayLaunch() bool { return true }
+
+// tor.exe is a process of its own: a wedged or deaf one can be ended, and
+// its end starts the next (tor_gone.go)
+func torHardRestartable() bool { return true }
+
+// ends the tor.exe running now. false when there is none to end
+func torHardRestart() bool {
+	mu.Lock()
+	t := torNode
+	mu.Unlock()
+	if t == nil || t.Process == nil {
+		return false
+	}
+	p, ok := t.Process.(*torProc)
+	if !ok || p.Cmd == nil || p.Cmd.Process == nil {
+		return false
+	}
+	log.Println("tor.exe: ending a tor that carries nothing, a new one follows")
+	return p.Cmd.Process.Kill() == nil
+}

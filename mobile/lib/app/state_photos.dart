@@ -17,6 +17,10 @@ class _PhotoPace {
 
 final _photoPaces = Expando<_PhotoPace>();
 
+// top level: a closure made in the extension could take the app state along
+Future<Uint8List?> _photoFitOff(Uint8List picked) =>
+    Isolate.run(() => photoFit(picked));
+
 extension AppStatePhotos on AppState {
   _PhotoPace get _photoPace => _photoPaces[this] ??= _PhotoPace();
 
@@ -43,6 +47,14 @@ extension AppStatePhotos on AppState {
     try {
       for (final d in [s.primary, ?s.vault]) {
         book.addAll(await d.contactPhotos());
+      }
+      // a group's photos that will not read cost only those
+      for (final d in [s.primary, ?s.vault]) {
+        try {
+          book.addAll(await d.groupPhotos());
+        } catch (e) {
+          dlog('photo: groups not read (${e.runtimeType})');
+        }
       }
       book.removeWhere((id, _) => isDevId(id));
       final mine = (await s.primary.myPhoto())?.photo;
@@ -114,7 +126,7 @@ extension AppStatePhotos on AppState {
     if (isDevId(id)) return false;
     Uint8List? fit;
     if (picked != null) {
-      fit = await Isolate.run(() => photoFit(picked));
+      fit = await _photoFitOff(picked);
       if (fit == null) return false;
     }
     final kept = await session.draftsOf(id).setMinePhoto(id, fit);
@@ -206,6 +218,8 @@ extension AppStatePhotos on AppState {
   /// where it is not what they hold. a new owe goes at a random time a
   /// few minutes out, so a change is no burst
   Future<void> photoSweep() async {
+    // my @name goes at the same moments: a start, an answer, new caps
+    unawaited(nameSweep());
     if (_photoHeld) return;
     try {
       final me = await live.myPhoto();
@@ -214,6 +228,11 @@ extension AppStatePhotos on AppState {
       unawaited(photoTakeWaiting());
       for (final d in _photoHomes) {
         await d.dropStalePhotoParts(now: now);
+        try {
+          await d.dropStaleGroupPhotoParts(now: now);
+        } catch (e) {
+          dlog('photo: group slices not swept (${e.runtimeType})');
+        }
         for (final (:facts, :peer) in await d.photoPeople()) {
           final want = photoTarget(
             sent: peer.held,

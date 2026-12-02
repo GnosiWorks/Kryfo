@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'dlog.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'l10n/l10n.dart';
+import 'l10n/numbers.dart' show whole;
 import 'app_icon.dart' show AppFace, AppFaceWords, readAppFace;
 import 'container.dart';
 import 'desktop/desktop_mode.dart' show onDesktop;
@@ -207,7 +208,7 @@ AndroidNotificationDetails _supportDetails({
   priority: Priority.defaultPriority,
   category: AndroidNotificationCategory.message,
   icon: 'ic_halo_notification',
-  color: const Color(0xFFF59E0B),
+  color: const Color(0xFFE58A2B),
   visibility: NotificationVisibility.private,
   // an update says the new count without a sound; a ring is its own post
   onlyAlertOnce: !alert,
@@ -951,6 +952,46 @@ Future<bool> _isUp(int id, String tag) async {
   return false;
 }
 
+/// a computer was just linked to this phone: said once in the shade, as a
+/// trace a person who did not link it can act on. it names nothing of a
+/// chat, and the tap opens the chat list, where its card offers Remove.
+/// nothing in the decoy or a quiet session. with plain on it is the plain
+/// line, as any other ring is
+Future<void> postComputerLinked() async {
+  if (onDesktop || await quietNow()) return;
+  try {
+    if (await loadNotifPlain()) {
+      await _showPlain(chat: kListPayload, tag: _plainTag);
+      return;
+    }
+    final title = l10n.devicesNewComputerNotice;
+    final body = l10n.devicesNewComputerShade;
+    final details = AndroidNotificationDetails(
+      _messagesChannel,
+      l10n.notificationsChannelName,
+      importance: Importance.high,
+      priority: Priority.high,
+      icon: 'ic_halo_notification',
+      color: const Color(0xFFE58A2B),
+      visibility: NotificationVisibility.private,
+      autoCancel: true,
+      when: DateTime.now().millisecondsSinceEpoch,
+      styleInformation: BigTextStyleInformation(body, contentTitle: title),
+    );
+    await notifPlugin.show(
+      id: _computerLinkedId,
+      title: title,
+      body: body,
+      notificationDetails: notifDetails(details, alert: true),
+      payload: kListPayload,
+    );
+  } catch (e) {
+    dlog('notify: the link not said (${e.runtimeType})');
+  }
+}
+
+const _computerLinkedId = 0x7ffffff0;
+
 Future<void> _postShared({required bool alert}) async {
   final title = 'Kryfo';
   final body = l10n.notificationsNewMessage;
@@ -964,11 +1005,11 @@ Future<void> _postShared({required bool alert}) async {
     fullScreenIntent: false,
     category: AndroidNotificationCategory.message,
     icon: 'ic_halo_notification',
-    color: const Color(0xFFF59E0B),
+    color: const Color(0xFFE58A2B),
     visibility: NotificationVisibility.private,
     vibrationPattern: Int64List.fromList(<int>[0, 120, 90, 120]),
     enableLights: true,
-    ledColor: const Color(0xFFF59E0B),
+    ledColor: const Color(0xFFE58A2B),
     ledOnMs: 600,
     ledOffMs: 2000,
     ticker: l10n.notificationsNewMessage2,
@@ -991,6 +1032,76 @@ Future<void> _postShared({required bool alert}) async {
     payload: kListPayload,
   );
 }
+
+/// what a computer that just caught up says, once: how many are new, in
+/// how many chats. the toast names no one and opens the chat list
+String catchUpLine(int messages, int chats) => chats <= 1
+    ? l10n.deskCatchUpOne(messages, whole(messages))
+    : l10n.deskCatchUpMany(chats, whole(messages), whole(chats));
+
+/// a stand-in for the toast in tests
+@visibleForTesting
+Future<void> Function(int messages, int chats)? catchUpToastForTest;
+
+/// the one toast after a computer caught up. plain shows the plain line, a
+/// decoy nothing
+Future<void> showCatchUpToast(int messages, int chats) async {
+  if (catchUpToastForTest case final f?) return f(messages, chats);
+  if (await quietNow()) return;
+  if (await loadNotifPlain()) {
+    await _showPlain(chat: kListPayload, tag: _catchUpTag);
+    return;
+  }
+  final body = catchUpLine(messages, chats);
+  final details = AndroidNotificationDetails(
+    _messagesChannel,
+    l10n.notificationsChannelName,
+    tag: _catchUpTag,
+    channelDescription: l10n.notificationsNewEncryptedMessagesFromYourContacts,
+    importance: Importance.max,
+    priority: Priority.high,
+    category: AndroidNotificationCategory.message,
+    icon: 'ic_halo_notification',
+    color: const Color(0xFFE58A2B),
+    visibility: NotificationVisibility.private,
+    autoCancel: true,
+    styleInformation: BigTextStyleInformation(body, contentTitle: 'Kryfo'),
+  );
+  await notifPlugin.show(
+    id: notifIdFor(_catchUpTag),
+    title: 'Kryfo',
+    body: body,
+    notificationDetails: notifDetails(details, alert: true),
+    payload: kListPayload,
+  );
+}
+
+const _catchUpTag = 'catch_up';
+
+/// a request still up in the shade says [title] and [body] from now on,
+/// with no sound: its @name was checked after it rang. one posted plain,
+/// shared or for a hidden chat has no fold here and stays as it is
+Future<void> retitleRequestFold(String chat, String title, String body) =>
+    _foldTurnOf<void>(() async {
+      if (await quietNow()) return;
+      if (await loadNotifPlain() || await loadHideNotifContent()) return;
+      final fold = _folds[chat];
+      if (fold == null || fold.channel != _requestsChannel) return;
+      if (!await _foldUp(fold)) return;
+      for (var i = 0; i < fold.lines.length; i++) {
+        final l = fold.lines[i];
+        if (l.hidden) continue;
+        fold.lines[i] = _Line(
+          uid: l.uid,
+          title: title,
+          body: body,
+          hidden: false,
+          burnAt: l.burnAt,
+          at: l.at,
+        );
+      }
+      await _postFold(fold, alert: false);
+    });
 
 Future<int?> _ringFold({
   required String chat,
@@ -1188,14 +1299,14 @@ Future<bool> _postFold(
       fullScreenIntent: false,
       category: AndroidNotificationCategory.message,
       icon: 'ic_halo_notification',
-      color: const Color(0xFFF59E0B),
+      color: const Color(0xFFE58A2B),
       // locked screen never shows content, unlocked does. the toggle above
       // decides whether it shows even then.
       visibility: NotificationVisibility.private,
       // two short taps reads as a message, not an alarm
       vibrationPattern: Int64List.fromList(<int>[0, 120, 90, 120]),
       enableLights: true,
-      ledColor: const Color(0xFFF59E0B),
+      ledColor: const Color(0xFFE58A2B),
       ledOnMs: 600,
       ledOffMs: 2000,
       ticker: ticker,

@@ -3,18 +3,23 @@
 // in the chats of the same container as the chat it sends to, so a hidden
 // chat's files are offered only to hidden chats. nothing a chat that
 // blocks keeps, nothing protected of theirs, no voice note, no timed one
+import 'dart:async';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:image_picker/image_picker.dart' show XFile;
 
 import 'chat_shots.dart' show shotsKeeps;
 import 'dlog.dart';
+import 'gallery_pick.dart';
+import 'l10n/l10n.dart';
 import 'lock_guard.dart' show LockDropped;
 import 'lock_state.dart';
 import 'picked.dart';
 import 'file_kind.dart' show knownInstaller;
 import 'main.dart' show HaloDb, session;
+import 'theme.dart' show showHaloToastAnywhere;
 import 'voice_format.dart' show isVoiceName;
 import 'widgets/send_sheet.dart';
 
@@ -86,31 +91,75 @@ HaloDb sessionHomeOf(Map<String, Object?> row) {
       : session.peerDb(row['peer_id'] as String? ?? '');
 }
 
+/// the line for a photo the phone cannot hand over yet. a test stands in
+@visibleForTesting
+void Function() sayNotOnPhone = () {
+  // a computer has no google photos to open it in
+  if (!Platform.isAndroid) return;
+  showHaloToastAnywhere(l10n.pickNotOnPhone);
+};
+
 /// the phone's photo picker, its picks ready for the sheet. each pick's
-/// copy goes when the sheet lets it go
-Future<List<SendPick>> galleryPicksForSheet() async {
-  final List<XFile> got;
+/// copy goes when the sheet lets it go. a pick back with nothing, one the
+/// picker could not read, or one still not here well after the app is
+/// back, says it may not be on the phone yet. [pick] and [back] stand in
+/// for the platform in tests
+Future<List<SendPick>> galleryPicksForSheet({
+  @visibleForTesting Future<List<XFile>> Function()? pick,
+  @visibleForTesting Future<void> Function()? back,
+  // the sheet says the line itself, with its way out
+  bool quiet = false,
+}) async {
+  final List<XFile>? got;
   try {
-    got = await lockState.hold(pickGallery);
+    got = await lockState.hold(
+      () => pickWithin<List<XFile>?>(
+        (pick ?? pickGallery)(),
+        back: (back ?? nextResume)(),
+        stalled: null,
+        late: (x) => unawaited(shredPickedImages(x ?? const [])),
+      ),
+    );
   } on LockDropped {
     return const [];
   } catch (e) {
     dlog('send sheet: gallery (${e.runtimeType})');
+    if (!quiet) sayNotOnPhone();
     return const [];
   }
-  return [
-    for (final x in got)
-      SendPick(
-        path: x.path,
-        name: x.name,
-        size: await _sizeOf(x.path),
-        from: SendTab.gallery,
-        media: true,
-        video: isVideoPick(x),
-        source: x,
-        release: () => shredPickedImages([x]),
-      ),
-  ];
+  if (got == null || got.isEmpty) {
+    if (!quiet) sayNotOnPhone();
+    return const [];
+  }
+  return [for (final x in got) await _galleryPick(x)];
+}
+
+Future<SendPick> _galleryPick(XFile x) async => SendPick(
+  path: x.path,
+  name: x.name,
+  size: await _sizeOf(x.path),
+  from: SendTab.gallery,
+  media: true,
+  video: isVideoPick(x),
+  source: x,
+  release: () => shredPickedImages([x]),
+);
+
+/// the phone's own gallery app, for a photo the photo picker cannot load.
+/// backing out says nothing; a pick that does not read says the line.
+/// [open] stands in for the platform in tests
+Future<List<SendPick>> phoneGalleryPicksForSheet({
+  @visibleForTesting Future<GalleryAnswer> Function()? open,
+}) async {
+  final GalleryAnswer a;
+  try {
+    a = await lockState.hold(open ?? openPhoneGallery);
+  } on LockDropped {
+    return const [];
+  }
+  if (a.saysNotOnPhone) sayNotOnPhone();
+  if (a.end != GalleryEnd.picked) return const [];
+  return [for (final path in a.paths) await _galleryPick(XFile(path))];
 }
 
 /// the phone's file browser, several at once

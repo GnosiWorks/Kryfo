@@ -82,7 +82,7 @@ void main() {
       await drain(t);
     });
 
-    testWidgets('a badge glows three times, then rests', (t) async {
+    testWidgets('a badge already on rests, no glow', (t) async {
       phone(t);
       SharedPreferences.setMockInitialValues({
         'supporter_tier': 'patron',
@@ -90,8 +90,8 @@ void main() {
       });
       await t.pumpWidget(framed(const ProfileScreen()));
       await t.pump(const Duration(seconds: 1));
-      expect(t.hasRunningAnimations, isTrue);
-      await t.pump(const Duration(seconds: 11));
+      // the page's own entrance may still settle; then nothing pulses
+      await t.pump(const Duration(seconds: 2));
       expect(t.hasRunningAnimations, isFalse);
       await t.pumpWidget(const SizedBox());
     });
@@ -265,18 +265,26 @@ void main() {
                 as BoxDecoration)
             .color;
 
-    testWidgets('on fast with tor not up yet it says first contacts wait '
-        'for tor; on private it does not', (t) async {
+    testWidgets('on fast, once tor was asked for and has not come, it '
+        'says so in one line; on private it does not', (t) async {
       expect(appState.torUsable, isFalse);
       appState.sendModeForTest = 'balanced';
       addTearDown(() => appState.sendModeForTest = 'private');
       await open(t);
-      expect(find.text(l10n.fastRoomsWaitForTor), findsOneWidget);
+      // nothing asked yet: nothing said
+      expect(find.text(l10n.torNeedsTrying), findsNothing);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+      appState.torWanted(
+        now: DateTime.now().subtract(const Duration(minutes: 1)),
+      );
+      await open(t);
+      expect(find.text(l10n.torNeedsTrying), findsOneWidget);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
       appState.sendModeForTest = 'private';
       await open(t);
-      expect(find.text(l10n.fastRoomsWaitForTor), findsNothing);
+      expect(find.text(l10n.torNeedsTrying), findsNothing);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
     });
@@ -470,7 +478,7 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const MyKryfoScreen()));
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.text(l10n.myKryfoTheyReSomewhereElse));
+      await t.tap(find.text(l10n.myKryfoWayLink));
       await t.pump();
       await t.pump(const Duration(milliseconds: 120));
       expect(bodyOpacity(t), lessThan(1));
@@ -486,14 +494,14 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const MyKryfoScreen(), still: true));
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.text(l10n.myKryfoTheyReSomewhereElse));
+      await t.tap(find.text(l10n.myKryfoWayLink));
       await t.pump();
       expect(bodyOpacity(t), 1);
       // the chevron is already turned: only the ink's own fade may run
       final turn = t.widget<RotationTransition>(
         find.descendant(
           of: find.ancestor(
-            of: find.text(l10n.myKryfoTheyReSomewhereElse),
+            of: find.text(l10n.myKryfoWayLink),
             matching: find.byType(InkWell),
           ),
           matching: find.byType(RotationTransition),
@@ -632,19 +640,19 @@ void main() {
         ),
       );
       final pages = t.widget<PageView>(find.byType(PageView)).controller!;
-      pages.jumpToPage(5);
+      pages.jumpToPage(4);
       await t.pump();
       await t.binding.handlePopRoute();
       await t.pump();
-      expect(pages.page, 4);
+      expect(pages.page, 3);
       expect(t.hasRunningAnimations, isFalse);
       await t.pumpWidget(const SizedBox());
     });
 
-    // a small phone at twice the text size: the name and face steps scroll
+    // a small phone at twice the text size: the name and face step scrolls
     // instead of spilling past the bottom or the side
     for (final lang in ['en', 'de']) {
-      testWidgets('large text, $lang: the name and @name steps fit', (t) async {
+      testWidgets('large text, $lang: the name step fits', (t) async {
         t.view.physicalSize = const Size(720, 1280);
         t.view.devicePixelRatio = 2;
         addTearDown(t.view.reset);
@@ -668,15 +676,15 @@ void main() {
           ),
         );
         final pages = t.widget<PageView>(find.byType(PageView)).controller!;
-        for (final step in [1, 2]) {
+        for (final step in [1]) {
           pages.jumpToPage(step);
           await t.pump();
           await t.pump(const Duration(seconds: 4));
           expect(t.takeException(), isNull, reason: 'step $step');
         }
-        // the @name step's skip stays reachable
+        // the name step's button stays reachable
         expect(
-          find.text(l10n.onboardingNameSkip).hitTestable(),
+          find.text(l10n.onboardingUseThisName).hitTestable(),
           findsOneWidget,
         );
         await t.pumpWidget(const SizedBox());

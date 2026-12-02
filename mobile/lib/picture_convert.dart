@@ -23,6 +23,10 @@ const _platform = MethodChannel('halo/platform');
 /// the picture, small enough to decode on a phone
 const kConvertEdge = 4096;
 
+/// the size a photo goes at in a chat (photo_quality.dart)
+const kStandardEdge = 1280;
+const kStandardQuality = 80;
+
 /// the most a picture may be to be drawn again
 const kConvertMost = 64 << 20;
 
@@ -33,8 +37,8 @@ const kDeskConvertMost = 256 << 20;
 /// null where the platform cannot draw it (a computer has no such call)
 Future<Uint8List?> drawAsJpeg(
   Uint8List b, {
-  int maxEdge = 1280,
-  int quality = 70,
+  int maxEdge = kStandardEdge,
+  int quality = kStandardQuality,
 }) async {
   if (b.isEmpty || b.length > kConvertMost) return null;
   try {
@@ -156,11 +160,15 @@ Future<Uint8List?> Function(Uint8List b)? photoLaneDrawForTest;
 /// a webp, bmp, heic, avif, tiff or anything else drawn again as a clean
 /// jpeg, at the size a gallery pick gets. null: it does not go, and never
 /// as it came
+/// a gif goes as it is, never drawn again: this is the most it may be
+const kGifMostBytes = 8 * 1024 * 1024;
+
 Future<Uint8List?> photoLaneBytes(Uint8List raw) async {
   if (photoLaneKeeps(pictureKind(raw))) return photoToSendOffUi(raw);
   final draw =
       photoLaneDrawForTest ??
-      (Uint8List b) => cleanJpegOf(b, maxEdge: 1280, quality: 70);
+      (Uint8List b) =>
+          cleanJpegOf(b, maxEdge: kStandardEdge, quality: kStandardQuality);
   final j = await draw(raw);
   if (j == null || pictureKind(j) != PictureKind.jpeg) return null;
   return j;

@@ -27,6 +27,7 @@ import 'package:kryfo/main.dart'
         AppStateOutbox,
         AppStateMessages,
         AppStateRoute,
+        AppStateProfile,
         AppStateRefresh;
 import 'package:kryfo/message_envelope.dart' show grindPow, powBits, verifyPow;
 import 'package:kryfo/album.dart' show AlbumTag;
@@ -34,7 +35,11 @@ import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
+import 'package:kryfo/widgets/burn_fade.dart' show BurnFade;
+import 'package:kryfo/widgets/chat_parts.dart' show SentTick;
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/motion.dart' show SendPill, TorStatus;
+import 'hand_find.dart';
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -253,6 +258,15 @@ class _Engine implements HaloEngine {
     return c.future;
   }
 
+  // a stranger's first-contact address: the same wait as the relay
+  @override
+  Future<String> sendFirstContact(
+    int ident,
+    String peerXPubHex,
+    String fcPkHex,
+    String b64Cipher,
+  ) => nostrSend(ident, peerXPubHex, b64Cipher);
+
   @override
   String myEdPubkey() => 'ed-me';
   @override
@@ -365,7 +379,7 @@ void main() {
     // the mic makes way for the send button
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     expect(relay.sends, hasLength(1), reason: 'the send never left');
     expect(find.byType(SendPill), findsOneWidget);
@@ -416,7 +430,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'on my way');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     expect(find.byType(SendPill), findsOneWidget);
     final pill = t.getRect(find.byType(SendPill));
@@ -433,6 +447,50 @@ void main() {
     await settle(t);
     await devClose(t);
   });
+
+  // a pill wider than a short bubble never pulls the bubble off its edge
+  // (reported on 0.6.3 and the 0.6.4 test build: "Yooo" left of the end
+  // while it went). the 3 hops pill is the wide one: private route only
+  for (final rtl in [false, true]) {
+    testWidgets('a short own bubble stays at the ${rtl ? 'left' : 'right'} '
+        'edge, its pill under its end, while it goes', (t) async {
+      appState.sendModeForTest = 'private';
+      addTearDown(() => appState.sendModeForTest = 'balanced');
+      await devOpen(
+        t,
+        ChatScreen(
+          peerHaloId: _peer,
+          peerOnion: '',
+          peerXPub: 'ab' * 32,
+          avatarSeed: _peer,
+        ),
+        locale: rtl ? const Locale('ar') : const Locale('en'),
+        size: const Size(720, 1600),
+      );
+      await t.enterText(find.byType(TextField).last, 'Yo');
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      await t.tap(findHand(Hand.send));
+      await settle(t);
+      final width = t.view.physicalSize.width / t.view.devicePixelRatio;
+      final box = t.getRect(
+        find
+            .ancestor(of: find.text('Yo').last, matching: find.byType(BurnFade))
+            .first,
+      );
+      expect(find.byType(SendPill), findsOneWidget);
+      final pill = t.getRect(find.byType(SendPill));
+      // the pill is wider than the bubble, and neither moves the bubble
+      expect(pill.width, greaterThan(box.width), reason: '$pill $box');
+      final boxEdge = rtl ? box.left : width - box.right;
+      final pillEdge = rtl ? pill.left : width - pill.right;
+      expect(boxEdge, closeTo(16, 0.5), reason: '$box in $width');
+      expect(pillEdge, closeTo(20, 0.5), reason: '$pill in $width');
+      await t.pumpWidget(const SizedBox());
+      // the route's own wait for tor runs out
+      await t.pump(const Duration(minutes: 10));
+    });
+  }
 
   // what amber reads of a cipher of ours
   Future<Map<String, dynamic>> ambersRead(String cipher) async {
@@ -465,6 +523,41 @@ void main() {
       avatarSeed: _peer,
     ),
   );
+
+  // a file of ours that went and has no receipt after a while is never a
+  // bare clock: the pill says it waits for them (a video
+  // sat on its clock for hours). a fresh one still shows just its time
+  for (final old in [true, false]) {
+    testWidgets(
+      'a sent file with no receipt ${old ? 'after a while says it '
+                'waits for them' : 'just sent shows no wait'}',
+      (t) async {
+        final f = File(
+          '${Directory.systemTemp.createTempSync('wt').path}/a.pdf',
+        )..writeAsBytesSync(List.filled(2000, 1));
+        final at =
+            DateTime.now().millisecondsSinceEpoch -
+            (old ? kWaitsThemAfter.inMilliseconds + 60000 : 1000);
+        await mem.insert('messages', {
+          'peer_id': _peer,
+          'direction': 'out',
+          'plaintext': '',
+          'sent_at': at,
+          'msg_uid': 'wt${old ? 1 : 2}',
+          'sent': 1,
+          'file_path': f.path,
+          'file_name': 'notes.pdf',
+        });
+        await openChat(t);
+        await settle(t);
+        expect(
+          find.text(l10n.pairCodeWaitingForThem),
+          old ? findsOneWidget : findsNothing,
+        );
+        await devClose(t);
+      },
+    );
+  }
 
   // written offline, a typo fixed with edit, then the retry comes round
   testWidgets('a short reply under a long quote starts where its words '
@@ -786,7 +879,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'on my way');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     expect(relay.sends, hasLength(1));
     // the relay is slow: the row is old enough for the outbox to take
@@ -885,7 +978,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'on my way');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     await t.pump(const Duration(seconds: 2));
     await settle(t);
@@ -927,39 +1020,61 @@ void main() {
 
   // the last here: the store stays marked restored after it
   // before the restore below, which marks this phone restored for the rest
-  testWidgets(
-    'a text to someone who has not added us back waits for them in '
-    'its pill, not on the route, and the pill goes back to the route once they have',
-    (t) async {
-      await mem.update(
-        'contacts',
-        {'back_paired': 0},
-        where: 'halo_id = ?',
-        whereArgs: [_peer],
-      );
-      await mem.delete('messages', where: 'peer_id = ?', whereArgs: [_peer]);
-      Future<void> send(String text) async {
-        await t.enterText(find.byType(TextField).last, text);
-        await t.pump();
-        await t.pump(const Duration(seconds: 1));
-        await t.tap(find.byIcon(Icons.arrow_upward));
-        await settle(t);
-      }
+  // someone found by a link or a name: their first-contact address is known
+  Future<void> unpaired() async {
+    await appState.rememberPeerFc(_peer, 'cd' * 32);
+    addTearDown(() => appState.forgetPeerFc(_peer));
+    await mem.update(
+      'contacts',
+      {'back_paired': 0},
+      where: 'halo_id = ?',
+      whereArgs: [_peer],
+    );
+    await mem.delete('messages', where: 'peer_id = ?', whereArgs: [_peer]);
+  }
 
-      await devOpen(
-        t,
-        ChatScreen(
-          peerHaloId: _peer,
-          peerOnion: '',
-          peerXPub: 'ab' * 32,
-          avatarSeed: _peer,
-        ),
-      );
+  Future<void> send(WidgetTester t, String text) async {
+    await t.enterText(find.byType(TextField).last, text);
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    await t.tap(findHand(Hand.send));
+    await settle(t);
+  }
+
+  Future<void> answered(WidgetTester t) async {
+    for (final c in relay.sends) {
+      if (!c.isCompleted) c.complete('ok');
+    }
+    await settle(t);
+  }
+
+  final chat = ChatScreen(
+    peerHaloId: _peer,
+    peerOnion: '',
+    peerXPub: 'ab' * 32,
+    avatarSeed: _peer,
+  );
+
+  testWidgets(
+    'a text to someone who has not added us back goes with no pill and '
+    'lands on one tick, no clock, and the pill is back once they have',
+    (t) async {
+      await unpaired();
+      await devOpen(t, chat);
       await settle(t);
-      await send('hello there');
+      // nothing went yet: no line at the top
+      expect(find.text(l10n.chatSeesInRequests), findsNothing);
+      await send(t, 'hello there');
       expect(relay.sends, hasLength(1));
-      // fast shows no route at all, so a waiting one is the only label here
-      expect(find.text(l10n.pairCodeWaitingForThem), findsOneWidget);
+      expect(find.text(l10n.pairCodeWaitingForThem), findsNothing);
+      expect(find.byType(SendPill), findsNothing);
+      // the line at the top says where it went
+      expect(find.text(l10n.chatMessageRequest), findsOneWidget);
+      expect(find.text(l10n.chatSeesInRequests), findsOneWidget);
+      await answered(t);
+      expect(find.byType(SentTick), findsOneWidget);
+      expect(find.byIcon(Icons.schedule_rounded), findsNothing);
+      expect(find.text(l10n.pairCodeWaitingForThem), findsNothing);
       await devClose(t);
 
       await mem.update(
@@ -968,28 +1083,89 @@ void main() {
         where: 'halo_id = ?',
         whereArgs: [_peer],
       );
-      await devOpen(
-        t,
-        ChatScreen(
-          peerHaloId: _peer,
-          peerOnion: '',
-          peerXPub: 'ab' * 32,
-          avatarSeed: _peer,
-        ),
-      );
+      await devOpen(t, chat);
       await settle(t);
-      await send('still there');
-      expect(find.text(l10n.pairCodeWaitingForThem), findsNothing);
+      expect(find.text(l10n.chatSeesInRequests), findsNothing);
+      await send(t, 'still there');
       final pills = t.widgetList<SendPill>(find.byType(SendPill));
       expect(pills, isNotEmpty);
       expect(pills.any((p) => p.waiting), isFalse);
-      for (final c in relay.sends) {
-        if (!c.isCompleted) c.complete('');
-      }
-      await settle(t);
+      await answered(t);
       await devClose(t);
     },
   );
+
+  testWidgets('the request line folds away once they write back', (t) async {
+    await unpaired();
+    await devOpen(t, chat);
+    await settle(t);
+    await send(t, 'hello there');
+    await answered(t);
+    expect(find.text(l10n.chatSeesInRequests), findsOneWidget);
+    await mem.insert('messages', {
+      'peer_id': _peer,
+      'direction': 'in',
+      'plaintext': 'hi back',
+      'msg_uid': 'their-1',
+      'sent_at': DateTime.now().millisecondsSinceEpoch,
+    });
+    // their words are proof they engaged: the app marks them added back
+    await mem.update(
+      'contacts',
+      {'back_paired': 1},
+      where: 'halo_id = ?',
+      whereArgs: [_peer],
+    );
+    appState.chatChanged(_peer);
+    await settle(t);
+    expect(find.text(l10n.chatSeesInRequests), findsNothing);
+    expect(find.text(l10n.chatMessageRequest), findsNothing);
+    // the tick stays a tick, never a clock again
+    expect(find.byType(SentTick), findsOneWidget);
+    expect(find.byIcon(Icons.schedule_rounded), findsNothing);
+    await devClose(t);
+  });
+
+  testWidgets('the request line folds away once they add us back', (t) async {
+    await unpaired();
+    await devOpen(t, chat);
+    await settle(t);
+    await send(t, 'hello there');
+    await answered(t);
+    expect(find.text(l10n.chatSeesInRequests), findsOneWidget);
+    await mem.update(
+      'contacts',
+      {'back_paired': 1},
+      where: 'halo_id = ?',
+      whereArgs: [_peer],
+    );
+    appState.chatChanged(_peer);
+    await settle(t);
+    expect(find.text(l10n.chatSeesInRequests), findsNothing);
+    expect(find.byType(SentTick), findsOneWidget);
+    expect(find.byIcon(Icons.schedule_rounded), findsNothing);
+    await devClose(t);
+  });
+
+  testWidgets('two texts go to a request, then the composer is gone, '
+      'and a reopen keeps it gone', (t) async {
+    await unpaired();
+    await devOpen(t, chat);
+    await settle(t);
+    await send(t, 'one');
+    await send(t, 'two');
+    await answered(t);
+    expect(relay.sends, hasLength(2));
+    expect(find.byType(TextField), findsNothing);
+    await devClose(t);
+    await devOpen(t, chat);
+    await settle(t);
+    expect(find.byType(TextField), findsNothing);
+    expect(relay.sends, hasLength(2));
+    // the line stays while it is pending
+    expect(find.text(l10n.chatSeesInRequests), findsOneWidget);
+    await devClose(t);
+  });
 
   testWidgets('after a restore, a text waiting on their card stays going '
       'through the retries and the reloads, and a new one goes on as going', (
@@ -1030,7 +1206,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'are you there');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t);
     // the network gone, one failed would say so: these are still going.
     // a text of theirs coming in draws the chat again

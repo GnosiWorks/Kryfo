@@ -155,7 +155,7 @@ void main() {
     final one = linkNoticeWords([
       (name: 'Desk', at: DateTime(2026, 10, 27), why: null),
     ], _now);
-    expect(one.title, l10n.devicesNewNotice);
+    expect(one.title, l10n.devicesNewComputerNotice);
     expect(one.line, contains('Desk'));
     final two = linkNoticeWords([
       (name: 'Desk', at: DateTime(2026, 10, 27), why: null),
@@ -200,6 +200,13 @@ void main() {
     expect(many.title, l10n.devicesManyAnswersNotice);
     expect(many.line, contains('Desk'));
     expect(many.line, contains('120'));
+    // a computer that deleted too many of my messages on the phone
+    final dels = linkNoticeWords([
+      (name: 'Lap', at: at, why: null),
+      (name: 'Desk', at: at, why: 'deletes'),
+    ], _now);
+    expect(dels.title, l10n.devicesManyAnswersNotice);
+    expect(dels.line, l10n.devicesManyDeletesLine('Desk', '500'));
   });
 
   test('use comes in four steps, never a time', () {
@@ -268,8 +275,9 @@ void main() {
     expect(amber.style!.color, HaloColors.warnText);
     expect(find.text(l10n.devicesEmptyTitle), findsNothing);
     expect(find.text(l10n.devicesRemoveAll), findsOneWidget);
-    expect(l10n.devicesUnlinksSoon(0), 'Unlinks today unless you open it');
-    expect(l10n.devicesUnlinksSoon(1), 'Unlinks tomorrow unless you open it');
+    expect(unlinksSoonLine(l10n, 0), 'Unlinks today unless you open it');
+    expect(unlinksSoonLine(l10n, 1), 'Unlinks tomorrow unless you open it');
+    expect(unlinksSoonLine(l10n, 2), 'Unlinks in 2 days unless you open it');
   });
 
   testWidgets(

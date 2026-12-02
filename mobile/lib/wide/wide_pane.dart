@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the desktop's chat pane: its own navigator, which chats, settings and the
-// list's pages open into, beside the list on a wide window and over it on a
-// narrow one. the phone never makes one
+// the desktop's and a tablet's chat pane: its own navigator, which chats,
+// settings and the list's pages open into, beside the list on a wide window
+// and over it on a narrow one. a phone never makes one
 import 'package:flutter/material.dart';
 
 import '../back_on_top.dart';

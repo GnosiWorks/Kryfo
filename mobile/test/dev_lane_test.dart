@@ -169,7 +169,7 @@ void main() {
     _marios = await _phone();
     _m1 = DevKey(
       keyId: 'm1',
-      threeWords: 'scare-raven-rare',
+      threeWords: 'brave-otter-mild',
       xPub: _marios.xPub,
       bundle: await makePreKeyBundleB64(_marios.ss),
       fc: _rndHex(32),

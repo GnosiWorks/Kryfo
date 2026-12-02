@@ -72,6 +72,7 @@ void main() {
       'bridgeStatus': e.bridgeStatus,
       'transportMode': e.transportMode,
       'transportState': e.transportState,
+      'relayRows': e.relayRows,
       'bridgeLineChecks': e.bridgeLineChecks,
       'autoMemory': e.autoMemory,
       'bridgeCache': e.bridgeCache,
@@ -122,4 +123,27 @@ void main() {
     final grew = ProcessInfo.currentRss - before;
     expect(grew, lessThan(10 << 20), reason: '$grew bytes');
   }, skip: skip);
+
+  // a hello or an opener to a hidden chat's person goes over tor on every
+  // route: the engine has the calls, and the app takes them for that person
+  test('a hidden chat\'s hello and opener have calls of their own', () {
+    final lib = DynamicLibrary.process();
+    for (final s in [
+      'HaloNostrSendFirstContactHidden',
+      'HaloNostrSendHelloHidden',
+    ]) {
+      expect(lib.providesSymbol(s), isTrue, reason: s);
+    }
+  }, skip: skip);
+
+  test('the app takes them for a hidden chat\'s person', () {
+    final src = File('lib/app/engine.dart').readAsStringSync();
+    for (final re in [
+      r"hiddenSendPeer\(ownerXHex\)\s*\?\s*'HaloNostrSendHelloHidden'",
+      r'hidden:\s*hiddenSendPeer\(peerXPubHex\)',
+      r"hidden\s*\?\s*'HaloNostrSendFirstContactHidden'",
+    ]) {
+      expect(src, matches(RegExp(re)), reason: re);
+    }
+  });
 }

@@ -38,6 +38,8 @@ class _Engine implements HaloEngine {
   @override
   String setBridgeMode(String mode, String opts) => 'ok';
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': const []};
   @override
   dynamic noSuchMethod(Invocation i) =>

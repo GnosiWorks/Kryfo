@@ -5,7 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_am.dart';
 import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
@@ -14,11 +16,15 @@ import 'app_localizations_fr.dart';
 import 'app_localizations_hi.dart';
 import 'app_localizations_id.dart';
 import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_my.dart';
 import 'app_localizations_pl.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_ru.dart';
 import 'app_localizations_tr.dart';
 import 'app_localizations_uk.dart';
+import 'app_localizations_ur.dart';
 import 'app_localizations_vi.dart';
 import 'app_localizations_zh.dart';
 
@@ -105,7 +111,9 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('am'),
     Locale('ar'),
+    Locale('bn'),
     Locale('de'),
     Locale('en'),
     Locale('es'),
@@ -114,11 +122,15 @@ abstract class AppLocalizations {
     Locale('hi'),
     Locale('id'),
     Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('my'),
     Locale('pl'),
     Locale('pt'),
     Locale('ru'),
     Locale('tr'),
     Locale('uk'),
+    Locale('ur'),
     Locale('vi'),
     Locale('zh'),
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')
@@ -171,6 +183,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waves'**
   String get atmosphereWaves;
+
+  /// atmosphere.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Doodle'**
+  String get atmosphereDoodle;
 
   /// atmosphere.dart
   ///
@@ -676,6 +694,12 @@ abstract class AppLocalizations {
   /// **'Someone you have not added wrote to you'**
   String get appSomeoneYouHaveNot;
 
+  /// app/state_arrivals.dart: a request's notification, name is the name you gave them or their checked @name
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wrote to you'**
+  String appRequestFrom(String name);
+
   /// app/state.dart
   ///
   /// In en, this message translates to:
@@ -811,13 +835,13 @@ abstract class AppLocalizations {
   /// app/shell.dart
   ///
   /// In en, this message translates to:
-  /// **'Scan their code, or paste what they gave you: a link, an @handle, or a room link.'**
+  /// **'Scan their code, or paste what they gave you: a link, an @name, or a room link.'**
   String get appScanTheirCodeOr;
 
   /// appScanTheirCodeOr as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Paste what they gave you: a link, an @handle, or a room link.'**
+  /// **'Paste what they gave you: a link, an @name, or a room link.'**
   String get appScanTheirCodeOrDesk;
 
   /// app/shell.dart
@@ -847,7 +871,7 @@ abstract class AppLocalizations {
   /// app/shell.dart
   ///
   /// In en, this message translates to:
-  /// **'Show your code, send a link, claim a handle'**
+  /// **'Show your code, send a link, claim an @name'**
   String get appShowYourCodeSend;
 
   /// app/dev_screen.dart
@@ -1660,6 +1684,12 @@ abstract class AppLocalizations {
   /// **'Passphrase must be at least 12 characters'**
   String get backupPassphraseMustBeAt;
 
+  /// screens/backup_screen.dart: under the passphrase field, before anything is typed
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters'**
+  String backupPassphraseAtLeast(int count);
+
   /// screens/backup_screen.dart
   ///
   /// In en, this message translates to:
@@ -1881,6 +1911,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There isn\'t enough free space on this computer to make the backup. Free up some space and try again.'**
   String get backupNoSpaceDesk;
+
+  /// the phone had no room for a write: the start failure screen (widgets/boot_failed.dart), a text that could not be saved (screens/chat_screen.dart, group_chat_screen.dart), a language or voice pack download (translate/pack_sheet.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone is full. Free up some space, then try again.'**
+  String get commonPhoneFull;
+
+  /// commonPhoneFull as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'This computer is out of space. Free up some space, then try again.'**
+  String get commonPhoneFullDesk;
 
   /// screens/backup_screen.dart: under every backup made outside the hidden chats, whether or not there are any
   ///
@@ -2227,14 +2269,8 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'It will be removed from both phones, unless it has already been saved. This can\'t be undone.'**
+  /// **'Deleted for everyone.'**
   String get chatItDisappearsWithNo;
-
-  /// chatItDisappearsWithNo as a computer shows it (linux and windows)
-  ///
-  /// In en, this message translates to:
-  /// **'It will be removed from both devices, unless it has already been saved. This can\'t be undone.'**
-  String get chatItDisappearsWithNoDesk;
 
   /// screens/chat_screen.dart
   ///
@@ -2386,6 +2422,12 @@ abstract class AppLocalizations {
   /// **'Could not read that file'**
   String get chatCouldNotReadThat;
 
+  /// chat, group and note to self: toast when a picked file has nothing in it (0 bytes)
+  ///
+  /// In en, this message translates to:
+  /// **'That file is empty'**
+  String get chatFileEmpty;
+
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
@@ -2497,12 +2539,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear conversation'**
-  String get chatClearConversation;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Note on this contact'**
   String get chatNoteOnThisContact;
 
@@ -2557,12 +2593,6 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear this conversation?'**
-  String get chatClearThisConversation;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Every message here is erased from this phone. This only clears your copy. It does not touch their device.'**
   String get chatEveryMessageHereIs;
 
@@ -2577,6 +2607,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get chatClear;
+
+  /// widgets/confirm_sheet.dart, screens/chat_screen.dart, screens/group_info_screen.dart: clear chat sheet title and menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Clear chat'**
+  String get chatClearChatTitle;
+
+  /// widgets/confirm_sheet.dart: clear chat checkbox, name is the contact's three words
+  ///
+  /// In en, this message translates to:
+  /// **'Also clear for {name}'**
+  String chatClearAlsoFor(String name);
+
+  /// widgets/confirm_sheet.dart: clear chat line, box unticked
+  ///
+  /// In en, this message translates to:
+  /// **'Clear only for you?'**
+  String get chatClearOnlyYou;
+
+  /// widgets/confirm_sheet.dart: clear chat line, box ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Clear for both of you?'**
+  String get chatClearForBoth;
+
+  /// widgets/confirm_sheet.dart: under the disabled clear chat checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the latest Kryfo on their side'**
+  String get chatClearNeedsLatest;
 
   /// screens/chat_screen.dart
   ///
@@ -2698,11 +2758,11 @@ abstract class AppLocalizations {
   /// **'Message request'**
   String get chatMessageRequest;
 
-  /// screens/chat_screen.dart
+  /// screens/chat_screen.dart: the line under "Message request" at the top of a chat to someone who has not accepted yet: the message reaches their requests, where they can accept. shown on one line when the room is short, so keep it short
   ///
   /// In en, this message translates to:
-  /// **'They need to accept before you can keep chatting.'**
-  String get chatTheyNeedToAccept;
+  /// **'They see it in their requests and can accept.'**
+  String get chatSeesInRequests;
 
   /// screens/chat_screen.dart
   ///
@@ -2715,6 +2775,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting to send'**
   String get chatWaitsToSend;
+
+  /// screens/chat_screen.dart: under our message to someone added by their code or link, while it waits on this phone for them to accept (it goes the moment they do)
+  ///
+  /// In en, this message translates to:
+  /// **'Sends when they accept'**
+  String get chatSendsWhenAccepted;
 
   /// screens/chat_screen.dart
   ///
@@ -2842,11 +2908,23 @@ abstract class AppLocalizations {
   /// **'Say hi.'**
   String get chatSayHi;
 
+  /// screens/chat_screen.dart: the empty chat right after accepting a request made by link or code, while their first messages are still on their way (a minute at most); then it says chatSayHi again
+  ///
+  /// In en, this message translates to:
+  /// **'Their messages are on the way…'**
+  String get chatTheirWordsComing;
+
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
   /// **'Just the two of you, end-to-end encrypted.'**
   String get chatJustTheTwoOf;
+
+  /// widgets/seal_line.dart
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end encrypted'**
+  String get chatSealLine;
 
   /// widgets/say_hi_card.dart: the card in a chat with someone just added, while nothing has gone to them
   ///
@@ -2919,12 +2997,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the camera'**
   String get chatOpenTheCamera;
-
-  /// screens/chat_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Attach a photo'**
-  String get chatAttachAPhoto;
 
   /// screens/chat_screen.dart
   ///
@@ -3697,13 +3769,13 @@ abstract class AppLocalizations {
   /// screens/donate_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Bitcoin badges need onion mode'**
+  /// **'Bitcoin badges need Private'**
   String get donateBitcoinBadgesNeedOnion;
 
   /// screens/donate_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Switch to onion'**
+  /// **'Switch to Private'**
   String get donateSwitchToOnion;
 
   /// screens/donate_screen.dart
@@ -3811,7 +3883,7 @@ abstract class AppLocalizations {
   /// screens/donate_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'The payment service is an onion, and only onion mode can reach it. Nothing was sent.'**
+  /// **'The payment service is an onion, and only Private can reach it. Nothing was sent.'**
   String get donateThePaymentServiceIs;
 
   /// screens/donate_screen.dart
@@ -4213,14 +4285,8 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'It will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.'**
+  /// **'Deleted for everyone.'**
   String get groupChatItDisappearsWithNo;
-
-  /// groupChatItDisappearsWithNo as a computer shows it (linux and windows)
-  ///
-  /// In en, this message translates to:
-  /// **'It will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.'**
-  String get groupChatItDisappearsWithNoDesk;
 
   /// screens/group_chat_screen.dart
   ///
@@ -4339,32 +4405,14 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Timed messages'**
-  String get groupChatTimedMessages;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Open the camera'**
   String get groupChatOpenTheCamera;
 
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Attach a photo'**
-  String get groupChatAttachAPhoto;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Message'**
   String get groupChatMessage;
-
-  /// screens/group_chat_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Supporter'**
-  String get groupChatSupporter;
 
   /// screens/group_chat_screen.dart
   ///
@@ -4513,8 +4561,8 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear this conversation?'**
-  String get groupInfoClearThisConversation;
+  /// **'Clear chat?'**
+  String get groupInfoClearChat;
 
   /// screens/group_info_screen.dart
   ///
@@ -4537,8 +4585,8 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Conversation cleared'**
-  String get groupInfoConversationCleared;
+  /// **'Chat cleared'**
+  String get groupInfoChatCleared;
 
   /// screens/group_info_screen.dart
   ///
@@ -4675,12 +4723,6 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Clear conversation'**
-  String get groupInfoClearConversation;
-
-  /// screens/group_info_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'Leave room'**
   String get groupInfoLeaveRoom2;
 
@@ -4707,12 +4749,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are @{h}'**
   String handleYouAre(Object h);
-
-  /// screens/handle_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Handle deleted · the page is gone'**
-  String get handleHandleDeletedThePage;
 
   /// screens/handle_screen.dart
   ///
@@ -4765,31 +4801,31 @@ abstract class AppLocalizations {
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete this handle'**
+  /// **'Remove my @name'**
   String get handleDeleteThisHandle;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete @{handle}?'**
+  /// **'Remove @{handle}?'**
   String handleDeleteTitle(Object handle);
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Your public page goes away and anyone can claim the name. Chats you already have stay as they are.'**
+  /// **'Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.'**
   String get handleDeleteLine;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Delete handle'**
+  /// **'Remove my @name'**
   String get handleDeleteYes;
 
   /// screens/handle_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Deleting…'**
+  /// **'Removing…'**
   String get handleDeleting;
 
   /// screens/handle_screen.dart
@@ -4813,7 +4849,7 @@ abstract class AppLocalizations {
   /// screens/handle_screen.dart: under the handle field when the typed name cannot be a handle
   ///
   /// In en, this message translates to:
-  /// **'3 to 20 characters: a-z, 0-9 or _'**
+  /// **'5 to 20 characters: a-z, 0-9 or _'**
   String get handleNameRule;
 
   /// screens/handle_screen.dart
@@ -5035,19 +5071,19 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'No Kryfos yet.'**
+  /// **'Your chats will appear here'**
   String get homeNoKryfosYet;
 
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Scan their code, send them a link, or type the @handle they gave you.'**
+  /// **'Scan their code, send them a link, or type the @name they gave you.'**
   String get homeScanTheirCodeSend;
 
   /// homeScanTheirCodeSend as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Send them a link, or type the @handle they gave you.'**
+  /// **'Send them a link, or type the @name they gave you.'**
   String get homeScanTheirCodeSendDesk;
 
   /// screens/home_screen.dart
@@ -5103,12 +5139,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} member} other{{count} members}}'**
   String homeMembers(int count);
-
-  /// screens/home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Supporter'**
-  String get homeSupporter;
 
   /// screens/home_screen.dart
   ///
@@ -5355,6 +5385,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compare all 12 groups with {peerName}, in person or on a call you trust. If every group matches, no one is in between and your messages are for the two of you alone.'**
   String keyVerificationCompareAll(Object peerName);
+
+  /// screens/key_verification_screen.dart: under the compare line. the number may also be compared as text, sent outside Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.'**
+  String get keyVerificationOtherChannel;
 
   /// screens/key_verification_screen.dart
   ///
@@ -5962,6 +5998,72 @@ abstract class AppLocalizations {
   /// **'If this link ends up somewhere you did not mean, reset it in settings. Everyone who has it needs a new one then.'**
   String get myKryfoIfThisLinkEnds;
 
+  /// screens/my_kryfo_screen.dart: title of the first row on the Add someone screen: unfolds your own QR code for the other person to scan
+  ///
+  /// In en, this message translates to:
+  /// **'Show a QR code'**
+  String get myKryfoWayQr;
+
+  /// screens/my_kryfo_screen.dart: hint under "Show a QR code" on the Add someone screen: this way suits two people in the same place
+  ///
+  /// In en, this message translates to:
+  /// **'Best when you\'re together'**
+  String get myKryfoWayQrLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: make an eight digit code and read it aloud to the other person
+  ///
+  /// In en, this message translates to:
+  /// **'Read out a code'**
+  String get myKryfoWayCode;
+
+  /// screens/my_kryfo_screen.dart: hint under "Read out a code" on the Add someone screen: the code has eight digits and lasts ten minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Eight digits, ten minutes'**
+  String get myKryfoWayCodeLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: send your invite link
+  ///
+  /// In en, this message translates to:
+  /// **'Send a link'**
+  String get myKryfoWayLink;
+
+  /// screens/my_kryfo_screen.dart: hint under "Send a link" on the Add someone screen: the link can go through any messaging app
+  ///
+  /// In en, this message translates to:
+  /// **'In any messenger'**
+  String get myKryfoWayLinkLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: a shared friend introduces the two of you
+  ///
+  /// In en, this message translates to:
+  /// **'Get introduced'**
+  String get myKryfoWayIntro;
+
+  /// screens/my_kryfo_screen.dart: hint under "Get introduced" on the Add someone screen
+  ///
+  /// In en, this message translates to:
+  /// **'A friend you both know'**
+  String get myKryfoWayIntroLine;
+
+  /// screens/my_kryfo_screen.dart: title of a row on the Add someone screen: type the public @name of the other person
+  ///
+  /// In en, this message translates to:
+  /// **'Type their @name'**
+  String get myKryfoWayName;
+
+  /// screens/my_kryfo_screen.dart: hint under "Type their @name" on the Add someone screen: it works only when the other person claimed a public name
+  ///
+  /// In en, this message translates to:
+  /// **'Works if they claimed one'**
+  String get myKryfoWayNameLine;
+
+  /// screens/my_kryfo_screen.dart: button in the "Read out a code" row of the Add someone screen: makes the eight digit code
+  ///
+  /// In en, this message translates to:
+  /// **'Make a code'**
+  String get myKryfoMakeACode;
+
   /// screens/my_kryfo_screen.dart
   ///
   /// In en, this message translates to:
@@ -5973,12 +6075,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Handle copied'**
   String get myKryfoHandleCopied;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'They\'re here with me'**
-  String get myKryfoTheyReHereWith;
 
   /// screens/my_kryfo_screen.dart
   ///
@@ -6003,18 +6099,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They read you a code'**
   String get myKryfoTheyReadYouA;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'They\'re somewhere else'**
-  String get myKryfoTheyReSomewhereElse;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Send them a link. It opens straight into add.'**
-  String get myKryfoSendThemALink;
 
   /// screens/my_kryfo_screen.dart
   ///
@@ -6061,18 +6145,6 @@ abstract class AppLocalizations {
   /// screens/my_kryfo_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'I know their handle'**
-  String get myKryfoIKnowTheirHandle;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Type the @name they gave you. Works if they claimed one.'**
-  String get myKryfoTypeTheNameThey;
-
-  /// screens/my_kryfo_screen.dart
-  ///
-  /// In en, this message translates to:
   /// **'The lookup sends that one name and nothing about you. Your first message to them still arrives as a request.'**
   String get myKryfoTheLookupAsksFor;
 
@@ -6097,7 +6169,7 @@ abstract class AppLocalizations {
   /// screens/my_kryfo_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'A public handle'**
+  /// **'A public @name'**
   String get myKryfoAPublicHandle;
 
   /// screens/my_kryfo_screen.dart
@@ -6741,12 +6813,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t reach the relays. Try again in a moment.'**
   String get pairCodeUnreached;
-
-  /// widgets/pair_join.dart, screens/room_create_sheet.dart, screens/room_preview_sheet.dart: on the Fast route (settingsFast) while Tor is not connected: burner rooms, pair codes and first contacts always go through Tor, so they wait for it
-  ///
-  /// In en, this message translates to:
-  /// **'Rooms, pairing codes and first contacts always go through Tor, also on Fast. They work as soon as Tor connects.'**
-  String get fastRoomsWaitForTor;
 
   /// widgets/pair_join.dart, widgets/pair_code_panel.dart: sharing or looking up a pairing code failed for another reason
   ///
@@ -7539,6 +7605,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accepted'**
   String get requestsAccepted;
+
+  /// screens/requests_screen.dart, screens/chat_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Declined. Their new messages won\'t be kept.'**
+  String get requestsDeclinedNotKept;
 
   /// screens/requests_screen.dart
   ///
@@ -8482,6 +8554,18 @@ abstract class AppLocalizations {
   /// **'App lock'**
   String get settingsAppLock;
 
+  /// screens/settings_screen.dart: Your protections card, the switch for light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'Light cover traffic'**
+  String get settingsCoverTraffic;
+
+  /// screens/settings_screen.dart: the line under Light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'Sends small dummy messages to your own inbox while Kryfo is in use.'**
+  String get settingsCoverTrafficLine;
+
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:
@@ -8584,6 +8668,18 @@ abstract class AppLocalizations {
   /// **'Typing'**
   String get typingNow;
 
+  /// widgets/typing_mark.dart: under a contact's name and in their chat list row while they record a voice note, in place of Typing. a small mic before it, three dots after it. sentence case
+  ///
+  /// In en, this message translates to:
+  /// **'Recording voice message'**
+  String get recordingVoiceNow;
+
+  /// screens/chat_screen.dart: under a contact's name in the chat header while they record a voice note, where the long line does not fit. a small mic before it, three dots after it. one or two words, sentence case
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get recordingVoiceShort;
+
   /// screens/settings_screen.dart: the typing indicator switch in privacy
   ///
   /// In en, this message translates to:
@@ -8593,13 +8689,13 @@ abstract class AppLocalizations {
   /// screens/settings_screen.dart: under the typing indicator switch
   ///
   /// In en, this message translates to:
-  /// **'You both see when the other is typing. It goes straight to them over Tor, never through a relay.'**
+  /// **'You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.'**
   String get settingsTypingIndicatorHint;
 
   /// screens/settings_screen.dart: under the typing indicator switch, dimmed, while the route is relay or fast. same words as gettingMessagesHelperOnionOnly
   ///
   /// In en, this message translates to:
-  /// **'Available on the Onion route'**
+  /// **'Available on Private'**
   String get settingsTypingOnionOnly;
 
   /// screens/settings_screen.dart: under the typing indicator switch, dimmed, while tor goes through a bridge. the switch shows off then
@@ -8607,6 +8703,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off while bridges are in use: someone watching your connection could match the typing signals. It comes back by itself when bridges are off.'**
   String get settingsTypingBridgesOff;
+
+  /// screens/contact_screen.dart: on a linked computer, under the chat's settings. typing goes straight between phones, so a computer neither shows nor sends it
+  ///
+  /// In en, this message translates to:
+  /// **'Typing shows on your phone only.'**
+  String get contactTypingPhoneOnly;
 
   /// screens/settings_screen.dart
   ///
@@ -11260,6 +11362,108 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get settingsOff;
 
+  /// screens/settings_screen.dart: light cover traffic on, and not running right now
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get settingsPaused;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused because Fast mode skips Tor
+  ///
+  /// In en, this message translates to:
+  /// **'Paused in Fast mode'**
+  String get settingsCoverFast;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused because delivery is not Always on (the delivery mode's name)
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Always on'**
+  String get settingsCoverAlwaysOn;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused while android's data saver is on
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while data saver is on'**
+  String get settingsCoverSaver;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused for up to a month after a push delivery mode (helper app or google push)
+  ///
+  /// In en, this message translates to:
+  /// **'Paused for a while after push'**
+  String get settingsCoverPush;
+
+  /// screens/settings_screen.dart: light cover traffic on, paused while the phone has no network
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while offline'**
+  String get settingsCoverOffline;
+
+  /// screens/settings_screen.dart: light cover traffic on, waiting for our servers to support it, or its first run
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get settingsCoverStarting;
+
+  /// cover row: the line under the label while it waits for our servers or its first run
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for our servers to be ready'**
+  String get settingsCoverStartingLine;
+
+  /// screen reader label of the info mark after Light cover traffic
+  ///
+  /// In en, this message translates to:
+  /// **'About light cover traffic'**
+  String get coverInfoLabel;
+
+  /// cover info sheet: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.'**
+  String get coverInfoBody;
+
+  /// cover info sheet: header of the conditions
+  ///
+  /// In en, this message translates to:
+  /// **'It runs when:'**
+  String get coverInfoRunsWhen;
+
+  /// cover info sheet: condition
+  ///
+  /// In en, this message translates to:
+  /// **'Private mode is on'**
+  String get coverInfoPrivate;
+
+  /// cover info sheet: condition
+  ///
+  /// In en, this message translates to:
+  /// **'Data saver is off'**
+  String get coverInfoSaverOff;
+
+  /// cover info sheet: condition, the same words on every platform
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo is open (or in the tray on PC)'**
+  String get coverInfoOpen;
+
+  /// cover info sheet: the button that closes it
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get coverInfoGotIt;
+
+  /// screen reader: a condition met now
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get coverInfoMet;
+
+  /// screen reader: a condition not met now
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get coverInfoNotMet;
+
   /// screens/settings_screen.dart
   ///
   /// In en, this message translates to:
@@ -11524,6 +11728,12 @@ abstract class AppLocalizations {
   /// **'Through a bridge'**
   String get bridgesThroughABridge;
 
+  /// bridge_mode.dart: tor connected, asking moat for fresh webtunnel lines
+  ///
+  /// In en, this message translates to:
+  /// **'Asking the Tor Project for a fresh bridge'**
+  String get bridgesAskingForAFreshBridge;
+
   /// screens/bridges_screen.dart
   ///
   /// In en, this message translates to:
@@ -11685,6 +11895,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switch to automatic'**
   String get bridgesSwitchToAutomatic;
+
+  /// bridge_mode.dart: the status line's head on home and the connection page when tor or our servers say the phone's clock is off. nothing connects in any mode until it is fixed
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s date or time looks wrong'**
+  String get bridgesClockWrong;
+
+  /// bridgesClockWrong as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'Your computer\'s date or time looks wrong'**
+  String get bridgesClockWrongDesk;
+
+  /// bridge_mode.dart: under bridgesClockWrong
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it in your phone\'s settings.'**
+  String get bridgesClockWrongFix;
+
+  /// bridgesClockWrongFix as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it in your computer\'s settings.'**
+  String get bridgesClockWrongFixDesk;
 
   /// widgets/tor_boot_splash.dart
   ///
@@ -12226,11 +12460,77 @@ abstract class AppLocalizations {
   /// **'Polish'**
   String get languageNamePl;
 
+  /// the name of Japanese in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get languageNameJa;
+
+  /// the name of Korean in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it
+  ///
+  /// In en, this message translates to:
+  /// **'Korean'**
+  String get languageNameKo;
+
+  /// the name of Bengali in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it
+  ///
+  /// In en, this message translates to:
+  /// **'Bengali'**
+  String get languageNameBn;
+
+  /// the name of Burmese in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it
+  ///
+  /// In en, this message translates to:
+  /// **'Burmese'**
+  String get languageNameMy;
+
+  /// the name of Urdu in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it
+  ///
+  /// In en, this message translates to:
+  /// **'Urdu'**
+  String get languageNameUr;
+
+  /// the name of Amharic in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it
+  ///
+  /// In en, this message translates to:
+  /// **'Amharic'**
+  String get languageNameAm;
+
   /// under the title of the language sheet during onboarding: the choice is not final
   ///
   /// In en, this message translates to:
   /// **'You can change this any time in settings.'**
   String get languageLaterLine;
+
+  /// widgets/plus_sheet.dart: screen reader label of the + button at the start of the message bar, and the name of the sheet it opens
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the chat'**
+  String get plusAdd;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking photos and videos to send
+  ///
+  /// In en, this message translates to:
+  /// **'Photos & videos'**
+  String get plusPhotos;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking a file to send. a noun
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get plusFile;
+
+  /// widgets/plus_sheet.dart: tile in the + sheet of a chat with one person: introduce this person to another Kryfo contact
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce someone'**
+  String get plusIntroduce;
+
+  /// screen reader label of the file button beside the + on a linked computer
+  ///
+  /// In en, this message translates to:
+  /// **'Send a file'**
+  String get plusSendFile;
 
   /// the poll item in the attach sheet of a group chat
   ///
@@ -12502,12 +12802,6 @@ abstract class AppLocalizations {
   /// **'Show me in search'**
   String get handleShowInSearch;
 
-  /// the warning under that switch
-  ///
-  /// In en, this message translates to:
-  /// **'Anyone can find this handle and message you.'**
-  String get handleShowInSearchLine;
-
   /// under the switch when on and a name was given
   ///
   /// In en, this message translates to:
@@ -12556,19 +12850,19 @@ abstract class AppLocalizations {
   /// **'Couldn\'t reach the registry.\nTry again in a minute.'**
   String get handleRegistryFailed;
 
-  /// handle page, while a registry call has taken more than a few seconds
+  /// handle page and people search, while a registry call has taken more than a few seconds. shown on private only, where the call goes over tor
   ///
   /// In en, this message translates to:
   /// **'Still reaching the registry.\nOver Tor this can take a while.'**
   String get handleStillReaching;
 
-  /// screens/search_screen.dart and adding by handle: tor cannot connect, so the registry is not asked. handle search never goes without tor
+  /// screens/search_screen.dart and adding by handle: on private tor cannot connect, so the registry is not asked. on private handle search never goes without tor; fast asks the registry straight
   ///
   /// In en, this message translates to:
   /// **'Handle search needs Tor. Add by QR or link meanwhile.'**
   String get handleSearchNeedsTor;
 
-  /// handle page: tor does not carry yet, so the registry is not asked. handles go over tor on every route
+  /// handle page: on private tor does not carry yet, so the registry is not asked. handles go over tor on private and straight on fast
   ///
   /// In en, this message translates to:
   /// **'Handles go over Tor.\nThey work once Tor connects.'**
@@ -13057,13 +13351,13 @@ abstract class AppLocalizations {
   /// the hidden chats setup flow: shown on every setup, whether or not there are hidden chats
   ///
   /// In en, this message translates to:
-  /// **'This replaces any hidden chats this phone already holds.'**
+  /// **'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces them.'**
   String get flowVaultReplace;
 
   /// flowVaultReplace as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'This replaces any hidden chats this computer already holds.'**
+  /// **'Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat\'s menu. Setting up again replaces the ones this computer holds.'**
   String get flowVaultReplaceDesk;
 
   /// the hidden chats setup flow: above the pad
@@ -13132,6 +13426,12 @@ abstract class AppLocalizations {
   /// **'Make a backup now?'**
   String get flowVaultBackupTitle;
 
+  /// a soft line on the intro of the decoy, wipe and hidden chats PIN setup when no backup was ever made; a tap opens Backup
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup first?'**
+  String get flowBackupFirst;
+
   /// the hidden chats setup flow: the backup offer
   ///
   /// In en, this message translates to:
@@ -13159,7 +13459,7 @@ abstract class AppLocalizations {
   /// the hidden chats setup flow: the last page
   ///
   /// In en, this message translates to:
-  /// **'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.'**
+  /// **'Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again. To hide another chat later, open Kryfo with that PIN and choose Hide chat in its menu.'**
   String get flowVaultDoneLine;
 
   /// changing the hidden chats PIN: the last page
@@ -13177,13 +13477,13 @@ abstract class AppLocalizations {
   /// How this works sheet
   ///
   /// In en, this message translates to:
-  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.'**
+  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.'**
   String get howVault;
 
   /// howVault as a computer shows it (linux and windows)
   ///
   /// In en, this message translates to:
-  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.'**
+  /// **'Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.'**
   String get howVaultDesk;
 
   /// chat menu, home long-press menu and contact page, only while hidden chats are open: moves the chat out of the everyday chat list
@@ -14140,10 +14440,16 @@ abstract class AppLocalizations {
   /// **'Files can be up to {max}. This one is bigger.'**
   String shareFileOverLimit(String max);
 
+  /// screens/share_files_sheet.dart: asked before one shared file goes to the chat picked, above its name
+  ///
+  /// In en, this message translates to:
+  /// **'Send this file?'**
+  String get shareSendFile;
+
   /// screens/share_files_sheet.dart: asked before shared files go to the chat picked, above their names
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Send this file?} other{Send these {count} files?}}'**
+  /// **'{count, plural, other{Send these {count} files?}}'**
   String shareSendFiles(int count);
 
   /// screens/share_files_sheet.dart: toast when a shared photo is too big to be read and shrunk at all. size and max are like 230.4 mb and 200.0 mb
@@ -14257,13 +14563,13 @@ abstract class AppLocalizations {
   /// screens/contact_screen.dart: under the switch while it is on
   ///
   /// In en, this message translates to:
-  /// **'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.'**
+  /// **'Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages.'**
   String get chatShotsBothPhones;
 
   /// screens/contact_screen.dart: under the switch while it is off, what it does
   ///
   /// In en, this message translates to:
-  /// **'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.'**
+  /// **'Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages.'**
   String get chatShotsBlocksBoth;
 
   /// screens/chat_screen.dart: screen reader label of the small mark in the chat header
@@ -14341,7 +14647,7 @@ abstract class AppLocalizations {
   /// screens/group_chat_screen.dart: the line a room shows on its first open
   ///
   /// In en, this message translates to:
-  /// **'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.'**
+  /// **'Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages.'**
   String get roomShotsBlocked;
 
   /// roomShotsBlocked as a computer shows it (linux and windows): a computer cannot block screenshots, so only the copying, forwarding and saving limits are its own
@@ -14557,13 +14863,13 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart: second line on the send sheet for a big file of a kind Kryfo does not clean (anything but photos and videos)
   ///
   /// In en, this message translates to:
-  /// **'This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.'**
+  /// **'This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.'**
   String get fileGoesAsItIs;
 
   /// screens/chat_screen.dart: second line on the question before a big send of several files, some of a kind Kryfo does not clean
   ///
   /// In en, this message translates to:
-  /// **'Photos and videos are cleaned. Other files go as they are.'**
+  /// **'Photos, videos, documents and audio are cleaned. Other files go as they are.'**
   String get fileSomeGoAsTheyAre;
 
   /// widgets/voice_mic.dart: toast when a recording reaches the longest a voice note may be (kVoiceMax, 30 minutes) and stops into the preview by itself
@@ -14578,10 +14884,10 @@ abstract class AppLocalizations {
   /// **'Its server sees your IP address and when messages come.\nNever what they say. Instant and light.'**
   String get gettingMessagesHelperBody;
 
-  /// screens/notifications_screen.dart: the pill on the greyed helper app card while the route is not Onion. switches the route to Onion
+  /// screens/notifications_screen.dart: the pill on the greyed helper app card while the route is not Private. switches the route to Private
   ///
   /// In en, this message translates to:
-  /// **'Switch to Onion'**
+  /// **'Switch to Private'**
   String get gettingMessagesHelperUseOnion;
 
   /// screens/notifications_screen.dart: the pill on the helper app card once it can be picked. opens the sheet that finds or gets a helper app
@@ -14596,10 +14902,10 @@ abstract class AppLocalizations {
   /// **'Fake wake-ups are mixed in, which makes it harder for the helper\'s server to tell when real messages arrive. A helper server of your own tells our relay its address. Hidden chats, rooms past the first few, and now and then an ordinary contact, about one month in five, wait for the check-in Kryfo still makes every 15 minutes.'**
   String get gettingMessagesHelperNote;
 
-  /// screens/notifications_screen.dart: under the helper app card, greyed out while the route is not Onion. a tap switches the route to Onion
+  /// screens/notifications_screen.dart: under the helper app card, greyed out while the route is not Private. a tap switches the route to Private
   ///
   /// In en, this message translates to:
-  /// **'Needs the Private route'**
+  /// **'Needs Private'**
   String get gettingMessagesHelperOnionOnly;
 
   /// screens/notifications_screen.dart: on the helper app card while the app still asks our relay whether it can wake phones, with a small spinner
@@ -14608,7 +14914,7 @@ abstract class AppLocalizations {
   /// **'Checking…'**
   String get gettingMessagesHelperChecking;
 
-  /// screens/notifications_screen.dart: under the helper app card, greyed out on the Onion route while our relay has not said it can wake helper apps
+  /// screens/notifications_screen.dart: under the helper app card, greyed out on Private while our relay has not said it can wake helper apps
   ///
   /// In en, this message translates to:
   /// **'Our relay does not offer this yet'**
@@ -14902,11 +15208,23 @@ abstract class AppLocalizations {
   /// **'Couldn\'t translate'**
   String get translateFailed;
 
+  /// toast when the menu's Translate is tapped on a message in a language no model reads yet
+  ///
+  /// In en, this message translates to:
+  /// **'Translation not available for {language} yet'**
+  String translateNotAvailable(String language);
+
   /// the small label under a translated message: the language it was written in
   ///
   /// In en, this message translates to:
   /// **'Translated from {language}'**
   String translateFrom(Object language);
+
+  /// a second small line under a translated message that went from its language to english and from english to the reader's: two models, so it may read less well
+  ///
+  /// In en, this message translates to:
+  /// **'Translated via English'**
+  String get translateViaEnglish;
 
   /// the chinese language pack, and a message in chinese, by name
   ///
@@ -14937,6 +15255,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Messages are translated on this computer and never leave it. That needs the {language} language pack, about {size}, downloaded once over Tor.'**
   String translatePackLineDesk(Object language, Object size);
+
+  /// translatePackLine on Fast, where the pack comes straight from our server
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are translated on this phone and never leave it. That needs the {language} language pack, about {size}, downloaded once from our server.'**
+  String translatePackLineFast(Object language, Object size);
+
+  /// translatePackLineFast as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are translated on this computer and never leave it. That needs the {language} language pack, about {size}, downloaded once from our server.'**
+  String translatePackLineFastDesk(Object language, Object size);
 
   /// in that sheet when the translation library does not load on this phone
   ///
@@ -15007,7 +15337,7 @@ abstract class AppLocalizations {
   /// a download that could not start because tor is not up; it never goes another way
   ///
   /// In en, this message translates to:
-  /// **'Tor isn\'t connected yet. Packs download over Tor only, so try again once it is.'**
+  /// **'Tor isn\'t connected yet. Try again once it is.'**
   String get translateFailNoTor;
 
   /// a download cut by the host or the circuit; the next try resumes
@@ -15082,6 +15412,12 @@ abstract class AppLocalizations {
   /// **'Downloading over Tor'**
   String get translateDownloading;
 
+  /// translateDownloading on Fast, where downloads need not go through Tor
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading...'**
+  String get translateDownloadingFast;
+
   /// translation page: the section of the person's languages
   ///
   /// In en, this message translates to:
@@ -15097,7 +15433,7 @@ abstract class AppLocalizations {
   /// under that row and in its sheet
   ///
   /// In en, this message translates to:
-  /// **'Messages in these aren\'t offered for translation. The app\'s language is always one of them.'**
+  /// **'Messages in these aren\'t offered for translation.'**
   String get translateMyLanguagesHint;
 
   /// the language messages are translated into
@@ -15153,6 +15489,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn\'t learn who asked.'**
   String get translatePrivacyNoteDesk;
+
+  /// translatePrivacyNote on Fast: the pack comes straight from our server
+  ///
+  /// In en, this message translates to:
+  /// **'Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.'**
+  String get translatePrivacyNoteFast;
+
+  /// translatePrivacyNoteFast as a computer shows it (linux and windows)
+  ///
+  /// In en, this message translates to:
+  /// **'Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.'**
+  String get translatePrivacyNoteFastDesk;
 
   /// contact page: this chat translates messages in other languages on its own
   ///
@@ -15610,12 +15958,6 @@ abstract class AppLocalizations {
   /// **'Unlock'**
   String get lockStateUnlockPlain;
 
-  /// screens/icon_screen.dart: the sheet, what other apps and Android itself still show
-  ///
-  /// In en, this message translates to:
-  /// **'Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.'**
-  String get iconSheetOthers;
-
   /// screens/icon_screen.dart: the sheet, where new saves go while a plain icon is on
   ///
   /// In en, this message translates to:
@@ -16012,6 +16354,12 @@ abstract class AppLocalizations {
   /// **'This file is {size}. This chat takes files up to {max} until everyone in it updates Kryfo.'**
   String fileTooBigUntilUpdate(String size, String max);
 
+  /// chat and group: toast when a picked file is just over what an older Kryfo in the chat takes, so close its size would read as the limit. max is like 15 MB
+  ///
+  /// In en, this message translates to:
+  /// **'This chat takes files up to {max} until everyone in it updates Kryfo. This one is bigger.'**
+  String fileOverUntilUpdate(String max);
+
   /// chat and group: toast when this phone has sent its day of big files through the files service. calm, says when it works again
   ///
   /// In en, this message translates to:
@@ -16021,7 +16369,7 @@ abstract class AppLocalizations {
   /// screens/group_info_screen.dart: the admin's switch while it is off: what it does
   ///
   /// In en, this message translates to:
-  /// **'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.'**
+  /// **'Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages.'**
   String get groupShotsBlocksAll;
 
   /// groupShotsBlocksAll as a computer shows it (linux and windows): a computer cannot block screenshots, so only the copying, forwarding and saving limits are its own
@@ -16282,10 +16630,22 @@ abstract class AppLocalizations {
   /// **'Not used yet'**
   String get devicesNotUsedYet;
 
+  /// screens/linked_devices_screen.dart: in amber, under a device on its last day of the 30 unused
+  ///
+  /// In en, this message translates to:
+  /// **'Unlinks today unless you open it'**
+  String get devicesUnlinksToday;
+
+  /// screens/linked_devices_screen.dart: in amber, under a device one day from the 30 unused
+  ///
+  /// In en, this message translates to:
+  /// **'Unlinks tomorrow unless you open it'**
+  String get devicesUnlinksTomorrow;
+
   /// screens/linked_devices_screen.dart: in amber, under a device close to the 30 days unused
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =0{Unlinks today unless you open it} =1{Unlinks tomorrow unless you open it} other{Unlinks in {days} days unless you open it}}'**
+  /// **'{days, plural, other{Unlinks in {days} days unless you open it}}'**
   String devicesUnlinksSoon(int days);
 
   /// screens/linked_devices_screen.dart: over the empty list, only this phone
@@ -16360,10 +16720,10 @@ abstract class AppLocalizations {
   /// **'Remove {name}?'**
   String devicesRemoveTitle(Object name);
 
-  /// screens/linked_devices_screen.dart: under the question; the last sentence is the honest part
+  /// screens/linked_devices_screen.dart: under the question
   ///
   /// In en, this message translates to:
-  /// **'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online. A device someone has tampered with may keep what it already has.'**
+  /// **'Once your contacts\' apps get the change, it stops getting new messages and can\'t send as you. It wipes your chats from itself the next time it\'s online.'**
   String get devicesRemoveLine;
 
   /// screens/linked_devices_screen.dart: the rose row in a device sheet, and the button that removes it
@@ -16876,12 +17236,6 @@ abstract class AppLocalizations {
   /// **'On this computer'**
   String get desktopRunSection;
 
-  /// switch: closing the window hides kryfo to the tray instead of quitting
-  ///
-  /// In en, this message translates to:
-  /// **'Keep running in the tray'**
-  String get desktopTrayRow;
-
   /// under the tray switch
   ///
   /// In en, this message translates to:
@@ -17281,56 +17635,20 @@ abstract class AppLocalizations {
   /// screens/chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'This album will be removed from both phones, unless it has already been saved. This can\'t be undone.'**
+  /// **'Deleted for everyone.'**
   String get chatAlbumItDisappearsWithNo;
-
-  /// chatAlbumItDisappearsWithNo as a computer shows it (linux and windows)
-  ///
-  /// In en, this message translates to:
-  /// **'This album will be removed from both devices, unless it has already been saved. This can\'t be undone.'**
-  String get chatAlbumItDisappearsWithNoDesk;
 
   /// screens/group_chat_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'This album will be removed from everyone\'s phones, unless it has already been saved. This can\'t be undone.'**
+  /// **'Deleted for everyone.'**
   String get groupChatAlbumItDisappearsWithNo;
-
-  /// groupChatAlbumItDisappearsWithNo as a computer shows it (linux and windows)
-  ///
-  /// In en, this message translates to:
-  /// **'This album will be removed from everyone\'s devices, unless it has already been saved. This can\'t be undone.'**
-  String get groupChatAlbumItDisappearsWithNoDesk;
 
   /// screens/home_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Invite someone'**
+  /// **'Invite a friend to Kryfo'**
   String get homeInviteSomeone;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'A public *@name*, if you like.'**
-  String get onboardingNameHeadline;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.'**
-  String get onboardingNameLine;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Skip for now →'**
-  String get onboardingNameSkip;
-
-  /// screens/onboarding_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Claim @{handle} →'**
-  String onboardingNameClaim(Object handle);
 
   /// screens/onboarding_screen.dart
   ///
@@ -17481,6 +17799,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo of {name}'**
   String photoOf(Object name);
+
+  /// screens/group_info_screen.dart: title of the sheet for the group's photo, which only its admin sets
+  ///
+  /// In en, this message translates to:
+  /// **'Group photo'**
+  String get groupPhotoTitle;
+
+  /// screens/group_info_screen.dart: who sees the group's photo
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it, end to end encrypted.'**
+  String get groupPhotoLine;
 
   /// devices/history_import.dart: on a newly linked device, for a chat that stayed on the phone because screenshot blocking is on in it
   ///
@@ -17884,6 +18214,12 @@ abstract class AppLocalizations {
   /// **'Paused · {detail}'**
   String transferPausedAt(String detail);
 
+  /// waiting file bubble: a wi-fi only download cut part way as the phone left wi-fi (or went on a metered network); it goes on by itself on wi-fi. detail like 12.4 mb of 40.0 mb
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi · {detail}'**
+  String transferWaitsWifiAt(String detail);
+
   /// waiting file bubble, after the size: a tap brings the file
   ///
   /// In en, this message translates to:
@@ -18115,13 +18451,13 @@ abstract class AppLocalizations {
   /// screens/home_screen.dart: windows without a passphrase, card title suggesting a backup
   ///
   /// In en, this message translates to:
-  /// **'Keep a Kryfo backup'**
+  /// **'Make a backup now and then'**
   String get desktopBackupCardTitle;
 
   /// screens/home_screen.dart: windows without a passphrase, the card's line
   ///
   /// In en, this message translates to:
-  /// **'Your Windows account on this computer keeps Kryfo\'s key. A Kryfo backup brings everything back if the computer or the account is ever reset.'**
+  /// **'In case anything happens, a backup brings everything back.'**
   String get desktopBackupCardLine;
 
   /// screens/settings_screen.dart: windows without a passphrase, under Back up identity
@@ -18394,19 +18730,7 @@ abstract class AppLocalizations {
   /// **'Not now'**
   String get voiceNotNow;
 
-  /// screens/link_check_screen.dart: the title while a linked computer checks at its start that its phone still lists it
-  ///
-  /// In en, this message translates to:
-  /// **'Checking this computer is still linked'**
-  String get linkCheckTitle;
-
-  /// screens/link_check_screen.dart: the line under the title: what it waits for, and that the chats open next
-  ///
-  /// In en, this message translates to:
-  /// **'Kryfo reads your phone\'s latest list of devices first. Your chats open right after.'**
-  String get linkCheckLine;
-
-  /// widgets/link_wait_strip.dart: shown in place of the composer and on the chat list while a linked computer is not confirmed as linked yet
+  /// devices_ask_app.dart: said when a linked computer asks its phone for something before it is confirmed as linked
   ///
   /// In en, this message translates to:
   /// **'Sending waits until this computer is confirmed as linked.'**
@@ -18592,11 +18916,23 @@ abstract class AppLocalizations {
   /// **'Sound'**
   String get notificationsSoundAndVibrationDesk;
 
-  /// a computer: the switch that lets a notification make its sound
+  /// a computer: the notifications page row that picks the sound, and its sheet title
   ///
   /// In en, this message translates to:
-  /// **'Play a sound'**
-  String get notificationsPlaySound;
+  /// **'Notification sound'**
+  String get notificationsDeskSound;
+
+  /// a computer: kryfo's own sound plays with each notification, the toast stays silent
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo sounds'**
+  String get notificationsDeskSoundKryfo;
+
+  /// a computer: the system's own notification sound
+  ///
+  /// In en, this message translates to:
+  /// **'System sound'**
+  String get notificationsDeskSoundSystem;
 
   /// a computer: the line under the sound switch
   ///
@@ -18663,6 +18999,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do this on your phone.'**
   String get linkedDoOnPhone;
+
+  /// app/devices_ask_app.dart: on a linked computer, a toast after the person pasted a link or typed an @name to add someone. the computer handed it to its phone, which adds them; the contact shows on the computer once the phone has
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. They show up here once it adds them.'**
+  String get linkedAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, a toast once its phone added the person it was asked to add. name is their three words
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in your contacts now.'**
+  String linkedAskAdded(String name);
+
+  /// app/devices_ask_app.dart: on a linked computer, after New group: the ask went to the phone, which makes the group
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. The group shows up here once your phone makes it.'**
+  String get linkedGroupAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, after a rename or an add in a group: the ask went to the phone, which makes the change
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your phone. The change shows up here once your phone makes it.'**
+  String get linkedChangeAskSent;
+
+  /// app/devices_ask_app.dart: on a linked computer, a toast once its phone made the group it was asked to make. name is the group's name
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in your groups now.'**
+  String linkedGroupMade(String name);
+
+  /// screens/group_info_screen.dart: on a linked computer whose phone renames and adds for it, the line under the members: removing someone is done on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Remove people on your phone.'**
+  String get linkedRemoveOnPhone;
+
+  /// app/devices_ask_app.dart: on the phone, the line in a group and its notification when a linked computer had the phone make the group
+  ///
+  /// In en, this message translates to:
+  /// **'Made from your computer.'**
+  String get groupMadeFromComputer;
+
+  /// app/devices_ask_app.dart: as groupMadeFromComputer, when the computer has a name the person gave it. name is that name
+  ///
+  /// In en, this message translates to:
+  /// **'Made from {name}.'**
+  String groupMadeFromNamed(String name);
 
   /// screens/tip_screen.dart: the play build support tab title and the section on me
   ///
@@ -18813,12 +19197,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drop here to keep it'**
   String get notesDropToKeep;
-
-  /// note to self's line under its title when it reaches the person's other devices
-  ///
-  /// In en, this message translates to:
-  /// **'On all your devices'**
-  String get notesOnAllDevices;
 
   /// note to self's empty page when it reaches the person's other devices
   ///
@@ -19078,6 +19456,12 @@ abstract class AppLocalizations {
   /// **'Waiting for Wi-Fi to download {language}'**
   String translateLineWaitsWifi(Object language);
 
+  /// the quiet line under a message in a language kryfo can tell but has no translation pack for yet. no tap
+  ///
+  /// In en, this message translates to:
+  /// **'Message translation not available yet for {language}'**
+  String translateLineNotYet(Object language);
+
   /// a download asked for off wi-fi, with wi-fi only on: it goes on by itself
   ///
   /// In en, this message translates to:
@@ -19096,6 +19480,18 @@ abstract class AppLocalizations {
   /// **'Waiting for Wi-Fi'**
   String get translateWaitsWifiShort;
 
+  /// a pack download line while it waits for Tor to connect
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Tor'**
+  String get translateWaitingTor;
+
+  /// a pack download line when no bytes came for a minute; it keeps trying by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came in for a minute. Still trying.'**
+  String get translateStalled;
+
   /// the pack sheet when a message needs two languages packs (through english): both names and their total size
   ///
   /// In en, this message translates to:
@@ -19107,6 +19503,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once over Tor.'**
   String translatePackLineTwoDesk(Object language, Object other, Object size);
+
+  /// translatePackLineTwo on Fast, where the packs come straight from our server
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are translated on this phone and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.'**
+  String translatePackLineTwoFast(Object language, Object other, Object size);
+
+  /// translatePackLineTwoFast on a computer
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.'**
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size);
 
   /// under the languages row on the translation page
   ///
@@ -19222,6 +19630,12 @@ abstract class AppLocalizations {
   /// **'{name} tried to send more than {count} answers in an hour. If that wasn\'t you, remove it.'**
   String devicesManyAnswersLine(String name, String count);
 
+  /// the line under devicesManyAnswersNotice when a linked computer deleted more of the person's messages on the phone in an hour than the phone takes. {name}: the computer's name; {count}: how many deletes an hour the phone takes from one computer (500)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} tried to delete more than {count} of your messages in an hour. If that wasn\'t you, remove it.'**
+  String devicesManyDeletesLine(String name, String count);
+
   /// file menu, first row: opens the file in Kryfo's own viewer
   ///
   /// In en, this message translates to:
@@ -19299,6 +19713,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find words in this PDF'**
   String get fileSearchHint;
+
+  /// computer only, shown once before the first Open with: a plain copy goes to Downloads/Kryfo for the other app
+  ///
+  /// In en, this message translates to:
+  /// **'A copy is saved outside Kryfo.'**
+  String get fileCopyOutside;
+
+  /// file card: how many sheets a workbook has, counted from its zip directory. n in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} sheet} other{{n} sheets}}'**
+  String fileSheets(int count, String n);
+
+  /// file card: how many slides a deck has, counted from its zip directory. n in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} slide} other{{n} slides}}'**
+  String fileSlides(int count, String n);
+
+  /// text and table viewer search field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Find in this file'**
+  String get fileFindHint;
+
+  /// table viewer head: how many rows the csv has. n is count in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} row} other{{n} rows}}'**
+  String fileTableRows(int count, String n);
+
+  /// table viewer head button: show the csv as a table again
+  ///
+  /// In en, this message translates to:
+  /// **'Show as table'**
+  String get fileShowTable;
+
+  /// table viewer head button: show the csv's raw lines
+  ///
+  /// In en, this message translates to:
+  /// **'Show as text'**
+  String get fileShowText;
+
+  /// table viewer: title of the sheet that shows one row, n in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'Row {n}'**
+  String fileTableRow(String n);
+
+  /// table viewer foot: the table stops at n rows
+  ///
+  /// In en, this message translates to:
+  /// **'This shows the first {n} rows. Another app can open all of them.'**
+  String fileTableShowsRows(String n);
+
+  /// table viewer foot: the table stops at n columns
+  ///
+  /// In en, this message translates to:
+  /// **'This shows the first {n} columns. Another app can open all of them.'**
+  String fileTableShowsColumns(String n);
+
+  /// picture viewer (heic, avif, svg): it cannot be drawn in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t draw this picture here. You can save it or open it with another app.'**
+  String get filePictureNotHere;
+
+  /// svg viewer: text, masks or effects in the drawing were left out
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in a simple form. Another app can show every detail.'**
+  String get fileSvgSimple;
 
   /// pdf viewer zoom button
   ///
@@ -19684,17 +20170,29 @@ abstract class AppLocalizations {
   /// **'About {n} min over Tor'**
   String trayTimeMinutes(String n);
 
+  /// sending sheet tray: guess of upload time, under a minute, on the Fast route (settingsFast), where uploads go straight to Kryfo's files server and not over Tor
+  ///
+  /// In en, this message translates to:
+  /// **'Under a minute'**
+  String get trayTimeSoonDirect;
+
+  /// sending sheet tray: honest guess of the upload time in whole minutes on the Fast route, where uploads go straight and not over Tor (n in the language's digits)
+  ///
+  /// In en, this message translates to:
+  /// **'About {n} min'**
+  String trayTimeMinutesDirect(String n);
+
+  /// widgets/tor_wait_line.dart, link_view.dart: on the Fast route (settingsFast), when something that always goes through Tor (hidden chats, burner rooms, pairing codes) was opened and Tor has not connected after about 25 seconds. calm, short; it keeps trying by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a Tor connection, trying…'**
+  String get torNeedsTrying;
+
   /// sending sheet tray: the most one file may be (e.g. 50 MB)
   ///
   /// In en, this message translates to:
   /// **'up to {size} per file'**
   String trayMost(String size);
-
-  /// sending sheet tray: on a card whose file is bigger than one file may be
-  ///
-  /// In en, this message translates to:
-  /// **'Too big to send'**
-  String get trayTooBig;
 
   /// screen reader hint on a tray card: holding it renames the file
   ///
@@ -20157,6 +20655,2496 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favourite GIF {number}'**
   String gifFavTileA11y(String number);
+
+  /// screens/group_info_screen.dart: hint under the admin's "Set a photo" row on group info
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it'**
+  String get groupPhotoRowHint;
+
+  /// screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin set a new group photo
+  ///
+  /// In en, this message translates to:
+  /// **'You changed the group photo'**
+  String get groupPhotoYouChanged;
+
+  /// screens/group_chat_screen.dart: the same line on a member's phone, name is the admin
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed the group photo'**
+  String groupPhotoTheyChanged(String name);
+
+  /// screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin took the group photo away
+  ///
+  /// In en, this message translates to:
+  /// **'You removed the group photo'**
+  String get groupPhotoYouRemoved;
+
+  /// screens/group_chat_screen.dart: the same line on a member's phone, name is the admin
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed the group photo'**
+  String groupPhotoTheyRemoved(String name);
+
+  /// doc_clean/doc_words.dart: one item of the list after "Cleaned before sending:": the author, editors, comment authors and company were removed from a document
+  ///
+  /// In en, this message translates to:
+  /// **'author names'**
+  String get docTraceNames;
+
+  /// doc_clean/doc_words.dart: list item: created, saved and printed dates were removed
+  ///
+  /// In en, this message translates to:
+  /// **'dates'**
+  String get docTraceDates;
+
+  /// doc_clean/doc_words.dart: list item: the app, printer, device or encoder names were removed
+  ///
+  /// In en, this message translates to:
+  /// **'app and device names'**
+  String get docTraceApp;
+
+  /// doc_clean/doc_words.dart: list item: revision ids, older saved versions, editing time and document ids were removed
+  ///
+  /// In en, this message translates to:
+  /// **'edit history'**
+  String get docTraceHistory;
+
+  /// doc_clean/doc_words.dart: list item: folder and template paths (which can hold a user name) were removed
+  ///
+  /// In en, this message translates to:
+  /// **'folder paths'**
+  String get docTracePaths;
+
+  /// doc_clean/doc_words.dart: list item: the small preview picture of the first page was removed
+  ///
+  /// In en, this message translates to:
+  /// **'preview picture'**
+  String get docTracePreview;
+
+  /// doc_clean/doc_words.dart: list item: title, artist, album, cover and comments of an audio file were removed
+  ///
+  /// In en, this message translates to:
+  /// **'song details'**
+  String get docTraceTags;
+
+  /// doc_clean/doc_words.dart: list item: location and camera details of photos inside a document were removed
+  ///
+  /// In en, this message translates to:
+  /// **'photo details'**
+  String get docTracePhotoDetails;
+
+  /// doc_clean/doc_words.dart: list item: custom properties and other details an app or a person put in a file were removed
+  ///
+  /// In en, this message translates to:
+  /// **'other hidden details'**
+  String get docTraceOther;
+
+  /// doc_clean/doc_words.dart: what goes between two items of the list, with its space
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get docListSep;
+
+  /// screens/chat_screen.dart: toast after a document or audio file was cleaned before sending. list is the items above, joined by docListSep
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaned before sending: {list}'**
+  String docCleanedLine(String list);
+
+  /// screens/chat_screen.dart: title of the sheet when a document or audio file could not be cleaned
+  ///
+  /// In en, this message translates to:
+  /// **'Send it as it is?'**
+  String get docSendAsItIsTitle;
+
+  /// screens/chat_screen.dart: line on that sheet, any reason
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t clean this file. It goes exactly as it is.'**
+  String get docCantCleanLine;
+
+  /// screens/chat_screen.dart: line on that sheet when the file is password protected
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s protected with a password, so Kryfo can\'t clean it. It goes exactly as it is.'**
+  String get docCantCleanLocked;
+
+  /// screens/chat_screen.dart: line on that sheet when the file carries a digital signature
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s signed, and cleaning it would break the signature. It goes exactly as it is.'**
+  String get docCantCleanSigned;
+
+  /// screens/chat_screen.dart: line on the send-as-it-is sheet when a picture can be neither cleaned nor drawn again
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t clean this photo. It goes exactly as it is.'**
+  String get docCantCleanPhoto;
+
+  /// screens/chat_screen.dart: the button on that sheet that sends the file unchanged
+  ///
+  /// In en, this message translates to:
+  /// **'Send as it is'**
+  String get docSendAsItIs;
+
+  /// desktop/title_bar.dart: a screen reader's name for the window's minimize button
+  ///
+  /// In en, this message translates to:
+  /// **'Minimize'**
+  String get deskBarMinimize;
+
+  /// desktop/title_bar.dart: a screen reader's name for the window's maximize button
+  ///
+  /// In en, this message translates to:
+  /// **'Maximize'**
+  String get deskBarMaximize;
+
+  /// desktop/title_bar.dart: the maximize button's name while the window is maximized, windows' own words
+  ///
+  /// In en, this message translates to:
+  /// **'Restore down'**
+  String get deskBarRestore;
+
+  /// screens/appearance_screen.dart: linux, the switch that hands the window's title bar back to the desktop
+  ///
+  /// In en, this message translates to:
+  /// **'Use the system title bar'**
+  String get appearanceSystemBar;
+
+  /// screens/appearance_screen.dart: under appearanceSystemBar, when the switch takes effect
+  ///
+  /// In en, this message translates to:
+  /// **'Takes effect the next time Kryfo starts'**
+  String get appearanceSystemBarHint;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the heart reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get reactHeart;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the thumbs up reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbs up'**
+  String get reactThumbsUp;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the laughing reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Laughing'**
+  String get reactLaughing;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the surprised reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Surprised'**
+  String get reactSurprised;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the sad reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get reactSad;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the fire reaction
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get reactFire;
+
+  /// reactions/reaction_kinds.dart: screen reader name of the Fokia reaction, the app's monk seal pup. Fokia is a name: keep it
+  ///
+  /// In en, this message translates to:
+  /// **'Fokia'**
+  String get reactFokia;
+
+  /// reactions/reaction_bar.dart: screen reader label of the reaction in the bar that is already yours. name is the reaction's name
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, yours'**
+  String reactYours(String name);
+
+  /// reactions/reaction_bar.dart: screen reader hint for a long press on ❤️ 🔥 😂 or Fokia in the reaction bar, which plays its big effect
+  ///
+  /// In en, this message translates to:
+  /// **'Play the big effect'**
+  String get reactHoldHint;
+
+  /// reactions/reaction_chip.dart: screen reader label of a reaction chip under a message that includes yours. name is the reaction, count how many, already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {count}, yours. Tap to take it back'**
+  String reactChipYours(String name, String count);
+
+  /// reactions/reaction_chip.dart: screen reader label of a reaction chip under a message without yours. name is the reaction, count how many, already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {count}. Tap to add yours'**
+  String reactChipTheirs(String name, String count);
+
+  /// format/format_toolbar.dart: screen reader name of the formatting bar over the composer
+  ///
+  /// In en, this message translates to:
+  /// **'Formatting'**
+  String get fmtBarLabel;
+
+  /// format/format_toolbar.dart: formatting button, bold
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get fmtBold;
+
+  /// format/format_toolbar.dart: formatting button, italic
+  ///
+  /// In en, this message translates to:
+  /// **'Italic'**
+  String get fmtItalic;
+
+  /// format/format_toolbar.dart: formatting button, underline
+  ///
+  /// In en, this message translates to:
+  /// **'Underline'**
+  String get fmtUnderline;
+
+  /// format/format_toolbar.dart: formatting button, strikethrough
+  ///
+  /// In en, this message translates to:
+  /// **'Strikethrough'**
+  String get fmtStrike;
+
+  /// format/format_toolbar.dart: formatting button, code: monospace words, or a code block over several lines
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get fmtCode;
+
+  /// format/format_toolbar.dart: formatting button, spoiler: words hidden under dots until tapped
+  ///
+  /// In en, this message translates to:
+  /// **'Spoiler'**
+  String get fmtSpoiler;
+
+  /// format/format_toolbar.dart: formatting button, link: puts a web address on the selected words
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get fmtLink;
+
+  /// format/format_toolbar.dart: formatting button, quote
+  ///
+  /// In en, this message translates to:
+  /// **'Quote'**
+  String get fmtQuote;
+
+  /// format/format_toolbar.dart: formatting button, a bulleted list
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get fmtList;
+
+  /// format/format_toolbar.dart: the empty link field in the formatting bar
+  ///
+  /// In en, this message translates to:
+  /// **'Paste or type a link'**
+  String get fmtLinkHint;
+
+  /// format/format_toolbar.dart: screen reader label of the ✓ that puts the typed link on the words
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get fmtLinkAdd;
+
+  /// format/format_toolbar.dart: screen reader label of the ✕ that closes the link field and keeps the words as they were
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the words as they are'**
+  String get fmtLinkCancel;
+
+  /// format/link_sheet.dart: title of the sheet a link opens when its words are not its address
+  ///
+  /// In en, this message translates to:
+  /// **'Open this link?'**
+  String get fmtLinkSheetTitle;
+
+  /// format/link_sheet.dart: the line over the full address. words are the link's words in the message
+  ///
+  /// In en, this message translates to:
+  /// **'The text says “{words}”. This is where it really goes:'**
+  String fmtLinkSheetLine(String words);
+
+  /// format/link_sheet.dart: the button that opens the link in another app
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get fmtLinkOpen;
+
+  /// format/link_sheet.dart: the button that copies the full address instead of opening it
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the address'**
+  String get fmtLinkCopy;
+
+  /// format/link_sheet.dart: toast after the address was copied
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied'**
+  String get fmtLinkCopied;
+
+  /// format/formatted_text.dart: what a screen reader says for words hidden as a spoiler
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden words, tap to show'**
+  String get fmtSpoilerHidden;
+
+  /// format/formatted_text.dart: the small label at the top of a code block in a message
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get fmtCodeLabel;
+
+  /// format/formatted_text.dart: the button on a code block that copies it
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get fmtCopy;
+
+  /// format/formatted_text.dart: the code block's button for 1.6 s after it copied
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get fmtCopied;
+
+  /// format/formatted_text.dart: screen reader label of the code block's copy button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get fmtCopyCode;
+
+  /// reactions/react_hint.dart: a pill shown once over the reaction bar the first time the hold menu opens. ❤️ 🔥 😂 are the emoji themselves: keep them. Fokia is a name: keep it
+  ///
+  /// In en, this message translates to:
+  /// **'Hold ❤️ 🔥 😂 or Fokia for the big effect'**
+  String get reactHoldPill;
+
+  /// format/format_toolbar.dart: the first-time tip over the composer, followed by three samples of the markdown it takes (fmtTipSamples)
+  ///
+  /// In en, this message translates to:
+  /// **'Select text to format it, or type'**
+  String get fmtTipLead;
+
+  /// format/format_toolbar.dart: the samples after fmtTipLead, shown in a code font: keep the ** _ || marks and the spaces between the three, translate the words inside
+  ///
+  /// In en, this message translates to:
+  /// **'**bold** _italic_ ||spoiler||'**
+  String get fmtTipSamples;
+
+  /// widgets/backup_tip.dart: a soft pill shown once on the phone's home after a fresh start; a tap opens the backup page. calm, no warning tone
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup every now and then, in case anything happens'**
+  String get backupTipPill;
+
+  /// widgets/link_check_pill.dart: the small pill in a linked computer's title bar while it checks with its phone that it is still linked; the chats are open meanwhile, sending waits
+  ///
+  /// In en, this message translates to:
+  /// **'Checking link…'**
+  String get linkCheckPillChecking;
+
+  /// widgets/link_check_pill.dart: the same pill when the check could not finish yet (offline, a slow relay); it keeps trying by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check, retrying'**
+  String get linkCheckPillRetrying;
+
+  /// widgets/send_sheet.dart: the second row under choose photos and videos on a phone. opens the phone's own gallery app, for a photo the system photo picker cannot load
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Gallery'**
+  String get sendSheetOpenInGallery;
+
+  /// recent_files.dart: one line when a photo pick came back with nothing, unreadable, or too late. usually a photo kept only in the cloud; Google Photos as the app is named in each language
+  ///
+  /// In en, this message translates to:
+  /// **'No photo came through. If it\'s only in the cloud, open it in Google Photos first.'**
+  String get pickNotOnPhone;
+
+  /// screens/settings_screen.dart: the app-wide switch line in Your protections, phones only. AI and Gemini as each language names them
+  ///
+  /// In en, this message translates to:
+  /// **'Block AI and screenshots'**
+  String get settingsBlockAi;
+
+  /// screens/settings_screen.dart: the one line under Block AI and screenshots, what the switch does. Gemini and Kryfo stay as they are
+  ///
+  /// In en, this message translates to:
+  /// **'Stops screenshots, and stops Gemini and other assistants from reading Kryfo.'**
+  String get settingsBlockAiLine;
+
+  /// settingsBlockAiLine as a windows computer shows it: the window is kept out of screenshots, screen recording and Windows Recall. linux never shows the line. Windows Recall and Kryfo stay as they are
+  ///
+  /// In en, this message translates to:
+  /// **'Stops screenshots and screen recording of Kryfo\'s window, and keeps it out of Windows Recall.'**
+  String get settingsBlockAiLineDesk;
+
+  /// Me tab, Share & connect: the row that opens Share Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'Share Kryfo offline'**
+  String get shareOfflineRow;
+
+  /// Me tab: the hint under "Share Kryfo offline"
+  ///
+  /// In en, this message translates to:
+  /// **'No internet needed'**
+  String get shareOfflineRowHint;
+
+  /// Add someone sheet and page: a row for a person who has no Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t have Kryfo yet?'**
+  String get shareNoKryfoYet;
+
+  /// Add someone: the line under "They don't have Kryfo yet?"
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to them offline, phone to phone'**
+  String get shareGiveOffline;
+
+  /// title of the screen that picks how to give Kryfo to someone
+  ///
+  /// In en, this message translates to:
+  /// **'Share Kryfo'**
+  String get sharePickTitle;
+
+  /// Share Kryfo headline, two lines; the *marked* words are amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'No internet?\n*Pass it on.*'**
+  String get sharePickHead;
+
+  /// Share Kryfo: the line under the headline
+  ///
+  /// In en, this message translates to:
+  /// **'Give Kryfo to someone next to you. No app store, no internet, nobody in between.'**
+  String get sharePickLine;
+
+  /// Share Kryfo: small section label above the ways
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get shareHow;
+
+  /// the way where this phone makes a small Wi-Fi and the other phone downloads; also the screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Phone to phone'**
+  String get sharePhoneToPhone;
+
+  /// small chip after "Phone to phone": the best way
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get shareBest;
+
+  /// hint under "Phone to phone" on Android 13 and later
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone makes a small Wi-Fi. They scan, then download.'**
+  String get sharePhoneHint;
+
+  /// hint under "Phone to phone" on older Android, where the person turns on their own hotspot
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your hotspot. They scan, then download.'**
+  String get sharePhoneHintOwn;
+
+  /// hint under "Send the app file"
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Share, Bluetooth or any app'**
+  String get shareSendFileHint;
+
+  /// the way that saves the app file to a stick or card; also a sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Save to a USB stick or SD card'**
+  String get shareUsb;
+
+  /// hint under "Save to a USB stick or SD card"
+  ///
+  /// In en, this message translates to:
+  /// **'For someone you meet later'**
+  String get shareUsbHint;
+
+  /// card label: the 4 check words of this copy of Kryfo (the words stay English)
+  ///
+  /// In en, this message translates to:
+  /// **'Your Kryfo\'s 4 words'**
+  String get shareYourWords;
+
+  /// under the 4 words
+  ///
+  /// In en, this message translates to:
+  /// **'Their Kryfo shows the same 4 words once it\'s installed.'**
+  String get shareTheirsShowSame;
+
+  /// Share Kryfo footer; version like 0.6.3, size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} · {size} · for Android phones. iPhones can only install from the App Store.'**
+  String sharePickFoot(String version, String size);
+
+  /// a file size in megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB'**
+  String shareMb(int mb);
+
+  /// small label above the step that the other phone does
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2 · their phone'**
+  String get shareStepOneTheirs;
+
+  /// while Android starts the small Wi-Fi
+  ///
+  /// In en, this message translates to:
+  /// **'Making a small Wi-Fi'**
+  String get shareMakingWifi;
+
+  /// under "Making a small Wi-Fi"
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this phone and theirs. A few seconds.'**
+  String get shareMakingWifiLine;
+
+  /// headline above the Wi-Fi QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to join my Wi-Fi'**
+  String get shareScanToJoin;
+
+  /// screen reader label of the Wi-Fi QR code
+  ///
+  /// In en, this message translates to:
+  /// **'QR code to join the Wi-Fi'**
+  String get shareQrJoinLabel;
+
+  /// the Wi-Fi name, a label
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get shareNetwork;
+
+  /// the Wi-Fi password, a label
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get sharePassword;
+
+  /// under the Wi-Fi name and password
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this phone and theirs. It isn\'t connected to the internet.'**
+  String get shareOnlyTheseTwo;
+
+  /// yellow note when the phone dropped its Wi-Fi to make the small one
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone left its own Wi-Fi for this. Kryfo uses mobile data until you stop sharing.'**
+  String get shareLeftWifi;
+
+  /// button: the other phone joined the Wi-Fi
+  ///
+  /// In en, this message translates to:
+  /// **'They\'re connected'**
+  String get shareTheyreConnected;
+
+  /// small label, older Android: the person turns on their own hotspot
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2 · your hotspot'**
+  String get shareStepOneHotspot;
+
+  /// headline, older Android
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your hotspot'**
+  String get shareTurnOnHotspot;
+
+  /// older Android: why the person turns on the hotspot
+  ///
+  /// In en, this message translates to:
+  /// **'On this Android version Kryfo can\'t make the Wi-Fi itself. It\'s one switch in settings.'**
+  String get shareOwnLine;
+
+  /// a step and a button: opens Android's hotspot settings
+  ///
+  /// In en, this message translates to:
+  /// **'Open hotspot settings'**
+  String get shareOpenHotspotSettings;
+
+  /// older Android, step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Wi-Fi hotspot'**
+  String get shareOwnStep2;
+
+  /// older Android, step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to Kryfo'**
+  String get shareOwnStep3;
+
+  /// Kryfo noticed the hotspot
+  ///
+  /// In en, this message translates to:
+  /// **'Your hotspot is on'**
+  String get shareHotspotOn;
+
+  /// Kryfo waits for the hotspot to come on
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your hotspot'**
+  String get shareWaitingHotspot;
+
+  /// older Android: how the other phone joins
+  ///
+  /// In en, this message translates to:
+  /// **'They join it from their Wi-Fi settings, with the name and password your settings show. If your mobile data is on, they can use it while they\'re joined.'**
+  String get shareOwnJoinLine;
+
+  /// small label above the download QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 2 · their camera'**
+  String get shareStepTwo;
+
+  /// headline above the download QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to download'**
+  String get shareScanToDownload;
+
+  /// screen reader label of the download QR code
+  ///
+  /// In en, this message translates to:
+  /// **'QR code to download Kryfo'**
+  String get shareQrPageLabel;
+
+  /// under the QR code: the address to type in a browser instead
+  ///
+  /// In en, this message translates to:
+  /// **'Or open {link}'**
+  String shareOrOpen(String link);
+
+  /// under the address
+  ///
+  /// In en, this message translates to:
+  /// **'This code works while this screen is open.'**
+  String get shareWhileOpen;
+
+  /// next to a big number of finished downloads; the number is shown on its own, not in this text
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{download done} other{downloads done}}'**
+  String shareDownloadsDone(int count);
+
+  /// a download running, in megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading · {done} of {total} MB'**
+  String shareDownloading(int done, int total);
+
+  /// after a download finished
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for the next person'**
+  String get shareReadyNext;
+
+  /// nobody has downloaded yet
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for them'**
+  String get shareWaitingThem;
+
+  /// card label above the 4 words
+  ///
+  /// In en, this message translates to:
+  /// **'Their Kryfo will show'**
+  String get shareTheirsWillShow;
+
+  /// link: opens the screen to compare the 4 words
+  ///
+  /// In en, this message translates to:
+  /// **'Check together'**
+  String get shareCheckTogether;
+
+  /// above the stop button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this screen open until they\'re done.'**
+  String get shareKeepOpen;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get shareStop;
+
+  /// screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Check the 4 words'**
+  String get shareCheckTitle;
+
+  /// headline; the *marked* words are amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Same *4 words?*'**
+  String get shareSameWords;
+
+  /// share_check_screen.dart, next to the green tick: what the 4 words do and do not prove; never claim the copy is genuine
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words help you spot a mix-up. To be sure it\'s genuine, share it over your own Wi-Fi or a cable.'**
+  String get shareSameOk;
+
+  /// what different words mean
+  ///
+  /// In en, this message translates to:
+  /// **'Different words: tell them not to use it, and to delete it.'**
+  String get shareSameBad;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sharing'**
+  String get shareBackToSharing;
+
+  /// big headline when people downloaded it; the *marked* words are amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo *passed on*'**
+  String get shareDoneHead;
+
+  /// under "Kryfo passed on"
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person got it from you.} other{{count} people got it from you.}} Ask them to check the 4 words before they use it.'**
+  String shareDoneLine(int count);
+
+  /// older Android: Kryfo cannot turn the hotspot off itself
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is off. Your hotspot is still on, so turn it off when you\'re done.'**
+  String get shareDoneOwn;
+
+  /// privacy line at the end
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing about who downloaded is kept.'**
+  String get shareNothingKept;
+
+  /// privacy line at the end, Android 13 and later
+  ///
+  /// In en, this message translates to:
+  /// **'The small Wi-Fi is off again. Nothing about who downloaded is kept.'**
+  String get shareWifiOffKept;
+
+  /// share_check_screen.dart and the computer share list, under the 4 words: the friend's copy must show this same version
+  ///
+  /// In en, this message translates to:
+  /// **'Theirs should also say Kryfo {version}. An older version? Ask them to delete it.'**
+  String shareCheckVersionLine(String version);
+
+  /// receiver_check_screen.dart, under the 4 words: the version of this copy, to compare with the friend's screen
+  ///
+  /// In en, this message translates to:
+  /// **'This copy is Kryfo {version}. Your friend\'s screen should show the same version.'**
+  String shareRxVersionLine(String version);
+
+  /// share_page.dart, the receiver's web page, in the 4-words card
+  ///
+  /// In en, this message translates to:
+  /// **'This is Kryfo {version}. It shows the same version when it first opens.'**
+  String sharePageVersion(String version);
+
+  /// share_page.dart, the receiver's web page, last line: fewer traces on their phone
+  ///
+  /// In en, this message translates to:
+  /// **'After installing, delete the downloaded file and forget this Wi-Fi.'**
+  String get sharePageAfter;
+
+  /// computer share: the row of this computer's own installer when it could not yet be compared with the release's checksums (needs Tor once)
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked against the release yet. Kryfo checks it once Tor is connected.'**
+  String get shareDeskOwnUnchecked;
+
+  /// computer share: the row of this computer's own installer when its checksum differs from the release
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t match the release, so Kryfo won\'t hand it out.'**
+  String get shareDeskOwnOther;
+
+  /// computer share: headline when its own installer is not handed out because it is not checked
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo hands out only installers it has checked'**
+  String get shareDeskOwnCheckHead;
+
+  /// computer share done screen, small Wi-Fi made by the computer: what Kryfo itself keeps
+  ///
+  /// In en, this message translates to:
+  /// **'The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.'**
+  String get shareWifiOffKryfoKept;
+
+  /// button: opens your code so they can add you
+  ///
+  /// In en, this message translates to:
+  /// **'Show my QR to add me'**
+  String get shareShowMyQr;
+
+  /// headline when sharing ended without a celebration
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing stopped'**
+  String get shareStopped;
+
+  /// stopped before anyone downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody downloaded this time. The small Wi-Fi is off again.'**
+  String get shareStoppedZero;
+
+  /// older Android: stopped before anyone downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody downloaded this time. Your hotspot is still on, turn it off in settings when you like.'**
+  String get shareStoppedZeroOwn;
+
+  /// sharing stopped because the person left the screen
+  ///
+  /// In en, this message translates to:
+  /// **'You left the share screen, so Kryfo stopped sharing. A download that was running got 2 minutes to finish.'**
+  String get shareStoppedLeft;
+
+  /// sharing stopped because the app lock came up
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo locked, so sharing stopped. A download that was running got 2 minutes to finish.'**
+  String get shareStoppedLock;
+
+  /// sharing stopped after 10 wrong addresses
+  ///
+  /// In en, this message translates to:
+  /// **'Someone tried too many wrong links, so Kryfo stopped to be safe. Start again for a new code.'**
+  String get shareStoppedGuess;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get shareStartAgain;
+
+  /// Android refused to make the small Wi-Fi; warm, nobody did anything wrong
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone didn\'t start the Wi-Fi'**
+  String get shareFailedHead;
+
+  /// under the headline
+  ///
+  /// In en, this message translates to:
+  /// **'This happens when your hotspot or another Wi-Fi share is already on. Turn it off, then try again.'**
+  String get shareFailedLine;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Send the app file instead'**
+  String get shareFileInstead;
+
+  /// under the app file name; size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · signed by Kryfo'**
+  String shareSignedSize(String size);
+
+  /// send the app file sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Share and Bluetooth work without internet. After they install it, check the 4 words together.'**
+  String get shareFileLine;
+
+  /// button: opens Android's share sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an app'**
+  String get shareChooseApp;
+
+  /// USB sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Plug in the stick or put in the card, then pick it. Kryfo saves the app file and a short note with the 4 words.'**
+  String get shareUsbLine;
+
+  /// what the README-CHECK.txt note holds
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words and how to check them'**
+  String get shareUsbNoteHint;
+
+  /// button: opens Android's folder picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where'**
+  String get shareChooseWhere;
+
+  /// the place, when Android gives no name for it; used in "Copying Kryfo to {place}"
+  ///
+  /// In en, this message translates to:
+  /// **'the stick or card'**
+  String get shareUsbPlace;
+
+  /// screen title while copying
+  ///
+  /// In en, this message translates to:
+  /// **'Save to USB'**
+  String get shareSaveToUsb;
+
+  /// place is a stick or card name like SanDisk
+  ///
+  /// In en, this message translates to:
+  /// **'Copying Kryfo to {place}'**
+  String shareCopyingTo(String place);
+
+  /// while copying
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it plugged in until it\'s done.'**
+  String get shareKeepPlugged;
+
+  /// big headline after copying; the *marked* name is amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to *{place}*'**
+  String shareSavedTo(String place);
+
+  /// after copying
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever gets it later: install the app, then check that its 4 words match the note.'**
+  String get shareSavedLater;
+
+  /// headline
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space on {place}'**
+  String shareNoSpace(String place);
+
+  /// sizes like "92 MB" and "31 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo needs {need} there. {free} is free.'**
+  String shareNoSpaceLine(String need, String free);
+
+  /// headline when the copy failed for another reason
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo couldn\'t save there'**
+  String get shareSaveFailed;
+
+  /// under the headline
+  ///
+  /// In en, this message translates to:
+  /// **'The stick or card may have come out. Try again, or choose another place.'**
+  String get shareSaveFailedLine;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another place'**
+  String get shareChooseAnother;
+
+  /// first line of the README-CHECK.txt note saved next to the app file
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} for Android'**
+  String shareNoteTitle(String version);
+
+  /// the note: the 4 English words follow on their own line
+  ///
+  /// In en, this message translates to:
+  /// **'Install {file}, then open it. Kryfo shows 4 words when it first opens. They must be:'**
+  String shareNoteHow(String file);
+
+  /// the note
+  ///
+  /// In en, this message translates to:
+  /// **'Every copy from F-Droid, GitHub and kryfo.app shows these same words. Different words? Don\'t use it. Delete it.'**
+  String get shareNoteSame;
+
+  /// screen reader: the 4 words, read out
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words: {words}'**
+  String shareWordsSaid(String words);
+
+  /// the web page the other phone opens
+  ///
+  /// In en, this message translates to:
+  /// **'A friend is sharing Kryfo with you. No internet needed.'**
+  String get sharePageFriend;
+
+  /// web page button; size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Download Kryfo · {size}'**
+  String sharePageDownload(String size);
+
+  /// web page, under the button
+  ///
+  /// In en, this message translates to:
+  /// **'For Android phones'**
+  String get sharePageForAndroid;
+
+  /// web page, under the button, when only the newer-phones file is there; "App not installed" is Android's own message, use its wording in your language
+  ///
+  /// In en, this message translates to:
+  /// **'For Android phones. This file is for newer phones. If an older phone says \"App not installed\", get Kryfo from kryfo.app or F-Droid later.'**
+  String get sharePageForAndroidNewer;
+
+  /// web page: label above three steps
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get sharePageThen;
+
+  /// web page step 1; Keep is the browser's button for an insecure download
+  ///
+  /// In en, this message translates to:
+  /// **'If your browser asks, tap Keep'**
+  String get sharePageStep1;
+
+  /// web page step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Open the file and allow installs from this browser'**
+  String get sharePageStep2;
+
+  /// web page step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Open Kryfo and check the 4 words with your friend'**
+  String get sharePageStep3;
+
+  /// web page: label above the 4 English words
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend\'s Kryfo shows these 4 words'**
+  String get sharePageWordsLabel;
+
+  /// web page
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo shows them when you first open it. Different words? Don\'t use it. Delete it.'**
+  String get sharePageWordsLine;
+
+  /// web page; AppVerifier is an app name; start and end are hex like 10928a61
+  ///
+  /// In en, this message translates to:
+  /// **'Have AppVerifier? The fingerprint starts {start} and ends {end}.'**
+  String sharePageVerifier(String start, String end);
+
+  /// web page on an iPhone
+  ///
+  /// In en, this message translates to:
+  /// **'This page has Kryfo for Android phones.'**
+  String get sharePageIosA;
+
+  /// web page on an iPhone
+  ///
+  /// In en, this message translates to:
+  /// **'iPhones can only install apps from the App Store.'**
+  String get sharePageIosB;
+
+  /// first start of a copy from a friend: small label
+  ///
+  /// In en, this message translates to:
+  /// **'Is this the real Kryfo?'**
+  String get shareRxIsReal;
+
+  /// headline; the *marked* words are amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Compare these *4 words*'**
+  String get shareRxCompare;
+
+  /// receiver_check_screen.dart, under the headline: what the 4 words do and do not prove; never say "verified"
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend sees the same 4 words. They help you spot a mix-up. To be sure it\'s genuine, get it over your friend\'s own Wi-Fi or a cable.'**
+  String get shareRxLine;
+
+  /// receiver_check_screen.dart, green card: a fact about genuine copies, not a claim about this one
+  ///
+  /// In en, this message translates to:
+  /// **'Same words on every Android copy from F-Droid, GitHub and kryfo.app'**
+  String get shareRxSigned;
+
+  /// under the green card
+  ///
+  /// In en, this message translates to:
+  /// **'Different words? Don\'t use it. Delete it and get Kryfo again.'**
+  String get shareRxDifferent;
+
+  /// button: the words do not match
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t'**
+  String get shareRxTheyDont;
+
+  /// button: the words match
+  ///
+  /// In en, this message translates to:
+  /// **'They match'**
+  String get shareRxTheyMatch;
+
+  /// after the words matched; the *marked* word is amber and slanted
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to *Kryfo*'**
+  String get shareRxWelcome;
+
+  /// under "Welcome to Kryfo"
+  ///
+  /// In en, this message translates to:
+  /// **'The words match. Let\'s set it up.'**
+  String get shareRxWelcomeLine;
+
+  /// button: on to the onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Set up Kryfo'**
+  String get shareRxSetUp;
+
+  /// No description provided for @shareGiveOfflinePc.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to them offline, from this computer'**
+  String get shareGiveOfflinePc;
+
+  /// No description provided for @shareKryfoWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Windows'**
+  String get shareKryfoWindows;
+
+  /// No description provided for @shareKryfoLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Linux'**
+  String get shareKryfoLinux;
+
+  /// No description provided for @shareKryfoAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Android phones'**
+  String get shareKryfoAndroid;
+
+  /// No description provided for @shareDeskPickLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Give Kryfo to people near you, straight from this computer. No app store, nobody in between.'**
+  String get shareDeskPickLine;
+
+  /// No description provided for @shareDeskSmallWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a small Wi-Fi'**
+  String get shareDeskSmallWifi;
+
+  /// No description provided for @shareDeskSmallHintWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and theirs, the safest way in public places. If Windows can\'t make it, we open its hotspot settings.'**
+  String get shareDeskSmallHintWin;
+
+  /// No description provided for @shareDeskSmallHintLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and theirs, the safest way in public places.'**
+  String get shareDeskSmallHintLinux;
+
+  /// No description provided for @shareDeskLan.
+  ///
+  /// In en, this message translates to:
+  /// **'On this Wi-Fi or network'**
+  String get shareDeskLan;
+
+  /// No description provided for @shareDeskLanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For other computers. They open a link, then download.'**
+  String get shareDeskLanHint;
+
+  /// computer share on a shared network: where Android phones get it instead (this computer can make a small Wi-Fi)
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones get it from a small Wi-Fi or a USB stick, so nobody on this network can swap the file.'**
+  String get shareDeskLanPhones;
+
+  /// computer share on a shared network: where Android phones get it instead (this computer cannot make a small Wi-Fi)
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones get it from a USB stick, so nobody on this network can swap the file.'**
+  String get shareDeskLanPhonesUsb;
+
+  /// web page an Android phone sees when a computer shares on a shared network
+  ///
+  /// In en, this message translates to:
+  /// **'This computer gives out Kryfo for Android only on its own Wi-Fi or a USB stick, so nobody on a shared network can swap the file. Ask your friend for one of those.'**
+  String get sharePageAndroidLan;
+
+  /// computer, saving to a folder: sheet title when files with the same names are already there
+  ///
+  /// In en, this message translates to:
+  /// **'Replace files with the same name?'**
+  String get shareDeskReplaceHead;
+
+  /// under the title; the names follow in a list
+  ///
+  /// In en, this message translates to:
+  /// **'This folder already has files with these names. Kryfo\'s copies take their place.'**
+  String get shareDeskReplaceLine;
+
+  /// button: replace those files
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get shareDeskReplace;
+
+  /// No description provided for @shareDeskUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to a USB stick or folder'**
+  String get shareDeskUsb;
+
+  /// No description provided for @shareDeskWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What this computer shares'**
+  String get shareDeskWhat;
+
+  /// No description provided for @shareDeskReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get shareDeskReady;
+
+  /// No description provided for @shareDeskNoCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'No copy of its installer on this computer yet'**
+  String get shareDeskNoCopy;
+
+  /// No description provided for @shareDeskAndroidRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Android phones'**
+  String get shareDeskAndroidRow;
+
+  /// No description provided for @shareDeskAndroidGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this computer yet. Get it once, over Tor.'**
+  String get shareDeskAndroidGet;
+
+  /// No description provided for @shareDeskMakingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for this computer and their phone. A few seconds.'**
+  String get shareDeskMakingLine;
+
+  /// No description provided for @shareDeskOnlyTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this computer and their phone. It isn\'t connected to the internet.'**
+  String get shareDeskOnlyTwo;
+
+  /// No description provided for @shareDeskOnlineLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this computer and their phone. While they\'re joined, they can use this computer\'s internet.'**
+  String get shareDeskOnlineLine;
+
+  /// No description provided for @shareDeskLeftWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer left its own Wi-Fi for this. It joins it again when you stop sharing.'**
+  String get shareDeskLeftWifi;
+
+  /// No description provided for @shareDeskStepWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2 · Windows hotspot'**
+  String get shareDeskStepWin;
+
+  /// No description provided for @shareDeskTurnOnWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Mobile hotspot in Windows'**
+  String get shareDeskTurnOnWin;
+
+  /// No description provided for @shareDeskWinLine.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer\'s Wi-Fi can\'t make one for Kryfo. Windows can, with one switch.'**
+  String get shareDeskWinLine;
+
+  /// No description provided for @shareDeskWinStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Mobile hotspot'**
+  String get shareDeskWinStep2;
+
+  /// No description provided for @shareDeskWinOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile hotspot is on'**
+  String get shareDeskWinOn;
+
+  /// No description provided for @shareDeskWinWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Mobile hotspot'**
+  String get shareDeskWinWaiting;
+
+  /// No description provided for @shareDeskWinJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'They join it with the name and password Windows shows there. If this computer is online, they can use its internet while joined.'**
+  String get shareDeskWinJoin;
+
+  /// No description provided for @shareDeskOnWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'On this Wi-Fi'**
+  String get shareDeskOnWifi;
+
+  /// No description provided for @shareDeskFirewall.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows asks to let Kryfo reach this network. Choose private networks.'**
+  String get shareDeskFirewall;
+
+  /// No description provided for @shareDeskOnlyNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this network. Not reachable from the internet.'**
+  String get shareDeskOnlyNetwork;
+
+  /// No description provided for @shareDeskOnlySmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this small Wi-Fi.'**
+  String get shareDeskOnlySmall;
+
+  /// No description provided for @shareDeskNewLink.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is new every time you open this.'**
+  String get shareDeskNewLink;
+
+  /// No description provided for @shareDeskPublicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In a café or other public Wi-Fi, make a small Wi-Fi or use a USB stick instead.'**
+  String get shareDeskPublicHint;
+
+  /// No description provided for @shareDeskPublicHintUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'In a café or other public Wi-Fi, use a USB stick instead.'**
+  String get shareDeskPublicHintUsb;
+
+  /// No description provided for @shareDeskCanGet.
+  ///
+  /// In en, this message translates to:
+  /// **'What they can get · check the 4 words'**
+  String get shareDeskCanGet;
+
+  /// No description provided for @shareDeskStartsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{command} starts with {hex}'**
+  String shareDeskStartsWith(String command, String hex);
+
+  /// No description provided for @shareDeskSameAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Same words on every Android copy from F-Droid, GitHub and kryfo.app'**
+  String get shareDeskSameAndroid;
+
+  /// No description provided for @shareDeskPhonesSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones that open the link see \"This computer has {name} only\".'**
+  String shareDeskPhonesSee(String name);
+
+  /// No description provided for @shareDeskKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this window open until they\'re done.'**
+  String get shareDeskKeepOpen;
+
+  /// No description provided for @shareDeskBlockedHead.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device can\'t reach this computer'**
+  String get shareDeskBlockedHead;
+
+  /// No description provided for @shareDeskBlockedWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Check you\'re both on the same Wi-Fi. If Windows asked about Kryfo, allow it on private networks.'**
+  String get shareDeskBlockedWin;
+
+  /// No description provided for @shareDeskBlockedLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'A firewall on this computer may be blocking Kryfo. Allow it, or use a USB stick.'**
+  String get shareDeskBlockedLinux;
+
+  /// No description provided for @shareDeskUseUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a USB stick instead'**
+  String get shareDeskUseUsb;
+
+  /// No description provided for @shareDeskUseUsbShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a USB stick'**
+  String get shareDeskUseUsbShort;
+
+  /// No description provided for @shareDeskPublicHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This network can\'t be used for sharing'**
+  String get shareDeskPublicHead;
+
+  /// No description provided for @shareDeskPublicLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Here this computer can be reached from the internet, so Kryfo won\'t open a page on it. Make a small Wi-Fi or use a USB stick instead.'**
+  String get shareDeskPublicLine;
+
+  /// No description provided for @shareDeskPublicLineUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Here this computer can be reached from the internet, so Kryfo won\'t open a page on it. Use a USB stick instead.'**
+  String get shareDeskPublicLineUsb;
+
+  /// No description provided for @shareDeskOfflineHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer isn\'t on a network'**
+  String get shareDeskOfflineHead;
+
+  /// No description provided for @shareDeskOfflineLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a Wi-Fi, make a small Wi-Fi, or use a USB stick.'**
+  String get shareDeskOfflineLine;
+
+  /// No description provided for @shareDeskOfflineLineUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a Wi-Fi or a network, or use a USB stick.'**
+  String get shareDeskOfflineLineUsb;
+
+  /// No description provided for @shareDeskFailedHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer didn\'t start the Wi-Fi'**
+  String get shareDeskFailedHead;
+
+  /// No description provided for @shareDeskFailedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Its Wi-Fi may be busy or switched off. Try again, or share on this Wi-Fi instead.'**
+  String get shareDeskFailedLine;
+
+  /// No description provided for @shareDeskNoPageHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo couldn\'t open its page'**
+  String get shareDeskNoPageHead;
+
+  /// No description provided for @shareDeskNoPageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If it keeps happening, use a USB stick.'**
+  String get shareDeskNoPageLine;
+
+  /// No description provided for @shareDeskPageOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The page is off and its port is closed.'**
+  String get shareDeskPageOff;
+
+  /// No description provided for @shareDeskWinOffLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo\'s page is off. Turn off Mobile hotspot in Windows settings when you\'re done.'**
+  String get shareDeskWinOffLine;
+
+  /// No description provided for @shareDeskStoppedZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody downloaded this time. The page is off and its port is closed.'**
+  String get shareDeskStoppedZero;
+
+  /// No description provided for @shareDeskUsbLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what to save, then the stick or folder. A short note with the 4 words goes with it.'**
+  String get shareDeskUsbLine;
+
+  /// No description provided for @shareDeskNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 words and the hash commands'**
+  String get shareDeskNoteHint;
+
+  /// No description provided for @shareDeskTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get shareDeskTotal;
+
+  /// No description provided for @shareDeskChooseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder'**
+  String get shareDeskChooseFolder;
+
+  /// No description provided for @shareDeskOpenFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open folder'**
+  String get shareDeskOpenFolder;
+
+  /// No description provided for @shareDeskSavedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever gets it later: check the file\'s 4 words or hash against the note before they run it.'**
+  String get shareDeskSavedLater;
+
+  /// No description provided for @shareDeskSpaceFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick a file or pick another place.'**
+  String get shareDeskSpaceFewer;
+
+  /// No description provided for @shareDeskSpaceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another place.'**
+  String get shareDeskSpaceOther;
+
+  /// No description provided for @shareDeskPickFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick fewer files'**
+  String get shareDeskPickFewer;
+
+  /// No description provided for @shareDeskNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version}, passed on offline'**
+  String shareDeskNoteTitle(String version);
+
+  /// No description provided for @shareDeskNoteCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a file before you run or install it. A computer file\'s SHA-256 hash starts with the same letters as below. An Android file shows its 4 words when Kryfo first opens.'**
+  String get shareDeskNoteCheck;
+
+  /// No description provided for @shareDeskNoCopyHead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer has no copy of its installer yet'**
+  String get shareDeskNoCopyHead;
+
+  /// No description provided for @shareDeskNoCopyWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo keeps one when it\'s installed with the setup file. Zip and older installs have none.'**
+  String get shareDeskNoCopyWin;
+
+  /// No description provided for @shareDeskNoCopyLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo keeps one when install.sh is given the tar.gz it came from.'**
+  String get shareDeskNoCopyLinux;
+
+  /// No description provided for @shareDeskStillAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'It can still hand out Kryfo for Android phones.'**
+  String get shareDeskStillAndroid;
+
+  /// No description provided for @shareDeskGetAndroidLine.
+  ///
+  /// In en, this message translates to:
+  /// **'It can hand out Kryfo for Android phones once you get it, over Tor.'**
+  String get shareDeskGetAndroidLine;
+
+  /// No description provided for @shareDeskGetAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the Android version'**
+  String get shareDeskGetAndroid;
+
+  /// No description provided for @shareDeskOtherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the other versions'**
+  String get shareDeskOtherTitle;
+
+  /// No description provided for @shareDeskOtherHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them *over Tor*'**
+  String get shareDeskOtherHead;
+
+  /// No description provided for @shareDeskOtherHeadRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting them *over Tor*'**
+  String get shareDeskOtherHeadRunning;
+
+  /// No description provided for @shareDeskOtherLine.
+  ///
+  /// In en, this message translates to:
+  /// **'From Kryfo\'s release page. Each file is checked against Kryfo\'s checksums and signing key before it\'s kept.'**
+  String get shareDeskOtherLine;
+
+  /// No description provided for @shareDeskOtherKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep using Kryfo meanwhile.'**
+  String get shareDeskOtherKeep;
+
+  /// No description provided for @shareDeskOtherTor.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the files of this Kryfo version. Nothing starts by itself.'**
+  String get shareDeskOtherTor;
+
+  /// No description provided for @shareDeskAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on this computer · {size}'**
+  String shareDeskAlready(String size);
+
+  /// No description provided for @shareDeskAndroidMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Android · most phones'**
+  String get shareDeskAndroidMost;
+
+  /// No description provided for @shareDeskAndroidOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Android · older phones'**
+  String get shareDeskAndroidOlder;
+
+  /// No description provided for @shareDeskMostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The smaller file, for most phones'**
+  String get shareDeskMostHint;
+
+  /// No description provided for @shareDeskChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get shareDeskChecked;
+
+  /// No description provided for @shareDeskNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get shareDeskNext;
+
+  /// No description provided for @shareDeskNotKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Not kept'**
+  String get shareDeskNotKept;
+
+  /// No description provided for @shareDeskConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting over Tor'**
+  String get shareDeskConnecting;
+
+  /// No description provided for @shareDeskOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String shareDeskOf(int done, String total);
+
+  /// No description provided for @shareDeskFetchSig.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed by Kryfo, so it was deleted'**
+  String get shareDeskFetchSig;
+
+  /// No description provided for @shareDeskFetchHash.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t match Kryfo\'s checksums, so it was deleted'**
+  String get shareDeskFetchHash;
+
+  /// No description provided for @shareDeskFetchSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space on this computer'**
+  String get shareDeskFetchSpace;
+
+  /// No description provided for @shareDeskFetchNet.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped. Try again to go on from where it stopped.'**
+  String get shareDeskFetchNet;
+
+  /// No description provided for @shareDeskStoppedGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Try again to go on from where it stopped.'**
+  String get shareDeskStoppedGetting;
+
+  /// No description provided for @shareDeskGetThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them'**
+  String get shareDeskGetThem;
+
+  /// No description provided for @shareDeskStopGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop getting them'**
+  String get shareDeskStopGetting;
+
+  /// No description provided for @sharePageDownloadNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {name} · {size}'**
+  String sharePageDownloadNamed(String name, String size);
+
+  /// No description provided for @sharePageAlsoHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Also here:'**
+  String get sharePageAlsoHere;
+
+  /// No description provided for @sharePageBeforeRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you run it'**
+  String get sharePageBeforeRun;
+
+  /// No description provided for @sharePageCheckPs.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the file in PowerShell:'**
+  String get sharePageCheckPs;
+
+  /// No description provided for @sharePageCheckTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the file in a terminal:'**
+  String get sharePageCheckTerm;
+
+  /// No description provided for @sharePageHashStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'The hash starts with {hex}. Your friend\'s screen shows the same, with these 4 words:'**
+  String sharePageHashStarts(String hex);
+
+  /// No description provided for @sharePageSmartScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows may say it protected your PC. Choose More info, then Run anyway.'**
+  String get sharePageSmartScreen;
+
+  /// No description provided for @sharePageDiffStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Different start? Don\'t run it. Delete it.'**
+  String get sharePageDiffStart;
+
+  /// No description provided for @sharePageOnlyComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer has {name} only.'**
+  String sharePageOnlyComputer(String name);
+
+  /// No description provided for @sharePageAskAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your friend to get the Android version first, or to send you the app file another way.'**
+  String get sharePageAskAndroid;
+
+  /// after "They don't"
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t use this copy'**
+  String get shareRxBadHead;
+
+  /// after "They don't"
+  ///
+  /// In en, this message translates to:
+  /// **'Delete it now. Then get Kryfo from kryfo.app, F-Droid, or a friend you trust.'**
+  String get shareRxBadLine;
+
+  /// button: opens Android's page for the app, where it can be uninstalled
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this app'**
+  String get shareRxDelete;
+
+  /// button
+  ///
+  /// In en, this message translates to:
+  /// **'Compare again'**
+  String get shareRxCompareAgain;
+
+  /// rose headline: the signing key is not Kryfo's
+  ///
+  /// In en, this message translates to:
+  /// **'This copy isn\'t signed by Kryfo'**
+  String get shareRxRedHead;
+
+  /// under the rose headline
+  ///
+  /// In en, this message translates to:
+  /// **'Its 4 words aren\'t Kryfo\'s. Don\'t use it. Delete it and get Kryfo again.'**
+  String get shareRxRedLine;
+
+  /// rose card; words are the 4 English words, shown in bold
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo\'s own words are {words}, on every copy from F-Droid, GitHub and kryfo.app.'**
+  String shareRxRedCard(String words);
+
+  /// the way that sends the app file through Android's share sheet; also a sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Send the app file'**
+  String get shareAppFile;
+
+  /// under "Same 4 words?"
+  ///
+  /// In en, this message translates to:
+  /// **'Ask them to read out the 4 words their Kryfo shows. These are yours.'**
+  String get shareWordsAskLine;
+
+  /// toast after an album's photos were all saved to the device. n is count written in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} photo saved} other{{n} photos saved}}'**
+  String mediaSetPhotosSaved(int count, String n);
+
+  /// toast after an album's videos were all saved to the device. n is count written in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} video saved} other{{n} videos saved}}'**
+  String mediaSetVideosSaved(int count, String n);
+
+  /// toast after an album's photos and videos (both kinds) were all saved. n is count written in the language's digits, always 2 or more
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{n} photos and videos saved}}'**
+  String mediaSetItemsSaved(int count, String n);
+
+  /// toast when only some of an album's photos and videos were saved. saved and total are numbers in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved} of {total}. Open the others in the viewer to save them.'**
+  String mediaSetSavedSome(String saved, String total);
+
+  /// in the sending sheet's tray, after the count: about how big the picks go when a video is made smaller. size is like 2.4 MB
+  ///
+  /// In en, this message translates to:
+  /// **'about {size}'**
+  String photoQualityAbout(String size);
+
+  /// voice transcription settings: heading over the card that explains how it works
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get voiceHowTitle;
+
+  /// voice transcription explainer: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Voice messages turn into text you can read, right under each one.'**
+  String get voiceHowWhat;
+
+  /// voice transcription explainer: where it runs, on a phone
+  ///
+  /// In en, this message translates to:
+  /// **'It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.'**
+  String get voiceHowHere;
+
+  /// voice transcription explainer: where it runs, on a computer
+  ///
+  /// In en, this message translates to:
+  /// **'It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.'**
+  String get voiceHowHereDesk;
+
+  /// voice transcription explainer: why the speech model is big and how it downloads. size is like 60 MB. Whisper is the model's name, never translated
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model, Whisper, is about {size}. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.'**
+  String voiceHowSize(String size);
+
+  /// voice transcription explainer: how to delete the model. model is the name of the Speech model card, as written above it
+  ///
+  /// In en, this message translates to:
+  /// **'To delete it, tap the bin next to {model}. Transcripts already made stay.'**
+  String voiceHowDelete(String model);
+
+  /// computer toast once it caught up after opening: the new messages, all in one chat. n is the count in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{n} new message} other{{n} new messages}}'**
+  String deskCatchUpOne(int count, String n);
+
+  /// computer toast once it caught up after opening: new messages in two or more chats. count is the number of chats (2 or more); m and c are the message and chat counts in the language's digits
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{m} new messages in {c} chats}}'**
+  String deskCatchUpMany(int count, String m, String c);
+
+  /// computer settings row and sheet title: what closing the window does
+  ///
+  /// In en, this message translates to:
+  /// **'When I close the window'**
+  String get desktopCloseRow;
+
+  /// choice for what closing the window does: Kryfo keeps running in the tray. short, also the row's value
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running'**
+  String get desktopCloseKeep;
+
+  /// choice for what closing the window does: Kryfo quits. short, also the row's value
+  ///
+  /// In en, this message translates to:
+  /// **'Quit Kryfo'**
+  String get desktopCloseQuit;
+
+  /// under Keep running in the close-window sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo stays in the tray and messages keep arriving.'**
+  String get desktopCloseKeepLine;
+
+  /// under Quit Kryfo in the close-window sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo closes. Messages arrive when you open it again.'**
+  String get desktopCloseQuitLine;
+
+  /// computer settings switch on Windows: Kryfo starts in the tray when you sign in to Windows
+  ///
+  /// In en, this message translates to:
+  /// **'Start Kryfo with Windows'**
+  String get desktopStartRowWindows;
+
+  /// the way that sends the app file in a kryfo chat; also the sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Send in a Kryfo chat'**
+  String get shareInChat;
+
+  /// hint under "Send in a Kryfo chat": only contacts on the latest version can take it
+  ///
+  /// In en, this message translates to:
+  /// **'To a contact on the latest Kryfo, who can pass it on'**
+  String get shareInChatHint;
+
+  /// send in a chat sheet: why this one file may be bigger than the chat limit
+  ///
+  /// In en, this message translates to:
+  /// **'Files stop at 50 MB. Kryfo\'s own app file is the one that may go past it.'**
+  String get shareChatLimit;
+
+  /// the app file card in a chat, once checked; version like 0.6.4
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} for Android'**
+  String shareChatAppTitle(String version);
+
+  /// the app file card before it is downloaded and checked: no version shown yet
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for Android'**
+  String get shareChatAppPlain;
+
+  /// under a contact who cannot take the app file (older Kryfo); yellow
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the latest Kryfo'**
+  String get shareChatNeedsLatest;
+
+  /// toast on tapping that contact; name is their name or three words
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs the latest Kryfo to get this. Once they update, try again.'**
+  String shareChatNeedsLatestLine(String name);
+
+  /// under a contact whose Kryfo version is not known yet: it shows once they send a message
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo sees their version once they write to you'**
+  String get shareChatUnknown;
+
+  /// toast on tapping that contact; name is their name or three words
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo sees which version {name} has once they write to you. Then try again.'**
+  String shareChatUnknownLine(String name);
+
+  /// under a contact whose Kryfo is a store or computer build, which never takes the app file; yellow, and the toast on tapping them
+  ///
+  /// In en, this message translates to:
+  /// **'Their Kryfo can\'t take app files'**
+  String get shareChatCantTake;
+
+  /// a linked computer, in place of a received Kryfo app file: only the phone keeps it
+  ///
+  /// In en, this message translates to:
+  /// **'Open it on your phone'**
+  String get shareChatOnPhone;
+
+  /// toast: the app file did not pass the signature check, so it is not sent or passed on
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo couldn\'t confirm this copy\'s signature, so it stays here.'**
+  String get shareChatNotSent;
+
+  /// progress under the sent app file; numbers are megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'Sending · {done} of {total} MB'**
+  String shareChatSending(int done, int total);
+
+  /// button on the received app file; size like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Download · {size}'**
+  String shareChatDownload(String size);
+
+  /// progress under the app file coming in; numbers are megabytes
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} MB'**
+  String shareChatProgress(int done, int total);
+
+  /// the phone is too full for the app file; sizes like "92 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space. It needs {need}, {free} is free.'**
+  String shareChatNoSpace(String need, String free);
+
+  /// the checked app file's 4 words, in English, separated by spaces
+  ///
+  /// In en, this message translates to:
+  /// **'Its 4 words: {words}'**
+  String shareChatWords(String words);
+
+  /// button: save the received app file where the person picks
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get shareChatSave;
+
+  /// button: open Share Kryfo offline with the received app file
+  ///
+  /// In en, this message translates to:
+  /// **'Pass it on'**
+  String get shareChatPass;
+
+  /// under the received app file: Kryfo cannot install apps itself
+  ///
+  /// In en, this message translates to:
+  /// **'Saved files install from your Files app.'**
+  String get shareChatInstallLine;
+
+  /// line added to a message whose app file failed the signature check and was deleted
+  ///
+  /// In en, this message translates to:
+  /// **'This file wasn\'t signed by Kryfo, so Kryfo deleted it.'**
+  String get shareChatRefused;
+
+  /// screens/home_screen.dart: a linked computer its phone has not confirmed yet, card title
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm on your phone'**
+  String get linkConfirmTitle;
+
+  /// screens/home_screen.dart: the same card, what to do on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Open Kryfo on your phone. Once it confirms this computer is still linked, your messages send from here.'**
+  String get linkConfirmLine;
+
+  /// screens/link_screens.dart: the plain warning on the phone before it confirms the numbers of a computer being linked
+  ///
+  /// In en, this message translates to:
+  /// **'Only link a computer you own and have in front of you. Anyone you link can read and send all your messages.'**
+  String get devicesLinkOwnWarning;
+
+  /// a computer was just linked to the account: home card title and notification title
+  ///
+  /// In en, this message translates to:
+  /// **'New computer linked'**
+  String get devicesNewComputerNotice;
+
+  /// notifications.dart: the notification on the phone after a computer was linked
+  ///
+  /// In en, this message translates to:
+  /// **'It can read and send your messages. If it isn\'t yours, open Kryfo and remove it.'**
+  String get devicesNewComputerShade;
+
+  /// home and note to self: the notes reach the phone and every linked computer
+  ///
+  /// In en, this message translates to:
+  /// **'Synced with your devices'**
+  String get notesSyncedWithDevices;
+
+  /// widgets/update_card.dart: computer only, card title once the update is downloaded and checked
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo {version} is ready'**
+  String pcUpdateReadyTitle(String version);
+
+  /// widgets/update_card.dart: computer only, line under the title; Update quits, installs and reopens Kryfo
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded and checked. Kryfo restarts to update.'**
+  String get pcUpdateReadyLine;
+
+  /// widgets/update_card.dart: computer only, button that installs the downloaded update
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get pcUpdateNow;
+
+  /// widgets/update_card.dart: computer only, button that hides the card until the next start
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get pcUpdateLater;
+
+  /// widgets/update_card.dart: computer only, the download did not match the signed sums and was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This download didn\'t match the signed release, so nothing was installed. Get Kryfo from the download page.'**
+  String get pcUpdateRefused;
+
+  /// widgets/update_card.dart: linux only, the app's folder cannot be written, the download page opens
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo can\'t update its own folder here. The download page has the new version.'**
+  String get pcUpdateNoFolder;
+
+  /// widgets/update_card.dart: computer only, the installer could not be started
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start the update. Try again in a moment.'**
+  String get pcUpdateCouldNotStart;
+
+  /// add someone sheet: the row that opens find by @name (an exact lookup of one public name)
+  ///
+  /// In en, this message translates to:
+  /// **'Find by @name'**
+  String get findNameRow;
+
+  /// add someone sheet: the line under find by @name, what it does
+  ///
+  /// In en, this message translates to:
+  /// **'Look someone up by their public name'**
+  String get findNameRowLine;
+
+  /// find by @name: the field hint after the fixed @; a public name is a-z, 0-9 and _, so it stays as is
+  ///
+  /// In en, this message translates to:
+  /// **'name'**
+  String get findNameHint;
+
+  /// find by @name and search: shown while fewer than 3 letters or digits are typed; nothing is asked yet
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 letters or digits'**
+  String get findNameShort;
+
+  /// screens/settings_screen.dart: last line of the Your protections card, opens the in-app screen of what each protection cannot stop; also that screen's title
+  ///
+  /// In en, this message translates to:
+  /// **'What Kryfo can\'t stop'**
+  String get settingsCantStop;
+
+  /// screens/cant_stop_screen.dart: the screen's first line, the site's threat.cant.lede
+  ///
+  /// In en, this message translates to:
+  /// **'Every feature in Kryfo does what it says. This is where each one ends.'**
+  String get cantStopLede;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.h
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot blocking in chats, groups and rooms'**
+  String get cantStopShotsHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.a11y
+  ///
+  /// In en, this message translates to:
+  /// **'Apps you allowed to read the screen (accessibility apps) can still read the chat.'**
+  String get cantStopShotsA11y;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.mod
+  ///
+  /// In en, this message translates to:
+  /// **'A rooted or modified phone, or a copy of Kryfo changed to ignore the block.'**
+  String get cantStopShotsMod;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.shots.desk
+  ///
+  /// In en, this message translates to:
+  /// **'On Linux computers screenshots can\'t be blocked. On Windows, Block AI and screenshots covers it.'**
+  String get cantStopShotsDesk;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.h
+  ///
+  /// In en, this message translates to:
+  /// **'Block AI and screenshots'**
+  String get cantStopAiHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.a11y
+  ///
+  /// In en, this message translates to:
+  /// **'On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.'**
+  String get cantStopAiA11y;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.gemini
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini\'s newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn\'t one of them. We haven\'t been able to test it yet.'**
+  String get cantStopAiGemini;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.keyboard
+  ///
+  /// In en, this message translates to:
+  /// **'Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.'**
+  String get cantStopAiKeyboard;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.ai.desk
+  ///
+  /// In en, this message translates to:
+  /// **'On Windows, Recall and screen capture are blocked. Linux can\'t block them.'**
+  String get cantStopAiDesk;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.h
+  ///
+  /// In en, this message translates to:
+  /// **'Hiding the app icon'**
+  String get cantStopIconHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.apps
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps on your phone can still see that Kryfo is installed.'**
+  String get cantStopIconApps;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.icon.android
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s own dialogs and prompts may show its name.'**
+  String get cantStopIconAndroid;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.device.h
+  ///
+  /// In en, this message translates to:
+  /// **'Removing a linked device'**
+  String get cantStopDeviceHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.device.kept
+  ///
+  /// In en, this message translates to:
+  /// **'A device someone has tampered with may keep the messages it already has.'**
+  String get cantStopDeviceKept;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.h
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning photos and videos'**
+  String get cantStopCleanHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.marks
+  ///
+  /// In en, this message translates to:
+  /// **'Invisible watermarks and the camera sensor\'s own fingerprint stay in the picture.'**
+  String get cantStopCleanMarks;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.clean.shown
+  ///
+  /// In en, this message translates to:
+  /// **'What the picture shows (faces, places, reflections) stays too.'**
+  String get cantStopCleanShown;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.pass.h
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase on a computer'**
+  String get cantStopPassHead;
+
+  /// screens/cant_stop_screen.dart: the site's threat.cant.pass.guess
+  ///
+  /// In en, this message translates to:
+  /// **'Someone who copies Kryfo\'s folder can try passphrases on their own computer. Four or more random words hold up; a short passphrase doesn\'t.'**
+  String get cantStopPassGuess;
+
+  /// screens/cant_stop_screen.dart: last line of the screen, opens kryfo.app/threat#cant-stop in the browser
+  ///
+  /// In en, this message translates to:
+  /// **'Read it on kryfo.app'**
+  String get cantStopOnSite;
+
+  /// send sheet on a computer: videos are not made smaller there
+  ///
+  /// In en, this message translates to:
+  /// **'Videos go in full quality from a computer.'**
+  String get trayVideoDeskLine;
+
+  /// toast: a file over 15 MB waited for Tor and Tor did not connect; its bubble can be tapped to try again
+  ///
+  /// In en, this message translates to:
+  /// **'Big files go over Tor. Tap it to send once Tor is connected.'**
+  String get fileNeedsTor;
+
+  /// share_offline: the 32-bit app file (armeabi-v7a), offered next to the main one on every share screen, as on kryfo.app
+  ///
+  /// In en, this message translates to:
+  /// **'Kryfo for older phones'**
+  String get shareKryfoOlder;
+
+  /// share_offline: one line under the two app files on every share screen and the download page
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the first one. If it won\'t install, try the other.'**
+  String get sharePickFirst;
+
+  /// share_offline: an app file and its size, as "Kryfo · 93 MB"
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {size}'**
+  String shareNameSize(String name, String size);
+
+  /// share_offline: the button on the missing app file, gets it once over Tor before it can be shared
+  ///
+  /// In en, this message translates to:
+  /// **'Get it first · {size}'**
+  String shareGetFirst(String size);
+
+  /// share_offline, computer: the hint under "Android · older phones" (the 32-bit file)
+  ///
+  /// In en, this message translates to:
+  /// **'For phones the first one won\'t install on'**
+  String get shareOlderHint;
+
+  /// share_offline: getting the other app file stopped, the phone is full
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space on this phone'**
+  String get shareFetchSpacePhone;
+
+  /// share_offline: the button on the missing app file before its real size is known (an estimate)
+  ///
+  /// In en, this message translates to:
+  /// **'Get it first · about {size}'**
+  String shareGetFirstAbout(String size);
+
+  /// add sheet row, profile row and the card title: the offer of a public @name
+  ///
+  /// In en, this message translates to:
+  /// **'Get an @name'**
+  String get nameOfferTitle;
+
+  /// add sheet row and profile row: the line under "Get an @name"
+  ///
+  /// In en, this message translates to:
+  /// **'So people can add you by name'**
+  String get nameOfferLine;
+
+  /// profile: the line under your claimed @name
+  ///
+  /// In en, this message translates to:
+  /// **'Your @name'**
+  String get nameOfferYours;
+
+  /// remove @name sheet: a second sentence, shown once the registry locks released names
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can claim @{handle} for 30 days.'**
+  String handleRemoveLock(Object handle);
+
+  /// toast after an @name is removed
+  ///
+  /// In en, this message translates to:
+  /// **'@{handle} removed'**
+  String handleRemoved(Object handle);
+
+  /// handle screen, show me in search switch off: what off means
+  ///
+  /// In en, this message translates to:
+  /// **'Off: people can still add you by typing your exact @name.'**
+  String get handleListOff;
+
+  /// handle screen, show me in search switch on: what on means
+  ///
+  /// In en, this message translates to:
+  /// **'On: your @name shows up when people type part of it in search.'**
+  String get handleListOn;
+
+  /// handle screen: the typed name is one this phone let go in the last 30 days; only it can claim it again
+  ///
+  /// In en, this message translates to:
+  /// **'You let this go lately. Only you can take it back.'**
+  String get handleTakeBack;
+
+  /// screens/contact_screen.dart: section over the card with their three words and the safety number
+  ///
+  /// In en, this message translates to:
+  /// **'Who they are'**
+  String get contactWhoTheyAre;
+
+  /// screens/contact_screen.dart: under their three words in that card
+  ///
+  /// In en, this message translates to:
+  /// **'Their three words. The safety number proves it is them.'**
+  String get contactWordsAreTheirs;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -20168,7 +23156,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'de', 'en', 'es', 'fa', 'fr', 'hi', 'id', 'it', 'pl', 'pt', 'ru', 'tr', 'uk', 'vi', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['am', 'ar', 'bn', 'de', 'en', 'es', 'fa', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'my', 'pl', 'pt', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -20188,7 +23176,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'am': return AppLocalizationsAm();
     case 'ar': return AppLocalizationsAr();
+    case 'bn': return AppLocalizationsBn();
     case 'de': return AppLocalizationsDe();
     case 'en': return AppLocalizationsEn();
     case 'es': return AppLocalizationsEs();
@@ -20197,11 +23187,15 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     case 'hi': return AppLocalizationsHi();
     case 'id': return AppLocalizationsId();
     case 'it': return AppLocalizationsIt();
+    case 'ja': return AppLocalizationsJa();
+    case 'ko': return AppLocalizationsKo();
+    case 'my': return AppLocalizationsMy();
     case 'pl': return AppLocalizationsPl();
     case 'pt': return AppLocalizationsPt();
     case 'ru': return AppLocalizationsRu();
     case 'tr': return AppLocalizationsTr();
     case 'uk': return AppLocalizationsUk();
+    case 'ur': return AppLocalizationsUr();
     case 'vi': return AppLocalizationsVi();
     case 'zh': return AppLocalizationsZh();
   }

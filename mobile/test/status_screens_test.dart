@@ -37,6 +37,8 @@ import 'dev_chat_fakes.dart' show devHome, devWorld;
 class _Engine implements HaloEngine {
   int retries = 0;
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': const []};
   @override
   String setTransportMode(String mode) => mode;
@@ -386,9 +388,16 @@ void main() {
       expect(_inPill(l10n.appWaitingForARelay), findsOneWidget);
       expect(strip(waiting), findsOneWidget);
 
-      // tor still climbing: its words
-      appState.torTryingSinceForTest = DateTime.now();
+      // a bounce inside that wait is part of it: the pill and the strip
+      // keep their words (kBounceHold), no flap to starting and back
       await poll(t, 'starting|20|0|0|2');
+      expect(_inPill(l10n.appWaitingForARelay), findsOneWidget);
+      expect(strip(waiting), findsOneWidget);
+
+      // tor starting from off: its words
+      await poll(t, 'off|0|0|0|2');
+      appState.torTryingSinceForTest = DateTime.now();
+      await poll(t, 'starting|20|0|0|3');
       expect(_inPill(l10n.appStartingTor), findsOneWidget);
       expect(
         strip(l10n.homeWaitingState(2, l10n.appStartingTor)),

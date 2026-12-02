@@ -32,6 +32,10 @@
   "@atmosphereWaves": {
     "description": "atmosphere.dart"
   },
+  "atmosphereDoodle": "Doodle",
+  "@atmosphereDoodle": {
+    "description": "atmosphere.dart"
+  },
   "atmosphereRain": "Rain",
   "@atmosphereRain": {
     "description": "atmosphere.dart"
@@ -519,6 +523,15 @@
   "@appSomeoneYouHaveNot": {
     "description": "app/state.dart"
   },
+  "appRequestFrom": "{name} wrote to you",
+  "@appRequestFrom": {
+    "description": "app/state_arrivals.dart: a request's notification, name is the name you gave them or their checked @name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appSettingUpYourKeys": "Setting up your keys",
   "@appSettingUpYourKeys": {
     "description": "app/state.dart"
@@ -622,11 +635,11 @@
   "@appAddSomeone": {
     "description": "app/shell.dart"
   },
-  "appScanTheirCodeOr": "Scan their code, or paste what they gave you: a link, an @handle, or a room link.",
+  "appScanTheirCodeOr": "Scan their code, or paste what they gave you: a link, an @name, or a room link.",
   "@appScanTheirCodeOr": {
     "description": "app/shell.dart"
   },
-  "appScanTheirCodeOrDesk": "Paste what they gave you: a link, an @handle, or a room link.",
+  "appScanTheirCodeOrDesk": "Paste what they gave you: a link, an @name, or a room link.",
   "@appScanTheirCodeOrDesk": {
     "description": "appScanTheirCodeOr as a computer shows it (linux and windows)"
   },
@@ -646,7 +659,7 @@
   "@appEveryWayToAdd": {
     "description": "app/shell.dart"
   },
-  "appShowYourCodeSend": "Show your code, send a link, claim a handle",
+  "appShowYourCodeSend": "Show your code, send a link, claim an @name",
   "@appShowYourCodeSend": {
     "description": "app/shell.dart"
   },
@@ -1303,6 +1316,16 @@
   "@backupPassphraseMustBeAt": {
     "description": "screens/backup_screen.dart"
   },
+  "backupPassphraseAtLeast": "At least {count} characters",
+  "@backupPassphraseAtLeast": {
+    "description": "screens/backup_screen.dart: under the passphrase field, before anything is typed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "backupPassphrasesDonTMatch": "Passphrases don't match",
   "@backupPassphrasesDonTMatch": {
     "description": "screens/backup_screen.dart"
@@ -1460,6 +1483,14 @@
   "backupNoSpaceDesk": "There isn't enough free space on this computer to make the backup. Free up some space and try again.",
   "@backupNoSpaceDesk": {
     "description": "backupNoSpace as a computer shows it (linux and windows)"
+  },
+  "commonPhoneFull": "Your phone is full. Free up some space, then try again.",
+  "@commonPhoneFull": {
+    "description": "the phone had no room for a write: the start failure screen (widgets/boot_failed.dart), a text that could not be saved (screens/chat_screen.dart, group_chat_screen.dart), a language or voice pack download (translate/pack_sheet.dart)"
+  },
+  "commonPhoneFullDesk": "This computer is out of space. Free up some space, then try again.",
+  "@commonPhoneFullDesk": {
+    "description": "commonPhoneFull as a computer shows it (linux and windows)"
   },
   "backupHiddenNotIn": "Hidden chats are not in it.",
   "@backupHiddenNotIn": {
@@ -1742,13 +1773,9 @@
   "@chatUnsendMessage": {
     "description": "screens/chat_screen.dart"
   },
-  "chatItDisappearsWithNo": "It will be removed from both phones, unless it has already been saved. This can't be undone.",
+  "chatItDisappearsWithNo": "Deleted for everyone.",
   "@chatItDisappearsWithNo": {
     "description": "screens/chat_screen.dart"
-  },
-  "chatItDisappearsWithNoDesk": "It will be removed from both devices, unless it has already been saved. This can't be undone.",
-  "@chatItDisappearsWithNoDesk": {
-    "description": "chatItDisappearsWithNo as a computer shows it (linux and windows)"
   },
   "chatThisChatHasPins": "{count, plural, one{This chat has {count} pin already} other{This chat has {count} pins already}}",
   "@chatThisChatHasPins": {
@@ -1861,6 +1888,10 @@
   "@chatCouldNotReadThat": {
     "description": "screens/chat_screen.dart"
   },
+  "chatFileEmpty": "That file is empty",
+  "@chatFileEmpty": {
+    "description": "chat, group and note to self: toast when a picked file has nothing in it (0 bytes)"
+  },
   "chatCouldNotCleanThat": "Could not clean that video",
   "@chatCouldNotCleanThat": {
     "description": "screens/chat_screen.dart"
@@ -1933,10 +1964,6 @@
   "@chatWallpaper": {
     "description": "screens/chat_screen.dart"
   },
-  "chatClearConversation": "Clear conversation",
-  "@chatClearConversation": {
-    "description": "screens/chat_screen.dart"
-  },
   "chatNoteOnThisContact": "Note on this contact",
   "@chatNoteOnThisContact": {
     "description": "screens/chat_screen.dart"
@@ -1973,10 +2000,6 @@
   "@chatNoteSaved": {
     "description": "screens/chat_screen.dart"
   },
-  "chatClearThisConversation": "Clear this conversation?",
-  "@chatClearThisConversation": {
-    "description": "screens/chat_screen.dart"
-  },
   "chatEveryMessageHereIs": "Every message here is erased from this phone. This only clears your copy. It does not touch their device.",
   "@chatEveryMessageHereIs": {
     "description": "screens/chat_screen.dart"
@@ -1988,6 +2011,31 @@
   "chatClear": "Clear",
   "@chatClear": {
     "description": "screens/chat_screen.dart"
+  },
+  "chatClearChatTitle": "Clear chat",
+  "@chatClearChatTitle": {
+    "description": "widgets/confirm_sheet.dart, screens/chat_screen.dart, screens/group_info_screen.dart: clear chat sheet title and menu entry"
+  },
+  "chatClearAlsoFor": "Also clear for {name}",
+  "@chatClearAlsoFor": {
+    "description": "widgets/confirm_sheet.dart: clear chat checkbox, name is the contact's three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatClearOnlyYou": "Clear only for you?",
+  "@chatClearOnlyYou": {
+    "description": "widgets/confirm_sheet.dart: clear chat line, box unticked"
+  },
+  "chatClearForBoth": "Clear for both of you?",
+  "@chatClearForBoth": {
+    "description": "widgets/confirm_sheet.dart: clear chat line, box ticked"
+  },
+  "chatClearNeedsLatest": "Needs the latest Kryfo on their side",
+  "@chatClearNeedsLatest": {
+    "description": "widgets/confirm_sheet.dart: under the disabled clear chat checkbox"
   },
   "chatBlockThisContact": "Block this contact?",
   "@chatBlockThisContact": {
@@ -2079,9 +2127,9 @@
   "@chatMessageRequest": {
     "description": "screens/chat_screen.dart"
   },
-  "chatTheyNeedToAccept": "They need to accept before you can keep chatting.",
-  "@chatTheyNeedToAccept": {
-    "description": "screens/chat_screen.dart"
+  "chatSeesInRequests": "They see it in their requests and can accept.",
+  "@chatSeesInRequests": {
+    "description": "screens/chat_screen.dart: the line under \"Message request\" at the top of a chat to someone who has not accepted yet: the message reaches their requests, where they can accept. shown on one line when the room is short, so keep it short"
   },
   "chatWaitingForThemTo": "Waiting for them to accept your request",
   "@chatWaitingForThemTo": {
@@ -2090,6 +2138,10 @@
   "chatWaitsToSend": "Waiting to send",
   "@chatWaitsToSend": {
     "description": "screens/chat_screen.dart: screen reader label of the clock on a message of ours kept until it can go, for example to someone on an older Kryfo"
+  },
+  "chatSendsWhenAccepted": "Sends when they accept",
+  "@chatSendsWhenAccepted": {
+    "description": "screens/chat_screen.dart: under our message to someone added by their code or link, while it waits on this phone for them to accept (it goes the moment they do)"
   },
   "chatTheyMayNotKnow": "They may not know you accepted",
   "@chatTheyMayNotKnow": {
@@ -2185,9 +2237,17 @@
   "@chatSayHi": {
     "description": "screens/chat_screen.dart"
   },
+  "chatTheirWordsComing": "Their messages are on the way…",
+  "@chatTheirWordsComing": {
+    "description": "screens/chat_screen.dart: the empty chat right after accepting a request made by link or code, while their first messages are still on their way (a minute at most); then it says chatSayHi again"
+  },
   "chatJustTheTwoOf": "Just the two of you, end-to-end encrypted.",
   "@chatJustTheTwoOf": {
     "description": "screens/chat_screen.dart"
+  },
+  "chatSealLine": "End-to-end encrypted",
+  "@chatSealLine": {
+    "description": "widgets/seal_line.dart"
   },
   "chatSayHiSoThey": "Say hi so they see you",
   "@chatSayHiSoThey": {
@@ -2240,10 +2300,6 @@
   },
   "chatOpenTheCamera": "Open the camera",
   "@chatOpenTheCamera": {
-    "description": "screens/chat_screen.dart"
-  },
-  "chatAttachAPhoto": "Attach a photo",
-  "@chatAttachAPhoto": {
     "description": "screens/chat_screen.dart"
   },
   "chatMessage": "Message",
@@ -2836,11 +2892,11 @@
   "@donateWeCanTVerify": {
     "description": "screens/donate_screen.dart"
   },
-  "donateBitcoinBadgesNeedOnion": "Bitcoin badges need onion mode",
+  "donateBitcoinBadgesNeedOnion": "Bitcoin badges need Private",
   "@donateBitcoinBadgesNeedOnion": {
     "description": "screens/donate_screen.dart"
   },
-  "donateSwitchToOnion": "Switch to onion",
+  "donateSwitchToOnion": "Switch to Private",
   "@donateSwitchToOnion": {
     "description": "screens/donate_screen.dart"
   },
@@ -2922,7 +2978,7 @@
   "@donateUseTheAddressInstead": {
     "description": "screens/donate_screen.dart"
   },
-  "donateThePaymentServiceIs": "The payment service is an onion, and only onion mode can reach it. Nothing was sent.",
+  "donateThePaymentServiceIs": "The payment service is an onion, and only Private can reach it. Nothing was sent.",
   "@donateThePaymentServiceIs": {
     "description": "screens/donate_screen.dart"
   },
@@ -3216,13 +3272,9 @@
   "@groupChatUnsendMessage": {
     "description": "screens/group_chat_screen.dart"
   },
-  "groupChatItDisappearsWithNo": "It will be removed from everyone's phones, unless it has already been saved. This can't be undone.",
+  "groupChatItDisappearsWithNo": "Deleted for everyone.",
   "@groupChatItDisappearsWithNo": {
     "description": "screens/group_chat_screen.dart"
-  },
-  "groupChatItDisappearsWithNoDesk": "It will be removed from everyone's devices, unless it has already been saved. This can't be undone.",
-  "@groupChatItDisappearsWithNoDesk": {
-    "description": "groupChatItDisappearsWithNo as a computer shows it (linux and windows)"
   },
   "groupChatUnsend": "Unsend",
   "@groupChatUnsend": {
@@ -3350,24 +3402,12 @@
   "@groupChatReplyingToYou": {
     "description": "screens/group_chat_screen.dart"
   },
-  "groupChatTimedMessages": "Timed messages",
-  "@groupChatTimedMessages": {
-    "description": "screens/group_chat_screen.dart"
-  },
   "groupChatOpenTheCamera": "Open the camera",
   "@groupChatOpenTheCamera": {
     "description": "screens/group_chat_screen.dart"
   },
-  "groupChatAttachAPhoto": "Attach a photo",
-  "@groupChatAttachAPhoto": {
-    "description": "screens/group_chat_screen.dart"
-  },
   "groupChatMessage": "Message",
   "@groupChatMessage": {
-    "description": "screens/group_chat_screen.dart"
-  },
-  "groupChatSupporter": "Supporter",
-  "@groupChatSupporter": {
     "description": "screens/group_chat_screen.dart"
   },
   "groupChatEdited": "Edited",
@@ -3493,8 +3533,8 @@
   "@commonRemove": {
     "description": "screens/group_info_screen.dart, screens/pins_screen.dart"
   },
-  "groupInfoClearThisConversation": "Clear this conversation?",
-  "@groupInfoClearThisConversation": {
+  "groupInfoClearChat": "Clear chat?",
+  "@groupInfoClearChat": {
     "description": "screens/group_info_screen.dart"
   },
   "groupInfoEveryMessageHereIs": "Every message here is erased from this phone. This only clears your copy, other members keep theirs.",
@@ -3509,8 +3549,8 @@
   "@groupInfoClear": {
     "description": "screens/group_info_screen.dart"
   },
-  "groupInfoConversationCleared": "Conversation cleared",
-  "@groupInfoConversationCleared": {
+  "groupInfoChatCleared": "Chat cleared",
+  "@groupInfoChatCleared": {
     "description": "screens/group_info_screen.dart"
   },
   "groupInfoLeaveRoom": "Leave room?",
@@ -3612,10 +3652,6 @@
   "@groupInfoSharedMedia": {
     "description": "screens/group_info_screen.dart"
   },
-  "groupInfoClearConversation": "Clear conversation",
-  "@groupInfoClearConversation": {
-    "description": "screens/group_info_screen.dart"
-  },
   "groupInfoLeaveRoom2": "Leave room",
   "@groupInfoLeaveRoom2": {
     "description": "screens/group_info_screen.dart"
@@ -3645,10 +3681,6 @@
         "type": "Object"
       }
     }
-  },
-  "handleHandleDeletedThePage": "Handle deleted · the page is gone",
-  "@handleHandleDeletedThePage": {
-    "description": "screens/handle_screen.dart"
   },
   "handlePublicHandle": "Public handle",
   "@handlePublicHandle": {
@@ -3682,11 +3714,11 @@
   "@handleLinkCopied": {
     "description": "screens/handle_screen.dart"
   },
-  "handleDeleteThisHandle": "Delete this handle",
+  "handleDeleteThisHandle": "Remove my @name",
   "@handleDeleteThisHandle": {
     "description": "screens/handle_screen.dart"
   },
-  "handleDeleteTitle": "Delete @{handle}?",
+  "handleDeleteTitle": "Remove @{handle}?",
   "@handleDeleteTitle": {
     "description": "screens/handle_screen.dart",
     "placeholders": {
@@ -3695,15 +3727,15 @@
       }
     }
   },
-  "handleDeleteLine": "Your public page goes away and anyone can claim the name. Chats you already have stay as they are.",
+  "handleDeleteLine": "Kryfo stops sending it. Your contacts see the name they gave you, or your three words, once their phone checks.",
   "@handleDeleteLine": {
     "description": "screens/handle_screen.dart"
   },
-  "handleDeleteYes": "Delete handle",
+  "handleDeleteYes": "Remove my @name",
   "@handleDeleteYes": {
     "description": "screens/handle_screen.dart"
   },
-  "handleDeleting": "Deleting…",
+  "handleDeleting": "Removing…",
   "@handleDeleting": {
     "description": "screens/handle_screen.dart"
   },
@@ -3719,7 +3751,7 @@
   "@handleAlreadyTaken": {
     "description": "screens/handle_screen.dart"
   },
-  "handleNameRule": "3 to 20 characters: a-z, 0-9 or _",
+  "handleNameRule": "5 to 20 characters: a-z, 0-9 or _",
   "@handleNameRule": {
     "description": "screens/handle_screen.dart: under the handle field when the typed name cannot be a handle"
   },
@@ -3915,15 +3947,15 @@
       }
     }
   },
-  "homeNoKryfosYet": "No Kryfos yet.",
+  "homeNoKryfosYet": "Your chats will appear here",
   "@homeNoKryfosYet": {
     "description": "screens/home_screen.dart"
   },
-  "homeScanTheirCodeSend": "Scan their code, send them a link, or type the @handle they gave you.",
+  "homeScanTheirCodeSend": "Scan their code, send them a link, or type the @name they gave you.",
   "@homeScanTheirCodeSend": {
     "description": "screens/home_screen.dart"
   },
-  "homeScanTheirCodeSendDesk": "Send them a link, or type the @handle they gave you.",
+  "homeScanTheirCodeSendDesk": "Send them a link, or type the @name they gave you.",
   "@homeScanTheirCodeSendDesk": {
     "description": "homeScanTheirCodeSend as a computer shows it (linux and windows)"
   },
@@ -3979,10 +4011,6 @@
         "format": "decimalPattern"
       }
     }
-  },
-  "homeSupporter": "Supporter",
-  "@homeSupporter": {
-    "description": "screens/home_screen.dart"
   },
   "homeUnmute": "Unmute",
   "@homeUnmute": {
@@ -4237,6 +4265,10 @@
         "type": "Object"
       }
     }
+  },
+  "keyVerificationOtherChannel": "Comparing in writing works too: send it through a channel other than Kryfo, such as email or another messenger.",
+  "@keyVerificationOtherChannel": {
+    "description": "screens/key_verification_screen.dart: under the compare line. the number may also be compared as text, sent outside Kryfo"
   },
   "keyVerificationVerified": "Verified",
   "@keyVerificationVerified": {
@@ -4690,16 +4722,56 @@
   "@myKryfoIfThisLinkEnds": {
     "description": "screens/my_kryfo_screen.dart"
   },
+  "myKryfoWayQr": "Show a QR code",
+  "@myKryfoWayQr": {
+    "description": "screens/my_kryfo_screen.dart: title of the first row on the Add someone screen: unfolds your own QR code for the other person to scan"
+  },
+  "myKryfoWayQrLine": "Best when you're together",
+  "@myKryfoWayQrLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Show a QR code\" on the Add someone screen: this way suits two people in the same place"
+  },
+  "myKryfoWayCode": "Read out a code",
+  "@myKryfoWayCode": {
+    "description": "screens/my_kryfo_screen.dart: title of a row on the Add someone screen: make an eight digit code and read it aloud to the other person"
+  },
+  "myKryfoWayCodeLine": "Eight digits, ten minutes",
+  "@myKryfoWayCodeLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Read out a code\" on the Add someone screen: the code has eight digits and lasts ten minutes"
+  },
+  "myKryfoWayLink": "Send a link",
+  "@myKryfoWayLink": {
+    "description": "screens/my_kryfo_screen.dart: title of a row on the Add someone screen: send your invite link"
+  },
+  "myKryfoWayLinkLine": "In any messenger",
+  "@myKryfoWayLinkLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Send a link\" on the Add someone screen: the link can go through any messaging app"
+  },
+  "myKryfoWayIntro": "Get introduced",
+  "@myKryfoWayIntro": {
+    "description": "screens/my_kryfo_screen.dart: title of a row on the Add someone screen: a shared friend introduces the two of you"
+  },
+  "myKryfoWayIntroLine": "A friend you both know",
+  "@myKryfoWayIntroLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Get introduced\" on the Add someone screen"
+  },
+  "myKryfoWayName": "Type their @name",
+  "@myKryfoWayName": {
+    "description": "screens/my_kryfo_screen.dart: title of a row on the Add someone screen: type the public @name of the other person"
+  },
+  "myKryfoWayNameLine": "Works if they claimed one",
+  "@myKryfoWayNameLine": {
+    "description": "screens/my_kryfo_screen.dart: hint under \"Type their @name\" on the Add someone screen: it works only when the other person claimed a public name"
+  },
+  "myKryfoMakeACode": "Make a code",
+  "@myKryfoMakeACode": {
+    "description": "screens/my_kryfo_screen.dart: button in the \"Read out a code\" row of the Add someone screen: makes the eight digit code"
+  },
   "myKryfoAlreadyShareAFriend": "Already share a friend on Kryfo? They can introduce you both from their chat, and you skip the request.",
   "@myKryfoAlreadyShareAFriend": {
     "description": "screens/my_kryfo_screen.dart"
   },
   "myKryfoHandleCopied": "Handle copied",
   "@myKryfoHandleCopied": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoTheyReHereWith": "They're here with me",
-  "@myKryfoTheyReHereWith": {
     "description": "screens/my_kryfo_screen.dart"
   },
   "myKryfoPointYourPhonesAt": "Point your phones at each other. Nothing goes through a server.",
@@ -4716,14 +4788,6 @@
   },
   "myKryfoTheyReadYouA": "They read you a code",
   "@myKryfoTheyReadYouA": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoTheyReSomewhereElse": "They're somewhere else",
-  "@myKryfoTheyReSomewhereElse": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoSendThemALink": "Send them a link. It opens straight into add.",
-  "@myKryfoSendThemALink": {
     "description": "screens/my_kryfo_screen.dart"
   },
   "myKryfoYourLinkAppearsOnce": "Your link appears once you are connected",
@@ -4754,14 +4818,6 @@
   "@myKryfoContactFile": {
     "description": "screens/my_kryfo_screen.dart"
   },
-  "myKryfoIKnowTheirHandle": "I know their handle",
-  "@myKryfoIKnowTheirHandle": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
-  "myKryfoTypeTheNameThey": "Type the @name they gave you. Works if they claimed one.",
-  "@myKryfoTypeTheNameThey": {
-    "description": "screens/my_kryfo_screen.dart"
-  },
   "myKryfoTheLookupAsksFor": "The lookup sends that one name and nothing about you. Your first message to them still arrives as a request.",
   "@myKryfoTheLookupAsksFor": {
     "description": "screens/my_kryfo_screen.dart"
@@ -4778,7 +4834,7 @@
   "@myKryfoYourAddressAppearsOnce": {
     "description": "screens/my_kryfo_screen.dart"
   },
-  "myKryfoAPublicHandle": "A public handle",
+  "myKryfoAPublicHandle": "A public @name",
   "@myKryfoAPublicHandle": {
     "description": "screens/my_kryfo_screen.dart"
   },
@@ -5231,10 +5287,6 @@
   "pairCodeUnreached": "Couldn't reach the relays. Try again in a moment.",
   "@pairCodeUnreached": {
     "description": "widgets/pair_join.dart, widgets/pair_code_panel.dart: no relay answered the lookup or took the share, so nothing is known about the code"
-  },
-  "fastRoomsWaitForTor": "Rooms, pairing codes and first contacts always go through Tor, also on Fast. They work as soon as Tor connects.",
-  "@fastRoomsWaitForTor": {
-    "description": "widgets/pair_join.dart, screens/room_create_sheet.dart, screens/room_preview_sheet.dart: on the Fast route (settingsFast) while Tor is not connected: burner rooms, pair codes and first contacts always go through Tor, so they wait for it"
   },
   "pairCodeFailed": "That didn't work. Try again.",
   "@pairCodeFailed": {
@@ -5796,6 +5848,10 @@
   "requestsAccepted": "Accepted",
   "@requestsAccepted": {
     "description": "screens/requests_screen.dart"
+  },
+  "requestsDeclinedNotKept": "Declined. Their new messages won't be kept.",
+  "@requestsDeclinedNotKept": {
+    "description": "screens/requests_screen.dart, screens/chat_screen.dart"
   },
   "requestsBlock": "Block {id}?",
   "@requestsBlock": {
@@ -6524,6 +6580,14 @@
   "@settingsAppLock": {
     "description": "screens/settings_screen.dart"
   },
+  "settingsCoverTraffic": "Light cover traffic",
+  "@settingsCoverTraffic": {
+    "description": "screens/settings_screen.dart: Your protections card, the switch for light cover traffic"
+  },
+  "settingsCoverTrafficLine": "Sends small dummy messages to your own inbox while Kryfo is in use.",
+  "@settingsCoverTrafficLine": {
+    "description": "screens/settings_screen.dart: the line under Light cover traffic"
+  },
   "settingsBlockedByAndroid": "Blocked by Android",
   "@settingsBlockedByAndroid": {
     "description": "screens/settings_screen.dart"
@@ -6602,21 +6666,33 @@
   "@typingNow": {
     "description": "screens/chat_screen.dart and home_screen.dart: under a contact's name and in their chat list row while they type, three dots follow it. one word, sentence case"
   },
+  "recordingVoiceNow": "Recording voice message",
+  "@recordingVoiceNow": {
+    "description": "widgets/typing_mark.dart: under a contact's name and in their chat list row while they record a voice note, in place of Typing. a small mic before it, three dots after it. sentence case"
+  },
+  "recordingVoiceShort": "Recording",
+  "@recordingVoiceShort": {
+    "description": "screens/chat_screen.dart: under a contact's name in the chat header while they record a voice note, where the long line does not fit. a small mic before it, three dots after it. one or two words, sentence case"
+  },
   "settingsTypingIndicator": "Typing indicator",
   "@settingsTypingIndicator": {
     "description": "screens/settings_screen.dart: the typing indicator switch in privacy"
   },
-  "settingsTypingIndicatorHint": "You both see when the other is typing. It goes straight to them over Tor, never through a relay.",
+  "settingsTypingIndicatorHint": "You both see when the other is typing or recording a voice message. It goes straight to them over Tor, never through a relay.",
   "@settingsTypingIndicatorHint": {
     "description": "screens/settings_screen.dart: under the typing indicator switch"
   },
-  "settingsTypingOnionOnly": "Available on the Onion route",
+  "settingsTypingOnionOnly": "Available on Private",
   "@settingsTypingOnionOnly": {
     "description": "screens/settings_screen.dart: under the typing indicator switch, dimmed, while the route is relay or fast. same words as gettingMessagesHelperOnionOnly"
   },
   "settingsTypingBridgesOff": "Off while bridges are in use: someone watching your connection could match the typing signals. It comes back by itself when bridges are off.",
   "@settingsTypingBridgesOff": {
     "description": "screens/settings_screen.dart: under the typing indicator switch, dimmed, while tor goes through a bridge. the switch shows off then"
+  },
+  "contactTypingPhoneOnly": "Typing shows on your phone only.",
+  "@contactTypingPhoneOnly": {
+    "description": "screens/contact_screen.dart: on a linked computer, under the chat's settings. typing goes straight between phones, so a computer neither shows nor sends it"
   },
   "settingsLightTheme": "Light theme",
   "@settingsLightTheme": {
@@ -8833,6 +8909,74 @@
   "@settingsOff": {
     "description": "screens/settings_screen.dart"
   },
+  "settingsPaused": "Paused",
+  "@settingsPaused": {
+    "description": "screens/settings_screen.dart: light cover traffic on, and not running right now"
+  },
+  "settingsCoverFast": "Paused in Fast mode",
+  "@settingsCoverFast": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused because Fast mode skips Tor"
+  },
+  "settingsCoverAlwaysOn": "Needs Always on",
+  "@settingsCoverAlwaysOn": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused because delivery is not Always on (the delivery mode's name)"
+  },
+  "settingsCoverSaver": "Paused while data saver is on",
+  "@settingsCoverSaver": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused while android's data saver is on"
+  },
+  "settingsCoverPush": "Paused for a while after push",
+  "@settingsCoverPush": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused for up to a month after a push delivery mode (helper app or google push)"
+  },
+  "settingsCoverOffline": "Paused while offline",
+  "@settingsCoverOffline": {
+    "description": "screens/settings_screen.dart: light cover traffic on, paused while the phone has no network"
+  },
+  "settingsCoverStarting": "Starting…",
+  "@settingsCoverStarting": {
+    "description": "screens/settings_screen.dart: light cover traffic on, waiting for our servers to support it, or its first run"
+  },
+  "settingsCoverStartingLine": "Waiting for our servers to be ready",
+  "@settingsCoverStartingLine": {
+    "description": "cover row: the line under the label while it waits for our servers or its first run"
+  },
+  "coverInfoLabel": "About light cover traffic",
+  "@coverInfoLabel": {
+    "description": "screen reader label of the info mark after Light cover traffic"
+  },
+  "coverInfoBody": "Sends small dummy messages to your own inbox while Kryfo is in use, so your real messages are harder to spot.",
+  "@coverInfoBody": {
+    "description": "cover info sheet: what it does"
+  },
+  "coverInfoRunsWhen": "It runs when:",
+  "@coverInfoRunsWhen": {
+    "description": "cover info sheet: header of the conditions"
+  },
+  "coverInfoPrivate": "Private mode is on",
+  "@coverInfoPrivate": {
+    "description": "cover info sheet: condition"
+  },
+  "coverInfoSaverOff": "Data saver is off",
+  "@coverInfoSaverOff": {
+    "description": "cover info sheet: condition"
+  },
+  "coverInfoOpen": "Kryfo is open (or in the tray on PC)",
+  "@coverInfoOpen": {
+    "description": "cover info sheet: condition, the same words on every platform"
+  },
+  "coverInfoGotIt": "Got it",
+  "@coverInfoGotIt": {
+    "description": "cover info sheet: the button that closes it"
+  },
+  "coverInfoMet": "Yes",
+  "@coverInfoMet": {
+    "description": "screen reader: a condition met now"
+  },
+  "coverInfoNotMet": "Not now",
+  "@coverInfoNotMet": {
+    "description": "screen reader: a condition not met now"
+  },
   "settingsNotifications": "Notifications",
   "@settingsNotifications": {
     "description": "screens/settings_screen.dart"
@@ -9015,6 +9159,10 @@
     "description": "widgets/tor_boot_splash.dart"
   },
   "bridgesThroughABridge": "Through a bridge",
+  "bridgesAskingForAFreshBridge": "Asking the Tor Project for a fresh bridge",
+  "@bridgesAskingForAFreshBridge": {
+    "description": "bridge_mode.dart: tor connected, asking moat for fresh webtunnel lines"
+  },
   "bridgesBuiltIn": "built-in",
   "@bridgesPasteOrScanALine": {
     "description": "screens/bridges_screen.dart"
@@ -9139,6 +9287,22 @@
   "bridgesSwitchToAutomatic": "Switch to automatic",
   "@bridgesNoInternet": {
     "description": "screens/bridges_screen.dart"
+  },
+  "bridgesClockWrong": "Your phone's date or time looks wrong",
+  "@bridgesClockWrong": {
+    "description": "bridge_mode.dart: the status line's head on home and the connection page when tor or our servers say the phone's clock is off. nothing connects in any mode until it is fixed"
+  },
+  "bridgesClockWrongDesk": "Your computer's date or time looks wrong",
+  "@bridgesClockWrongDesk": {
+    "description": "bridgesClockWrong as a computer shows it (linux and windows)"
+  },
+  "bridgesClockWrongFix": "Fix it in your phone's settings.",
+  "@bridgesClockWrongFix": {
+    "description": "bridge_mode.dart: under bridgesClockWrong"
+  },
+  "bridgesClockWrongFixDesk": "Fix it in your computer's settings.",
+  "@bridgesClockWrongFixDesk": {
+    "description": "bridgesClockWrongFix as a computer shows it (linux and windows)"
   },
   "@bridgesNoneOfTheseAre": {
     "description": "screens/bridges_screen.dart"
@@ -9545,9 +9709,53 @@
   "@languageNamePl": {
     "description": "the name of Polish in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
   },
+  "languageNameJa": "Japanese",
+  "@languageNameJa": {
+    "description": "the name of Japanese in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameKo": "Korean",
+  "@languageNameKo": {
+    "description": "the name of Korean in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameBn": "Bengali",
+  "@languageNameBn": {
+    "description": "the name of Bengali in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameMy": "Burmese",
+  "@languageNameMy": {
+    "description": "the name of Burmese in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameUr": "Urdu",
+  "@languageNameUr": {
+    "description": "the name of Urdu in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
+  "languageNameAm": "Amharic",
+  "@languageNameAm": {
+    "description": "the name of Amharic in the app's current language. shown small under the language's own name in the language sheet, so a person who cannot read that script still finds it"
+  },
   "languageLaterLine": "You can change this any time in settings.",
   "@languageLaterLine": {
     "description": "under the title of the language sheet during onboarding: the choice is not final"
+  },
+  "plusAdd": "Add to the chat",
+  "@plusAdd": {
+    "description": "widgets/plus_sheet.dart: screen reader label of the + button at the start of the message bar, and the name of the sheet it opens"
+  },
+  "plusPhotos": "Photos & videos",
+  "@plusPhotos": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking photos and videos to send"
+  },
+  "plusFile": "File",
+  "@plusFile": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet, opens the sheet for picking a file to send. a noun"
+  },
+  "plusIntroduce": "Introduce someone",
+  "@plusIntroduce": {
+    "description": "widgets/plus_sheet.dart: tile in the + sheet of a chat with one person: introduce this person to another Kryfo contact"
+  },
+  "plusSendFile": "Send a file",
+  "@plusSendFile": {
+    "description": "screen reader label of the file button beside the + on a linked computer"
   },
   "pollAttach": "Poll",
   "@pollAttach": {
@@ -9767,10 +9975,6 @@
   "@handleShowInSearch": {
     "description": "switch on the handle screen: be findable in the registry's search. off by default"
   },
-  "handleShowInSearchLine": "Anyone can find this handle and message you.",
-  "@handleShowInSearchLine": {
-    "description": "the warning under that switch"
-  },
   "handleShownAs": "Shown as {name}",
   "@handleShownAs": {
     "description": "under the switch when on and a name was given",
@@ -9815,15 +10019,15 @@
   },
   "handleStillReaching": "Still reaching the registry.\nOver Tor this can take a while.",
   "@handleStillReaching": {
-    "description": "handle page, while a registry call has taken more than a few seconds"
+    "description": "handle page and people search, while a registry call has taken more than a few seconds. shown on private only, where the call goes over tor"
   },
   "handleSearchNeedsTor": "Handle search needs Tor. Add by QR or link meanwhile.",
   "@handleSearchNeedsTor": {
-    "description": "screens/search_screen.dart and adding by handle: tor cannot connect, so the registry is not asked. handle search never goes without tor"
+    "description": "screens/search_screen.dart and adding by handle: on private tor cannot connect, so the registry is not asked. on private handle search never goes without tor; fast asks the registry straight"
   },
   "handleNeedsTor": "Handles go over Tor.\nThey work once Tor connects.",
   "@handleNeedsTor": {
-    "description": "handle page: tor does not carry yet, so the registry is not asked. handles go over tor on every route"
+    "description": "handle page: on private tor does not carry yet, so the registry is not asked. handles go over tor on private and straight on fast"
   },
   "handleRegistryBusy": "The registry is busy.\nTry again in a minute.",
   "@handleRegistryBusy": {
@@ -10160,11 +10364,11 @@
   "@flowVaultDigits": {
     "description": "the hidden chats setup flow: a six digit app PIN suggested, so the two look alike"
   },
-  "flowVaultReplace": "This replaces any hidden chats this phone already holds.",
+  "flowVaultReplace": "Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat's menu. Setting up again replaces them.",
   "@flowVaultReplace": {
     "description": "the hidden chats setup flow: shown on every setup, whether or not there are hidden chats"
   },
-  "flowVaultReplaceDesk": "This replaces any hidden chats this computer already holds.",
+  "flowVaultReplaceDesk": "Already set up? Open Kryfo with your hidden chats PIN and choose Hide chat in any chat's menu. Setting up again replaces the ones this computer holds.",
   "@flowVaultReplaceDesk": {
     "description": "flowVaultReplace as a computer shows it (linux and windows)"
   },
@@ -10218,6 +10422,10 @@
   "@flowVaultBackupTitle": {
     "description": "the hidden chats setup flow: the backup offer, after the chats are picked"
   },
+  "flowBackupFirst": "Make a backup first?",
+  "@flowBackupFirst": {
+    "description": "a soft line on the intro of the decoy, wipe and hidden chats PIN setup when no backup was ever made; a tap opens Backup"
+  },
   "flowVaultBackupLine": "A backup made now holds your hidden chats too, under a passphrase of its own. If you forget the hidden chats PIN, it is the only way back to them.",
   "@flowVaultBackupLine": {
     "description": "the hidden chats setup flow: the backup offer"
@@ -10234,7 +10442,7 @@
   "@flowVaultDone": {
     "description": "the hidden chats setup flow: the last page"
   },
-  "flowVaultDoneLine": "Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again.",
+  "flowVaultDoneLine": "Type your hidden chats PIN on the lock screen to see them. Switch away and they are out of sight again. To hide another chat later, open Kryfo with that PIN and choose Hide chat in its menu.",
   "@flowVaultDoneLine": {
     "description": "the hidden chats setup flow: the last page"
   },
@@ -10246,11 +10454,11 @@
   "@flowVaultChangedLine": {
     "description": "changing the hidden chats PIN: the last page"
   },
-  "howVault": "Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.",
+  "howVault": "Your hidden chats PIN opens Kryfo with your hidden chats, your PIN and your fingerprint without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this phone holds. Forget the hidden chats PIN and they are gone for good.",
   "@howVault": {
     "description": "How this works sheet"
   },
-  "howVaultDesk": "Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.",
+  "howVaultDesk": "Your hidden chats PIN opens Kryfo with your hidden chats, your PIN without them. To hide more chats, open Kryfo with it and choose Hide chat. Setting hidden chats up again replaces the ones this computer holds. Forget the hidden chats PIN and they are gone for good.",
   "@howVaultDesk": {
     "description": "howVault as a computer shows it (linux and windows)"
   },
@@ -10973,7 +11181,11 @@
       }
     }
   },
-  "shareSendFiles": "{count, plural, =1{Send this file?} other{Send these {count} files?}}",
+  "shareSendFile": "Send this file?",
+  "@shareSendFile": {
+    "description": "screens/share_files_sheet.dart: asked before one shared file goes to the chat picked, above its name"
+  },
+  "shareSendFiles": "{count, plural, other{Send these {count} files?}}",
   "@shareSendFiles": {
     "description": "screens/share_files_sheet.dart: asked before shared files go to the chat picked, above their names",
     "placeholders": {
@@ -11076,11 +11288,11 @@
   "@chatShotsWhenTheyUpdateDesk": {
     "description": "chatShotsWhenTheyUpdate as a computer shows it (linux and windows): a computer cannot block screenshots, so the switch is not offered there"
   },
-  "chatShotsBothPhones": "Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+  "chatShotsBothPhones": "Kryfo blocks screenshots and screen recording of this chat on both phones, and copying, forwarding or saving each other’s messages.",
   "@chatShotsBothPhones": {
     "description": "screens/contact_screen.dart: under the switch while it is on"
   },
-  "chatShotsBlocksBoth": "Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+  "chatShotsBlocksBoth": "Blocks screenshots and screen recording on both phones, and copying, forwarding or saving each other’s messages.",
   "@chatShotsBlocksBoth": {
     "description": "screens/contact_screen.dart: under the switch while it is off, what it does"
   },
@@ -11148,7 +11360,7 @@
       }
     }
   },
-  "roomShotsBlocked": "Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+  "roomShotsBlocked": "Kryfo blocks screenshots and screen recording of this room on every phone in it, and copying, forwarding or saving each other’s messages.",
   "@roomShotsBlocked": {
     "description": "screens/group_chat_screen.dart: the line a room shows on its first open"
   },
@@ -11311,11 +11523,11 @@
       }
     }
   },
-  "fileGoesAsItIs": "This file goes exactly as it is. Kryfo cleans only JPEG, PNG, WebP, HEIC, AVIF, GIF, MP4 and MOV.",
+  "fileGoesAsItIs": "This file goes exactly as it is. Kryfo cleans photos, videos, PDF, Office and OpenDocument files, and audio.",
   "@fileGoesAsItIs": {
     "description": "screens/chat_screen.dart: second line on the send sheet for a big file of a kind Kryfo does not clean (anything but photos and videos)"
   },
-  "fileSomeGoAsTheyAre": "Photos and videos are cleaned. Other files go as they are.",
+  "fileSomeGoAsTheyAre": "Photos, videos, documents and audio are cleaned. Other files go as they are.",
   "@fileSomeGoAsTheyAre": {
     "description": "screens/chat_screen.dart: second line on the question before a big send of several files, some of a kind Kryfo does not clean"
   },
@@ -11327,9 +11539,9 @@
   "@gettingMessagesHelperBody": {
     "description": "screens/notifications_screen.dart: the helper app card"
   },
-  "gettingMessagesHelperUseOnion": "Switch to Onion",
+  "gettingMessagesHelperUseOnion": "Switch to Private",
   "@gettingMessagesHelperUseOnion": {
-    "description": "screens/notifications_screen.dart: the pill on the greyed helper app card while the route is not Onion. switches the route to Onion"
+    "description": "screens/notifications_screen.dart: the pill on the greyed helper app card while the route is not Private. switches the route to Private"
   },
   "gettingMessagesHelperSetUp": "Set up",
   "@gettingMessagesHelperSetUp": {
@@ -11339,9 +11551,9 @@
   "@gettingMessagesHelperNote": {
     "description": "screens/notifications_screen.dart: under the status line in helper app mode"
   },
-  "gettingMessagesHelperOnionOnly": "Needs the Private route",
+  "gettingMessagesHelperOnionOnly": "Needs Private",
   "@gettingMessagesHelperOnionOnly": {
-    "description": "screens/notifications_screen.dart: under the helper app card, greyed out while the route is not Onion. a tap switches the route to Onion"
+    "description": "screens/notifications_screen.dart: under the helper app card, greyed out while the route is not Private. a tap switches the route to Private"
   },
   "gettingMessagesHelperChecking": "Checking…",
   "@gettingMessagesHelperChecking": {
@@ -11349,7 +11561,7 @@
   },
   "gettingMessagesHelperRelayNotYet": "Our relay does not offer this yet",
   "@gettingMessagesHelperRelayNotYet": {
-    "description": "screens/notifications_screen.dart: under the helper app card, greyed out on the Onion route while our relay has not said it can wake helper apps"
+    "description": "screens/notifications_screen.dart: under the helper app card, greyed out on Private while our relay has not said it can wake helper apps"
   },
   "helperSheetNeedTitle": "You need a helper app",
   "@helperSheetNeedTitle": {
@@ -11591,6 +11803,15 @@
   "@translateFailed": {
     "description": "under a message the translation library failed on; Try again follows it"
   },
+  "translateNotAvailable": "Translation not available for {language} yet",
+  "@translateNotAvailable": {
+    "description": "toast when the menu's Translate is tapped on a message in a language no model reads yet",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "translateFrom": "Translated from {language}",
   "@translateFrom": {
     "description": "the small label under a translated message: the language it was written in",
@@ -11599,6 +11820,10 @@
         "type": "Object"
       }
     }
+  },
+  "translateViaEnglish": "Translated via English",
+  "@translateViaEnglish": {
+    "description": "a second small line under a translated message that went from its language to english and from english to the reader's: two models, so it may read less well"
   },
   "translateLangZh": "Chinese",
   "@translateLangZh": {
@@ -11637,6 +11862,30 @@
   "translatePackLineDesk": "Messages are translated on this computer and never leave it. That needs the {language} language pack, about {size}, downloaded once over Tor.",
   "@translatePackLineDesk": {
     "description": "translatePackLine as a computer shows it (linux and windows)",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      },
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "translatePackLineFast": "Messages are translated on this phone and never leave it. That needs the {language} language pack, about {size}, downloaded once from our server.",
+  "@translatePackLineFast": {
+    "description": "translatePackLine on Fast, where the pack comes straight from our server",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      },
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "translatePackLineFastDesk": "Messages are translated on this computer and never leave it. That needs the {language} language pack, about {size}, downloaded once from our server.",
+  "@translatePackLineFastDesk": {
+    "description": "translatePackLineFast as a computer shows it (linux and windows)",
     "placeholders": {
       "language": {
         "type": "Object"
@@ -11713,7 +11962,7 @@
   "@translateNeedsWifiDesk": {
     "description": "translateNeedsWifi as a computer shows it (linux and windows)"
   },
-  "translateFailNoTor": "Tor isn't connected yet. Packs download over Tor only, so try again once it is.",
+  "translateFailNoTor": "Tor isn't connected yet. Try again once it is.",
   "@translateFailNoTor": {
     "description": "a download that could not start because tor is not up; it never goes another way"
   },
@@ -11775,6 +12024,10 @@
   "@translateDownloading": {
     "description": "a pack being downloaded, on the translation page"
   },
+  "translateDownloadingFast": "Downloading...",
+  "@translateDownloadingFast": {
+    "description": "translateDownloading on Fast, where downloads need not go through Tor"
+  },
   "translateLanguagesSection": "Languages",
   "@translateLanguagesSection": {
     "description": "translation page: the section of the person's languages"
@@ -11783,7 +12036,7 @@
   "@translateMyLanguages": {
     "description": "the languages the person reads, whose messages are not offered for translation"
   },
-  "translateMyLanguagesHint": "Messages in these aren't offered for translation. The app's language is always one of them.",
+  "translateMyLanguagesHint": "Messages in these aren't offered for translation.",
   "@translateMyLanguagesHint": {
     "description": "under that row and in its sheet"
   },
@@ -11822,6 +12075,14 @@
   "translatePrivacyNoteDesk": "Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. It comes over Tor, so the host doesn't learn who asked.",
   "@translatePrivacyNoteDesk": {
     "description": "translatePrivacyNote as a computer shows it (linux and windows)"
+  },
+  "translatePrivacyNoteFast": "Translation happens on this phone. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.",
+  "@translatePrivacyNoteFast": {
+    "description": "translatePrivacyNote on Fast: the pack comes straight from our server"
+  },
+  "translatePrivacyNoteFastDesk": "Translation happens on this computer. No message is ever sent anywhere to be translated. Downloading a pack tells the host which pack it is. On Fast, it comes straight from our server. We see which pack, and keep no record.",
+  "@translatePrivacyNoteFastDesk": {
+    "description": "translatePrivacyNoteFast as a computer shows it (linux and windows)"
   },
   "translateAutoInChat": "Translate automatically",
   "@translateAutoInChat": {
@@ -12186,12 +12447,8 @@
     "description": "android: the staying-connected notification's title with plain notifications on, one plain word"
   },
   "lockStateUnlockPlain": "Unlock",
-  "iconSheetOthers": "Apps on your phone can still see that Kryfo is installed, and Android’s own dialogs and prompts may show its name.",
   "@lockStateUnlockPlain": {
     "description": "lock_state.dart: the fingerprint prompt's title while a plain icon is on. says nothing of Kryfo"
-  },
-  "@iconSheetOthers": {
-    "description": "screens/icon_screen.dart: the sheet, what other apps and Android itself still show"
   },
   "iconSheetSaves": "While a plain icon is on, new photos, videos and files are saved with ordinary names in your phone’s usual folders. What was saved before stays where it is.",
   "@iconSheetSaves": {
@@ -12478,11 +12735,20 @@
       }
     }
   },
+  "fileOverUntilUpdate": "This chat takes files up to {max} until everyone in it updates Kryfo. This one is bigger.",
+  "@fileOverUntilUpdate": {
+    "description": "chat and group: toast when a picked file is just over what an older Kryfo in the chat takes, so close its size would read as the limit. max is like 15 MB",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "fileDayLimit": "You have sent a lot of big files today. Try again tomorrow.",
   "@fileDayLimit": {
     "description": "chat and group: toast when this phone has sent its day of big files through the files service. calm, says when it works again"
   },
-  "groupShotsBlocksAll": "Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages. It can’t stop apps allowed to read the screen, or a phone or app changed to get around it.",
+  "groupShotsBlocksAll": "Blocks screenshots and screen recording on every phone in this group, and copying, forwarding or saving each other’s messages.",
   "@groupShotsBlocksAll": {
     "description": "screens/group_info_screen.dart: the admin's switch while it is off: what it does"
   },
@@ -12674,7 +12940,15 @@
   "@devicesNotUsedYet": {
     "description": "screens/linked_devices_screen.dart: a linked device that was never opened since"
   },
-  "devicesUnlinksSoon": "{days, plural, =0{Unlinks today unless you open it} =1{Unlinks tomorrow unless you open it} other{Unlinks in {days} days unless you open it}}",
+  "devicesUnlinksToday": "Unlinks today unless you open it",
+  "@devicesUnlinksToday": {
+    "description": "screens/linked_devices_screen.dart: in amber, under a device on its last day of the 30 unused"
+  },
+  "devicesUnlinksTomorrow": "Unlinks tomorrow unless you open it",
+  "@devicesUnlinksTomorrow": {
+    "description": "screens/linked_devices_screen.dart: in amber, under a device one day from the 30 unused"
+  },
+  "devicesUnlinksSoon": "{days, plural, other{Unlinks in {days} days unless you open it}}",
   "@devicesUnlinksSoon": {
     "description": "screens/linked_devices_screen.dart: in amber, under a device close to the 30 days unused",
     "placeholders": {
@@ -12737,9 +13011,9 @@
       }
     }
   },
-  "devicesRemoveLine": "Once your contacts' apps get the change, it stops getting new messages and can't send as you. It wipes your chats from itself the next time it's online. A device someone has tampered with may keep what it already has.",
+  "devicesRemoveLine": "Once your contacts' apps get the change, it stops getting new messages and can't send as you. It wipes your chats from itself the next time it's online.",
   "@devicesRemoveLine": {
-    "description": "screens/linked_devices_screen.dart: under the question; the last sentence is the honest part"
+    "description": "screens/linked_devices_screen.dart: under the question"
   },
   "devicesRemove": "Remove",
   "@devicesRemove": {
@@ -13110,10 +13384,6 @@
   "@desktopRunSection": {
     "description": "notifications page on a computer: the section that replaces the phone's delivery modes"
   },
-  "desktopTrayRow": "Keep running in the tray",
-  "@desktopTrayRow": {
-    "description": "switch: closing the window hides kryfo to the tray instead of quitting"
-  },
   "desktopTrayHint": "Messages keep arriving with the window closed.",
   "@desktopTrayHint": {
     "description": "under the tray switch"
@@ -13383,46 +13653,17 @@
   "@seenIpWhy": {
     "description": "what we can see table, why for the IP address row"
   },
-  "chatAlbumItDisappearsWithNo": "This album will be removed from both phones, unless it has already been saved. This can't be undone.",
+  "chatAlbumItDisappearsWithNo": "Deleted for everyone.",
   "@chatAlbumItDisappearsWithNo": {
     "description": "screens/chat_screen.dart"
   },
-  "chatAlbumItDisappearsWithNoDesk": "This album will be removed from both devices, unless it has already been saved. This can't be undone.",
-  "@chatAlbumItDisappearsWithNoDesk": {
-    "description": "chatAlbumItDisappearsWithNo as a computer shows it (linux and windows)"
-  },
-  "groupChatAlbumItDisappearsWithNo": "This album will be removed from everyone's phones, unless it has already been saved. This can't be undone.",
+  "groupChatAlbumItDisappearsWithNo": "Deleted for everyone.",
   "@groupChatAlbumItDisappearsWithNo": {
     "description": "screens/group_chat_screen.dart"
   },
-  "groupChatAlbumItDisappearsWithNoDesk": "This album will be removed from everyone's devices, unless it has already been saved. This can't be undone.",
-  "@groupChatAlbumItDisappearsWithNoDesk": {
-    "description": "groupChatAlbumItDisappearsWithNo as a computer shows it (linux and windows)"
-  },
-  "homeInviteSomeone": "Invite someone",
+  "homeInviteSomeone": "Invite a friend to Kryfo",
   "@homeInviteSomeone": {
     "description": "screens/home_screen.dart"
-  },
-  "onboardingNameHeadline": "A public *@name*, if you like.",
-  "@onboardingNameHeadline": {
-    "description": "screens/onboarding_screen.dart"
-  },
-  "onboardingNameLine": "A public @name lets people find you.\nSkipping keeps you more private.\nYou can add one later.",
-  "@onboardingNameLine": {
-    "description": "screens/onboarding_screen.dart"
-  },
-  "onboardingNameSkip": "Skip for now →",
-  "@onboardingNameSkip": {
-    "description": "screens/onboarding_screen.dart"
-  },
-  "onboardingNameClaim": "Claim @{handle} →",
-  "@onboardingNameClaim": {
-    "description": "screens/onboarding_screen.dart",
-    "placeholders": {
-      "handle": {
-        "type": "Object"
-      }
-    }
   },
   "onboardingInviteHeadline": "Now, *invite someone*.",
   "@onboardingInviteHeadline": {
@@ -13544,6 +13785,14 @@
         "type": "Object"
       }
     }
+  },
+  "groupPhotoTitle": "Group photo",
+  "@groupPhotoTitle": {
+    "description": "screens/group_info_screen.dart: title of the sheet for the group's photo, which only its admin sets"
+  },
+  "groupPhotoLine": "Everyone in the group sees it, end to end encrypted.",
+  "@groupPhotoLine": {
+    "description": "screens/group_info_screen.dart: who sees the group's photo"
   },
   "historyChatStaysShots": "This chat stays on your phone because screenshots are blocked in it.",
   "@historyChatStaysShots": {
@@ -13956,6 +14205,15 @@
       }
     }
   },
+  "transferWaitsWifiAt": "Waiting for Wi-Fi · {detail}",
+  "@transferWaitsWifiAt": {
+    "description": "waiting file bubble: a wi-fi only download cut part way as the phone left wi-fi (or went on a metered network); it goes on by itself on wi-fi. detail like 12.4 mb of 40.0 mb",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "transferTapToDownload": "Tap to get it",
   "@transferTapToDownload": {
     "description": "waiting file bubble, after the size: a tap brings the file"
@@ -14116,11 +14374,11 @@
   "@desktopPassStaysWindows": {
     "description": "desktop/desktop_passphrase_screen.dart: windows, dpapi refused the key when removing the passphrase"
   },
-  "desktopBackupCardTitle": "Keep a Kryfo backup",
+  "desktopBackupCardTitle": "Make a backup now and then",
   "@desktopBackupCardTitle": {
     "description": "screens/home_screen.dart: windows without a passphrase, card title suggesting a backup"
   },
-  "desktopBackupCardLine": "Your Windows account on this computer keeps Kryfo's key. A Kryfo backup brings everything back if the computer or the account is ever reset.",
+  "desktopBackupCardLine": "In case anything happens, a backup brings everything back.",
   "@desktopBackupCardLine": {
     "description": "screens/home_screen.dart: windows without a passphrase, the card's line"
   },
@@ -14368,17 +14626,9 @@
   "@voiceNotNow": {
     "description": "closes the model download sheet without downloading"
   },
-  "linkCheckTitle": "Checking this computer is still linked",
-  "@linkCheckTitle": {
-    "description": "screens/link_check_screen.dart: the title while a linked computer checks at its start that its phone still lists it"
-  },
-  "linkCheckLine": "Kryfo reads your phone's latest list of devices first. Your chats open right after.",
-  "@linkCheckLine": {
-    "description": "screens/link_check_screen.dart: the line under the title: what it waits for, and that the chats open next"
-  },
   "linkCheckWaitLine": "Sending waits until this computer is confirmed as linked.",
   "@linkCheckWaitLine": {
-    "description": "widgets/link_wait_strip.dart: shown in place of the composer and on the chat list while a linked computer is not confirmed as linked yet"
+    "description": "devices_ask_app.dart: said when a linked computer asks its phone for something before it is confirmed as linked"
   },
   "unlinkedTitle": "This device is unlinked",
   "@unlinkedTitle": {
@@ -14524,9 +14774,17 @@
   "@notificationsSoundAndVibrationDesk": {
     "description": "a computer: the notifications page's section with the sound switch"
   },
-  "notificationsPlaySound": "Play a sound",
-  "@notificationsPlaySound": {
-    "description": "a computer: the switch that lets a notification make its sound"
+  "notificationsDeskSound": "Notification sound",
+  "@notificationsDeskSound": {
+    "description": "a computer: the notifications page row that picks the sound, and its sheet title"
+  },
+  "notificationsDeskSoundKryfo": "Kryfo sounds",
+  "@notificationsDeskSoundKryfo": {
+    "description": "a computer: kryfo's own sound plays with each notification, the toast stays silent"
+  },
+  "notificationsDeskSoundSystem": "System sound",
+  "@notificationsDeskSoundSystem": {
+    "description": "a computer: the system's own notification sound"
   },
   "notificationsPlaySoundHint": "With each notification on this computer",
   "@notificationsPlaySoundHint": {
@@ -14576,6 +14834,53 @@
   "linkedDoOnPhone": "Do this on your phone.",
   "@linkedDoOnPhone": {
     "description": "group_info_screen.dart and the group menu: on a linked device, where a group's rename, add, remove, end, leave and screenshot switch would be; they are the phone's"
+  },
+  "linkedAskSent": "Sent to your phone. They show up here once it adds them.",
+  "@linkedAskSent": {
+    "description": "app/devices_ask_app.dart: on a linked computer, a toast after the person pasted a link or typed an @name to add someone. the computer handed it to its phone, which adds them; the contact shows on the computer once the phone has"
+  },
+  "linkedAskAdded": "{name} is in your contacts now.",
+  "@linkedAskAdded": {
+    "description": "app/devices_ask_app.dart: on a linked computer, a toast once its phone added the person it was asked to add. name is their three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedGroupAskSent": "Sent to your phone. The group shows up here once your phone makes it.",
+  "@linkedGroupAskSent": {
+    "description": "app/devices_ask_app.dart: on a linked computer, after New group: the ask went to the phone, which makes the group"
+  },
+  "linkedChangeAskSent": "Sent to your phone. The change shows up here once your phone makes it.",
+  "@linkedChangeAskSent": {
+    "description": "app/devices_ask_app.dart: on a linked computer, after a rename or an add in a group: the ask went to the phone, which makes the change"
+  },
+  "linkedGroupMade": "{name} is in your groups now.",
+  "@linkedGroupMade": {
+    "description": "app/devices_ask_app.dart: on a linked computer, a toast once its phone made the group it was asked to make. name is the group's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRemoveOnPhone": "Remove people on your phone.",
+  "@linkedRemoveOnPhone": {
+    "description": "screens/group_info_screen.dart: on a linked computer whose phone renames and adds for it, the line under the members: removing someone is done on the phone"
+  },
+  "groupMadeFromComputer": "Made from your computer.",
+  "@groupMadeFromComputer": {
+    "description": "app/devices_ask_app.dart: on the phone, the line in a group and its notification when a linked computer had the phone make the group"
+  },
+  "groupMadeFromNamed": "Made from {name}.",
+  "@groupMadeFromNamed": {
+    "description": "app/devices_ask_app.dart: as groupMadeFromComputer, when the computer has a name the person gave it. name is that name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "tipsTitle": "Support Kryfo",
   "@tipsTitle": {
@@ -14706,10 +15011,6 @@
   "notesDropToKeep": "Drop here to keep it",
   "@notesDropToKeep": {
     "description": "notes to self on a computer: the line on the wash while files are dragged over it"
-  },
-  "notesOnAllDevices": "On all your devices",
-  "@notesOnAllDevices": {
-    "description": "note to self's line under its title when it reaches the person's other devices"
   },
   "notesKeepAnything": "Keep words, photos and files here. They show on all your devices.",
   "@notesKeepAnything": {
@@ -14906,6 +15207,15 @@
       }
     }
   },
+  "translateLineNotYet": "Message translation not available yet for {language}",
+  "@translateLineNotYet": {
+    "description": "the quiet line under a message in a language kryfo can tell but has no translation pack for yet. no tap",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      }
+    }
+  },
   "translateWaitsWifi": "Waiting for Wi-Fi. The download starts by itself once this phone is on Wi-Fi.",
   "@translateWaitsWifi": {
     "description": "a download asked for off wi-fi, with wi-fi only on: it goes on by itself"
@@ -14917,6 +15227,14 @@
   "translateWaitsWifiShort": "Waiting for Wi-Fi",
   "@translateWaitsWifiShort": {
     "description": "a language row while its download waits for wi-fi"
+  },
+  "translateWaitingTor": "Waiting for Tor",
+  "@translateWaitingTor": {
+    "description": "a pack download line while it waits for Tor to connect"
+  },
+  "translateStalled": "Nothing came in for a minute. Still trying.",
+  "@translateStalled": {
+    "description": "a pack download line when no bytes came for a minute; it keeps trying by itself"
   },
   "translatePackLineTwo": "Messages are translated on this phone and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once over Tor.",
   "@translatePackLineTwo": {
@@ -14936,6 +15254,36 @@
   "translatePackLineTwoDesk": "Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once over Tor.",
   "@translatePackLineTwoDesk": {
     "description": "translatePackLineTwo on a computer",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      },
+      "other": {
+        "type": "Object"
+      },
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "translatePackLineTwoFast": "Messages are translated on this phone and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.",
+  "@translatePackLineTwoFast": {
+    "description": "translatePackLineTwo on Fast, where the packs come straight from our server",
+    "placeholders": {
+      "language": {
+        "type": "Object"
+      },
+      "other": {
+        "type": "Object"
+      },
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "translatePackLineTwoFastDesk": "Messages are translated on this computer and never leave it. That needs the {language} and {other} language packs, about {size} together, downloaded once from our server.",
+  "@translatePackLineTwoFastDesk": {
+    "description": "translatePackLineTwoFast on a computer",
     "placeholders": {
       "language": {
         "type": "Object"
@@ -15042,6 +15390,18 @@
       }
     }
   },
+  "devicesManyDeletesLine": "{name} tried to delete more than {count} of your messages in an hour. If that wasn't you, remove it.",
+  "@devicesManyDeletesLine": {
+    "description": "the line under devicesManyAnswersNotice when a linked computer deleted more of the person's messages on the phone in an hour than the phone takes. {name}: the computer's name; {count}: how many deletes an hour the phone takes from one computer (500)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "fileViewInKryfo": "View in Kryfo",
   "@fileViewInKryfo": {
     "description": "file menu, first row: opens the file in Kryfo's own viewer"
@@ -15132,6 +15492,93 @@
   "fileSearchHint": "Find words in this PDF",
   "@fileSearchHint": {
     "description": "pdf viewer search field hint"
+  },
+  "fileCopyOutside": "A copy is saved outside Kryfo.",
+  "@fileCopyOutside": {
+    "description": "computer only, shown once before the first Open with: a plain copy goes to Downloads/Kryfo for the other app"
+  },
+  "fileSheets": "{count, plural, =1{{n} sheet} other{{n} sheets}}",
+  "@fileSheets": {
+    "description": "file card: how many sheets a workbook has, counted from its zip directory. n in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSlides": "{count, plural, =1{{n} slide} other{{n} slides}}",
+  "@fileSlides": {
+    "description": "file card: how many slides a deck has, counted from its zip directory. n in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileFindHint": "Find in this file",
+  "@fileFindHint": {
+    "description": "text and table viewer search field hint"
+  },
+  "fileTableRows": "{count, plural, =1{{n} row} other{{n} rows}}",
+  "@fileTableRows": {
+    "description": "table viewer head: how many rows the csv has. n is count in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileShowTable": "Show as table",
+  "@fileShowTable": {
+    "description": "table viewer head button: show the csv as a table again"
+  },
+  "fileShowText": "Show as text",
+  "@fileShowText": {
+    "description": "table viewer head button: show the csv's raw lines"
+  },
+  "fileTableRow": "Row {n}",
+  "@fileTableRow": {
+    "description": "table viewer: title of the sheet that shows one row, n in the language's digits",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTableShowsRows": "This shows the first {n} rows. Another app can open all of them.",
+  "@fileTableShowsRows": {
+    "description": "table viewer foot: the table stops at n rows",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTableShowsColumns": "This shows the first {n} columns. Another app can open all of them.",
+  "@fileTableShowsColumns": {
+    "description": "table viewer foot: the table stops at n columns",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "filePictureNotHere": "Kryfo can't draw this picture here. You can save it or open it with another app.",
+  "@filePictureNotHere": {
+    "description": "picture viewer (heic, avif, svg): it cannot be drawn in the app"
+  },
+  "fileSvgSimple": "Shown in a simple form. Another app can show every detail.",
+  "@fileSvgSimple": {
+    "description": "svg viewer: text, masks or effects in the drawing were left out"
   },
   "fileZoomIn": "Zoom in",
   "@fileZoomIn": {
@@ -15495,6 +15942,23 @@
       }
     }
   },
+  "trayTimeSoonDirect": "Under a minute",
+  "@trayTimeSoonDirect": {
+    "description": "sending sheet tray: guess of upload time, under a minute, on the Fast route (settingsFast), where uploads go straight to Kryfo's files server and not over Tor"
+  },
+  "trayTimeMinutesDirect": "About {n} min",
+  "@trayTimeMinutesDirect": {
+    "description": "sending sheet tray: honest guess of the upload time in whole minutes on the Fast route, where uploads go straight and not over Tor (n in the language's digits)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "torNeedsTrying": "Needs a Tor connection, trying…",
+  "@torNeedsTrying": {
+    "description": "widgets/tor_wait_line.dart, link_view.dart: on the Fast route (settingsFast), when something that always goes through Tor (hidden chats, burner rooms, pairing codes) was opened and Tor has not connected after about 25 seconds. calm, short; it keeps trying by itself"
+  },
   "trayMost": "up to {size} per file",
   "@trayMost": {
     "description": "sending sheet tray: the most one file may be (e.g. 50 MB)",
@@ -15503,10 +15967,6 @@
         "type": "String"
       }
     }
-  },
-  "trayTooBig": "Too big to send",
-  "@trayTooBig": {
-    "description": "sending sheet tray: on a card whose file is bigger than one file may be"
   },
   "trayRenameHint": "Hold to rename",
   "@trayRenameHint": {
@@ -15859,5 +16319,1718 @@
         "type": "String"
       }
     }
+  },
+  "groupPhotoRowHint": "Everyone in the group sees it",
+  "@groupPhotoRowHint": {
+    "description": "screens/group_info_screen.dart: hint under the admin's \"Set a photo\" row on group info"
+  },
+  "groupPhotoYouChanged": "You changed the group photo",
+  "@groupPhotoYouChanged": {
+    "description": "screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin set a new group photo"
+  },
+  "groupPhotoTheyChanged": "{name} changed the group photo",
+  "@groupPhotoTheyChanged": {
+    "description": "screens/group_chat_screen.dart: the same line on a member's phone, name is the admin",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPhotoYouRemoved": "You removed the group photo",
+  "@groupPhotoYouRemoved": {
+    "description": "screens/group_chat_screen.dart: quiet line in the group chat where this phone's admin took the group photo away"
+  },
+  "groupPhotoTheyRemoved": "{name} removed the group photo",
+  "@groupPhotoTheyRemoved": {
+    "description": "screens/group_chat_screen.dart: the same line on a member's phone, name is the admin",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "docTraceNames": "author names",
+  "@docTraceNames": {
+    "description": "doc_clean/doc_words.dart: one item of the list after \"Cleaned before sending:\": the author, editors, comment authors and company were removed from a document"
+  },
+  "docTraceDates": "dates",
+  "@docTraceDates": {
+    "description": "doc_clean/doc_words.dart: list item: created, saved and printed dates were removed"
+  },
+  "docTraceApp": "app and device names",
+  "@docTraceApp": {
+    "description": "doc_clean/doc_words.dart: list item: the app, printer, device or encoder names were removed"
+  },
+  "docTraceHistory": "edit history",
+  "@docTraceHistory": {
+    "description": "doc_clean/doc_words.dart: list item: revision ids, older saved versions, editing time and document ids were removed"
+  },
+  "docTracePaths": "folder paths",
+  "@docTracePaths": {
+    "description": "doc_clean/doc_words.dart: list item: folder and template paths (which can hold a user name) were removed"
+  },
+  "docTracePreview": "preview picture",
+  "@docTracePreview": {
+    "description": "doc_clean/doc_words.dart: list item: the small preview picture of the first page was removed"
+  },
+  "docTraceTags": "song details",
+  "@docTraceTags": {
+    "description": "doc_clean/doc_words.dart: list item: title, artist, album, cover and comments of an audio file were removed"
+  },
+  "docTracePhotoDetails": "photo details",
+  "@docTracePhotoDetails": {
+    "description": "doc_clean/doc_words.dart: list item: location and camera details of photos inside a document were removed"
+  },
+  "docTraceOther": "other hidden details",
+  "@docTraceOther": {
+    "description": "doc_clean/doc_words.dart: list item: custom properties and other details an app or a person put in a file were removed"
+  },
+  "docListSep": ", ",
+  "@docListSep": {
+    "description": "doc_clean/doc_words.dart: what goes between two items of the list, with its space"
+  },
+  "docCleanedLine": "Cleaned before sending: {list}",
+  "@docCleanedLine": {
+    "description": "screens/chat_screen.dart: toast after a document or audio file was cleaned before sending. list is the items above, joined by docListSep",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "docSendAsItIsTitle": "Send it as it is?",
+  "@docSendAsItIsTitle": {
+    "description": "screens/chat_screen.dart: title of the sheet when a document or audio file could not be cleaned"
+  },
+  "docCantCleanLine": "Kryfo can't clean this file. It goes exactly as it is.",
+  "@docCantCleanLine": {
+    "description": "screens/chat_screen.dart: line on that sheet, any reason"
+  },
+  "docCantCleanLocked": "It's protected with a password, so Kryfo can't clean it. It goes exactly as it is.",
+  "@docCantCleanLocked": {
+    "description": "screens/chat_screen.dart: line on that sheet when the file is password protected"
+  },
+  "docCantCleanSigned": "It's signed, and cleaning it would break the signature. It goes exactly as it is.",
+  "@docCantCleanSigned": {
+    "description": "screens/chat_screen.dart: line on that sheet when the file carries a digital signature"
+  },
+  "docCantCleanPhoto": "Kryfo can't clean this photo. It goes exactly as it is.",
+  "@docCantCleanPhoto": {
+    "description": "screens/chat_screen.dart: line on the send-as-it-is sheet when a picture can be neither cleaned nor drawn again"
+  },
+  "docSendAsItIs": "Send as it is",
+  "@docSendAsItIs": {
+    "description": "screens/chat_screen.dart: the button on that sheet that sends the file unchanged"
+  },
+  "deskBarMinimize": "Minimize",
+  "@deskBarMinimize": {
+    "description": "desktop/title_bar.dart: a screen reader's name for the window's minimize button"
+  },
+  "deskBarMaximize": "Maximize",
+  "@deskBarMaximize": {
+    "description": "desktop/title_bar.dart: a screen reader's name for the window's maximize button"
+  },
+  "deskBarRestore": "Restore down",
+  "@deskBarRestore": {
+    "description": "desktop/title_bar.dart: the maximize button's name while the window is maximized, windows' own words"
+  },
+  "appearanceSystemBar": "Use the system title bar",
+  "@appearanceSystemBar": {
+    "description": "screens/appearance_screen.dart: linux, the switch that hands the window's title bar back to the desktop"
+  },
+  "appearanceSystemBarHint": "Takes effect the next time Kryfo starts",
+  "@appearanceSystemBarHint": {
+    "description": "screens/appearance_screen.dart: under appearanceSystemBar, when the switch takes effect"
+  },
+  "reactHeart": "Heart",
+  "@reactHeart": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the heart reaction"
+  },
+  "reactThumbsUp": "Thumbs up",
+  "@reactThumbsUp": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the thumbs up reaction"
+  },
+  "reactLaughing": "Laughing",
+  "@reactLaughing": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the laughing reaction"
+  },
+  "reactSurprised": "Surprised",
+  "@reactSurprised": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the surprised reaction"
+  },
+  "reactSad": "Sad",
+  "@reactSad": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the sad reaction"
+  },
+  "reactFire": "Fire",
+  "@reactFire": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the fire reaction"
+  },
+  "reactFokia": "Fokia",
+  "@reactFokia": {
+    "description": "reactions/reaction_kinds.dart: screen reader name of the Fokia reaction, the app's monk seal pup. Fokia is a name: keep it"
+  },
+  "reactYours": "{name}, yours",
+  "@reactYours": {
+    "description": "reactions/reaction_bar.dart: screen reader label of the reaction in the bar that is already yours. name is the reaction's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reactHoldHint": "Play the big effect",
+  "@reactHoldHint": {
+    "description": "reactions/reaction_bar.dart: screen reader hint for a long press on ❤️ 🔥 😂 or Fokia in the reaction bar, which plays its big effect"
+  },
+  "reactChipYours": "{name}, {count}, yours. Tap to take it back",
+  "@reactChipYours": {
+    "description": "reactions/reaction_chip.dart: screen reader label of a reaction chip under a message that includes yours. name is the reaction, count how many, already formatted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reactChipTheirs": "{name}, {count}. Tap to add yours",
+  "@reactChipTheirs": {
+    "description": "reactions/reaction_chip.dart: screen reader label of a reaction chip under a message without yours. name is the reaction, count how many, already formatted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fmtBarLabel": "Formatting",
+  "@fmtBarLabel": {
+    "description": "format/format_toolbar.dart: screen reader name of the formatting bar over the composer"
+  },
+  "fmtBold": "Bold",
+  "@fmtBold": {
+    "description": "format/format_toolbar.dart: formatting button, bold"
+  },
+  "fmtItalic": "Italic",
+  "@fmtItalic": {
+    "description": "format/format_toolbar.dart: formatting button, italic"
+  },
+  "fmtUnderline": "Underline",
+  "@fmtUnderline": {
+    "description": "format/format_toolbar.dart: formatting button, underline"
+  },
+  "fmtStrike": "Strikethrough",
+  "@fmtStrike": {
+    "description": "format/format_toolbar.dart: formatting button, strikethrough"
+  },
+  "fmtCode": "Code",
+  "@fmtCode": {
+    "description": "format/format_toolbar.dart: formatting button, code: monospace words, or a code block over several lines"
+  },
+  "fmtSpoiler": "Spoiler",
+  "@fmtSpoiler": {
+    "description": "format/format_toolbar.dart: formatting button, spoiler: words hidden under dots until tapped"
+  },
+  "fmtLink": "Link",
+  "@fmtLink": {
+    "description": "format/format_toolbar.dart: formatting button, link: puts a web address on the selected words"
+  },
+  "fmtQuote": "Quote",
+  "@fmtQuote": {
+    "description": "format/format_toolbar.dart: formatting button, quote"
+  },
+  "fmtList": "List",
+  "@fmtList": {
+    "description": "format/format_toolbar.dart: formatting button, a bulleted list"
+  },
+  "fmtLinkHint": "Paste or type a link",
+  "@fmtLinkHint": {
+    "description": "format/format_toolbar.dart: the empty link field in the formatting bar"
+  },
+  "fmtLinkAdd": "Add link",
+  "@fmtLinkAdd": {
+    "description": "format/format_toolbar.dart: screen reader label of the ✓ that puts the typed link on the words"
+  },
+  "fmtLinkCancel": "Keep the words as they are",
+  "@fmtLinkCancel": {
+    "description": "format/format_toolbar.dart: screen reader label of the ✕ that closes the link field and keeps the words as they were"
+  },
+  "fmtLinkSheetTitle": "Open this link?",
+  "@fmtLinkSheetTitle": {
+    "description": "format/link_sheet.dart: title of the sheet a link opens when its words are not its address"
+  },
+  "fmtLinkSheetLine": "The text says “{words}”. This is where it really goes:",
+  "@fmtLinkSheetLine": {
+    "description": "format/link_sheet.dart: the line over the full address. words are the link's words in the message",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "fmtLinkOpen": "Open",
+  "@fmtLinkOpen": {
+    "description": "format/link_sheet.dart: the button that opens the link in another app"
+  },
+  "fmtLinkCopy": "Copy the address",
+  "@fmtLinkCopy": {
+    "description": "format/link_sheet.dart: the button that copies the full address instead of opening it"
+  },
+  "fmtLinkCopied": "Address copied",
+  "@fmtLinkCopied": {
+    "description": "format/link_sheet.dart: toast after the address was copied"
+  },
+  "fmtSpoilerHidden": "Hidden words, tap to show",
+  "@fmtSpoilerHidden": {
+    "description": "format/formatted_text.dart: what a screen reader says for words hidden as a spoiler"
+  },
+  "fmtCodeLabel": "Code",
+  "@fmtCodeLabel": {
+    "description": "format/formatted_text.dart: the small label at the top of a code block in a message"
+  },
+  "fmtCopy": "Copy",
+  "@fmtCopy": {
+    "description": "format/formatted_text.dart: the button on a code block that copies it"
+  },
+  "fmtCopied": "Copied",
+  "@fmtCopied": {
+    "description": "format/formatted_text.dart: the code block's button for 1.6 s after it copied"
+  },
+  "fmtCopyCode": "Copy code",
+  "@fmtCopyCode": {
+    "description": "format/formatted_text.dart: screen reader label of the code block's copy button"
+  },
+  "reactHoldPill": "Hold ❤️ 🔥 😂 or Fokia for the big effect",
+  "@reactHoldPill": {
+    "description": "reactions/react_hint.dart: a pill shown once over the reaction bar the first time the hold menu opens. ❤️ 🔥 😂 are the emoji themselves: keep them. Fokia is a name: keep it"
+  },
+  "fmtTipLead": "Select text to format it, or type",
+  "@fmtTipLead": {
+    "description": "format/format_toolbar.dart: the first-time tip over the composer, followed by three samples of the markdown it takes (fmtTipSamples)"
+  },
+  "fmtTipSamples": "**bold** _italic_ ||spoiler||",
+  "@fmtTipSamples": {
+    "description": "format/format_toolbar.dart: the samples after fmtTipLead, shown in a code font: keep the ** _ || marks and the spaces between the three, translate the words inside"
+  },
+  "backupTipPill": "Make a backup every now and then, in case anything happens",
+  "@backupTipPill": {
+    "description": "widgets/backup_tip.dart: a soft pill shown once on the phone's home after a fresh start; a tap opens the backup page. calm, no warning tone"
+  },
+  "linkCheckPillChecking": "Checking link…",
+  "@linkCheckPillChecking": {
+    "description": "widgets/link_check_pill.dart: the small pill in a linked computer's title bar while it checks with its phone that it is still linked; the chats are open meanwhile, sending waits"
+  },
+  "linkCheckPillRetrying": "Couldn't check, retrying",
+  "@linkCheckPillRetrying": {
+    "description": "widgets/link_check_pill.dart: the same pill when the check could not finish yet (offline, a slow relay); it keeps trying by itself"
+  },
+  "sendSheetOpenInGallery": "Open in Gallery",
+  "pickNotOnPhone": "No photo came through. If it's only in the cloud, open it in Google Photos first.",
+  "@sendSheetOpenInGallery": {
+    "description": "widgets/send_sheet.dart: the second row under choose photos and videos on a phone. opens the phone's own gallery app, for a photo the system photo picker cannot load"
+  },
+  "@pickNotOnPhone": {
+    "description": "recent_files.dart: one line when a photo pick came back with nothing, unreadable, or too late. usually a photo kept only in the cloud; Google Photos as the app is named in each language"
+  },
+  "settingsBlockAi": "Block AI and screenshots",
+  "@settingsBlockAi": {
+    "description": "screens/settings_screen.dart: the app-wide switch line in Your protections, phones only. AI and Gemini as each language names them"
+  },
+  "settingsBlockAiLine": "Stops screenshots, and stops Gemini and other assistants from reading Kryfo.",
+  "@settingsBlockAiLine": {
+    "description": "screens/settings_screen.dart: the one line under Block AI and screenshots, what the switch does. Gemini and Kryfo stay as they are"
+  },
+  "settingsBlockAiLineDesk": "Stops screenshots and screen recording of Kryfo's window, and keeps it out of Windows Recall.",
+  "@settingsBlockAiLineDesk": {
+    "description": "settingsBlockAiLine as a windows computer shows it: the window is kept out of screenshots, screen recording and Windows Recall. linux never shows the line. Windows Recall and Kryfo stay as they are"
+  },
+  "shareOfflineRow": "Share Kryfo offline",
+  "@shareOfflineRow": {
+    "description": "Me tab, Share & connect: the row that opens Share Kryfo"
+  },
+  "shareOfflineRowHint": "No internet needed",
+  "@shareOfflineRowHint": {
+    "description": "Me tab: the hint under \"Share Kryfo offline\""
+  },
+  "shareNoKryfoYet": "They don't have Kryfo yet?",
+  "@shareNoKryfoYet": {
+    "description": "Add someone sheet and page: a row for a person who has no Kryfo"
+  },
+  "shareGiveOffline": "Give it to them offline, phone to phone",
+  "@shareGiveOffline": {
+    "description": "Add someone: the line under \"They don't have Kryfo yet?\""
+  },
+  "sharePickTitle": "Share Kryfo",
+  "@sharePickTitle": {
+    "description": "title of the screen that picks how to give Kryfo to someone"
+  },
+  "sharePickHead": "No internet?\n*Pass it on.*",
+  "@sharePickHead": {
+    "description": "Share Kryfo headline, two lines; the *marked* words are amber and slanted"
+  },
+  "sharePickLine": "Give Kryfo to someone next to you. No app store, no internet, nobody in between.",
+  "@sharePickLine": {
+    "description": "Share Kryfo: the line under the headline"
+  },
+  "shareHow": "How",
+  "@shareHow": {
+    "description": "Share Kryfo: small section label above the ways"
+  },
+  "sharePhoneToPhone": "Phone to phone",
+  "@sharePhoneToPhone": {
+    "description": "the way where this phone makes a small Wi-Fi and the other phone downloads; also the screen title"
+  },
+  "shareBest": "Best",
+  "@shareBest": {
+    "description": "small chip after \"Phone to phone\": the best way"
+  },
+  "sharePhoneHint": "Your phone makes a small Wi-Fi. They scan, then download.",
+  "@sharePhoneHint": {
+    "description": "hint under \"Phone to phone\" on Android 13 and later"
+  },
+  "sharePhoneHintOwn": "Turn on your hotspot. They scan, then download.",
+  "@sharePhoneHintOwn": {
+    "description": "hint under \"Phone to phone\" on older Android, where the person turns on their own hotspot"
+  },
+  "shareSendFileHint": "Quick Share, Bluetooth or any app",
+  "@shareSendFileHint": {
+    "description": "hint under \"Send the app file\""
+  },
+  "shareUsb": "Save to a USB stick or SD card",
+  "@shareUsb": {
+    "description": "the way that saves the app file to a stick or card; also a sheet title"
+  },
+  "shareUsbHint": "For someone you meet later",
+  "@shareUsbHint": {
+    "description": "hint under \"Save to a USB stick or SD card\""
+  },
+  "shareYourWords": "Your Kryfo's 4 words",
+  "@shareYourWords": {
+    "description": "card label: the 4 check words of this copy of Kryfo (the words stay English)"
+  },
+  "shareTheirsShowSame": "Their Kryfo shows the same 4 words once it's installed.",
+  "@shareTheirsShowSame": {
+    "description": "under the 4 words"
+  },
+  "sharePickFoot": "Kryfo {version} · {size} · for Android phones. iPhones can only install from the App Store.",
+  "@sharePickFoot": {
+    "description": "Share Kryfo footer; version like 0.6.3, size like \"92 MB\"",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareMb": "{mb} MB",
+  "@shareMb": {
+    "description": "a file size in megabytes",
+    "placeholders": {
+      "mb": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "shareStepOneTheirs": "Step 1 of 2 · their phone",
+  "@shareStepOneTheirs": {
+    "description": "small label above the step that the other phone does"
+  },
+  "shareMakingWifi": "Making a small Wi-Fi",
+  "@shareMakingWifi": {
+    "description": "while Android starts the small Wi-Fi"
+  },
+  "shareMakingWifiLine": "Just for this phone and theirs. A few seconds.",
+  "@shareMakingWifiLine": {
+    "description": "under \"Making a small Wi-Fi\""
+  },
+  "shareScanToJoin": "Scan to join my Wi-Fi",
+  "@shareScanToJoin": {
+    "description": "headline above the Wi-Fi QR code"
+  },
+  "shareQrJoinLabel": "QR code to join the Wi-Fi",
+  "@shareQrJoinLabel": {
+    "description": "screen reader label of the Wi-Fi QR code"
+  },
+  "shareNetwork": "Network",
+  "@shareNetwork": {
+    "description": "the Wi-Fi name, a label"
+  },
+  "sharePassword": "Password",
+  "@sharePassword": {
+    "description": "the Wi-Fi password, a label"
+  },
+  "shareOnlyTheseTwo": "Only for this phone and theirs. It isn't connected to the internet.",
+  "@shareOnlyTheseTwo": {
+    "description": "under the Wi-Fi name and password"
+  },
+  "shareLeftWifi": "Your phone left its own Wi-Fi for this. Kryfo uses mobile data until you stop sharing.",
+  "@shareLeftWifi": {
+    "description": "yellow note when the phone dropped its Wi-Fi to make the small one"
+  },
+  "shareTheyreConnected": "They're connected",
+  "@shareTheyreConnected": {
+    "description": "button: the other phone joined the Wi-Fi"
+  },
+  "shareStepOneHotspot": "Step 1 of 2 · your hotspot",
+  "@shareStepOneHotspot": {
+    "description": "small label, older Android: the person turns on their own hotspot"
+  },
+  "shareTurnOnHotspot": "Turn on your hotspot",
+  "@shareTurnOnHotspot": {
+    "description": "headline, older Android"
+  },
+  "shareOwnLine": "On this Android version Kryfo can't make the Wi-Fi itself. It's one switch in settings.",
+  "@shareOwnLine": {
+    "description": "older Android: why the person turns on the hotspot"
+  },
+  "shareOpenHotspotSettings": "Open hotspot settings",
+  "@shareOpenHotspotSettings": {
+    "description": "a step and a button: opens Android's hotspot settings"
+  },
+  "shareOwnStep2": "Turn on Wi-Fi hotspot",
+  "@shareOwnStep2": {
+    "description": "older Android, step 2"
+  },
+  "shareOwnStep3": "Come back to Kryfo",
+  "@shareOwnStep3": {
+    "description": "older Android, step 3"
+  },
+  "shareHotspotOn": "Your hotspot is on",
+  "@shareHotspotOn": {
+    "description": "Kryfo noticed the hotspot"
+  },
+  "shareWaitingHotspot": "Waiting for your hotspot",
+  "@shareWaitingHotspot": {
+    "description": "Kryfo waits for the hotspot to come on"
+  },
+  "shareOwnJoinLine": "They join it from their Wi-Fi settings, with the name and password your settings show. If your mobile data is on, they can use it while they're joined.",
+  "@shareOwnJoinLine": {
+    "description": "older Android: how the other phone joins"
+  },
+  "shareStepTwo": "Step 2 of 2 · their camera",
+  "@shareStepTwo": {
+    "description": "small label above the download QR code"
+  },
+  "shareScanToDownload": "Scan to download",
+  "@shareScanToDownload": {
+    "description": "headline above the download QR code"
+  },
+  "shareQrPageLabel": "QR code to download Kryfo",
+  "@shareQrPageLabel": {
+    "description": "screen reader label of the download QR code"
+  },
+  "shareOrOpen": "Or open {link}",
+  "@shareOrOpen": {
+    "description": "under the QR code: the address to type in a browser instead",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "shareWhileOpen": "This code works while this screen is open.",
+  "@shareWhileOpen": {
+    "description": "under the address"
+  },
+  "shareDownloadsDone": "{count, plural, =1{download done} other{downloads done}}",
+  "@shareDownloadsDone": {
+    "description": "next to a big number of finished downloads; the number is shown on its own, not in this text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareDownloading": "Downloading · {done} of {total} MB",
+  "@shareDownloading": {
+    "description": "a download running, in megabytes",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "shareReadyNext": "Ready for the next person",
+  "@shareReadyNext": {
+    "description": "after a download finished"
+  },
+  "shareWaitingThem": "Waiting for them",
+  "@shareWaitingThem": {
+    "description": "nobody has downloaded yet"
+  },
+  "shareTheirsWillShow": "Their Kryfo will show",
+  "@shareTheirsWillShow": {
+    "description": "card label above the 4 words"
+  },
+  "shareCheckTogether": "Check together",
+  "@shareCheckTogether": {
+    "description": "link: opens the screen to compare the 4 words"
+  },
+  "shareKeepOpen": "Keep this screen open until they're done.",
+  "@shareKeepOpen": {
+    "description": "above the stop button"
+  },
+  "shareStop": "Stop sharing",
+  "@shareStop": {
+    "description": "button"
+  },
+  "shareCheckTitle": "Check the 4 words",
+  "@shareCheckTitle": {
+    "description": "screen title"
+  },
+  "shareSameWords": "Same *4 words?*",
+  "@shareSameWords": {
+    "description": "headline; the *marked* words are amber and slanted"
+  },
+  "shareSameOk": "The 4 words help you spot a mix-up. To be sure it's genuine, share it over your own Wi-Fi or a cable.",
+  "@shareSameOk": {
+    "description": "share_check_screen.dart, next to the green tick: what the 4 words do and do not prove; never claim the copy is genuine"
+  },
+  "shareSameBad": "Different words: tell them not to use it, and to delete it.",
+  "@shareSameBad": {
+    "description": "what different words mean"
+  },
+  "shareBackToSharing": "Back to sharing",
+  "@shareBackToSharing": {
+    "description": "button"
+  },
+  "shareDoneHead": "Kryfo *passed on*",
+  "@shareDoneHead": {
+    "description": "big headline when people downloaded it; the *marked* words are amber and slanted"
+  },
+  "shareDoneLine": "{count, plural, =1{1 person got it from you.} other{{count} people got it from you.}} Ask them to check the 4 words before they use it.",
+  "@shareDoneLine": {
+    "description": "under \"Kryfo passed on\"",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "shareDoneOwn": "Sharing is off. Your hotspot is still on, so turn it off when you're done.",
+  "@shareDoneOwn": {
+    "description": "older Android: Kryfo cannot turn the hotspot off itself"
+  },
+  "shareNothingKept": "Nothing about who downloaded is kept.",
+  "@shareNothingKept": {
+    "description": "privacy line at the end"
+  },
+  "shareWifiOffKept": "The small Wi-Fi is off again. Nothing about who downloaded is kept.",
+  "@shareWifiOffKept": {
+    "description": "privacy line at the end, Android 13 and later"
+  },
+  "shareCheckVersionLine": "Theirs should also say Kryfo {version}. An older version? Ask them to delete it.",
+  "@shareCheckVersionLine": {
+    "description": "share_check_screen.dart and the computer share list, under the 4 words: the friend's copy must show this same version",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareRxVersionLine": "This copy is Kryfo {version}. Your friend's screen should show the same version.",
+  "@shareRxVersionLine": {
+    "description": "receiver_check_screen.dart, under the 4 words: the version of this copy, to compare with the friend's screen",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageVersion": "This is Kryfo {version}. It shows the same version when it first opens.",
+  "@sharePageVersion": {
+    "description": "share_page.dart, the receiver's web page, in the 4-words card",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageAfter": "After installing, delete the downloaded file and forget this Wi-Fi.",
+  "@sharePageAfter": {
+    "description": "share_page.dart, the receiver's web page, last line: fewer traces on their phone"
+  },
+  "shareDeskOwnUnchecked": "Not checked against the release yet. Kryfo checks it once Tor is connected.",
+  "@shareDeskOwnUnchecked": {
+    "description": "computer share: the row of this computer's own installer when it could not yet be compared with the release's checksums (needs Tor once)"
+  },
+  "shareDeskOwnOther": "Doesn't match the release, so Kryfo won't hand it out.",
+  "@shareDeskOwnOther": {
+    "description": "computer share: the row of this computer's own installer when its checksum differs from the release"
+  },
+  "shareDeskOwnCheckHead": "Kryfo hands out only installers it has checked",
+  "@shareDeskOwnCheckHead": {
+    "description": "computer share: headline when its own installer is not handed out because it is not checked"
+  },
+  "shareWifiOffKryfoKept": "The small Wi-Fi is off again. Kryfo keeps nothing about who downloaded.",
+  "@shareWifiOffKryfoKept": {
+    "description": "computer share done screen, small Wi-Fi made by the computer: what Kryfo itself keeps"
+  },
+  "shareShowMyQr": "Show my QR to add me",
+  "@shareShowMyQr": {
+    "description": "button: opens your code so they can add you"
+  },
+  "shareStopped": "Sharing stopped",
+  "@shareStopped": {
+    "description": "headline when sharing ended without a celebration"
+  },
+  "shareStoppedZero": "Nobody downloaded this time. The small Wi-Fi is off again.",
+  "@shareStoppedZero": {
+    "description": "stopped before anyone downloaded"
+  },
+  "shareStoppedZeroOwn": "Nobody downloaded this time. Your hotspot is still on, turn it off in settings when you like.",
+  "@shareStoppedZeroOwn": {
+    "description": "older Android: stopped before anyone downloaded"
+  },
+  "shareStoppedLeft": "You left the share screen, so Kryfo stopped sharing. A download that was running got 2 minutes to finish.",
+  "@shareStoppedLeft": {
+    "description": "sharing stopped because the person left the screen"
+  },
+  "shareStoppedLock": "Kryfo locked, so sharing stopped. A download that was running got 2 minutes to finish.",
+  "@shareStoppedLock": {
+    "description": "sharing stopped because the app lock came up"
+  },
+  "shareStoppedGuess": "Someone tried too many wrong links, so Kryfo stopped to be safe. Start again for a new code.",
+  "@shareStoppedGuess": {
+    "description": "sharing stopped after 10 wrong addresses"
+  },
+  "shareStartAgain": "Start again",
+  "@shareStartAgain": {
+    "description": "button"
+  },
+  "shareFailedHead": "Your phone didn't start the Wi-Fi",
+  "@shareFailedHead": {
+    "description": "Android refused to make the small Wi-Fi; warm, nobody did anything wrong"
+  },
+  "shareFailedLine": "This happens when your hotspot or another Wi-Fi share is already on. Turn it off, then try again.",
+  "@shareFailedLine": {
+    "description": "under the headline"
+  },
+  "shareFileInstead": "Send the app file instead",
+  "@shareFileInstead": {
+    "description": "button"
+  },
+  "shareSignedSize": "{size} · signed by Kryfo",
+  "@shareSignedSize": {
+    "description": "under the app file name; size like \"92 MB\"",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareFileLine": "Quick Share and Bluetooth work without internet. After they install it, check the 4 words together.",
+  "@shareFileLine": {
+    "description": "send the app file sheet"
+  },
+  "shareChooseApp": "Choose an app",
+  "@shareChooseApp": {
+    "description": "button: opens Android's share sheet"
+  },
+  "shareUsbLine": "Plug in the stick or put in the card, then pick it. Kryfo saves the app file and a short note with the 4 words.",
+  "@shareUsbLine": {
+    "description": "USB sheet"
+  },
+  "shareUsbNoteHint": "The 4 words and how to check them",
+  "@shareUsbNoteHint": {
+    "description": "what the README-CHECK.txt note holds"
+  },
+  "shareChooseWhere": "Choose where",
+  "@shareChooseWhere": {
+    "description": "button: opens Android's folder picker"
+  },
+  "shareUsbPlace": "the stick or card",
+  "@shareUsbPlace": {
+    "description": "the place, when Android gives no name for it; used in \"Copying Kryfo to {place}\""
+  },
+  "shareSaveToUsb": "Save to USB",
+  "@shareSaveToUsb": {
+    "description": "screen title while copying"
+  },
+  "shareCopyingTo": "Copying Kryfo to {place}",
+  "@shareCopyingTo": {
+    "description": "place is a stick or card name like SanDisk",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareKeepPlugged": "Keep it plugged in until it's done.",
+  "@shareKeepPlugged": {
+    "description": "while copying"
+  },
+  "shareSavedTo": "Saved to *{place}*",
+  "@shareSavedTo": {
+    "description": "big headline after copying; the *marked* name is amber and slanted",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSavedLater": "Whoever gets it later: install the app, then check that its 4 words match the note.",
+  "@shareSavedLater": {
+    "description": "after copying"
+  },
+  "shareNoSpace": "Not enough space on {place}",
+  "@shareNoSpace": {
+    "description": "headline",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareNoSpaceLine": "Kryfo needs {need} there. {free} is free.",
+  "@shareNoSpaceLine": {
+    "description": "sizes like \"92 MB\" and \"31 MB\"",
+    "placeholders": {
+      "need": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSaveFailed": "Kryfo couldn't save there",
+  "@shareSaveFailed": {
+    "description": "headline when the copy failed for another reason"
+  },
+  "shareSaveFailedLine": "The stick or card may have come out. Try again, or choose another place.",
+  "@shareSaveFailedLine": {
+    "description": "under the headline"
+  },
+  "shareChooseAnother": "Choose another place",
+  "@shareChooseAnother": {
+    "description": "button"
+  },
+  "shareNoteTitle": "Kryfo {version} for Android",
+  "@shareNoteTitle": {
+    "description": "first line of the README-CHECK.txt note saved next to the app file",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareNoteHow": "Install {file}, then open it. Kryfo shows 4 words when it first opens. They must be:",
+  "@shareNoteHow": {
+    "description": "the note: the 4 English words follow on their own line",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "shareNoteSame": "Every copy from F-Droid, GitHub and kryfo.app shows these same words. Different words? Don't use it. Delete it.",
+  "@shareNoteSame": {
+    "description": "the note"
+  },
+  "shareWordsSaid": "The 4 words: {words}",
+  "@shareWordsSaid": {
+    "description": "screen reader: the 4 words, read out",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageFriend": "A friend is sharing Kryfo with you. No internet needed.",
+  "@sharePageFriend": {
+    "description": "the web page the other phone opens"
+  },
+  "sharePageDownload": "Download Kryfo · {size}",
+  "@sharePageDownload": {
+    "description": "web page button; size like \"92 MB\"",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageForAndroid": "For Android phones",
+  "@sharePageForAndroid": {
+    "description": "web page, under the button"
+  },
+  "sharePageForAndroidNewer": "For Android phones. This file is for newer phones. If an older phone says \"App not installed\", get Kryfo from kryfo.app or F-Droid later.",
+  "@sharePageForAndroidNewer": {
+    "description": "web page, under the button, when only the newer-phones file is there; \"App not installed\" is Android's own message, use its wording in your language"
+  },
+  "sharePageThen": "Then",
+  "@sharePageThen": {
+    "description": "web page: label above three steps"
+  },
+  "sharePageStep1": "If your browser asks, tap Keep",
+  "@sharePageStep1": {
+    "description": "web page step 1; Keep is the browser's button for an insecure download"
+  },
+  "sharePageStep2": "Open the file and allow installs from this browser",
+  "@sharePageStep2": {
+    "description": "web page step 2"
+  },
+  "sharePageStep3": "Open Kryfo and check the 4 words with your friend",
+  "@sharePageStep3": {
+    "description": "web page step 3"
+  },
+  "sharePageWordsLabel": "Your friend's Kryfo shows these 4 words",
+  "@sharePageWordsLabel": {
+    "description": "web page: label above the 4 English words"
+  },
+  "sharePageWordsLine": "Kryfo shows them when you first open it. Different words? Don't use it. Delete it.",
+  "@sharePageWordsLine": {
+    "description": "web page"
+  },
+  "sharePageVerifier": "Have AppVerifier? The fingerprint starts {start} and ends {end}.",
+  "@sharePageVerifier": {
+    "description": "web page; AppVerifier is an app name; start and end are hex like 10928a61",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageIosA": "This page has Kryfo for Android phones.",
+  "@sharePageIosA": {
+    "description": "web page on an iPhone"
+  },
+  "sharePageIosB": "iPhones can only install apps from the App Store.",
+  "@sharePageIosB": {
+    "description": "web page on an iPhone"
+  },
+  "shareRxIsReal": "Is this the real Kryfo?",
+  "@shareRxIsReal": {
+    "description": "first start of a copy from a friend: small label"
+  },
+  "shareRxCompare": "Compare these *4 words*",
+  "@shareRxCompare": {
+    "description": "headline; the *marked* words are amber and slanted"
+  },
+  "shareRxLine": "Your friend sees the same 4 words. They help you spot a mix-up. To be sure it's genuine, get it over your friend's own Wi-Fi or a cable.",
+  "@shareRxLine": {
+    "description": "receiver_check_screen.dart, under the headline: what the 4 words do and do not prove; never say \"verified\""
+  },
+  "shareRxSigned": "Same words on every Android copy from F-Droid, GitHub and kryfo.app",
+  "@shareRxSigned": {
+    "description": "receiver_check_screen.dart, green card: a fact about genuine copies, not a claim about this one"
+  },
+  "shareRxDifferent": "Different words? Don't use it. Delete it and get Kryfo again.",
+  "@shareRxDifferent": {
+    "description": "under the green card"
+  },
+  "shareRxTheyDont": "They don't",
+  "@shareRxTheyDont": {
+    "description": "button: the words do not match"
+  },
+  "shareRxTheyMatch": "They match",
+  "@shareRxTheyMatch": {
+    "description": "button: the words match"
+  },
+  "shareRxWelcome": "Welcome to *Kryfo*",
+  "@shareRxWelcome": {
+    "description": "after the words matched; the *marked* word is amber and slanted"
+  },
+  "shareRxWelcomeLine": "The words match. Let's set it up.",
+  "@shareRxWelcomeLine": {
+    "description": "under \"Welcome to Kryfo\""
+  },
+  "shareRxSetUp": "Set up Kryfo",
+  "@shareRxSetUp": {
+    "description": "button: on to the onboarding"
+  },
+  "shareGiveOfflinePc": "Give it to them offline, from this computer",
+  "shareKryfoWindows": "Kryfo for Windows",
+  "shareKryfoLinux": "Kryfo for Linux",
+  "shareKryfoAndroid": "Kryfo for Android phones",
+  "shareDeskPickLine": "Give Kryfo to people near you, straight from this computer. No app store, nobody in between.",
+  "shareDeskSmallWifi": "Make a small Wi-Fi",
+  "shareDeskSmallHintWin": "Just for this computer and theirs, the safest way in public places. If Windows can't make it, we open its hotspot settings.",
+  "shareDeskSmallHintLinux": "Just for this computer and theirs, the safest way in public places.",
+  "shareDeskLan": "On this Wi-Fi or network",
+  "shareDeskLanHint": "For other computers. They open a link, then download.",
+  "shareDeskLanPhones": "Android phones get it from a small Wi-Fi or a USB stick, so nobody on this network can swap the file.",
+  "@shareDeskLanPhones": {
+    "description": "computer share on a shared network: where Android phones get it instead (this computer can make a small Wi-Fi)"
+  },
+  "shareDeskLanPhonesUsb": "Android phones get it from a USB stick, so nobody on this network can swap the file.",
+  "@shareDeskLanPhonesUsb": {
+    "description": "computer share on a shared network: where Android phones get it instead (this computer cannot make a small Wi-Fi)"
+  },
+  "sharePageAndroidLan": "This computer gives out Kryfo for Android only on its own Wi-Fi or a USB stick, so nobody on a shared network can swap the file. Ask your friend for one of those.",
+  "@sharePageAndroidLan": {
+    "description": "web page an Android phone sees when a computer shares on a shared network"
+  },
+  "shareDeskReplaceHead": "Replace files with the same name?",
+  "@shareDeskReplaceHead": {
+    "description": "computer, saving to a folder: sheet title when files with the same names are already there"
+  },
+  "shareDeskReplaceLine": "This folder already has files with these names. Kryfo's copies take their place.",
+  "@shareDeskReplaceLine": {
+    "description": "under the title; the names follow in a list"
+  },
+  "shareDeskReplace": "Replace",
+  "@shareDeskReplace": {
+    "description": "button: replace those files"
+  },
+  "shareDeskUsb": "Save to a USB stick or folder",
+  "shareDeskWhat": "What this computer shares",
+  "shareDeskReady": "Ready",
+  "shareDeskNoCopy": "No copy of its installer on this computer yet",
+  "shareDeskAndroidRow": "Android phones",
+  "shareDeskAndroidGet": "Not on this computer yet. Get it once, over Tor.",
+  "shareDeskMakingLine": "Just for this computer and their phone. A few seconds.",
+  "shareDeskOnlyTwo": "Only for this computer and their phone. It isn't connected to the internet.",
+  "shareDeskOnlineLine": "Only for this computer and their phone. While they're joined, they can use this computer's internet.",
+  "shareDeskLeftWifi": "This computer left its own Wi-Fi for this. It joins it again when you stop sharing.",
+  "shareDeskStepWin": "Step 1 of 2 · Windows hotspot",
+  "shareDeskTurnOnWin": "Turn on Mobile hotspot in Windows",
+  "shareDeskWinLine": "This computer's Wi-Fi can't make one for Kryfo. Windows can, with one switch.",
+  "shareDeskWinStep2": "Turn on Mobile hotspot",
+  "shareDeskWinOn": "Mobile hotspot is on",
+  "shareDeskWinWaiting": "Waiting for Mobile hotspot",
+  "shareDeskWinJoin": "They join it with the name and password Windows shows there. If this computer is online, they can use its internet while joined.",
+  "shareDeskOnWifi": "On this Wi-Fi",
+  "shareDeskFirewall": "Windows asks to let Kryfo reach this network. Choose private networks.",
+  "shareDeskOnlyNetwork": "Only on this network. Not reachable from the internet.",
+  "shareDeskOnlySmall": "Only on this small Wi-Fi.",
+  "shareDeskNewLink": "The link is new every time you open this.",
+  "shareDeskPublicHint": "In a café or other public Wi-Fi, make a small Wi-Fi or use a USB stick instead.",
+  "shareDeskPublicHintUsb": "In a café or other public Wi-Fi, use a USB stick instead.",
+  "shareDeskCanGet": "What they can get · check the 4 words",
+  "shareDeskStartsWith": "{command} starts with {hex}",
+  "@shareDeskStartsWith": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      },
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskSameAndroid": "Same words on every Android copy from F-Droid, GitHub and kryfo.app",
+  "shareDeskPhonesSee": "Phones that open the link see \"This computer has {name} only\".",
+  "@shareDeskPhonesSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskKeepOpen": "Keep this window open until they're done.",
+  "shareDeskBlockedHead": "The other device can't reach this computer",
+  "shareDeskBlockedWin": "Check you're both on the same Wi-Fi. If Windows asked about Kryfo, allow it on private networks.",
+  "shareDeskBlockedLinux": "A firewall on this computer may be blocking Kryfo. Allow it, or use a USB stick.",
+  "shareDeskUseUsb": "Use a USB stick instead",
+  "shareDeskUseUsbShort": "Use a USB stick",
+  "shareDeskPublicHead": "This network can't be used for sharing",
+  "shareDeskPublicLine": "Here this computer can be reached from the internet, so Kryfo won't open a page on it. Make a small Wi-Fi or use a USB stick instead.",
+  "shareDeskPublicLineUsb": "Here this computer can be reached from the internet, so Kryfo won't open a page on it. Use a USB stick instead.",
+  "shareDeskOfflineHead": "This computer isn't on a network",
+  "shareDeskOfflineLine": "Join a Wi-Fi, make a small Wi-Fi, or use a USB stick.",
+  "shareDeskOfflineLineUsb": "Join a Wi-Fi or a network, or use a USB stick.",
+  "shareDeskFailedHead": "This computer didn't start the Wi-Fi",
+  "shareDeskFailedLine": "Its Wi-Fi may be busy or switched off. Try again, or share on this Wi-Fi instead.",
+  "shareDeskNoPageHead": "Kryfo couldn't open its page",
+  "shareDeskNoPageLine": "Try again. If it keeps happening, use a USB stick.",
+  "shareDeskPageOff": "The page is off and its port is closed.",
+  "shareDeskWinOffLine": "Kryfo's page is off. Turn off Mobile hotspot in Windows settings when you're done.",
+  "shareDeskStoppedZero": "Nobody downloaded this time. The page is off and its port is closed.",
+  "shareDeskUsbLine": "Pick what to save, then the stick or folder. A short note with the 4 words goes with it.",
+  "shareDeskNoteHint": "The 4 words and the hash commands",
+  "shareDeskTotal": "Total",
+  "shareDeskChooseFolder": "Choose a folder",
+  "shareDeskOpenFolder": "Open folder",
+  "shareDeskSavedLater": "Whoever gets it later: check the file's 4 words or hash against the note before they run it.",
+  "shareDeskSpaceFewer": "Untick a file or pick another place.",
+  "shareDeskSpaceOther": "Pick another place.",
+  "shareDeskPickFewer": "Pick fewer files",
+  "shareDeskNoteTitle": "Kryfo {version}, passed on offline",
+  "@shareDeskNoteTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskNoteCheck": "Check a file before you run or install it. A computer file's SHA-256 hash starts with the same letters as below. An Android file shows its 4 words when Kryfo first opens.",
+  "shareDeskNoCopyHead": "This computer has no copy of its installer yet",
+  "shareDeskNoCopyWin": "Kryfo keeps one when it's installed with the setup file. Zip and older installs have none.",
+  "shareDeskNoCopyLinux": "Kryfo keeps one when install.sh is given the tar.gz it came from.",
+  "shareDeskStillAndroid": "It can still hand out Kryfo for Android phones.",
+  "shareDeskGetAndroidLine": "It can hand out Kryfo for Android phones once you get it, over Tor.",
+  "shareDeskGetAndroid": "Get the Android version",
+  "shareDeskOtherTitle": "Get the other versions",
+  "shareDeskOtherHead": "Get them *over Tor*",
+  "shareDeskOtherHeadRunning": "Getting them *over Tor*",
+  "shareDeskOtherLine": "From Kryfo's release page. Each file is checked against Kryfo's checksums and signing key before it's kept.",
+  "shareDeskOtherKeep": "You can keep using Kryfo meanwhile.",
+  "shareDeskOtherTor": "Only the files of this Kryfo version. Nothing starts by itself.",
+  "shareDeskAlready": "Already on this computer · {size}",
+  "@shareDeskAlready": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskAndroidMost": "Android · most phones",
+  "shareDeskAndroidOlder": "Android · older phones",
+  "shareDeskMostHint": "The smaller file, for most phones",
+  "shareDeskChecked": "Checked",
+  "shareDeskNext": "Next",
+  "shareDeskNotKept": "Not kept",
+  "shareDeskConnecting": "Connecting over Tor",
+  "shareDeskOf": "{done} of {total}",
+  "@shareDeskOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDeskFetchSig": "Not signed by Kryfo, so it was deleted",
+  "shareDeskFetchHash": "Didn't match Kryfo's checksums, so it was deleted",
+  "shareDeskFetchSpace": "Not enough space on this computer",
+  "shareDeskFetchNet": "The connection dropped. Try again to go on from where it stopped.",
+  "shareDeskStoppedGetting": "Stopped. Try again to go on from where it stopped.",
+  "shareDeskGetThem": "Get them",
+  "shareDeskStopGetting": "Stop getting them",
+  "sharePageDownloadNamed": "Download {name} · {size}",
+  "@sharePageDownloadNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageAlsoHere": "Also here:",
+  "sharePageBeforeRun": "Before you run it",
+  "sharePageCheckPs": "Check the file in PowerShell:",
+  "sharePageCheckTerm": "Check the file in a terminal:",
+  "sharePageHashStarts": "The hash starts with {hex}. Your friend's screen shows the same, with these 4 words:",
+  "@sharePageHashStarts": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageSmartScreen": "Windows may say it protected your PC. Choose More info, then Run anyway.",
+  "sharePageDiffStart": "Different start? Don't run it. Delete it.",
+  "sharePageOnlyComputer": "This computer has {name} only.",
+  "@sharePageOnlyComputer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePageAskAndroid": "Ask your friend to get the Android version first, or to send you the app file another way.",
+  "shareRxBadHead": "Don't use this copy",
+  "@shareRxBadHead": {
+    "description": "after \"They don't\""
+  },
+  "shareRxBadLine": "Delete it now. Then get Kryfo from kryfo.app, F-Droid, or a friend you trust.",
+  "@shareRxBadLine": {
+    "description": "after \"They don't\""
+  },
+  "shareRxDelete": "Delete this app",
+  "@shareRxDelete": {
+    "description": "button: opens Android's page for the app, where it can be uninstalled"
+  },
+  "shareRxCompareAgain": "Compare again",
+  "@shareRxCompareAgain": {
+    "description": "button"
+  },
+  "shareRxRedHead": "This copy isn't signed by Kryfo",
+  "@shareRxRedHead": {
+    "description": "rose headline: the signing key is not Kryfo's"
+  },
+  "shareRxRedLine": "Its 4 words aren't Kryfo's. Don't use it. Delete it and get Kryfo again.",
+  "@shareRxRedLine": {
+    "description": "under the rose headline"
+  },
+  "shareRxRedCard": "Kryfo's own words are {words}, on every copy from F-Droid, GitHub and kryfo.app.",
+  "@shareRxRedCard": {
+    "description": "rose card; words are the 4 English words, shown in bold",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "shareAppFile": "Send the app file",
+  "@shareAppFile": {
+    "description": "the way that sends the app file through Android's share sheet; also a sheet title"
+  },
+  "shareWordsAskLine": "Ask them to read out the 4 words their Kryfo shows. These are yours.",
+  "@shareWordsAskLine": {
+    "description": "under \"Same 4 words?\""
+  },
+  "mediaSetPhotosSaved": "{count, plural, =1{{n} photo saved} other{{n} photos saved}}",
+  "@mediaSetPhotosSaved": {
+    "description": "toast after an album's photos were all saved to the device. n is count written in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetVideosSaved": "{count, plural, =1{{n} video saved} other{{n} videos saved}}",
+  "@mediaSetVideosSaved": {
+    "description": "toast after an album's videos were all saved to the device. n is count written in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetItemsSaved": "{count, plural, other{{n} photos and videos saved}}",
+  "@mediaSetItemsSaved": {
+    "description": "toast after an album's photos and videos (both kinds) were all saved. n is count written in the language's digits, always 2 or more",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSetSavedSome": "Saved {saved} of {total}. Open the others in the viewer to save them.",
+  "@mediaSetSavedSome": {
+    "description": "toast when only some of an album's photos and videos were saved. saved and total are numbers in the language's digits",
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "photoQualityAbout": "about {size}",
+  "@photoQualityAbout": {
+    "description": "in the sending sheet's tray, after the count: about how big the picks go when a video is made smaller. size is like 2.4 MB",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHowTitle": "How it works",
+  "@voiceHowTitle": {
+    "description": "voice transcription settings: heading over the card that explains how it works"
+  },
+  "voiceHowWhat": "Voice messages turn into text you can read, right under each one.",
+  "@voiceHowWhat": {
+    "description": "voice transcription explainer: what it does"
+  },
+  "voiceHowHere": "It all runs on this phone, even with no internet. Nothing you hear is sent anywhere.",
+  "@voiceHowHere": {
+    "description": "voice transcription explainer: where it runs, on a phone"
+  },
+  "voiceHowHereDesk": "It all runs on this computer, even with no internet. Nothing you hear is sent anywhere.",
+  "@voiceHowHereDesk": {
+    "description": "voice transcription explainer: where it runs, on a computer"
+  },
+  "voiceHowSize": "The speech model, Whisper, is about {size}. That is what lets it understand many languages offline. It downloads once, on Wi-Fi only unless you change that.",
+  "@voiceHowSize": {
+    "description": "voice transcription explainer: why the speech model is big and how it downloads. size is like 60 MB. Whisper is the model's name, never translated",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHowDelete": "To delete it, tap the bin next to {model}. Transcripts already made stay.",
+  "@voiceHowDelete": {
+    "description": "voice transcription explainer: how to delete the model. model is the name of the Speech model card, as written above it",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCatchUpOne": "{count, plural, =1{{n} new message} other{{n} new messages}}",
+  "@deskCatchUpOne": {
+    "description": "computer toast once it caught up after opening: the new messages, all in one chat. n is the count in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "deskCatchUpMany": "{count, plural, other{{m} new messages in {c} chats}}",
+  "@deskCatchUpMany": {
+    "description": "computer toast once it caught up after opening: new messages in two or more chats. count is the number of chats (2 or more); m and c are the message and chat counts in the language's digits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopCloseRow": "When I close the window",
+  "@desktopCloseRow": {
+    "description": "computer settings row and sheet title: what closing the window does"
+  },
+  "desktopCloseKeep": "Keep running",
+  "@desktopCloseKeep": {
+    "description": "choice for what closing the window does: Kryfo keeps running in the tray. short, also the row's value"
+  },
+  "desktopCloseQuit": "Quit Kryfo",
+  "@desktopCloseQuit": {
+    "description": "choice for what closing the window does: Kryfo quits. short, also the row's value"
+  },
+  "desktopCloseKeepLine": "Kryfo stays in the tray and messages keep arriving.",
+  "@desktopCloseKeepLine": {
+    "description": "under Keep running in the close-window sheet"
+  },
+  "desktopCloseQuitLine": "Kryfo closes. Messages arrive when you open it again.",
+  "@desktopCloseQuitLine": {
+    "description": "under Quit Kryfo in the close-window sheet"
+  },
+  "desktopStartRowWindows": "Start Kryfo with Windows",
+  "@desktopStartRowWindows": {
+    "description": "computer settings switch on Windows: Kryfo starts in the tray when you sign in to Windows"
+  },
+  "shareInChat": "Send in a Kryfo chat",
+  "@shareInChat": {
+    "description": "the way that sends the app file in a kryfo chat; also the sheet title"
+  },
+  "shareInChatHint": "To a contact on the latest Kryfo, who can pass it on",
+  "@shareInChatHint": {
+    "description": "hint under \"Send in a Kryfo chat\": only contacts on the latest version can take it"
+  },
+  "shareChatLimit": "Files stop at 50 MB. Kryfo's own app file is the one that may go past it.",
+  "@shareChatLimit": {
+    "description": "send in a chat sheet: why this one file may be bigger than the chat limit"
+  },
+  "shareChatAppTitle": "Kryfo {version} for Android",
+  "@shareChatAppTitle": {
+    "description": "the app file card in a chat, once checked; version like 0.6.4",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatAppPlain": "Kryfo for Android",
+  "@shareChatAppPlain": {
+    "description": "the app file card before it is downloaded and checked: no version shown yet"
+  },
+  "shareChatNeedsLatest": "Needs the latest Kryfo",
+  "@shareChatNeedsLatest": {
+    "description": "under a contact who cannot take the app file (older Kryfo); yellow"
+  },
+  "shareChatNeedsLatestLine": "{name} needs the latest Kryfo to get this. Once they update, try again.",
+  "@shareChatNeedsLatestLine": {
+    "description": "toast on tapping that contact; name is their name or three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatUnknown": "Kryfo sees their version once they write to you",
+  "@shareChatUnknown": {
+    "description": "under a contact whose Kryfo version is not known yet: it shows once they send a message"
+  },
+  "shareChatUnknownLine": "Kryfo sees which version {name} has once they write to you. Then try again.",
+  "@shareChatUnknownLine": {
+    "description": "toast on tapping that contact; name is their name or three words",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatCantTake": "Their Kryfo can't take app files",
+  "@shareChatCantTake": {
+    "description": "under a contact whose Kryfo is a store or computer build, which never takes the app file; yellow, and the toast on tapping them"
+  },
+  "shareChatOnPhone": "Open it on your phone",
+  "@shareChatOnPhone": {
+    "description": "a linked computer, in place of a received Kryfo app file: only the phone keeps it"
+  },
+  "shareChatNotSent": "Kryfo couldn't confirm this copy's signature, so it stays here.",
+  "@shareChatNotSent": {
+    "description": "toast: the app file did not pass the signature check, so it is not sent or passed on"
+  },
+  "shareChatSending": "Sending · {done} of {total} MB",
+  "@shareChatSending": {
+    "description": "progress under the sent app file; numbers are megabytes",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareChatDownload": "Download · {size}",
+  "@shareChatDownload": {
+    "description": "button on the received app file; size like \"92 MB\"",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatProgress": "{done} of {total} MB",
+  "@shareChatProgress": {
+    "description": "progress under the app file coming in; numbers are megabytes",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareChatNoSpace": "Not enough space. It needs {need}, {free} is free.",
+  "@shareChatNoSpace": {
+    "description": "the phone is too full for the app file; sizes like \"92 MB\"",
+    "placeholders": {
+      "need": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatWords": "Its 4 words: {words}",
+  "@shareChatWords": {
+    "description": "the checked app file's 4 words, in English, separated by spaces",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "shareChatSave": "Save",
+  "@shareChatSave": {
+    "description": "button: save the received app file where the person picks"
+  },
+  "shareChatPass": "Pass it on",
+  "@shareChatPass": {
+    "description": "button: open Share Kryfo offline with the received app file"
+  },
+  "shareChatInstallLine": "Saved files install from your Files app.",
+  "@shareChatInstallLine": {
+    "description": "under the received app file: Kryfo cannot install apps itself"
+  },
+  "shareChatRefused": "This file wasn't signed by Kryfo, so Kryfo deleted it.",
+  "@shareChatRefused": {
+    "description": "line added to a message whose app file failed the signature check and was deleted"
+  },
+  "linkConfirmTitle": "Confirm on your phone",
+  "@linkConfirmTitle": {
+    "description": "screens/home_screen.dart: a linked computer its phone has not confirmed yet, card title"
+  },
+  "linkConfirmLine": "Open Kryfo on your phone. Once it confirms this computer is still linked, your messages send from here.",
+  "@linkConfirmLine": {
+    "description": "screens/home_screen.dart: the same card, what to do on the phone"
+  },
+  "devicesLinkOwnWarning": "Only link a computer you own and have in front of you. Anyone you link can read and send all your messages.",
+  "@devicesLinkOwnWarning": {
+    "description": "screens/link_screens.dart: the plain warning on the phone before it confirms the numbers of a computer being linked"
+  },
+  "devicesNewComputerNotice": "New computer linked",
+  "@devicesNewComputerNotice": {
+    "description": "a computer was just linked to the account: home card title and notification title"
+  },
+  "devicesNewComputerShade": "It can read and send your messages. If it isn't yours, open Kryfo and remove it.",
+  "@devicesNewComputerShade": {
+    "description": "notifications.dart: the notification on the phone after a computer was linked"
+  },
+  "notesSyncedWithDevices": "Synced with your devices",
+  "@notesSyncedWithDevices": {
+    "description": "home and note to self: the notes reach the phone and every linked computer"
+  },
+  "pcUpdateReadyTitle": "Kryfo {version} is ready",
+  "@pcUpdateReadyTitle": {
+    "description": "widgets/update_card.dart: computer only, card title once the update is downloaded and checked",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.6.5"
+      }
+    }
+  },
+  "pcUpdateReadyLine": "Downloaded and checked. Kryfo restarts to update.",
+  "@pcUpdateReadyLine": {
+    "description": "widgets/update_card.dart: computer only, line under the title; Update quits, installs and reopens Kryfo"
+  },
+  "pcUpdateNow": "Update",
+  "@pcUpdateNow": {
+    "description": "widgets/update_card.dart: computer only, button that installs the downloaded update"
+  },
+  "pcUpdateLater": "Later",
+  "@pcUpdateLater": {
+    "description": "widgets/update_card.dart: computer only, button that hides the card until the next start"
+  },
+  "pcUpdateRefused": "This download didn't match the signed release, so nothing was installed. Get Kryfo from the download page.",
+  "@pcUpdateRefused": {
+    "description": "widgets/update_card.dart: computer only, the download did not match the signed sums and was refused"
+  },
+  "pcUpdateNoFolder": "Kryfo can't update its own folder here. The download page has the new version.",
+  "@pcUpdateNoFolder": {
+    "description": "widgets/update_card.dart: linux only, the app's folder cannot be written, the download page opens"
+  },
+  "pcUpdateCouldNotStart": "Couldn't start the update. Try again in a moment.",
+  "@pcUpdateCouldNotStart": {
+    "description": "widgets/update_card.dart: computer only, the installer could not be started"
+  },
+  "findNameRow": "Find by @name",
+  "@findNameRow": {
+    "description": "add someone sheet: the row that opens find by @name (an exact lookup of one public name)"
+  },
+  "findNameRowLine": "Look someone up by their public name",
+  "@findNameRowLine": {
+    "description": "add someone sheet: the line under find by @name, what it does"
+  },
+  "findNameHint": "name",
+  "@findNameHint": {
+    "description": "find by @name: the field hint after the fixed @; a public name is a-z, 0-9 and _, so it stays as is"
+  },
+  "findNameShort": "Type at least 3 letters or digits",
+  "@findNameShort": {
+    "description": "find by @name and search: shown while fewer than 3 letters or digits are typed; nothing is asked yet"
+  },
+  "settingsCantStop": "What Kryfo can't stop",
+  "@settingsCantStop": {
+    "description": "screens/settings_screen.dart: last line of the Your protections card, opens the in-app screen of what each protection cannot stop; also that screen's title"
+  },
+  "cantStopLede": "Every feature in Kryfo does what it says. This is where each one ends.",
+  "@cantStopLede": {
+    "description": "screens/cant_stop_screen.dart: the screen's first line, the site's threat.cant.lede"
+  },
+  "cantStopShotsHead": "Screenshot blocking in chats, groups and rooms",
+  "@cantStopShotsHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.h"
+  },
+  "cantStopShotsA11y": "Apps you allowed to read the screen (accessibility apps) can still read the chat.",
+  "@cantStopShotsA11y": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.a11y"
+  },
+  "cantStopShotsMod": "A rooted or modified phone, or a copy of Kryfo changed to ignore the block.",
+  "@cantStopShotsMod": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.mod"
+  },
+  "cantStopShotsDesk": "On Linux computers screenshots can't be blocked. On Windows, Block AI and screenshots covers it.",
+  "@cantStopShotsDesk": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.shots.desk"
+  },
+  "cantStopAiHead": "Block AI and screenshots",
+  "@cantStopAiHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.h"
+  },
+  "cantStopAiA11y": "On Android 8 to 13, apps you gave screen access to (accessibility) can still read Kryfo. From Android 14, only real accessibility tools like TalkBack can.",
+  "@cantStopAiA11y": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.a11y"
+  },
+  "cantStopAiGemini": "Gemini's newer screen automation (Android 16, some Pixel and Galaxy phones) only works in apps you pick, and Kryfo isn't one of them. We haven't been able to test it yet.",
+  "@cantStopAiGemini": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.gemini"
+  },
+  "cantStopAiKeyboard": "Your keyboard app sees what you type, in Kryfo as in every app. Use a keyboard you trust.",
+  "@cantStopAiKeyboard": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.keyboard"
+  },
+  "cantStopAiDesk": "On Windows, Recall and screen capture are blocked. Linux can't block them.",
+  "@cantStopAiDesk": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.ai.desk"
+  },
+  "cantStopIconHead": "Hiding the app icon",
+  "@cantStopIconHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.icon.h"
+  },
+  "cantStopIconApps": "Other apps on your phone can still see that Kryfo is installed.",
+  "@cantStopIconApps": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.icon.apps"
+  },
+  "cantStopIconAndroid": "Android's own dialogs and prompts may show its name.",
+  "@cantStopIconAndroid": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.icon.android"
+  },
+  "cantStopDeviceHead": "Removing a linked device",
+  "@cantStopDeviceHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.device.h"
+  },
+  "cantStopDeviceKept": "A device someone has tampered with may keep the messages it already has.",
+  "@cantStopDeviceKept": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.device.kept"
+  },
+  "cantStopCleanHead": "Cleaning photos and videos",
+  "@cantStopCleanHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.clean.h"
+  },
+  "cantStopCleanMarks": "Invisible watermarks and the camera sensor's own fingerprint stay in the picture.",
+  "@cantStopCleanMarks": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.clean.marks"
+  },
+  "cantStopCleanShown": "What the picture shows (faces, places, reflections) stays too.",
+  "@cantStopCleanShown": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.clean.shown"
+  },
+  "cantStopPassHead": "Passphrase on a computer",
+  "@cantStopPassHead": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.pass.h"
+  },
+  "cantStopPassGuess": "Someone who copies Kryfo's folder can try passphrases on their own computer. Four or more random words hold up; a short passphrase doesn't.",
+  "@cantStopPassGuess": {
+    "description": "screens/cant_stop_screen.dart: the site's threat.cant.pass.guess"
+  },
+  "cantStopOnSite": "Read it on kryfo.app",
+  "@cantStopOnSite": {
+    "description": "screens/cant_stop_screen.dart: last line of the screen, opens kryfo.app/threat#cant-stop in the browser"
+  },
+  "trayVideoDeskLine": "Videos go in full quality from a computer.",
+  "@trayVideoDeskLine": {
+    "description": "send sheet on a computer: videos are not made smaller there"
+  },
+  "fileNeedsTor": "Big files go over Tor. Tap it to send once Tor is connected.",
+  "@fileNeedsTor": {
+    "description": "toast: a file over 15 MB waited for Tor and Tor did not connect; its bubble can be tapped to try again"
+  },
+  "shareKryfoOlder": "Kryfo for older phones",
+  "@shareKryfoOlder": {
+    "description": "share_offline: the 32-bit app file (armeabi-v7a), offered next to the main one on every share screen, as on kryfo.app"
+  },
+  "sharePickFirst": "Pick the first one. If it won't install, try the other.",
+  "@sharePickFirst": {
+    "description": "share_offline: one line under the two app files on every share screen and the download page"
+  },
+  "shareNameSize": "{name} · {size}",
+  "@shareNameSize": {
+    "description": "share_offline: an app file and its size, as \"Kryfo · 93 MB\"",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareGetFirst": "Get it first · {size}",
+  "@shareGetFirst": {
+    "description": "share_offline: the button on the missing app file, gets it once over Tor before it can be shared",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "shareOlderHint": "For phones the first one won't install on",
+  "@shareOlderHint": {
+    "description": "share_offline, computer: the hint under \"Android · older phones\" (the 32-bit file)"
+  },
+  "shareFetchSpacePhone": "Not enough space on this phone",
+  "@shareFetchSpacePhone": {
+    "description": "share_offline: getting the other app file stopped, the phone is full"
+  },
+  "shareGetFirstAbout": "Get it first · about {size}",
+  "@shareGetFirstAbout": {
+    "description": "share_offline: the button on the missing app file before its real size is known (an estimate)",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "nameOfferTitle": "Get an @name",
+  "@nameOfferTitle": {
+    "description": "add sheet row, profile row and the card title: the offer of a public @name"
+  },
+  "nameOfferLine": "So people can add you by name",
+  "@nameOfferLine": {
+    "description": "add sheet row and profile row: the line under \"Get an @name\""
+  },
+  "nameOfferYours": "Your @name",
+  "@nameOfferYours": {
+    "description": "profile: the line under your claimed @name"
+  },
+  "handleRemoveLock": "Nobody can claim @{handle} for 30 days.",
+  "@handleRemoveLock": {
+    "description": "remove @name sheet: a second sentence, shown once the registry locks released names",
+    "placeholders": {
+      "handle": {
+        "type": "Object"
+      }
+    }
+  },
+  "handleRemoved": "@{handle} removed",
+  "@handleRemoved": {
+    "description": "toast after an @name is removed",
+    "placeholders": {
+      "handle": {
+        "type": "Object"
+      }
+    }
+  },
+  "handleListOff": "Off: people can still add you by typing your exact @name.",
+  "@handleListOff": {
+    "description": "handle screen, show me in search switch off: what off means"
+  },
+  "handleListOn": "On: your @name shows up when people type part of it in search.",
+  "@handleListOn": {
+    "description": "handle screen, show me in search switch on: what on means"
+  },
+  "handleTakeBack": "You let this go lately. Only you can take it back.",
+  "@handleTakeBack": {
+    "description": "handle screen: the typed name is one this phone let go in the last 30 days; only it can claim it again"
+  },
+  "contactWhoTheyAre": "Who they are",
+  "@contactWhoTheyAre": {
+    "description": "screens/contact_screen.dart: section over the card with their three words and the safety number"
+  },
+  "contactWordsAreTheirs": "Their three words. The safety number proves it is them.",
+  "@contactWordsAreTheirs": {
+    "description": "screens/contact_screen.dart: under their three words in that card"
   }
 }

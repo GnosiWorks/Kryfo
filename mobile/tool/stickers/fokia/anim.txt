@@ -5,6 +5,9 @@
 # ends at rest, so the first frame is the svg and each loop closes on itself.
 #
 #   sticker NN name loop=MS emoji=E since=N   no loop: a still, not offered yet
+#   ... retired                               a still, no longer offered: sent
+#                                             ones still draw. its motion stays
+#                                             below but is not compiled
 #   node NAME SELECTOR @x,y pivot=P           a moving part; @x,y is the first
 #                                             point of the selection, checked
 #   PROP TARGET t:v t:v:ease ... ease=E       PROP x y rot sx sy scale alpha
@@ -233,7 +236,7 @@ sticker 09 opa loop=2400 emoji=🎉 since=1
   tuft 60
   tuft 1260
 
-sticker 10 bravo loop=2600 emoji=👏 since=1
+sticker 10 bravo loop=2600 emoji=👏 since=1 retired
   # applause: the paw with the mask rocks, the other pats the belly, the
   # stars twinkle and the head nods along
   node mask  flipper_right[3:7]  @420,298  pivot=420,298
@@ -265,7 +268,7 @@ sticker 11 on-my-way loop=2000 emoji=🏃 since=1
   sy    line3 0:1 415:1 615:1.25:out 915:1:inout 1415:1 1615:1.25:out 1915:1:inout
   blink 1500
 
-sticker 12 hungry loop=2400 emoji=🤤 since=1
+sticker 12 hungry loop=2400 emoji=🤤 since=1 retired
   # the fish flaps in the paws, the seal stares at it, licks its lips and
   # drools
   node fish  root[4:13]  @296,340  pivot=240,338
@@ -282,7 +285,7 @@ sticker 12 hungry loop=2400 emoji=🤤 since=1
   look 1200 0,0 1200
   blink 1900
 
-sticker 13 santorini loop=3000 emoji=🌅 since=1
+sticker 13 santorini loop=3000 emoji=🌅 since=1 retired
   # afloat at sunset, asleep: the ring bobs and rocks, the sun glows, the
   # sea lines drift, the nap bubble swells and shrinks. uneven swings take
   # time in step with their size, so the speed holds through rest
@@ -383,7 +386,7 @@ sticker 18 screenshot loop=2000 emoji=📸 since=1
   shiver pupr 1 90 100 370 prop=x
   shiver pupr 1 90 1100 1370 prop=x
 
-sticker 19 going-dark loop=2400 emoji=🕳️ since=1
+sticker 19 going-dark loop=2400 emoji=🕳️ since=1 retired
   # the seal is gone below; the flippers wave, drops fall back in, bubbles rise
   node flipl tail[0]     @248,372  pivot=248,374
   node flipr tail[1]     @264,372  pivot=264,374
@@ -532,7 +535,7 @@ sticker 25 three-hops loop=2400 emoji=📨 since=1
   sy    wink  800:1 920:0.82 1100:1 !
   rot   head  0:0 800:0 1050:1.5 1300:0  pivot=neck
 
-sticker 26 evil-eye loop=2400 emoji=🧿 since=1
+sticker 26 evil-eye loop=2400 emoji=🧿 since=1 retired
   # holds up the charm, which sways on the paw and looks around; a wink.
   # the charm and its sparkle ride the arm, then sway about the paw. the
   # arm dips with the charm's left swing only: swung away from the head,
@@ -586,8 +589,8 @@ sticker 29 kafenio loop=2800 emoji=☕ since=1
   # steam curls up and the cup tips for a sip. the steam tips with the cup
   # and stretches from its foot in place of rising and fading: its outline
   # is joined to the cup's
-  node beads  flipper_left[0:17]   @90.8,403.9  pivot=128,318
-  node tassel flipper_left[15:17]  @122,450     pivot=128,450
+  node beads  flipper_left[0:19]   @126,318     pivot=128,318
+  node tassel flipper_left[17:19]  @122,450     pivot=128,450
   node cup    flipper_right[0:7]   @412,314     pivot=392,318
   node steam  flipper_right[6]     @404,244     pivot=412,244
   sway beads 7

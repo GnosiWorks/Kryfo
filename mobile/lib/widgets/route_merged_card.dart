@@ -51,7 +51,11 @@ class RouteMergedCard extends StatelessWidget {
                   header: true,
                   child: Text(
                     l10n.homeMergedTitle,
-                    style: HaloType.sans(size: 17, weight: FontWeight.w600),
+                    style: HaloType.serif(
+                      size: 17,
+                      weight: FontWeight.w500,
+                      height: 1.5,
+                    ),
                   ),
                 ),
               ),

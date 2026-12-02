@@ -139,7 +139,7 @@ object FileTransfers {
         if (!plain && !text.isNullOrEmpty()) b.setContentText(text)
         if (total > 0) b.setProgress(total, done.coerceIn(0, total), false)
         else b.setProgress(0, 0, true)
-        if (!plain) b.setColor(0xFFF59E0B.toInt())
+        if (!plain) b.setColor(0xFFE58A2B.toInt())
         val n = b.build()
         note = n
         val nm = context.getSystemService(NotificationManager::class.java)

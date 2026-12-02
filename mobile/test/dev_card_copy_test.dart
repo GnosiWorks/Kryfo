@@ -27,7 +27,7 @@ import 'dev_chat_fakes.dart';
 import 'mem_db.dart';
 import 'signal_kit.dart';
 
-const _words = 'scare-raven-rare';
+const _words = 'brave-otter-mild';
 final _fc = '09' * 32;
 
 // the engine as the card reaches it: the main identity's first-contact

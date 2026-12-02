@@ -15,12 +15,13 @@ const deskWordKeys = [
   'backupMoveReachedTitle',
   'backupMoveReachedLine',
   'backupNoSpace',
+  'commonPhoneFull',
+  'bridgesClockWrong',
+  'bridgesClockWrongFix',
   'backupMoveHiddenStay',
-  'chatItDisappearsWithNo',
   'chatGifFromPhone',
   'chatJustForYouNever',
   'chatEveryMessageHereIs',
-  'chatAlbumItDisappearsWithNo',
   'chatShotsWhenTheyUpdate',
   'roomShotsBlocked',
   'roomShotsAlwaysOn',
@@ -33,9 +34,7 @@ const deskWordKeys = [
   'contactMessagesAndContactGone',
   'contactEveryMessageAndThe',
   'donateGivesReceipt',
-  'groupChatItDisappearsWithNo',
   'groupChatGifFromPhone',
-  'groupChatAlbumItDisappearsWithNo',
   'groupInfoEveryMessageHereIs',
   'groupInfoEverythingInItIs',
   'groupInfoLeaveGroupLine',
@@ -111,6 +110,8 @@ const deskWordKeys = [
   'translatePackTitle',
   'translatePackLine',
   'translatePackLineTwo',
+  'translatePackLineFast',
+  'translatePackLineTwoFast',
   'translateWaitsWifi',
   'translateLanguagesHint',
   'translatePackNoLib',
@@ -119,6 +120,7 @@ const deskWordKeys = [
   'translateFailNoEngine',
   'translateSettingsHint',
   'translatePrivacyNote',
+  'translatePrivacyNoteFast',
   'translatePrivacyKept',
   'voiceModelPrivacy',
   'voiceKeptNote',
@@ -190,8 +192,6 @@ extension DeskWords on AppLocalizations {
       onDesktop ? backupNoSpaceDesk : backupNoSpace;
   String get backupMoveHiddenStayShown =>
       onDesktop ? backupMoveHiddenStayDesk : backupMoveHiddenStay;
-  String get chatItDisappearsWithNoShown =>
-      onDesktop ? chatItDisappearsWithNoDesk : chatItDisappearsWithNo;
   String get chatGifFromPhoneShown =>
       onDesktop ? chatGifFromPhoneDesk : chatGifFromPhone;
   String get chatJustForYouNeverShown =>
@@ -214,8 +214,6 @@ extension DeskWords on AppLocalizations {
       onDesktop ? groupShotsStartedDesk : groupShotsStarted;
   String get chatShotsWhenTheyUpdateShown =>
       onDesktop ? chatShotsWhenTheyUpdateDesk : chatShotsWhenTheyUpdate;
-  String get chatAlbumItDisappearsWithNoShown =>
-      onDesktop ? chatAlbumItDisappearsWithNoDesk : chatAlbumItDisappearsWithNo;
   String get contactStaysOnThisPhoneShown =>
       onDesktop ? contactStaysOnThisPhoneDesk : contactStaysOnThisPhone;
   String get contactMessagesAndContactGoneShown => onDesktop
@@ -225,13 +223,8 @@ extension DeskWords on AppLocalizations {
       onDesktop ? contactEveryMessageAndTheDesk : contactEveryMessageAndThe;
   String get donateGivesReceiptShown =>
       onDesktop ? donateGivesReceiptDesk : donateGivesReceipt;
-  String get groupChatItDisappearsWithNoShown =>
-      onDesktop ? groupChatItDisappearsWithNoDesk : groupChatItDisappearsWithNo;
   String get groupChatGifFromPhoneShown =>
       onDesktop ? groupChatGifFromPhoneDesk : groupChatGifFromPhone;
-  String get groupChatAlbumItDisappearsWithNoShown => onDesktop
-      ? groupChatAlbumItDisappearsWithNoDesk
-      : groupChatAlbumItDisappearsWithNo;
   String get groupInfoEveryMessageHereIsShown =>
       onDesktop ? groupInfoEveryMessageHereIsDesk : groupInfoEveryMessageHereIs;
   String get groupInfoEverythingInItIsShown =>
@@ -396,6 +389,16 @@ extension DeskWords on AppLocalizations {
   ) => onDesktop
       ? translatePackLineTwoDesk(language, other, size)
       : translatePackLineTwo(language, other, size);
+  String translatePackLineFastShown(Object language, Object size) => onDesktop
+      ? translatePackLineFastDesk(language, size)
+      : translatePackLineFast(language, size);
+  String translatePackLineTwoFastShown(
+    Object language,
+    Object other,
+    Object size,
+  ) => onDesktop
+      ? translatePackLineTwoFastDesk(language, other, size)
+      : translatePackLineTwoFast(language, other, size);
   String get translateWaitsWifiShown =>
       onDesktop ? translateWaitsWifiDesk : translateWaitsWifi;
   String get translateLanguagesHintShown =>
@@ -408,12 +411,15 @@ extension DeskWords on AppLocalizations {
       onDesktop ? translateSettingsHintDesk : translateSettingsHint;
   String get translatePrivacyNoteShown =>
       onDesktop ? translatePrivacyNoteDesk : translatePrivacyNote;
+  String get translatePrivacyNoteFastShown =>
+      onDesktop ? translatePrivacyNoteFastDesk : translatePrivacyNoteFast;
   String get translatePrivacyKeptShown =>
       onDesktop ? translatePrivacyKeptDesk : translatePrivacyKept;
   String get voiceModelPrivacyShown =>
       onDesktop ? voiceModelPrivacyDesk : voiceModelPrivacy;
   String get voiceKeptNoteShown =>
       onDesktop ? voiceKeptNoteDesk : voiceKeptNote;
+  String get voiceHowHereShown => onDesktop ? voiceHowHereDesk : voiceHowHere;
   String get notificationsLeadShown =>
       onDesktop ? notificationsLeadDesk : notificationsLead;
   String get photoOnlyHereShown =>
@@ -501,4 +507,10 @@ extension DeskWords on AppLocalizations {
       : toolsEverythingHereHappensOn;
   String get toolsPickAPhotoAndShown =>
       onDesktop ? toolsPickAPhotoAndDesk : toolsPickAPhotoAnd;
+  String get commonPhoneFullShown =>
+      onDesktop ? commonPhoneFullDesk : commonPhoneFull;
+  String get bridgesClockWrongShown =>
+      onDesktop ? bridgesClockWrongDesk : bridgesClockWrong;
+  String get bridgesClockWrongFixShown =>
+      onDesktop ? bridgesClockWrongFixDesk : bridgesClockWrongFix;
 }

@@ -4,13 +4,16 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../theme.dart';
+import '../wide/read_width.dart' show DeskPage;
 import '../widgets/stagger_in.dart';
 import '../widgets/press_scale.dart';
+import '../widgets/seal_mark.dart' show VerifiedSeal;
 import '../widgets/swap.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/not_them.dart';
+import '../widgets/copied_mark.dart';
 import '../devchat/dev_gate.dart' show isDevId;
-import '../widgets/motion.dart' show kHouseCurve, motionStill;
+import '../widgets/motion.dart' show motionStill;
 import '../main.dart' show session, appState, AppStateOutbox, AppStateRefresh;
 import '../l10n/l10n.dart';
 
@@ -137,133 +140,163 @@ class _KeyVerificationScreenState extends State<KeyVerificationScreen> {
     final none = _read1 && _key.isEmpty;
     return Scaffold(
       backgroundColor: HaloColors.surface,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 8, 4),
-              child: Row(
-                children: [
-                  IconButton(
-                    tooltip: l10n.commonBack,
-                    icon: Icon(
-                      Icons.chevron_left,
-                      color: HaloColors.text2,
-                      size: 26,
+      body: DeskPage(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 8, 4),
+                child: Row(
+                  children: [
+                    IconButton(
+                      tooltip: l10n.commonBack,
+                      icon: Icon(
+                        Icons.chevron_left,
+                        color: HaloColors.text2,
+                        size: 26,
+                      ),
+                      onPressed: () => Navigator.of(context).pop(),
                     ),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                  Expanded(
-                    child: Text(
-                      l10n.keyVerificationSafetyNumber,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: HaloType.pageTitle(),
+                    Expanded(
+                      child: Text(
+                        l10n.keyVerificationSafetyNumber,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: HaloType.pageTitle(),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                children: [
-                  StaggerIn(
-                    index: 0,
-                    child: Text(
-                      l10n.keyVerificationWith(widget.peerName),
-                      style: HaloType.sans(size: 14, color: HaloColors.text),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                  children: [
+                    StaggerIn(
+                      index: 0,
+                      child: Text(
+                        l10n.keyVerificationWith(widget.peerName),
+                        style: HaloType.sans(size: 14, color: HaloColors.text),
+                      ),
                     ),
-                  ),
-                  EaseSize(
-                    child: _moved
-                        ? Padding(
-                            padding: const EdgeInsets.only(top: 16),
-                            child: Text(
-                              l10n.keyVerificationNewNumber,
-                              style: HaloType.sans(
-                                size: 13.5,
-                                color: HaloColors.warnText,
-                                height: 1.45,
-                              ),
-                            ),
-                          )
-                        : const SizedBox(width: double.infinity),
-                  ),
-                  const SizedBox(height: 24),
-                  StaggerIn(
-                    index: 1,
-                    // a new key is a new number: it assembles again
-                    child: FadeSwap(
-                      child: !_read1
-                          ? const SizedBox(key: ValueKey('wait'), height: 140)
-                          : none
+                    EaseSize(
+                      child: _moved
                           ? Padding(
-                              key: const ValueKey('none'),
-                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              padding: const EdgeInsets.only(top: 16),
                               child: Text(
-                                l10n.keyVerificationNoKeyYet(widget.peerName),
+                                l10n.keyVerificationNewNumber,
                                 style: HaloType.sans(
-                                  size: 15,
-                                  color: HaloColors.text,
-                                  height: 1.5,
+                                  size: 13.5,
+                                  color: HaloColors.warnText,
+                                  height: 1.45,
                                 ),
                               ),
                             )
-                          : SafetyNumberCard(
-                              key: ValueKey(_key),
-                              groups: groups,
-                              verified: _verified,
-                              celebrate: _tapped,
-                            ),
+                          : const SizedBox(width: double.infinity),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  if (!none)
+                    const SizedBox(height: 24),
                     StaggerIn(
-                      index: 4,
-                      child: Text(
-                        l10n.keyVerificationCompareAll(widget.peerName),
-                        style: HaloType.sans(
-                          size: 13,
-                          color: HaloColors.text,
-                          height: 1.5,
-                        ),
-                      ),
-                    ),
-                  const SizedBox(height: 28),
-                  if (!none)
-                    StaggerIn(
-                      index: 6,
-                      child: _VerifyButton(
-                        verified: _verified,
-                        onTap: _read1 ? _toggle : () {},
-                      ),
-                    ),
-                  // the number they read out is another: not them. a
-                  // verified number matched, and the developer is pinned
-                  if (!isDevId(widget.peerHaloId))
-                    StaggerIn(
-                      index: 7,
-                      child: EaseSize(
-                        child: _read1 && !none && !_verified
+                      index: 1,
+                      // a new key is a new number: it assembles again
+                      child: FadeSwap(
+                        child: !_read1
+                            ? const SizedBox(key: ValueKey('wait'), height: 140)
+                            : none
                             ? Padding(
-                                padding: const EdgeInsets.only(top: 14),
-                                child: NotThemFold(
-                                  key: ValueKey('not-them-$_key'),
-                                  peer: widget.peerHaloId,
-                                  keyHex: _key,
-                                  open: widget.notThemOpen,
+                                key: const ValueKey('none'),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
+                                child: Text(
+                                  l10n.keyVerificationNoKeyYet(widget.peerName),
+                                  style: HaloType.sans(
+                                    size: 15,
+                                    color: HaloColors.text,
+                                    height: 1.5,
+                                  ),
                                 ),
                               )
-                            : const SizedBox(width: double.infinity),
+                            : SafetyNumberCard(
+                                key: ValueKey(_key),
+                                groups: groups,
+                                verified: _verified,
+                                celebrate: _tapped,
+                              ),
                       ),
                     ),
-                ],
+                    // the number as it reads, to send over another channel
+                    EaseSize(
+                      child: _read1 && !none
+                          ? Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: _CopyNumber(number: groups.join(' ')),
+                              ),
+                            )
+                          : const SizedBox(width: double.infinity, height: 24),
+                    ),
+                    if (!none)
+                      StaggerIn(
+                        index: 4,
+                        child: Text(
+                          l10n.keyVerificationCompareAll(widget.peerName),
+                          style: HaloType.sans(
+                            size: 13,
+                            color: HaloColors.text,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                    if (!none)
+                      StaggerIn(
+                        index: 5,
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: Text(
+                            l10n.keyVerificationOtherChannel,
+                            style: HaloType.sans(
+                              size: 13,
+                              color: HaloColors.text,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 28),
+                    if (!none)
+                      StaggerIn(
+                        index: 6,
+                        child: _VerifyButton(
+                          verified: _verified,
+                          onTap: _read1 ? _toggle : () {},
+                        ),
+                      ),
+                    // the number they read out is another: not them. a
+                    // verified number matched, and the developer is pinned
+                    if (!isDevId(widget.peerHaloId))
+                      StaggerIn(
+                        index: 7,
+                        child: EaseSize(
+                          child: _read1 && !none && !_verified
+                              ? Padding(
+                                  padding: const EdgeInsets.only(top: 14),
+                                  child: NotThemFold(
+                                    key: ValueKey('not-them-$_key'),
+                                    peer: widget.peerHaloId,
+                                    keyHex: _key,
+                                    open: widget.notThemOpen,
+                                  ),
+                                )
+                              : const SizedBox(width: double.infinity),
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -392,6 +425,80 @@ class _SafetyNumberCardState extends State<SafetyNumberCard>
   }
 }
 
+// copy, as the me tab's rows have it: the glyph turns to a tick for a moment
+class _CopyNumber extends StatefulWidget {
+  final String number;
+  const _CopyNumber({required this.number});
+  @override
+  State<_CopyNumber> createState() => _CopyNumberState();
+}
+
+class _CopyNumberState extends State<_CopyNumber> {
+  int _copies = 0;
+  bool _down = false;
+
+  void _set(bool v) {
+    if (_down != v) setState(() => _down = v);
+  }
+
+  void _copy() {
+    copySensitive(widget.number);
+    HapticFeedback.selectionClick();
+    setState(() => _copies++);
+    showHaloToast(
+      context,
+      l10n.profileCopied(l10n.keyVerificationSafetyNumber),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    return Semantics(
+      button: true,
+      label: l10n.commonCopy,
+      onTap: _copy,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => _set(true),
+        onTapUp: (_) => _set(false),
+        onTapCancel: () => _set(false),
+        onTap: _copy,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: AnimatedContainer(
+            duration: still
+                ? Duration.zero
+                : Duration(milliseconds: _down ? 60 : 220),
+            curve: Curves.easeOut,
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 12, 6),
+            decoration: BoxDecoration(
+              color: HaloColors.amber.withValues(alpha: _down ? 0.07 : 0),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CopiedMark(copies: _copies),
+                const SizedBox(width: 6),
+                Text(
+                  l10n.commonCopy,
+                  style: HaloType.sans(
+                    size: 13,
+                    weight: FontWeight.w500,
+                    color: HaloColors.text,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _VerifyButton extends StatelessWidget {
   final bool verified;
   final VoidCallback onTap;
@@ -420,20 +527,7 @@ class _VerifyButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 260),
-              switchInCurve: kHouseCurve,
-              transitionBuilder: (child, anim) =>
-                  MediaQuery.of(context).disableAnimations
-                  ? FadeTransition(opacity: anim, child: child)
-                  : ScaleTransition(scale: anim, child: child),
-              child: Icon(
-                verified ? Icons.verified_user : Icons.verified_user_outlined,
-                key: ValueKey(verified),
-                size: 18,
-                color: verified ? HaloColors.green : HaloColors.text2,
-              ),
-            ),
+            _VerifyMark(verified: verified),
             const SizedBox(width: 10),
             // the new words rise in, and a long label wraps instead of
             // running off the card
@@ -457,6 +551,42 @@ class _VerifyButton extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+// the shield gives way to the seal: its edge draws, then the tick. a seal
+// already there when the screen opens shows whole; unmarking brings the
+// shield straight back
+class _VerifyMark extends StatefulWidget {
+  final bool verified;
+  const _VerifyMark({required this.verified});
+  @override
+  State<_VerifyMark> createState() => _VerifyMarkState();
+}
+
+class _VerifyMarkState extends State<_VerifyMark> {
+  bool _draw = false;
+
+  @override
+  void didUpdateWidget(_VerifyMark old) {
+    super.didUpdateWidget(old);
+    if (widget.verified != old.verified) _draw = widget.verified;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.verified) {
+      return Icon(
+        Icons.verified_user_outlined,
+        size: 18,
+        color: HaloColors.text2,
+      );
+    }
+    return VerifiedSeal(
+      key: const ValueKey('seal'),
+      color: HaloColors.green,
+      draw: _draw,
     );
   }
 }

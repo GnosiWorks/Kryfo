@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/hex"
 	"net"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -92,7 +93,14 @@ func TestTheStartWaitsForTorBeforeItsTurns(t *testing.T) {
 
 // the batch of the chats on top of the list takes the start's free turn,
 // on every relay; every other socket, a hidden chat's too, waits its own
-func TestTheFirstChatsBatchGoesFirst(t *testing.T) {
+func TestTheFirstChatsBatchGoesFirst(t *testing.T) { firstBatchGoesFirst(t, 24) }
+
+// at the app's public cap of 8 with eleven addresses: the first batch's
+// chats, heard latest as the top of a chat list is, stay live on the
+// public relay and go first there too
+func TestTheFirstChatsBatchGoesFirstAtTheRealCap(t *testing.T) { firstBatchGoesFirst(t, 8) }
+
+func firstBatchGoesFirst(t *testing.T, liveCap int) {
 	own, pub := newRelayStandIn(t, 0), newRelayStandIn(t, 0)
 	useStandIns(t, modeFast, nil, own, pub)
 	freshInbox(t)
@@ -104,6 +112,9 @@ func TestTheFirstChatsBatchGoesFirst(t *testing.T) {
 		runnersGone(t)
 		subSpread, ownStartSpread = old, oldOwn
 	})
+	// at 24 every address here is live on the public relay; at 8 the rank
+	// (pins, then latest heard) decides, and the first batch is heard latest
+	setLiveCap(t, liveCap, time.Hour)
 
 	// seats as a start before this one gave them: batch 0 full, batch 1 two
 	var peers []xid
@@ -118,6 +129,21 @@ func TestTheFirstChatsBatchGoesFirst(t *testing.T) {
 	first := batchLane(contactSet(mainIdent), 1)
 	if len(byBatch[first]) != 2 {
 		t.Fatalf("batch 1 has %d", len(byBatch[first]))
+	}
+	// what each address last read, as the anchor files hold it: the first
+	// batch's chats an hour ago, the others two days ago
+	now := time.Now().Unix()
+	for l, rcvs := range byBatch {
+		for _, r := range rcvs {
+			at := now - 2*86400
+			if l == first {
+				at = now - 3600
+			}
+			_, last := addressFiles(r)
+			if err := vWrite(last, []byte(strconv.FormatInt(at, 10))); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
 	// the two latest chats are in batch 1, the third in batch 0: the batch
 	// with most of them goes first

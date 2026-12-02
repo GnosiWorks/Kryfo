@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- written by tool/arb_android.py from lib/l10n/app_am.arb -->
+<resources>
+    <string name="service_title">Kryfo በርቷል</string>
+    <string name="service_text">መልእክቶች እንዲደርሱ የተመሰጠረው መስመርዎ ክፍት ሆኖ ይቆያል</string>
+    <string name="channel_name">ተገናኝቶ መቆየት</string>
+    <string name="channel_description">Kryfo ተዘግቶ እያለ የተመሰጠሩ መልእክቶች እንዲደርሱ እንደተገናኘ ያቆየዋል። ይህን ማጥፋት መድረስን ያቆማል።</string>
+    <string name="icon_notes">ማስታወሻዎች</string>
+    <string name="icon_weather">የአየር ሁኔታ</string>
+    <string name="icon_tasks">ተግባራት</string>
+    <string name="icon_news">ዜና</string>
+    <string name="service_title_plain">ንቁ</string>
+</resources>

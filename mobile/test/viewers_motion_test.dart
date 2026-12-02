@@ -128,6 +128,20 @@ void main() {
       }
     });
 
+    testWidgets('its controls clear the bars at every edge size', (t) async {
+      final sem = t.ensureSemantics();
+      for (final s in edgeSizesNoKeyboard) {
+        barsEdge(t, s);
+        await open(t);
+        await settles(t);
+        expect(find.byType(PhotoViewer), findsOneWidget);
+        expectClearOfBars(t, reason: s.name);
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 1));
+      }
+      sem.dispose();
+    });
+
     testWidgets('a tap flies it home and nothing is left moving', (t) async {
       await open(t);
       await settles(t);
@@ -160,7 +174,12 @@ void main() {
         await open(t, still: still);
         await settles(t);
         // on the photo, off its middle
-        final photo = t.renderObject<RenderBox>(find.byType(InteractiveViewer));
+        final photo = t.renderObject<RenderBox>(
+          find.descendant(
+            of: find.byType(PhotoViewer),
+            matching: find.byType(RawImage),
+          ),
+        );
         final at = photo.localToGlobal(
           photo.size.center(Offset.zero) +
               Offset(photo.size.width / 4, photo.size.height / 4),
@@ -213,9 +232,17 @@ void main() {
       await t.runAsync(() => precacheImage(wide, ctx));
       await t.tap(find.byKey(const ValueKey('thumb')));
       await settles(t);
-      final box = t.renderObject<RenderBox>(find.byType(InteractiveViewer));
-      final top = box.localToGlobal(Offset.zero).dy;
-      expect(top, greaterThan(100), reason: 'black above the photo');
+      final viewer = t.renderObject<RenderBox>(find.byType(InteractiveViewer));
+      final pic = t.renderObject<RenderBox>(
+        find.descendant(
+          of: find.byType(PhotoViewer),
+          matching: find.byType(RawImage),
+        ),
+      );
+      // the photo's box at 1x, where the viewer has it
+      final box =
+          viewer.globalToLocal(pic.localToGlobal(Offset.zero)) & pic.size;
+      expect(box.top, greaterThan(100), reason: 'black above the photo');
       await doubleTap(t, const Offset(180, 60));
       await settles(t);
       expect(scaleOf(t), closeTo(2.5, 0.01));
@@ -223,12 +250,10 @@ void main() {
           .widget<InteractiveViewer>(find.byType(InteractiveViewer))
           .transformationController!
           .value;
-      final shown = MatrixUtils.transformRect(m, Offset.zero & box.size);
-      // the photo still fills the box it is drawn in
-      expect(
-        shown.intersect(Offset.zero & box.size).height,
-        closeTo(box.size.height, 0.5),
-      );
+      final shown = MatrixUtils.transformRect(m, box);
+      // the photo still covers the box it sat in
+      expect(shown.intersect(box).height, closeTo(box.height, 0.5));
+      expect(shown.width, greaterThan(box.width));
     });
 
     testWidgets('zoomed, a tap brings the whole photo back and does not '
@@ -460,6 +485,37 @@ void main() {
         await t.pump(const Duration(milliseconds: 400));
         expect(find.bySemanticsLabel(l10n.commonClose), findsWidgets);
         expectClearOfBars(t, reason: 'nav $nav top $top');
+        await t.tap(find.bySemanticsLabel(l10n.commonClose).first);
+        await t.pumpAndSettle();
+      }
+    });
+
+    testWidgets('its controls clear the bars at every edge size', (t) async {
+      for (final s in edgeSizesNoKeyboard) {
+        barsEdge(t, s);
+        quiet(t);
+        player(t);
+        await t.pumpWidget(
+          host(
+            Builder(
+              builder: (ctx) => GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => openVideo(ctx, path: '/nowhere/clip.mp4'),
+                child: const SizedBox(width: 100, height: 60),
+              ),
+            ),
+          ),
+        );
+        await t.tap(find.byType(GestureDetector).first);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 400));
+        await t.pump(const Duration(milliseconds: 600));
+        // paused, every control is up
+        await t.tap(find.bySemanticsLabel(l10n.videoViewerPause));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 400));
+        expect(find.bySemanticsLabel(l10n.commonClose), findsWidgets);
+        expectClearOfBars(t, reason: s.name);
         await t.tap(find.bySemanticsLabel(l10n.commonClose).first);
         await t.pumpAndSettle();
       }

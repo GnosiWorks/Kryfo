@@ -87,6 +87,7 @@ var devErrNames = []struct {
 	{devices.ErrPhone, "phone"},
 	{devices.ErrMalformed, "malformed"},
 	{errNoShim, "no_shim"},
+	{errSendHeld, "held"},
 }
 
 func devErrName(err error) string {
@@ -308,6 +309,10 @@ func (d *devState) call(op string, a *devArgs, out *devOut) error {
 		return d.ownRestored(a, out)
 	case "own_leaving":
 		return d.ownLeaving(a)
+	case "own_ask":
+		return d.ownAsk(a, out)
+	case "own_asked":
+		return d.ownAsked(a)
 	case "drop_peers":
 		return d.dropPeers(a, out)
 	case "listen_keys":

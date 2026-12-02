@@ -27,6 +27,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'desktop/desktop_mode.dart'
     show desktopLetGo, desktopWipeKeys, onDesktop, rawFiles;
 import 'dlog.dart';
+import 'share_offline/share_api.dart' show stopAllSharing;
 import 'drafts.dart' show forgetAllDrafts;
 import 'home_drafts.dart' show HomeDrafts;
 import 'share_targets.dart' show shareTargets;
@@ -75,13 +76,14 @@ Future<void> get wipeShredding => _shredding;
 // settings. a wipe from the lock screen or from a quiet session makes no
 // network call at all. [afterErase] runs once the keys, prefs and files are
 // gone and before the engine is taken off the network (a linked device's
-// last word to its phone, sealed before the wipe began), a few seconds at
+// last word to its phone, sealed before the wipe began), [tellWait] at
 // most. [stay]: the process lives on for a page that says what happened,
 // and android's erase and the exit wait for [wipeFinish]. [thenLink]: a
 // computer's next run starts at onboarding's link to a phone
 Future<void> wipeHalo({
   bool releaseHandle = false,
   Future<void> Function()? afterErase,
+  Duration tellWait = kWipeTellWait,
   bool stay = false,
   bool thenLink = false,
 }) async {
@@ -89,6 +91,8 @@ Future<void> wipeHalo({
   // nobody on the everyday identity's behalf
   // the share menu's chats first: android keeps them outside the app
   await shareTargets.wiped();
+  // a share going on stops: its wi-fi and its server
+  await stopAllSharing();
   final release = releaseHandle && !sessionQuiet;
   final handleKey = session.container.key('my_handle');
   haloWiping = true;
@@ -134,7 +138,7 @@ Future<void> wipeHalo({
   final after = afterErase;
   if (after != null) {
     try {
-      await Future.any([after(), Future<void>.delayed(kWipeTellWait)]);
+      await Future.any([after(), Future<void>.delayed(tellWait)]);
     } catch (e) {
       dlog('wipe: the last word not sent (${e.runtimeType})');
     }

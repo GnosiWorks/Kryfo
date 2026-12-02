@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/widgets/file_stack.dart' show FileStack;
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/chat_shots.dart';
+import 'package:kryfo/file_save.dart' show saveReceivedFileForTest;
+import 'package:kryfo/media_save_set.dart' show MediaOut, saveMediaSetForTest;
 import 'package:kryfo/devchat/dev_chat.dart' show devChatTables;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
@@ -31,6 +33,7 @@ import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/transfers.dart';
+import 'package:kryfo/viewer_rules.dart' show savedPhotoName;
 import 'package:kryfo/widgets/album_grid.dart';
 import 'package:kryfo/widgets/file_wait.dart'
     show FileWaitMark, WaitingFileCard;
@@ -60,6 +63,15 @@ class _Db extends DevTestDb {
   var shots = const ChatShots();
   @override
   Future<ChatShots> shotsOf(String peer) async => shots;
+
+  @override
+  Future<List<Map<String, Object?>>> requestsInbox() async => [];
+
+  // a hidden chat's vault holds the peer
+  var holds = false;
+  @override
+  Future<({Map<String, bool> people, Set<String> groups})> heldChats() async =>
+      (people: {if (holds) _peer: true}, groups: <String>{});
 
   Map<String, Object?>? _contact(String id) {
     for (final r in mem.rows('contacts')) {
@@ -272,6 +284,7 @@ void main() {
     bool secure = false,
     bool sent = true,
     bool delivered = true,
+    Map<String, Object?> more = const {},
   }) async {
     final f = File('${docs.path}/p_$id$i.png')..writeAsBytesSync(_png);
     await mem.insert('messages', {
@@ -286,6 +299,7 @@ void main() {
       'delivered': delivered ? 1 : 0,
       'secure': secure ? 1 : 0,
       ...AlbumTag(id, n, i).toRow(),
+      ...more,
     });
   }
 
@@ -507,9 +521,10 @@ void main() {
     await settle(t, 4);
     // the sheet asks once, for the album
     expect(find.text(l10n.albumUnsendTitle), findsOneWidget);
-    // its own line, not the one for a message
+    expect(find.text(l10n.chatUnsendMessage), findsNothing);
+    // deleted for everyone, and nothing about copies
     expect(find.text(l10n.chatAlbumItDisappearsWithNo), findsOneWidget);
-    expect(find.text(l10n.chatItDisappearsWithNo), findsNothing);
+    expect(find.textContaining('saved'), findsNothing);
     await t.tap(find.text(l10n.chatUnsend).last);
     await settle(t, 12);
     final uids = ['out-$_id-0', 'out-$_id-1', 'out-$_id-2'];
@@ -597,6 +612,167 @@ void main() {
     await settle(t, 4);
     expect(offered(t), contains(l10n.commonShare));
     await devClose(t);
+  });
+
+  // save to device on a photo or video: the viewer's own save, every one
+  // of an album, under the viewer's rules
+  group('save to device', () {
+    final saved = <(String, String?)>[];
+    final savedSets = <List<MediaOut>>[];
+    setUp(() {
+      saved.clear();
+      savedSets.clear();
+      saveReceivedFileForTest = (p, n) async => saved.add((p, n));
+      saveMediaSetForTest = (x) async => savedSets.add(x);
+    });
+    tearDown(() {
+      saveReceivedFileForTest = null;
+      saveMediaSetForTest = null;
+    });
+
+    Future<void> hold(WidgetTester t, Finder f) async {
+      await t.longPress(f);
+      await settle(t, 4);
+    }
+
+    testWidgets('an album: every photo in it, each under when it was sent', (
+      t,
+    ) async {
+      for (var i = 0; i < 3; i++) {
+        await item(i, 3);
+      }
+      await devOpen(t, chat());
+      await settle(t);
+      await hold(t, tile(1));
+      expect(offered(t), contains(l10n.fileSaveToDevice));
+      await t.tap(find.text(l10n.fileSaveToDevice));
+      await settle(t, 4);
+      expect(saved, isEmpty);
+      expect(savedSets, [
+        [
+          for (var i = 0; i < 3; i++)
+            (
+              path: '${docs.path}/p_$_id$i.png',
+              name: savedPhotoName(
+                '${docs.path}/p_$_id$i.png',
+                DateTime.fromMillisecondsSinceEpoch(base + 60000 + i * 1000),
+              ),
+            ),
+        ],
+      ]);
+      await devClose(t);
+    });
+
+    testWidgets('an album with one that may not leave: the rest go', (t) async {
+      await item(0, 3);
+      await item(1, 3, more: {'spoiler': 1});
+      await item(2, 3);
+      await devOpen(t, chat());
+      await settle(t);
+      await hold(t, tile(0));
+      await t.tap(find.text(l10n.fileSaveToDevice));
+      await settle(t, 4);
+      expect(savedSets.single.map((x) => x.path), [
+        '${docs.path}/p_${_id}0.png',
+        '${docs.path}/p_${_id}2.png',
+      ]);
+      await devClose(t);
+    });
+
+    testWidgets('ours goes too', (t) async {
+      await item(0, 2, dir: 'out');
+      await item(1, 2, dir: 'out');
+      await devOpen(t, chat());
+      await settle(t);
+      await hold(t, tile(0));
+      expect(offered(t), contains(l10n.fileSaveToDevice));
+      await devClose(t);
+    });
+
+    testWidgets('a video: under its own name', (t) async {
+      final f = File('${docs.path}/clip.mp4')..writeAsBytesSync([0, 0, 0, 8]);
+      await mem.insert('messages', {
+        'peer_id': _peer,
+        'direction': 'in',
+        'plaintext': '',
+        'sent_at': base + 1000,
+        'written_at': base + 1000,
+        'msg_uid': 'v1',
+        'file_path': f.path,
+        'file_name': 'video_v1.mp4',
+        'sent': 1,
+      });
+      await devOpen(t, chat());
+      await settle(t);
+      await hold(t, find.byType(VideoBubble));
+      await t.tap(find.text(l10n.fileSaveToDevice));
+      await settle(t, 4);
+      expect(saved, [(f.path, 'video_v1.mp4')]);
+      await devClose(t);
+    });
+
+    for (final (rule, more, secure) in <(String, Map<String, Object?>, bool)>[
+      ('timed', {'burn_secs': 3600}, false),
+      ('a spoiler', {'spoiler': 1}, false),
+      ('sent protected', {}, true),
+    ]) {
+      testWidgets('$rule: not saved, as the viewer', (t) async {
+        await item(0, 2, more: more, secure: secure);
+        await item(1, 2, more: more, secure: secure);
+        await devOpen(t, chat());
+        await settle(t);
+        await hold(t, tile(0));
+        expect(offered(t), isNotEmpty);
+        expect(offered(t), isNot(contains(l10n.fileSaveToDevice)));
+        expect(saved, isEmpty);
+        await devClose(t);
+      });
+    }
+
+    testWidgets('a timed video: not saved either', (t) async {
+      final f = File('${docs.path}/clip.mp4')..writeAsBytesSync([0, 0, 0, 8]);
+      await mem.insert('messages', {
+        'peer_id': _peer,
+        'direction': 'in',
+        'plaintext': '',
+        'sent_at': base + 1000,
+        'written_at': base + 1000,
+        'msg_uid': 'v1',
+        'file_path': f.path,
+        'file_name': 'video_v1.mp4',
+        'sent': 1,
+        'burn_secs': 3600,
+      });
+      await devOpen(t, chat());
+      await settle(t);
+      await hold(t, find.byType(VideoBubble));
+      expect(offered(t), isNot(contains(l10n.fileSaveToDevice)));
+      await devClose(t);
+    });
+
+    testWidgets('a chat that blocks screenshots: not saved', (t) async {
+      db.shots = const ChatShots(on: true, can: 1, known: true);
+      await item(0, 2, dir: 'out');
+      await item(1, 2, dir: 'out');
+      await devOpen(t, chat());
+      await settle(t);
+      await hold(t, tile(0));
+      expect(offered(t), isNot(contains(l10n.fileSaveToDevice)));
+      await devClose(t);
+    });
+
+    testWidgets('a hidden chat: not saved', (t) async {
+      db.holds = true;
+      useDatabasesForTest(db, await Session.withVault(db, db));
+      await item(0, 2);
+      await item(1, 2);
+      await devOpen(t, chat());
+      await settle(t);
+      await hold(t, tile(0));
+      expect(offered(t), isNotEmpty);
+      expect(offered(t), isNot(contains(l10n.fileSaveToDevice)));
+      await devClose(t);
+    });
   });
 
   testWidgets('a caption on a later item is the album\'s', (t) async {

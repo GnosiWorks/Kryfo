@@ -67,16 +67,28 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.backupNoSpaceDesk,
   ),
   (
+    'commonPhoneFull',
+    (l) => l.commonPhoneFullShown,
+    (l) => l.commonPhoneFull,
+    (l) => l.commonPhoneFullDesk,
+  ),
+  (
+    'bridgesClockWrong',
+    (l) => l.bridgesClockWrongShown,
+    (l) => l.bridgesClockWrong,
+    (l) => l.bridgesClockWrongDesk,
+  ),
+  (
+    'bridgesClockWrongFix',
+    (l) => l.bridgesClockWrongFixShown,
+    (l) => l.bridgesClockWrongFix,
+    (l) => l.bridgesClockWrongFixDesk,
+  ),
+  (
     'backupMoveHiddenStay',
     (l) => l.backupMoveHiddenStayShown,
     (l) => l.backupMoveHiddenStay,
     (l) => l.backupMoveHiddenStayDesk,
-  ),
-  (
-    'chatItDisappearsWithNo',
-    (l) => l.chatItDisappearsWithNoShown,
-    (l) => l.chatItDisappearsWithNo,
-    (l) => l.chatItDisappearsWithNoDesk,
   ),
   (
     'chatGifFromPhone',
@@ -95,12 +107,6 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.chatEveryMessageHereIsShown,
     (l) => l.chatEveryMessageHereIs,
     (l) => l.chatEveryMessageHereIsDesk,
-  ),
-  (
-    'chatAlbumItDisappearsWithNo',
-    (l) => l.chatAlbumItDisappearsWithNoShown,
-    (l) => l.chatAlbumItDisappearsWithNo,
-    (l) => l.chatAlbumItDisappearsWithNoDesk,
   ),
   (
     'chatShotsWhenTheyUpdate',
@@ -175,22 +181,10 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.donateGivesReceiptDesk,
   ),
   (
-    'groupChatItDisappearsWithNo',
-    (l) => l.groupChatItDisappearsWithNoShown,
-    (l) => l.groupChatItDisappearsWithNo,
-    (l) => l.groupChatItDisappearsWithNoDesk,
-  ),
-  (
     'groupChatGifFromPhone',
     (l) => l.groupChatGifFromPhoneShown,
     (l) => l.groupChatGifFromPhone,
     (l) => l.groupChatGifFromPhoneDesk,
-  ),
-  (
-    'groupChatAlbumItDisappearsWithNo',
-    (l) => l.groupChatAlbumItDisappearsWithNoShown,
-    (l) => l.groupChatAlbumItDisappearsWithNo,
-    (l) => l.groupChatAlbumItDisappearsWithNoDesk,
   ),
   (
     'groupInfoEveryMessageHereIs',
@@ -643,6 +637,18 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.translatePackLineTwoDesk('LANGUAGE', 'OTHER', 'SIZE'),
   ),
   (
+    'translatePackLineFast',
+    (l) => l.translatePackLineFastShown('LANGUAGE', 'SIZE'),
+    (l) => l.translatePackLineFast('LANGUAGE', 'SIZE'),
+    (l) => l.translatePackLineFastDesk('LANGUAGE', 'SIZE'),
+  ),
+  (
+    'translatePackLineTwoFast',
+    (l) => l.translatePackLineTwoFastShown('LANGUAGE', 'OTHER', 'SIZE'),
+    (l) => l.translatePackLineTwoFast('LANGUAGE', 'OTHER', 'SIZE'),
+    (l) => l.translatePackLineTwoFastDesk('LANGUAGE', 'OTHER', 'SIZE'),
+  ),
+  (
     'translateWaitsWifi',
     (l) => l.translateWaitsWifiShown,
     (l) => l.translateWaitsWifi,
@@ -689,6 +695,12 @@ final _pairs = <(String, _Get, _Get, _Get)>[
     (l) => l.translatePrivacyNoteShown,
     (l) => l.translatePrivacyNote,
     (l) => l.translatePrivacyNoteDesk,
+  ),
+  (
+    'translatePrivacyNoteFast',
+    (l) => l.translatePrivacyNoteFastShown,
+    (l) => l.translatePrivacyNoteFast,
+    (l) => l.translatePrivacyNoteFastDesk,
   ),
   (
     'translatePrivacyKept',
@@ -1066,13 +1078,13 @@ void main() {
     expect(l.homeOnlyOnThisPhoneShown, 'Only on this computer');
     expect(
       l.homeScanTheirCodeSendShown,
-      'Send them a link, or type the @handle they gave you.',
+      'Send them a link, or type the @name they gave you.',
     );
     onDesktop = false;
     expect(l.homeOnlyOnThisPhoneShown, 'Only on this phone');
     expect(
       l.homeScanTheirCodeSendShown,
-      'Scan their code, send them a link, or type the @handle they gave you.',
+      'Scan their code, send them a link, or type the @name they gave you.',
     );
   });
 

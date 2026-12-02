@@ -13,7 +13,7 @@ import java.lang.ref.WeakReference
 class PlayApplication : HaloApplication() {
     override fun onCreate() {
         super.onCreate()
-        if (ReopenActivity.inOwnProcess()) return
+        if (ParseService.inOwnProcess() || ReopenActivity.inOwnProcess()) return
         // a process started by a push hands it over only with firebase up
         if (GooglePush.isOn(this)) GooglePush.app(this)
         // a delete owed since google push was left goes again

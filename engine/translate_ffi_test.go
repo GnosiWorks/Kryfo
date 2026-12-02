@@ -59,7 +59,7 @@ func TestTranslateCatalog(t *testing.T) {
 	}
 	// our mirror, over its onion
 	if !strings.HasPrefix(c.Base, "http://") || !strings.HasSuffix(c.Base, ".onion/models/") ||
-		len(c.Langs) != 32 {
+		len(c.Langs) != 40 {
 		t.Fatalf("%+v", c)
 	}
 	// one pack per direction, named by it, the size on the wire the padded one
@@ -70,22 +70,33 @@ func TestTranslateCatalog(t *testing.T) {
 	}
 }
 
-// no tor, no download: nothing is dialled another way
+// private, no tor, no download: nothing is dialled another way
 func TestTranslateFetchNeedsTor(t *testing.T) {
-	old := translateDial
+	onMode(t, modePrivate)
+	old, oldReady := translateDial, translateNetReady
 	translateDial = func(string) (dialFn, error) { return nil, fmt.Errorf("not started") }
-	t.Cleanup(func() { translateDial = old })
-	if out := translateFetch("zh", t.TempDir()); !strings.HasPrefix(out, "error: tor") {
+	translateNetReady = func() bool { return false }
+	t.Cleanup(func() { translateDial, translateNetReady = old, oldReady })
+	shortTranslateWaits(t)
+	// it waits for tor and says so, then ends as no tor
+	if out := translateFetch("zh", t.TempDir()); out != "ok" {
 		t.Fatalf("got %q", out)
 	}
-	if st := translateJobs.Status("zh"); st.State != translate.StateIdle {
-		t.Fatalf("a job started: %+v", st)
+	p := progressUntil(t, "zh", "waiting for tor", func(p translateProgressOut) bool { return p.Wait == "tor" })
+	if p.Route != "tor" || p.State != translate.StateRunning {
+		t.Fatalf("%+v", p)
 	}
+	p = progressUntil(t, "zh", "ended", func(p translateProgressOut) bool { return p.State != translate.StateRunning })
+	if p.State != translate.StateFailed || p.Kind != "tor" || p.Wait != "" {
+		t.Fatalf("end: %+v", p)
+	}
+	translateJobs.Forget("zh")
 }
 
-// packs come from the pinned onion mirror and nowhere else: the only
-// address a download dials is the mirror's
+// on private packs come from the pinned onion mirror and nowhere else: the
+// only address a download dials is the mirror's
 func TestTranslateFetchOnlyThePinnedMirror(t *testing.T) {
+	onMode(t, modePrivate)
 	pinned, err := translate.Pinned()
 	if err != nil {
 		t.Fatal(err)
@@ -145,8 +156,9 @@ func TestTranslateFetchOnlyThePinnedMirror(t *testing.T) {
 
 // each download dials under a fresh socks name of its own, asks for a
 // range and says nothing about itself. the stand-in serves the wrong
-// bytes, so the pins stop it
+// bytes, so the pins stop it. private, where every download is on tor
 func TestTranslateFetchOwnCircuit(t *testing.T) {
+	onMode(t, modePrivate)
 	var mu sync.Mutex
 	var names, ua, ranges []string
 	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -4,6 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/translate/detect.dart';
 
 void main() {
+  test('short polish: its letters, and i as its and', () {
+    for (final s in ['jesteś tutaj', 'część', 'jestem tutaj i czekam']) {
+      expect(detectLanguage(s).lang, 'pl', reason: s);
+    }
+    // english keeps its i
+    expect(detectLanguage('i think so too').lang, 'en');
+    expect(detectLanguage('i am new here').lang, 'en');
+  });
+
   test('scripts, mixes, links and short words', () {
     const cases = {
       '你好，我们明天见吧': 'zh',
@@ -125,16 +134,19 @@ void main() {
     }
   });
 
-  test('no guess for a language without packs, or one too unsure', () {
+  test('no guess for a language the app does not speak, or one too unsure', () {
     const cases = [
       // bulgarian, serbian, belarusian, kazakh
       'Благодаря, ще се видим утре',
       'Хвала, видимо се сутра ујутру',
       'Дзякуй, убачымся заўтра',
       'Рақмет, ертең кездесеміз',
-      // urdu, marathi
-      'آپ کیسے ہیں؟ کل ملتے ہیں',
+      // marathi, assamese, tigrinya, shan, pashto
       'तुम्ही कसे आहात? उद्या भेटूळ',
+      'আপুনি কেনে আছে? কাইলৈ লগ পাম, ধন্যবাদ ৰাতিপুৱা',
+      'ከመይ ኣለኻ? ጽባሕ ክንራኸብ ኢና ቐልጢፍካ ምጻእ',
+      'ႁဵတ်းသင်ႇ ယူႇလီ ၸဝ်ႈ ၶႃႈ မိူဝ်ႈၽုၵ်ႈ',
+      'ته څنګه یې؟ سبا به ګورو',
       // dutch, czech, swedish, romanian, hungarian
       'Hallo, ik zie je morgen op het station',
       'Děkuji, uvidíme se zítra ráno',
@@ -153,8 +165,128 @@ void main() {
     }
   });
 
+  test('the languages the app speaks without packs are told by script', () {
+    const cases = {
+      'آپ کیسے ہیں؟ کل ملتے ہیں': 'ur',
+      'আপনি কেমন আছেন? কাল দেখা হবে': 'bn',
+      'နေကောင်းလား။ မနက်ဖြန် တွေ့ကြမယ်': 'my',
+      'እንዴት ነህ? ነገ እንገናኛለን': 'am',
+      'お元気ですか？明日また会いましょう': 'ja',
+      '잘 지내세요? 내일 만나요': 'ko',
+    };
+    for (final e in cases.entries) {
+      expect(detectLanguage(e.key).lang, e.value, reason: e.key);
+    }
+  });
+
+  test(
+    'typed without its marks: still the language, english stays english',
+    () {
+      const cases = {
+        // polish
+        'Pada od rana, wiec chyba nie pojade dzisiaj rowerem do pracy': 'pl',
+        'nie wiem czy bedzie dzisiaj': 'pl',
+        'juz jestem w domu': 'pl',
+        'moze jutro zobaczymy ten film': 'pl',
+        'kolacja bedzie o siodmej, wszystko jest gotowe': 'pl',
+        // spanish
+        'Hola, como estas? Manana no puedo, tal vez despues de las cinco': 'es',
+        'aqui tambien hace frio, ya lo se': 'es',
+        // portuguese
+        'Oi, tudo bem? Voce vai estar em casa amanha? Nao sei ainda': 'pt',
+        'entao voces tambem vao amanha': 'pt',
+        // turkish
+        'Merhaba, nasilsin? Bugun cok yorgunum ama yarin gorusuruz': 'tr',
+        'tesekkurler, simdi degil': 'tr',
+        // vietnamese
+        'Chao ban, hom nay ban co khoe khong? Minh rat vui duoc gap ban': 'vi',
+        // german and french
+        'vielen dank fuer alles, schoen dass du da bist': 'de',
+        'merci, ca va tres bien': 'fr',
+        // german and portuguese lines with words the folded lists share
+        'sie kommt gleich': 'de',
+        'Sie haben recht': 'de',
+        'este livro é bom': 'pt',
+        // english, with words that look like the folded ones
+        'I think we should meet at the station tomorrow': 'en',
+        'Can you send me the file please': 'en',
+        'Is there a bus to the city center from here?': 'en',
+        'My cat ate my homework again': 'en',
+        'Do you want to go see a movie tonight?': 'en',
+        'Thanks so much for the help yesterday': 'en',
+      };
+      for (final e in cases.entries) {
+        expect(detectLanguage(e.key).lang, e.value, reason: e.key);
+      }
+    },
+  );
+
+  test('czech and slovak without their marks are not taken for polish', () {
+    for (final s in [
+      'Ahoj, jak se mas? Zitra nemuzu, mam hodne prace',
+      'Dakujem, uvidime sa zajtra rano',
+      'jsem doma, proc se ptas',
+      'diky moc, taky jsem rad',
+    ]) {
+      expect(detectLanguage(s).lang, '', reason: s);
+    }
+  });
+
   test('a mention or a link is not counted', () {
     expect(detectLanguage('@wren 你好').lang, 'zh');
     expect(detectLanguage('www.example.org').lang, '');
+  });
+
+  test('arabic and persian without their own letters: common words', () {
+    const cases = {
+      // arabic
+      'مرحبا': 'ar',
+      'مرحبًا': 'ar',
+      'شكرًا جزيلًا': 'ar',
+      'مرحبا انا هنا': 'ar',
+      'هل انت هنا؟': 'ar',
+      'نعم لماذا': 'ar',
+      'انا بخير والحمد لله، وانت؟': 'ar',
+      'صباح الخير': 'ar',
+      'مساء النور يا صديقي': 'ar',
+      'مرحبا، انا ذاهب الى السوق مع اخي ثم نعود': 'ar',
+      // persian
+      'ممنون': 'fa',
+      'سلام، ممنون': 'fa',
+      'سلام خوب': 'fa',
+      'مرسی، ممنون': 'fa',
+      'سلام خوبی؟': 'fa',
+      'خوبم، تو چطوری؟': 'fa',
+      'من خوب هستم': 'fa',
+      'سلام دوست من': 'fa',
+      'ممنون از تو، خوب است': 'fa',
+      'این کتاب را از او گرفتم و با خودم به خانه بردم': 'fa',
+      'او اینجا نیست، فردا هست': 'fa',
+      // urdu by its letters, as before
+      'شکریہ، آپ کیسے ہیں؟': 'ur',
+      'میں ٹھیک ہوں': 'ur',
+    };
+    for (final e in cases.entries) {
+      expect(detectLanguage(e.key).lang, e.value, reason: e.key);
+    }
+  });
+
+  test('arabic script words both languages use: no guess', () {
+    const cases = [
+      // a word in both, alone
+      'سلام',
+      'سلامت',
+      'تمام',
+      'عالم',
+      // one word each way: a tie
+      'مرحبا ممنون',
+      'نعم خوب',
+      // pashto and kurdish keep their own rule
+      'ته څنګه یې؟ سبا به ګورو',
+      'سڵاو، چۆنی؟',
+    ];
+    for (final s in cases) {
+      expect(detectLanguage(s).lang, '', reason: s);
+    }
   });
 }

@@ -5,6 +5,7 @@
 // press blocks or deletes it. a stranger's words show here, in the app,
 // and never in a notification
 
+import '../desktop/desktop_mode.dart' show onDesktop;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -839,6 +840,7 @@ class _Tile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         onLongPress: onLongPress,
+        onSecondaryTap: onDesktop ? onLongPress : null,
         splashColor: HaloColors.amber.withValues(alpha: 0.10),
         highlightColor: HaloColors.amber.withValues(alpha: 0.05),
         // Ink: an unread row's tint must sit under the splash

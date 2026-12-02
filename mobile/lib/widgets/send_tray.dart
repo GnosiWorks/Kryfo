@@ -4,8 +4,10 @@
 // spoiler on a photo, the total and an honest guess of the time it takes
 // over tor. cards slide in as they are picked and the rest close up when
 // one goes; with reduced motion they simply appear and go
+import '../desktop/desktop_mode.dart' show onDesktop;
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -15,11 +17,14 @@ import '../file_kind.dart';
 import '../l10n/l10n.dart';
 import '../l10n/numbers.dart' show whole;
 import '../theme.dart';
+import '../open_file.dart' show videoLength;
 import '../transfers.dart' show torTimeLine;
 import 'file_badge.dart';
 import 'file_bubble.dart' show fileNameDir;
-import 'media_bubbles.dart' show humanFileSize;
+import 'halo_hero.dart';
+import 'media_bubbles.dart' show fileTooBigLine, humanFileSize;
 import 'motion.dart' show motionStill;
+import 'photo_viewer.dart' show openPhoto, photoHeroTag;
 import 'pictures_gate.dart' show PicturesGate;
 import 'press_scale.dart';
 
@@ -50,6 +55,11 @@ class TrayCard {
   final bool spoiler;
   // past what one file may be
   final bool tooBig;
+  // a video's frame and length, once read
+  final Uint8List? still;
+  final Duration? length;
+  // [size] is what it goes at, smaller than the file picked
+  final bool smaller;
   const TrayCard({
     required this.key,
     required this.name,
@@ -59,6 +69,9 @@ class TrayCard {
     this.video = false,
     this.spoiler = false,
     this.tooBig = false,
+    this.still,
+    this.length,
+    this.smaller = false,
   });
 }
 
@@ -77,7 +90,13 @@ class SendTray extends StatefulWidget {
   final void Function(Object key)? onSpoiler;
   // every card's file is a kind the send lane cleans, as its bytes said
   final bool everyCleaned;
+  // the size of one that will not go, for its line in place of the limit
+  final int? over;
+  // a computer sends its videos as they are, and says so
+  final bool deskVideos;
   const SendTray({
+    this.over,
+    this.deskVideos = false,
     super.key,
     required this.cards,
     this.everyCleaned = false,
@@ -152,7 +171,9 @@ class _SendTrayState extends State<SendTray> {
                 ),
               ),
               TextSpan(
-                text: ' · ${humanFileSize(total)}',
+                text: widget.cards.any((c) => c.smaller)
+                    ? ' · ${l10n.photoQualityAbout(humanFileSize(total))}'
+                    : ' · ${humanFileSize(total)}',
                 style: HaloType.mono(size: 11, color: HaloColors.text),
               ),
             ],
@@ -193,6 +214,15 @@ class _SendTrayState extends State<SendTray> {
                           onRename: leaving || c.photo || c.video
                               ? null
                               : () => widget.onRename(c.key),
+                          // a picked photo opens full size before it goes
+                          onOpen: leaving || !c.photo
+                              ? null
+                              : () => openPhoto(
+                                  context,
+                                  c.path,
+                                  tag: trayPhotoTag(c.path),
+                                  radius: 14,
+                                ),
                           onSpoiler:
                               leaving || !c.photo || widget.onSpoiler == null
                               ? null
@@ -222,10 +252,33 @@ class _SendTrayState extends State<SendTray> {
           ),
         ),
         const SizedBox(height: 4),
-        Text(
-          '${torTimeLine(total)} · ${l10n.trayMost(humanFileSize(widget.most))}',
-          style: HaloType.mono(size: 10.5, color: HaloColors.text),
+        // the size and the limit, said whole before send: one that will
+        // not go says why, in the rose of its card
+        AnimatedSwitcher(
+          duration: still ? Duration.zero : const Duration(milliseconds: 180),
+          layoutBuilder: (now, before) => Stack(
+            alignment: AlignmentDirectional.topStart,
+            children: [...before, ?now],
+          ),
+          child: widget.over != null
+              ? Text(
+                  fileTooBigLine(widget.over!, widget.most),
+                  key: const ValueKey('over'),
+                  style: HaloType.sans(size: 12.5, color: HaloColors.roseText),
+                )
+              : Text(
+                  '${torTimeLine(total)} · ${l10n.trayMost(humanFileSize(widget.most))}',
+                  key: const ValueKey('most'),
+                  style: HaloType.mono(size: 10.5, color: HaloColors.text),
+                ),
         ),
+        if (widget.deskVideos) ...[
+          const SizedBox(height: 4),
+          Text(
+            l10n.trayVideoDeskLine,
+            style: HaloType.sans(size: 12.5, color: HaloColors.text),
+          ),
+        ],
       ],
     );
   }
@@ -322,16 +375,114 @@ class _SlotState extends State<_Slot> with SingleTickerProviderStateMixin {
   }
 }
 
+/// the hero a tray photo and the viewer share
+Object trayPhotoTag(String path) => photoHeroTag(path, 'tray');
+
+// a card's size: what it goes at, a guess when a video is made smaller
+// (the tray's line says "about"). one past the limit says its size in
+// rose; the line under the tray says the rest
+String _sizeLine(TrayCard c) => humanFileSize(c.size);
+
+/// a video's card: its frame, a play mark, its length, and its size below
+class _VideoFace extends StatelessWidget {
+  final TrayCard card;
+  final TextScaler scaler;
+  final String shown;
+  const _VideoFace({
+    required this.card,
+    required this.scaler,
+    required this.shown,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = card;
+    final len = c.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              PicturesGate(
+                shut: ColoredBox(color: HaloColors.surface3),
+                child: Image.memory(
+                  c.still!,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  cacheWidth: 200,
+                ),
+              ),
+              Center(
+                child: Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.black.withValues(alpha: 0.5),
+                  ),
+                  child: const Icon(
+                    Icons.play_arrow_rounded,
+                    size: 20,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              if (len != null && len > Duration.zero)
+                PositionedDirectional(
+                  end: 6,
+                  bottom: 6,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 5,
+                      vertical: 1.5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      videoLength(len),
+                      textScaler: scaler,
+                      style: HaloType.mono(size: 9.5, color: Colors.white),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 5, 8, 6),
+          child: Text(
+            _sizeLine(c),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textScaler: scaler,
+            semanticsLabel: '$shown, ${_sizeLine(c)}',
+            style: HaloType.mono(
+              size: 10,
+              color: c.tooBig ? HaloColors.roseText : HaloColors.text,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Card extends StatelessWidget {
   final TrayCard card;
   final VoidCallback? onRemove;
   final VoidCallback? onRename;
   final VoidCallback? onSpoiler;
+  final VoidCallback? onOpen;
   const _Card({
     required this.card,
     required this.onRemove,
     required this.onRename,
     required this.onSpoiler,
+    this.onOpen,
   });
 
   @override
@@ -361,15 +512,18 @@ class _Card extends StatelessWidget {
                     ),
                     child: img,
                   ),
-            child: PicturesGate(
-              shut: ColoredBox(color: HaloColors.surface3),
-              child: Image.file(
-                File(c.path),
-                cacheWidth: 200,
-                fit: BoxFit.cover,
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) =>
-                    ColoredBox(color: HaloColors.surface3),
+            child: HaloHero(
+              tag: trayPhotoTag(c.path),
+              child: PicturesGate(
+                shut: ColoredBox(color: HaloColors.surface3),
+                child: Image.file(
+                  File(c.path),
+                  cacheWidth: 200,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  errorBuilder: (_, _, _) =>
+                      ColoredBox(color: HaloColors.surface3),
+                ),
               ),
             ),
           ),
@@ -383,6 +537,8 @@ class _Card extends StatelessWidget {
             ),
         ],
       );
+    } else if (c.video && c.still != null) {
+      face = _VideoFace(card: c, scaler: scaler, shown: shown);
     } else {
       face = Padding(
         padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
@@ -406,8 +562,9 @@ class _Card extends StatelessWidget {
               ),
             ),
             Text(
-              c.tooBig ? l10n.trayTooBig : humanFileSize(c.size),
+              _sizeLine(c),
               maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               textScaler: scaler,
               style: HaloType.mono(
                 size: 10,
@@ -421,15 +578,22 @@ class _Card extends StatelessWidget {
     return Semantics(
       container: true,
       label: [shown, humanFileSize(c.size)].join(', '),
-      hint: onRename == null ? null : l10n.trayRenameHint,
+      hint: onOpen != null
+          ? l10n.photoView
+          : onRename == null
+          ? null
+          : l10n.trayRenameHint,
       onLongPress: onRename,
+      onTap: onOpen,
       child: GestureDetector(
+        onTap: onOpen,
         onLongPress: onRename == null
             ? null
             : () {
                 HapticFeedback.selectionClick();
                 onRename!();
               },
+        onSecondaryTap: onDesktop ? onRename : null,
         child: Container(
           width: 96,
           height: 112,

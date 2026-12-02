@@ -297,6 +297,61 @@ open class MainActivity : FlutterFragmentActivity() {
         if (Build.VERSION.SDK_INT >= 33) { picture -> setRecentsScreenshotEnabled(picture) } else null,
     )
 
+    // the app-wide block's steps past the flag, each from the android that has it
+    private val assist = AssistShield(
+        listOfNotNull(
+            // the flag already stops content capture on 10 and later. never
+            // setContentCaptureEnabled: turning it back on would start it on
+            // a window that is still secure
+            if (Build.VERSION.SDK_INT >= 30) { on: Boolean ->
+                window.decorView.importantForContentCapture = if (on) {
+                    View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
+                } else {
+                    View.IMPORTANT_FOR_CONTENT_CAPTURE_AUTO
+                }
+            } else null,
+            // the flag leaves the autofill structure alone: flutter's fields
+            // and their words stay out of an automatic fill request
+            if (Build.VERSION.SDK_INT >= 26) { on: Boolean ->
+                window.decorView.importantForAutofill = if (on) {
+                    View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                } else {
+                    View.IMPORTANT_FOR_AUTOFILL_AUTO
+                }
+            } else null,
+            // services that are not accessibility tools see no node and no
+            // event of the window. screen readers and switch access still do
+            if (Build.VERSION.SDK_INT >= 34) { on: Boolean ->
+                window.decorView.setAccessibilityDataSensitive(
+                    if (on) View.ACCESSIBILITY_DATA_SENSITIVE_YES else View.ACCESSIBILITY_DATA_SENSITIVE_AUTO
+                )
+            } else null,
+        ),
+    )
+
+    // the assist bundle and content: nothing of the app while blocked
+    override fun onProvideAssistData(data: Bundle) {
+        super.onProvideAssistData(data)
+        if (assist.blocked) data.clear()
+    }
+
+    override fun onProvideAssistContent(outContent: android.app.assist.AssistContent) {
+        super.onProvideAssistContent(outContent)
+        if (!assist.blocked) return
+        outContent.intent = Intent()
+        outContent.webUri = null
+        outContent.clipData = null
+        outContent.structuredData = null
+    }
+
+    override fun onProvideReferrer(): Uri? = if (assist.blocked) null else super.onProvideReferrer()
+
+    private fun setBlockAi(on: Boolean): Boolean {
+        val set = assist.set(on)
+        val kept = quietly { getSharedPreferences("kryfo_window", MODE_PRIVATE).edit().putBoolean("blockai", on).apply() }
+        return set && kept
+    }
+
     private fun shrinkJpeg(bytes: ByteArray, maxEdge: Int, quality: Int): ByteArray? {
         return try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -398,7 +453,13 @@ open class MainActivity : FlutterFragmentActivity() {
             true to true
         }
         shield.start(kept.first, kept.second)
+        // the manifest says portrait; a tablet turns from the start (Turn)
+        setRequestedOrientation(Turn.atStart(shortSideDp()))
         super.onCreate(savedInstanceState)
+        // the decor view is there from super on
+        quietly {
+            if (getSharedPreferences("kryfo_window", MODE_PRIVATE).getBoolean("blockai", false)) assist.set(true)
+        }
         // added after the fragment's, so it is asked first while it is on
         onBackPressedDispatcher.addCallback(this, backSwipe)
         underBars()
@@ -475,6 +536,26 @@ open class MainActivity : FlutterFragmentActivity() {
     }
 
     // a player belongs to the screen that showed it
+    private fun shortSideDp(): Int = resources.configuration.smallestScreenWidthDp
+
+    // what dart asks passes through Turn: a phone stays upright whatever
+    // size dart thinks it has
+    override fun setRequestedOrientation(requestedOrientation: Int) {
+        super.setRequestedOrientation(Turn.clamp(shortSideDp(), requestedOrientation))
+    }
+
+    // a fold closing is a size change this screen takes itself: no new
+    // onCreate, so the phone's upright is asked again here. dart asks for
+    // a tablet's turn from its own metrics
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (!Turn.tablet(newConfig.smallestScreenWidthDp) &&
+            requestedOrientation != android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        ) {
+            super.setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+        }
+    }
+
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         videos?.releaseAll()
         pdfs?.releaseAll()
@@ -488,6 +569,8 @@ open class MainActivity : FlutterFragmentActivity() {
         // hold on to it so the next activity attaches to this same engine
         FlutterEngineCache.getInstance().put(ENGINE_ID, flutterEngine)
         engine = flutterEngine
+        // an engine made here, not in the application, reads its text menu in the background too
+        ProcessTextWarm.install(flutterEngine)
         // dart says when it wants back, with every setFrameworkHandlesBack
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/back")
             .setMethodCallHandler { call, result ->
@@ -503,6 +586,8 @@ open class MainActivity : FlutterFragmentActivity() {
         awayChannel = BasicMessageChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/window", StringCodec.INSTANCE)
         captures.channel = BasicMessageChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/capture", StringCodec.INSTANCE)
         tools.attach(MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ToolsBridge.CHANNEL))
+        // share kryfo offline: the foss build's wi-fi and files, nothing in play
+        FlavorPlugins.add(flutterEngine)
         // a share is offered once. a screen rebuilt after the process went,
         // or opened again from recents, still carries the old one
         if (!restored && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
@@ -512,7 +597,12 @@ open class MainActivity : FlutterFragmentActivity() {
             MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/video")
                 .setMethodCallHandler { call, result -> v.handle(call, result) }
         }
-        pdfs = PdfPages().also { d ->
+        // a video made smaller on the phone, before it is sent
+        VideoShrink().also { v ->
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/shrink")
+                .setMethodCallHandler { call, result -> v.handle(call, result) }
+        }
+        pdfs = PdfPages(applicationContext).also { d ->
             MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kryfo/pdf")
                 .setMethodCallHandler { call, result -> d.handle(call, result) }
         }
@@ -531,6 +621,16 @@ open class MainActivity : FlutterFragmentActivity() {
                         )
                     )
                     "photoPickerReady" -> result.success(PhotoPicker.ready(this))
+                    // a voice note recorded or played: the screen stays on
+                    "keepScreenOn" -> {
+                        if (call.arguments as? Boolean == true) {
+                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        } else {
+                            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        }
+                        result.success(null)
+                    }
+                    "openGallery" -> openGallery(result)
                     "installSource" -> result.success(installSource())
                     "askNotifications" -> {
                         askForNotificationsOnce()
@@ -659,6 +759,14 @@ open class MainActivity : FlutterFragmentActivity() {
                         // the engine outlives the window, so this can be
                         // called with nothing attached
                         if (WindowShield.refusedOn(on) { setSecureWindow(it) }) {
+                            result.error("refused", null, null)
+                        } else {
+                            result.success(null)
+                        }
+                    }
+                    "setBlockAi" -> {
+                        val on = call.argument<Boolean>("on") ?: false
+                        if (WindowShield.refusedOn(on) { setBlockAi(it) }) {
                             result.error("refused", null, null)
                         } else {
                             result.success(null)
@@ -1106,6 +1214,36 @@ open class MainActivity : FlutterFragmentActivity() {
         }.start()
     }
 
+    // the phone's gallery app, for a photo the photo picker cannot load
+    private fun openGallery(result: MethodChannel.Result) {
+        val p = GalleryPick.begin { runOnUiThread { result.success(it) } }
+        try {
+            startActivityForResult(GalleryPick.intent(), GalleryPick.CODE)
+        } catch (e: ActivityNotFoundException) {
+            try {
+                startActivityForResult(GalleryPick.fallback(), GalleryPick.CODE)
+            } catch (e: Exception) {
+                p.reply(GalleryPick.UNREADABLE)
+            }
+        } catch (e: Exception) {
+            p.reply(GalleryPick.UNREADABLE)
+        }
+    }
+
+    private fun galleryPicked(resultCode: Int, data: Intent?) {
+        val p = GalleryPick.take() ?: return
+        if (resultCode != RESULT_OK) {
+            p.reply(GalleryPick.CANCELLED)
+            return
+        }
+        val uris = GalleryPick.urisOf(data)
+        if (uris.isEmpty()) {
+            p.reply(GalleryPick.UNREADABLE)
+            return
+        }
+        Thread { GalleryPick.copyAll(contentResolver, cacheDir, uris, p) }.start()
+    }
+
     // the system's own save dialog, then a stream copy from the file into
     // whatever the person chose. the file never goes through memory or the
     // channel: a backup can be a year of photos. the waiting call lives in
@@ -1146,6 +1284,10 @@ open class MainActivity : FlutterFragmentActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (tools.onActivityResult(requestCode, resultCode, data)) return
+        if (requestCode == GalleryPick.CODE) {
+            galleryPicked(resultCode, data)
+            return
+        }
         if (!SaveDoc.isCode(requestCode)) return
         val uri = data?.data
         val p = SaveDoc.take(requestCode)

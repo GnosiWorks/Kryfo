@@ -362,10 +362,11 @@ void main() {
         await t.enterText(find.byType(TextField), 'too short');
         await t.pump();
         expect(find.byType(PassStrength), findsOneWidget);
-        // under twelve the enter key does nothing
+        // under twelve the enter key goes nowhere and says why
         await t.tap(find.bySemanticsLabel(l10n.commonDone));
         await t.pump();
-        expect(find.text(l10n.flowVaultPassLine), findsOneWidget);
+        expect(find.text(l10n.lockWordsTooShortAtLeast(12)), findsOneWidget);
+        expect(find.text(l10n.flowVaultPassAgain), findsNothing);
         await t.enterText(find.byType(TextField), 'correct horse battery');
         await t.pump();
         await t.tap(find.bySemanticsLabel(l10n.commonDone));

@@ -105,6 +105,7 @@ extension AppStateOutbox on AppState {
   // what was held goes on: the queues, the asks and what was owed
   void _resumeEveryday() {
     if (everydayHeld || haloWiping) return;
+    unawaited(notesSyncedRead());
     unawaited(drainOutbox());
     unawaited(askForMissingSlices());
     unawaited(fetchDrops());
@@ -455,6 +456,10 @@ extension AppStateOutbox on AppState {
     unawaited(_ownHeldGo());
     // and the answers a computer handed it meanwhile
     if (linkedDevicesOn) unawaited(_ownAnswersHeldGo());
+    // and, no device listed, their timed answers' clocks
+    if (linkedDevicesOn) unawaited(answersUnseenGo());
+    // and the people a computer asked it to add
+    if (linkedDevicesOn) unawaited(_ownAsksHeldGo());
     unawaited(_drainEdits());
     unawaited(_drainPins());
     unawaited(_drainFrames());
@@ -482,6 +487,10 @@ extension AppStateOutbox on AppState {
     _outboxNextAt.removeWhere((k, _) => !waiting.contains(k));
     _outboxPeer.removeWhere((k, _) => !waiting.contains(k));
     final blocked = _blockedInPass();
+    // a linked device: rows its phone sends for it
+    final handed = linkedRole
+        ? await ownHandedUids(await live.open())
+        : const <String>{};
     // the sends this pass starts, and the 1:1 chats they are in
     final going = <Future<void>>[];
     final chats = <String>{};
@@ -523,6 +532,9 @@ extension AppStateOutbox on AppState {
           await answersViaPhone(to)) {
         continue;
       }
+      // one handed to the phone in a chat it passes on is the phone's,
+      // even once this device reaches them: it never goes twice
+      if (handed.contains(uid)) continue;
       // a send fired seconds ago still has its own future running; leave it be.
       final now = outboxClock().millisecondsSinceEpoch;
       final age = now - (r['sent_at'] as int);
@@ -600,7 +612,8 @@ extension AppStateOutbox on AppState {
     }
     final now = outboxClock().millisecondsSinceEpoch;
     final last = _outboxKickAt;
-    if (last == null || now - last >= kOutboxKickGap || now < last) {
+    final kick = last == null || now - last >= kOutboxKickGap || now < last;
+    if (kick) {
       _outboxKickAt = now;
       // one waiting on their card keeps the ask's time
       _outboxNextAt.removeWhere(
@@ -612,6 +625,14 @@ extension AppStateOutbox on AppState {
         (Object e) => dlog('outbox: route back (${e.runtimeType})'),
       ),
     );
+    // the copies to devices too, mine and a contact's, at the same gap
+    if (kick) {
+      unawaited(
+        _deviceSend?.routeBack().catchError(
+          (Object e) => dlog('devices: route back (${e.runtimeType})'),
+        ),
+      );
+    }
   }
 
   // a contact verified under another key than they hold now: nothing goes
@@ -836,10 +857,13 @@ extension AppStateOutbox on AppState {
       );
       if (groupId != null) {
         final to = await _othersIn(d, groupId);
-        final missed = await _fanOut(d, groupId, to, wrapped);
+        final via = <String, _DeviceSend>{};
+        final missed = await _fanOut(d, groupId, to, wrapped, via: via);
         if (missed.length < to.length) {
-          await d.markSent(uid);
-          await _lightBurn(r, uid, d);
+          if (await _groupWentHere(groupId, uid, via)) {
+            await d.markSent(uid);
+            await _lightBurn(r, uid, d);
+          }
           await _oweText(d, uid, groupId, to: to, missed: missed, first: true);
           _bumpChatRev('group:$groupId');
           notifyListeners();
@@ -1081,6 +1105,21 @@ extension AppStateOutbox on AppState {
       // goes unsent, as any queued receipt or reaction does
       final held = everydayHeld;
       if (!held) {
+        // queued before it goes and dropped once a route took it: a send
+        // cut short (a check-in's tor going back to sleep, a bridge
+        // dropping) goes again with the queued frames, for up to
+        // kReceiptKeptFor. the queue also covers the waits below
+        final on = await _receiptQueued(toHaloId, uid);
+        if (on != null) {
+          final key = '$kFrameReceipt $uid';
+          if (!_framesInflight.add(key)) return;
+          try {
+            await _sendFrame(toHaloId, uid, kFrameReceipt, '', on: on);
+          } finally {
+            _framesInflight.remove(key);
+          }
+          return;
+        }
         final wrapped = await wrapMessage(
           '',
           deliveredUid: uid,
@@ -1117,12 +1156,26 @@ extension AppStateOutbox on AppState {
     }
   }
 
+  // the container a receipt was queued in, or null when it was not: a shut
+  // vault's chat, or a write that failed. then it goes as it did before
+  Future<HaloDb?> _receiptQueued(String to, String uid) async {
+    try {
+      final on = (await _reach(to))?.on;
+      await on?.queueFrame(uid, kFrameReceipt, to, '');
+      return on;
+    } catch (e) {
+      dlog('receipt: not queued (${e.runtimeType})');
+      return null;
+    }
+  }
+
   SenderInfo _mySender() => SenderInfo(
     haloId: myId,
     edPub: _io.edPub(),
     onion: myOnion,
     xPub: _io.xPub(),
     avatar: _myAvatar,
+    handle: myHandleHint,
   );
 
   // the small opener a waiting frame needs: the empty envelope, with the
@@ -1186,6 +1239,9 @@ extension AppStateOutbox on AppState {
     bool holdThrows = false,
     // a message, new or unsent: its door dial goes ahead of the rest
     bool message = false,
+    // called when a relay took it for the pair address of one who has not
+    // added us back: parked there, not delivered
+    void Function()? parked,
   }) async {
     // one attempt. the engine calls carry their own timeouts (onion 15s,
     // relay 60s), so retrying here only stacks them. a failed send is marked
@@ -1194,7 +1250,11 @@ extension AppStateOutbox on AppState {
     if (everydayHeld) return false;
     // a linked device sends on its device sessions alone
     if (linkedDevicesOn && linkedRole) {
-      return await _sendFromDevice(memberId, wrapped) == _DeviceSend.sent;
+      final r = await _sendFromDevice(memberId, wrapped);
+      // a message handed to the phone waits for the phone's copy, one
+      // queued here for a relay to take it: its row is not sent yet
+      return r == _DeviceSend.sent ||
+          ((r == _DeviceSend.handed || r == _DeviceSend.queued) && !message);
     }
     try {
       final to = await _reach(memberId);
@@ -1298,7 +1358,10 @@ extension AppStateOutbox on AppState {
         // the pair address is a drop box they read only once they add us
         // back, or once they took our card. stored there is parked, not
         // delivered, until one of those
-        if (n == 'ok') return backPaired || pairWay;
+        if (n == 'ok') {
+          if (!backPaired && !pairWay) parked?.call();
+          return backPaired || pairWay;
+        }
         dlog('send: nostr failed ($n)');
         return false;
       }
@@ -1318,6 +1381,7 @@ extension AppStateOutbox on AppState {
         if (r == 'ok' && (tag != 'nostr' || pairWay)) {
           if (!done.isCompleted) done.complete(true);
         } else {
+          if (r == 'ok') parked?.call();
           if (r != 'ok') dlog('send: $tag failed ($r)');
           if (--pending == 0 && !done.isCompleted) done.complete(false);
         }

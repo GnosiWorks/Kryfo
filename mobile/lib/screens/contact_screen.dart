@@ -7,16 +7,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../contact_name.dart' show handleFor, shownName;
 import '../chat_shots.dart' show ChatShots, ShotsPacer;
 import '../contact_status.dart';
 import '../devchat/dev_key.dart' show isDevChat;
 import '../lock_state.dart' show lockState;
-import '../widgets/tier_mark.dart';
-import '../supporter.dart' show SupporterTier, tierLabel, tierOf;
+import '../widgets/supporter_mark.dart';
+import '../supporter.dart' show SupporterTier;
 import '../main.dart'
     show
         ownDeleteLine,
         ownBlockLine,
+        linkedRole,
         appState,
         session,
         sessionQuiet,
@@ -470,7 +472,10 @@ class _ContactScreenState extends State<ContactScreen> {
   String? get _nickname => _c != null
       ? _c!['nickname'] as String?
       : widget.nickname ?? _seen?.nickname;
-  String get _name => _nickname ?? widget.haloId;
+  String get _name => shownName(widget.haloId, _nickname);
+  // where the page proves who they are: your name for them or their words,
+  // never an @name, which can change owner
+  String get _idName => _nickname ?? widget.haloId;
 
   Future<void> _openShared(SharedTab tab) => openShared(
     context,
@@ -520,7 +525,7 @@ class _ContactScreenState extends State<ContactScreen> {
       haloRoute(
         KeyVerificationScreen(
           peerHaloId: widget.haloId,
-          peerName: _name,
+          peerName: _idName,
           myXpub: appState.sessionXPub,
           peerXpub: widget.peerXPub,
           initialVerified: verified,
@@ -539,7 +544,7 @@ class _ContactScreenState extends State<ContactScreen> {
       // a heal's way out: the mark stays, sending goes on
       HapticFeedback.mediumImpact();
       await appState.releaseHealHold(widget.haloId);
-    } else if (!await acceptNewKeyAsked(context, widget.haloId, _name)) {
+    } else if (!await acceptNewKeyAsked(context, widget.haloId, _idName)) {
       return;
     }
     await _load();
@@ -682,21 +687,26 @@ class _ContactScreenState extends State<ContactScreen> {
                         ],
                       ),
                     ),
-                    if (_nickname != null) ...[
+                    // the names rule: their @name under a name you gave.
+                    // the words sit with the safety number, below
+                    if (_nickname != null &&
+                        handleFor(widget.haloId) != null) ...[
                       const SizedBox(height: 4),
                       Text(
-                        widget.haloId,
-                        style: HaloType.mono(
-                          size: 12.5,
-                          color: HaloColors.amberText,
+                        '@${handleFor(widget.haloId)}',
+                        style: HaloType.sans(
+                          size: 14,
+                          weight: FontWeight.w500,
+                          color: HaloColors.text,
                         ),
                       ),
                     ],
+
                     EaseSize(
                       child: badge != null
                           ? Padding(
                               padding: const EdgeInsets.only(top: 10),
-                              child: _Badge(tier: tierOf(badge)),
+                              child: const _Badge(),
                             )
                           : const SizedBox(width: double.infinity),
                     ),
@@ -749,7 +759,7 @@ class _ContactScreenState extends State<ContactScreen> {
                     ? KeyHeldCard(
                         // a heal's card and a new key's card cross
                         key: ValueKey('held_${_healHold ?? 'key'}'),
-                        peerName: _name,
+                        peerName: _idName,
                         healKind: _healHold,
                         margin: const EdgeInsets.only(top: 18),
                         onCheck: () => _checkNumber(verified),
@@ -767,7 +777,7 @@ class _ContactScreenState extends State<ContactScreen> {
                 child: _compare && !verified && !blocked && !_held
                     ? _CompareCard(
                         key: const ValueKey('compare'),
-                        peerName: _name,
+                        peerName: _idName,
                         onVerify: () => _checkNumber(verified),
                         onLater: () => setState(() => _compare = false),
                         onNotThem: () => _checkNumber(verified, notThem: true),
@@ -778,6 +788,25 @@ class _ContactScreenState extends State<ContactScreen> {
                       ),
               ),
             ),
+            // who they are: the only place the words show besides the
+            // first line of one with no other name. the safety number is
+            // behind verify keys
+            if (!widget.support && !isDevChat(widget.haloId)) ...[
+              HaloSection(l10n.contactWhoTheyAre),
+              HaloGroup(
+                children: [
+                  HaloRow(
+                    icon: Icons.verified_user_outlined,
+                    label: widget.haloId,
+                    labelStyle: HaloType.mono(
+                      size: 13.5,
+                      color: HaloColors.amberText,
+                    ),
+                    hint: l10n.contactWordsAreTheirs,
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: 22),
             // the cards ease in once there is something to put on them
             EaseSize(
@@ -912,6 +941,18 @@ class _ContactScreenState extends State<ContactScreen> {
                   ),
               ],
             ),
+            // typing goes straight between phones: a linked computer neither
+            // shows nor sends it
+            if (linkedRole)
+              Padding(
+                key: const ValueKey('typing-phone-only'),
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                child: Text(
+                  l10n.contactTypingPhoneOnly,
+                  textAlign: TextAlign.center,
+                  style: HaloType.mono(size: 11, color: HaloColors.text),
+                ),
+              ),
             const SizedBox(height: 12),
             // what cannot be taken back, apart and in rose
             HaloGroup(
@@ -1052,42 +1093,14 @@ class _CompareCard extends StatelessWidget {
 // the three facts about a person: a tick, a count, a duration. a card only
 // exists when there is something to say, and a zero is never drawn. the
 // vouch count is your own contacts who vouched, never a global number.
-// their supporter badge, the tier with its glyph. a tier from a newer app
-// reads as a plain supporter
+// their supporter badge. the word on the wire is not proved, so every
+// contact's badge shows as a supporter until a proof carries the tier
 class _Badge extends StatelessWidget {
-  final SupporterTier tier;
-  const _Badge({required this.tier});
+  const _Badge();
 
   @override
-  Widget build(BuildContext context) {
-    final known = tier != SupporterTier.none;
-    final label = known ? tierLabel(tier) : l10n.chatSupporter;
-    return Semantics(
-      label: label,
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: HaloColors.amber.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: HaloColors.amber.withValues(alpha: 0.4)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (known) ...[
-              TierMark(tier: tier, color: HaloColors.amberText, size: 11),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              label,
-              style: HaloType.mono(size: 11, color: HaloColors.amberText),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      SupporterChip(tier: SupporterTier.supporter, label: l10n.chatSupporter);
 }
 
 class _Stats extends StatelessWidget {

@@ -42,7 +42,7 @@ import 'sqlite_ffi.dart';
 
 const _f = 'plain-friend-here'; // accepted, added back, takes photos
 const _na = 'new-friend-here'; // not added back yet
-const _s = 'guitar-present-kid'; // a request
+const _s = 'violin-current-cat'; // a request
 const _b = 'blocked-one-here'; // blocked
 const _o = 'old-phone-here'; // a version without photos
 

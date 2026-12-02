@@ -86,6 +86,8 @@ var firstTag atomic.Value // string
 //export HaloNostrFirst
 func HaloNostrFirst(cTag *C.char) *C.char {
 	firstTag.Store(goStr(cTag))
+	// a rotated batch's chat opened: live from now on, or read now
+	rotOpenChat()
 	return C.CString("ok")
 }
 
@@ -110,6 +112,10 @@ var phoneEv struct {
 // the app is in front, as it last said
 var appFront atomic.Bool
 
+// the app said it went out of sight, and has not come back since. false
+// until it says anything (a computer, the tests)
+var appAway atomic.Bool
+
 // the app came to the front (1) or left it (0)
 //
 //export HaloAppFront
@@ -119,6 +125,16 @@ func HaloAppFront(on C.int) *C.char {
 }
 
 func noteAppFront(on bool) {
+	if away := appAway.Swap(!on); on && away {
+		// back from out of sight: the quiet timers drawn with the long
+		// span are drawn again with the short one (deafNow)
+		frontEv.Lock()
+		if frontEv.ch != nil {
+			close(frontEv.ch)
+		}
+		frontEv.ch = make(chan struct{})
+		frontEv.Unlock()
+	}
 	if was := appFront.Swap(on); on && !was {
 		phoneMade()
 	}
@@ -141,6 +157,22 @@ func phoneMade() {
 // tor woke from its sleep: the app in front asked, or a check-in that a
 // push or the job began. only the first is the phone's own
 func kickForTorBack() { kickRelaysAs(appFront.Load()) }
+
+// the app's returns to the front after an away spell
+var frontEv struct {
+	sync.Mutex
+	ch chan struct{}
+}
+
+// closed at the next return to the front from out of sight
+func frontChan() <-chan struct{} {
+	frontEv.Lock()
+	defer frontEv.Unlock()
+	if frontEv.ch == nil {
+		frontEv.ch = make(chan struct{})
+	}
+	return frontEv.ch
+}
 
 // closed at the next phoneMade
 func phoneChan() <-chan struct{} {

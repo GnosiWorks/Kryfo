@@ -20,6 +20,7 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart'
     show
+        ChatHit,
         HaloEngine,
         appState,
         currentChatPeer,
@@ -54,6 +55,15 @@ class _Db extends DevTestDb {
 
   // pages fetched above the newest one
   int olderPages = 0;
+  // reads of the newest page, as a chat opens
+  int newestPages = 0;
+  // reads of their muted flag alone: only an open chat asks for it
+  int mutedReads = 0;
+  // reads of every row held (a full reload), and how many each brought
+  int fullReads = 0;
+  int lastFull = 0;
+  // the reactions on each row
+  final reactions = <String, Map<String, String>>{};
 
   Map<String, Object?>? _contact(String id) {
     for (final r in mem.rows('contacts')) {
@@ -87,10 +97,16 @@ class _Db extends DevTestDb {
       _flag(peerId, 'back_paired');
   @override
   Future<bool> isBlocked(String haloId) async => _flag(haloId, 'blocked');
+
   @override
-  Future<bool> isMuted(String haloId) async => _flag(haloId, 'muted');
+  Future<bool> isMuted(String haloId) async {
+    mutedReads++;
+    return _flag(haloId, 'muted');
+  }
+
   @override
   Future<bool> isVerified(String haloId) async => _flag(haloId, 'verified');
+
   @override
   Future<bool> keyChanged(String haloId) async => false;
   // verified under a key they no longer hold
@@ -128,6 +144,7 @@ class _Db extends DevTestDb {
     int limit = 60,
   }) async {
     if (beforeRowid != null) olderPages++;
+    if (beforeRowid == null) newestPages++;
     final all = [
       for (final r in _thread(peerId))
         if (beforeRowid == null || (r['id'] as int) < beforeRowid) r,
@@ -143,10 +160,94 @@ class _Db extends DevTestDb {
     for (final r in _thread(peerId))
       if ((r['id'] as int) > afterRowid) r,
   ];
+  // a window around one far up, as the index reads it
+  @override
+  Future<Map<String, Object?>?> messageIn(String peerId, String msgUid) async {
+    final r = _row(msgUid);
+    return r == null ? null : {...r, 'rowid': r['id']};
+  }
+
+  @override
+  Future<ChatHit?> chatStartAbove(
+    int id, {
+    String? peerId,
+    String? groupId,
+    int before = 30,
+  }) async {
+    final ids = [for (final r in _thread(peerId!)) r['id'] as int];
+    final i = ids.indexOf(id);
+    if (i < 0) return null;
+    final from = ids[i - before < 0 ? 0 : i - before];
+    return (id: from, at: from);
+  }
+
+  @override
+  Future<ChatHit?> chatEndBelow(
+    int id, {
+    String? peerId,
+    String? groupId,
+    int after = 60,
+  }) async {
+    final ids = [for (final r in _thread(peerId!)) r['id'] as int];
+    final i = ids.indexOf(id);
+    if (i < 0 || i + after >= ids.length) return null;
+    return (id: ids[i + after], at: ids[i + after]);
+  }
+
+  @override
+  Future<List<Map<String, Object?>>> messagesBetween(
+    String peerId, {
+    required int fromId,
+    required int fromAt,
+    required int toId,
+    required int toAt,
+  }) async {
+    final rows = [
+      for (final r in _thread(peerId))
+        if ((r['id'] as int) >= fromId && (r['id'] as int) <= toId) r,
+    ];
+    fullReads++;
+    lastFull = rows.length;
+    return rows;
+  }
+
+  // the window's next page down
+  @override
+  Future<List<Map<String, Object?>>> messagesAfterAt(
+    String peerId, {
+    required int id,
+    required int at,
+    int limit = 60,
+  }) async {
+    final rows = [
+      for (final r in _thread(peerId))
+        if ((r['id'] as int) > id) r,
+    ];
+    return rows.length > limit ? rows.sublist(0, limit) : rows;
+  }
+
+  @override
+  Future<List<Map<String, Object?>>> messagesFrom(
+    String peerId, {
+    required int rowid,
+    int? at,
+  }) async {
+    final rows = [
+      for (final r in _thread(peerId))
+        if ((r['id'] as int) >= rowid) r,
+    ];
+    fullReads++;
+    lastFull = rows.length;
+    return rows;
+  }
+
   @override
   Future<Map<String, List<MapEntry<String, String>>>> loadReactionsFor(
     List<String> msgUids,
-  ) async => {};
+  ) async => {
+    for (final u in msgUids)
+      if (reactions[u] != null) u: reactions[u]!.entries.toList(),
+  };
   @override
   Future<List<Map<String, Object?>>> pinnedIn({
     String? peerId,
@@ -364,6 +465,40 @@ void main() {
 
   bool seen(String text) =>
       find.text(text, findRichText: true).hitTestable().evaluate().isNotEmpty;
+
+  testWidgets('a chat opening reads its thread once, and again only when '
+      'it changes', (t) async {
+    lockState.openForTest();
+    await devOpen(t, chat());
+    await settle(t);
+    // the unread count it clears tells the app, which tells the chat: the
+    // thread did not change, so nothing is read again
+    expect(db.newestPages, 1);
+    expect(db.fullReads, 0);
+    expect(seen('note 399'), isTrue);
+    await arrive(t, 1);
+    expect(seen('new 1'), isTrue);
+    await devClose(t);
+  });
+
+  testWidgets('a chat opening reads their row once, not a flag at a time', (
+    t,
+  ) async {
+    lockState.openForTest();
+    await mem.update(
+      'contacts',
+      {'verified': 1, 'muted': 1},
+      where: 'halo_id = ?',
+      whereArgs: [_peer],
+    );
+    await devOpen(t, chat());
+    await settle(t);
+    // the muted flag came with their row
+    expect(db.mutedReads, 0);
+    // and the thread still shows
+    expect(find.text('note 399', findRichText: true), findsOneWidget);
+    await devClose(t);
+  });
 
   testWidgets('back in front, it shows what came while it was away and '
       'takes down what rang', (t) async {
@@ -943,5 +1078,128 @@ void main() {
     await settle(t);
     expect(find.text(l10n.chatCheckTheNumber), findsNothing);
     expect(find.text(l10n.chatMessage), findsOneWidget);
+  });
+
+  // hunt D6: a receipt, a reaction or an edit names its row, and only that
+  // row is read again. far back, the newest rows held go, so a reload reads
+  // a window, not every row down to the newest
+  Future<void> upPages(WidgetTester t, int n) async {
+    for (var i = 0; i < n; i++) {
+      thread(t).jumpTo(thread(t).maxScrollExtent);
+      await settle(t);
+    }
+  }
+
+  testWidgets('a reaction and an edit read their row only, in place', (
+    t,
+  ) async {
+    await devOpen(t, chat());
+    await settle(t);
+    await upPages(t, 2);
+    final reading = shown();
+    final at = thread(t).pixels;
+    final reads = db.fullReads;
+    final mid = reading[reading.length ~/ 2];
+    // they reacted to one in view and edited it
+    db.reactions['uid$mid'] = {'them': '\u{1F44D}'};
+    await mem.update(
+      'messages',
+      {'plaintext': 'note $mid, said better', 'edited': 1},
+      where: 'msg_uid = ?',
+      whereArgs: ['uid$mid'],
+    );
+    appState.chatRowsChanged(_peer, {'uid$mid'});
+    await settle(t);
+    expect(db.fullReads, reads, reason: 'no full reload');
+    expect(seen('note $mid, said better'), isTrue);
+    expect(find.text('\u{1F44D}', findRichText: true), findsWidgets);
+    expect(thread(t).pixels, at);
+    // a receipt for a row not held reads nothing at all
+    appState.chatRowsChanged(_peer, {'nowhere'});
+    await settle(t);
+    expect(db.fullReads, reads);
+    // a change that names no row still reads them all
+    appState.chatChanged(_peer);
+    await settle(t);
+    expect(db.fullReads, reads + 1);
+    // a row taken back since: the full read lets it go
+    await mem.delete('messages', where: 'msg_uid = ?', whereArgs: ['uid$mid']);
+    appState.chatRowsChanged(_peer, {'uid$mid'});
+    await settle(t, 12);
+    expect(db.fullReads, reads + 2);
+    await devClose(t);
+  });
+
+  // opened at an old one, read down a page at a time: every step's rows in
+  // view and how far the list sits
+  Future<List<List<num>>> walkDown(WidgetTester t) async {
+    final out = <List<num>>[];
+    await devOpen(t, chat(jumpTo: 'uid40'));
+    await settle(t, 12);
+    out.add(shown());
+    for (var i = 0; i < 14 && !seen('note ${_rows - 1}'); i++) {
+      // a scroll near the bottom, whichever way it moves
+      thread(t).jumpTo(thread(t).pixels > 0 ? 0 : 1);
+      await settle(t);
+      out.add([...shown(), thread(t).pixels.round()]);
+    }
+    // a change that names no row
+    appState.chatChanged(_peer);
+    await settle(t);
+    out.add(shown());
+    await arrive(t, 1);
+    out.add([if (seen('new 1')) 1, badge(t)]);
+    await devClose(t);
+    return out;
+  }
+
+  testWidgets('read down from a jump, the far end goes, and nothing shows '
+      'it', (t) async {
+    chatHoldMost = 100000;
+    addTearDown(() => chatHoldMost = 600);
+    final whole = await walkDown(t);
+    await mem.delete('messages', where: 'msg_uid = ?', whereArgs: ['new1']);
+    chatHoldMost = 90;
+    db.fullReads = 0;
+    final trimmed = await walkDown(t);
+    expect(trimmed, whole);
+    expect(seen('new 1'), isFalse);
+  });
+
+  testWidgets('read down from a jump, a reload reads only the rows held', (
+    t,
+  ) async {
+    chatHoldMost = 90;
+    addTearDown(() => chatHoldMost = 600);
+    await devOpen(t, chat(jumpTo: 'uid40'));
+    await settle(t, 12);
+    for (var i = 0; i < 4; i++) {
+      thread(t).jumpTo(thread(t).pixels > 0 ? 0 : 1);
+      await settle(t);
+    }
+    final reading = shown();
+    final at = thread(t).pixels;
+    appState.chatChanged(_peer);
+    await settle(t);
+    expect(db.lastFull, lessThanOrEqualTo(90 + 60));
+    expect(shown(), reading);
+    expect(thread(t).pixels, at);
+    // and up again: the rows that went page in as before
+    for (var i = 0; i < 3; i++) {
+      thread(t).jumpTo(thread(t).maxScrollExtent);
+      await settle(t);
+    }
+    expect(shown(), isNotEmpty);
+    await devClose(t);
+  });
+
+  testWidgets('a jump to an old one with rows trimmed lands on it', (t) async {
+    chatHoldMost = 90;
+    addTearDown(() => chatHoldMost = 600);
+    await devOpen(t, chat(jumpTo: 'uid40'));
+    await settle(t, 12);
+    expect(seen('note 40'), isTrue);
+    expect(badge(t), 0);
+    await devClose(t);
   });
 }

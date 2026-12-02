@@ -11,6 +11,7 @@ import 'package:kryfo/container.dart';
 // from settings on purpose
 const _apart = {
   'halo.db.passphrase',
+  'halo.onion.key',
   'halo.d.key',
   'halo.k2.key',
   'halo.containers',
@@ -27,6 +28,10 @@ const _apart = {
   'halo.lock.until',
   // legacy keys a sweep deletes, and a backup field
   'push_mode',
+  // the 0.2 name typed for oneself, dropped once at a start, and the mark
+  // that it was (old_display_name.dart)
+  'display_name',
+  'old_display_name_gone',
   'ntfy_topic',
   'ntfy_server',
   'onboarding.complete',
@@ -38,6 +43,8 @@ const _apart = {
   // landed (heal.dart)
   'restore.after',
   'restore.cut',
+  // a restore's key is held until its last step (restore_key.dart)
+  'restore.held',
   // a linked device's lock state key: its own end, read before any unlock
   // (devices/linked_lock.dart)
   'linked_lock_key',

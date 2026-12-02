@@ -21,7 +21,7 @@ Funkcje:
 * Blokada aplikacji PIN-em lub biometrią, PIN przynęty, który otwiera puste Kryfo, i ukryte czaty za własnym PIN-em
 * Awaryjne wymazanie, które usuwa wszystko, także multimedia z pamięci
 * Czat z osobą, która tworzy Kryfo, anonimowo, jeśli chcesz
-* 17 języków
+* 23 języki
 * Bez analityki i telemetrii
 
 Finansowanie: bez reklam, bez inwestorów. Kryfo działa dzięki temu, co dają

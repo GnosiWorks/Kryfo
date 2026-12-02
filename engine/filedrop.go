@@ -3,9 +3,10 @@ package main
 
 // big files go through our files service (server/files) instead of the
 // relay: sealed here with a key of their own, sent up in parts, and fetched
-// by each recipient with the key from the message. over tor on every route,
+// by each recipient with the key from the message. in private over tor,
 // each file on a circuit of its own, so the service never sees an address
-// and cannot tie two files to one circuit.
+// and cannot tie two files to one circuit. in fast straight to the
+// service, as fast's messages go; a hidden chat's file keeps tor there too.
 //
 // the id, the key, the sender's token and each recipient's token come from
 // the identity key, the message id and the file's hash. a send cut off
@@ -28,6 +29,7 @@ import (
 	"fmt"
 	"io"
 	"math/bits"
+	"net"
 	"net/http"
 	"os"
 	"strconv"
@@ -64,6 +66,52 @@ const (
 var dropTries = 4
 var dropPause = 2 * time.Second
 
+// a download with no byte for this long ends as "net", as the app's bar
+// calls it stalled (kWaitStall). a slow circuit still sends a cell every
+// few seconds; a dead one never ends the stream on its own. a var for the
+// tests
+var dropStall = 75 * time.Second
+
+// a request's own context, cancelled once no byte moved for dropStall.
+// the parent's cancel stays a cancel; a stall is only stalled()
+type stallWatch struct {
+	t       *time.Timer
+	stalled atomic.Bool
+}
+
+func watchStall(parent context.Context) (context.Context, *stallWatch, context.CancelFunc) {
+	ctx, cancel := context.WithCancel(parent)
+	w := &stallWatch{}
+	w.t = time.AfterFunc(dropStall, func() {
+		w.stalled.Store(true)
+		cancel()
+	})
+	return ctx, w, func() {
+		w.t.Stop()
+		cancel()
+	}
+}
+
+func (w *stallWatch) moved() {
+	if !w.stalled.Load() {
+		w.t.Reset(dropStall)
+	}
+}
+
+// a body that tells the watch of every byte
+type stallReader struct {
+	r io.Reader
+	w *stallWatch
+}
+
+func (s stallReader) Read(b []byte) (int, error) {
+	n, err := s.r.Read(b)
+	if n > 0 {
+		s.w.moved()
+	}
+	return n, err
+}
+
 func dropPadChunks(n int) int {
 	if n <= 16 {
 		return n
@@ -86,14 +134,33 @@ var dropDial = func(lane string) (dialFn, error) {
 	if err != nil {
 		return nil, err
 	}
-	return d.DialContext, nil
+	return torDialCtx(d), nil
 }
+
+// a download off tor (fast): the files service straight, as fast's relay
+// sockets. tests stand their own in
+var dropDirectDial dialFn = (&net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second}).DialContext
 
 func dropClient(lane string) (*http.Client, error) {
 	dial, err := dropDial(lane)
 	if err != nil {
 		return nil, err
 	}
+	return dropClientOn(dial), nil
+}
+
+// an upload, or its take back, goes over tor in private and for a hidden
+// chat's file; in fast it goes straight, as fast's relay sockets
+func dropOverTor(tor bool) bool { return tor || currentMode() == modePrivate }
+
+func dropSendClient(lane string, tor bool) (*http.Client, error) {
+	if dropOverTor(tor) {
+		return dropClient(lane)
+	}
+	return dropClientOn(dropDirectDial), nil
+}
+
+func dropClientOn(dial dialFn) *http.Client {
 	return &http.Client{
 		Transport: &http.Transport{
 			DialContext:           dial,
@@ -101,7 +168,7 @@ func dropClient(lane string) (*http.Client, error) {
 			ResponseHeaderTimeout: 60 * time.Second,
 		},
 		CheckRedirect: noRedirect,
-	}, nil
+	}
 }
 
 // ---- progress and cancel: "s:<message id>" for a send, "f:<file id>" for
@@ -297,6 +364,9 @@ type dropSendJob struct {
 	// a take back by the values alone, read from the file before it went
 	ID  string `json:"id"`
 	Own string `json:"own"`
+	// over tor whatever the mode: a hidden chat's file. otherwise an
+	// upload follows the mode, direct in fast, tor in private
+	Tor bool `json:"tor"`
 }
 
 type dropSent struct {
@@ -352,11 +422,20 @@ func dropSend(jobJSON string) string {
 	chunks := dropPadChunks(int((size + dropChunk - 1) / dropChunk))
 	sealed := int64(chunks) * dropSealed
 	j.total.Store(sealed)
-	c, err := dropClient("files:" + v.id)
+	// the route it goes on: a switch to private cuts a direct one, and the
+	// next try goes over tor, on from the parts that are in
+	routeC := routeEnded()
+	jobCtx := ctx
+	c, err := dropSendClient("files:"+v.id, job.Tor)
 	if err != nil {
 		return "error: tor"
 	}
 	defer c.CloseIdleConnections()
+	if !dropOverTor(job.Tor) {
+		var cancel context.CancelFunc
+		ctx, cancel = onRoute(ctx, routeC)
+		defer cancel()
+	}
 	out := dropSent{ID: v.id, Key: hex.EncodeToString(v.key), Size: size, Chunks: chunks, Sum: hex.EncodeToString(sum), Tokens: map[string]string{}}
 	got := []string{}
 	for _, m := range job.Members {
@@ -366,6 +445,9 @@ func dropSend(jobJSON string) string {
 	}
 	word, sent := dropUpload(ctx, c, base, job, v, size, chunks, sealed, got, j)
 	out.Sent = sent
+	if word == "cancelled" && routeGone(routeC) && jobCtx.Err() == nil {
+		word = "net"
+	}
 	if word != "" {
 		if word == "cancelled" {
 			// what went up of it goes too
@@ -443,9 +525,13 @@ func dropUploadParts(ctx context.Context, c *http.Client, base string, job dropS
 		return "read"
 	}
 	parts := int((sealed + dropPart - 1) / dropPart)
+	// only parts this file has: a part the service names past them moves
+	// nothing
 	have := map[int]bool{}
 	for _, n := range begun.Have {
-		have[n] = true
+		if n >= 0 && n < parts {
+			have[n] = true
+		}
 	}
 	for round := 0; round < 2; round++ {
 		for n := 0; n < parts; n++ {
@@ -472,7 +558,9 @@ func dropUploadParts(ctx context.Context, c *http.Client, base string, job dropS
 		// the service lacks a part it said it had: send what it names
 		have = map[int]bool{}
 		for _, n := range ended.Have {
-			have[n] = true
+			if n >= 0 && n < parts {
+				have[n] = true
+			}
 		}
 	}
 	return "busy"
@@ -752,7 +840,7 @@ func dropDrop(jobJSON string) string {
 		}
 	}
 	defer dropLane("files:" + v.id)
-	c, err := dropClient("files:" + v.id)
+	c, err := dropSendClient("files:"+v.id, job.Tor)
 	if err != nil {
 		return "error: tor"
 	}
@@ -838,6 +926,9 @@ type dropFetchJob struct {
 	// the sealed bytes only, into path.part, with no key to open them:
 	// hidden chats closed. "held" once all are in
 	Blind bool `json:"blind"`
+	// over tor whatever the mode: a hidden chat's file. otherwise a download
+	// follows the mode, direct in fast, tor in private
+	Tor bool `json:"tor"`
 }
 
 // a fetch whose bytes on disk do not open is fetched again from the chunk
@@ -893,9 +984,21 @@ func dropFetch(jobJSON string) string {
 	defer dropLane("files:" + job.ID)
 	sealed := int64(job.Chunks) * dropSealed
 	j.total.Store(sealed)
-	c, err := dropClient("files:" + job.ID)
-	if err != nil {
-		return "error: tor"
+	// the route it is taken on: a switch to private cuts a direct one, and
+	// the next try goes the new way
+	routeC := routeEnded()
+	jobCtx := ctx
+	var c *http.Client
+	if job.Tor || job.Blind || currentMode() == modePrivate {
+		var err error
+		if c, err = dropClient("files:" + job.ID); err != nil {
+			return "error: tor"
+		}
+	} else {
+		c = dropClientOn(dropDirectDial)
+		var cancel context.CancelFunc
+		ctx, cancel = onRoute(ctx, routeC)
+		defer cancel()
 	}
 	defer c.CloseIdleConnections()
 	part := job.Path + ".part"
@@ -925,6 +1028,11 @@ func dropFetch(jobJSON string) string {
 		}
 	}
 	f.Close()
+	// a direct one the mode switch cut: the app's next try goes over tor,
+	// on from what is on disk
+	if word == "cancelled" && routeGone(routeC) && jobCtx.Err() == nil {
+		word = "net"
+	}
 	switch word {
 	case "held":
 		return "held"
@@ -976,7 +1084,9 @@ func dropFetchFrom(ctx context.Context, c *http.Client, base string, job dropFet
 		return ""
 	}
 	j.done.Store(int64(from) * dropSealed)
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+"/files/"+job.ID, nil)
+	rctx, watch, stop := watchStall(ctx)
+	defer stop()
+	req, err := http.NewRequestWithContext(rctx, http.MethodGet, base+"/files/"+job.ID, nil)
 	if err != nil {
 		return "bad"
 	}
@@ -1009,8 +1119,9 @@ func dropFetchFrom(ctx context.Context, c *http.Client, base string, job dropFet
 	}
 	buf := make([]byte, dropSealed)
 	aad := dropAAD(job.Chunks)
+	body := stallReader{resp.Body, watch}
 	for i := from; i < job.Chunks; i++ {
-		if _, err := io.ReadFull(resp.Body, buf); err != nil {
+		if _, err := io.ReadFull(body, buf); err != nil {
 			if ctx.Err() != nil {
 				return "cancelled"
 			}

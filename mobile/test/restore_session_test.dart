@@ -439,7 +439,8 @@ void main() {
       ),
     );
     expect(live.log, ['retire over everyday']);
-    expect(Directory(at('restore_stage')).existsSync(), isFalse);
+    // its database is in: what is left waits for the next start to finish
+    expect(File(at('restore_stage/onion.key')).existsSync(), isTrue);
   });
 
   test('an old text file whose landing fails says the app has to '

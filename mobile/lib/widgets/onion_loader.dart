@@ -14,7 +14,7 @@ class OnionLoader extends StatefulWidget {
   const OnionLoader({
     super.key,
     this.size = 120,
-    this.color = const Color(0xFFF59E0B),
+    this.color = const Color(0xFFE58A2B),
     this.ink,
   });
 

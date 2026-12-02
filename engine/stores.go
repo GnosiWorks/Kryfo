@@ -136,6 +136,189 @@ func storeLead(urls []string, u string) bool {
 	return len(es) > 0 && es[0] == u
 }
 
+// private reads each of our stores through its onion and, over tor, its
+// clearnet name too: a third of its sockets through tor. both are ways
+// into one store, so the clearnet name of an address stands by while that
+// address's onion of the same store carries: it caught up on a live socket.
+// it comes in when the onion fails a dial, or has not caught up within
+// clearnetGrace of trying with the tor line empty, and leaves again once
+// the onion carries. a
+// friend on an older relay mode publishes to the clearnet name only, which
+// is the same store, so the onion reads that too
+const (
+	wayTrying = iota
+	wayUp
+	wayDown
+)
+
+type onionWay struct {
+	mu    sync.Mutex
+	st    int
+	since time.Time
+	// closed at each change
+	c chan struct{}
+	// the rotated visit it last began for
+	visit time.Time
+}
+
+// how long the clearnet name waits for an onion that is trying. an onion
+// dial takes up to onionDialWait. a var for the tests
+var clearnetGrace = 45 * time.Second
+
+// a way per store of ours that urls reach both by an onion and by a name
+func onionWays(urls []string) map[string]*onionWay {
+	ways := map[string]*onionWay{}
+	for _, st := range storesIn(urls) {
+		onion, clear := false, false
+		for _, u := range storeEntries(urls, st) {
+			if isOnion(u) {
+				onion = true
+			} else {
+				clear = true
+			}
+		}
+		if onion && clear {
+			ways[st] = &onionWay{since: time.Now(), c: make(chan struct{})}
+		}
+	}
+	return ways
+}
+
+func (w *onionWay) set(st int) {
+	if w == nil {
+		return
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if w.st == st {
+		return
+	}
+	w.st, w.since = st, time.Now()
+	close(w.c)
+	w.c = make(chan struct{})
+}
+
+// a rotated unit's visit began at at: the onion tries from now, so the
+// clearnet name gives it its grace from here. once per visit, whichever of
+// the address's entries comes first
+func (w *onionWay) visitBegin(at time.Time) {
+	if w == nil {
+		return
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if w.visit.Equal(at) {
+		return
+	}
+	w.visit = at
+	w.st, w.since = wayTrying, time.Now()
+	close(w.c)
+	w.c = make(chan struct{})
+}
+
+// a visit's stand-by: true once the onion carries, false once the clearnet
+// name is needed (the onion failed, or is still trying past its grace with
+// the tor line empty, as standBy). also true when ctx or the route ends
+func (w *onionWay) standByVisit(ctx context.Context, routeC <-chan struct{}) bool {
+	for {
+		st, since, ch := w.get()
+		switch st {
+		case wayUp:
+			return true
+		case wayDown:
+			return false
+		}
+		left := clearnetGrace - time.Since(since)
+		if left <= 0 {
+			if _, waiting := torLineCounts(); waiting == 0 {
+				return false
+			}
+			left = clearnetGrace / 4
+		}
+		tm := time.NewTimer(left)
+		select {
+		case <-ctx.Done():
+			tm.Stop()
+			return true
+		case <-routeC:
+			tm.Stop()
+			return true
+		case <-ch:
+		case <-tm.C:
+		}
+		tm.Stop()
+	}
+}
+
+// the onion's socket went: it is trying again, if it carried
+func (w *onionWay) dropped() {
+	if w == nil {
+		return
+	}
+	w.mu.Lock()
+	up := w.st == wayUp
+	w.mu.Unlock()
+	if up {
+		w.set(wayTrying)
+	}
+}
+
+func (w *onionWay) get() (int, time.Time, <-chan struct{}) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.st, w.since, w.c
+}
+
+// the clearnet name waits while the onion carries or is still within its
+// grace. false: it is needed now. true: it waited, or ctx or the route
+// ended, and the caller looks again
+func (w *onionWay) standBy(ctx context.Context, routeC <-chan struct{}) bool {
+	waited := false
+	for {
+		st, since, ch := w.get()
+		var tm *time.Timer
+		var grace <-chan time.Time
+		switch st {
+		case wayDown:
+			return waited
+		case wayTrying:
+			left := clearnetGrace - time.Since(since)
+			if left <= 0 {
+				// an onion dial still waiting in the tor line after a
+				// wave is slow, not failing: one that fails says so. so
+				// the grace waits while the line drains
+				if _, waiting := torLineCounts(); waiting == 0 {
+					return waited
+				}
+				left = clearnetGrace / 4
+			}
+			tm = time.NewTimer(left)
+			grace = tm.C
+		}
+		waited = true
+		if h := standByHook; h != nil {
+			h()
+		}
+		select {
+		case <-ctx.Done():
+		case <-routeC:
+		case <-ch:
+			if tm != nil {
+				tm.Stop()
+			}
+			continue
+		case <-grace:
+		}
+		if tm != nil {
+			tm.Stop()
+		}
+		return true
+	}
+}
+
+// called each time a clearnet name stands by. for the tests
+var standByHook func()
+
 // a store's entries for an address, as catch-up keys
 func storeCatchupKeys(urls []string, st, rcvPk string) []string {
 	var keys []string
@@ -385,13 +568,13 @@ func backupClientFor(lane string) (*http.Client, error) {
 // a lane whose addresses belong to nobody: a burner room's keys and a pair
 // code's. dialled from this phone's ip, our relay would see one ip on them
 // and on its everyday addresses, so they go through tor on every route.
-// so do the first-contact lanes: that address sits in the invite a handle
-// points to, and the registry runs on our relay's box, so from this phone's
-// ip it would put a name on the ip. and a hidden chat's: from this phone's
-// ip our relay would see it beside the everyday addresses
+// so does a hidden chat's: from this phone's ip our relay would see it
+// beside the everyday addresses. so does the decoy's pair look, as a real
+// one's does: straight it would stand out. the first-contact lanes follow
+// the route: fast runs no tor, so there they go straight as the messages do
 func laneKeepsTor(lane string) bool {
 	switch laneKind(lane) {
-	case "room", "pair", laneFirstContact, laneHello, laneHidden:
+	case "room", "pair", laneHidden, "decoy":
 		return true
 	}
 	return false
@@ -400,7 +583,7 @@ func laneKeepsTor(lane string) bool {
 // the client for relay u. off the private route only our own stores'
 // clearnet names are dialled in the clear, and only on a lane of this
 // phone's own: a backup, an onion, any relay that is not ours, and a room,
-// pair code or first-contact lane always go through tor
+// pair code, hidden chat or decoy lane always go through tor
 func relayClientFor(lane, u string) (*http.Client, error) {
 	if isBackup(u) || (laneKeepsTor(lane) && !clearForTests(u)) {
 		return backupClientFor(lane)

@@ -13,7 +13,8 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_guard.dart';
 import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/devices/device_state.dart' show linkedDevicesForTest;
-import 'package:kryfo/main.dart' show LinkKin, linkedRoleForTest, rootNavKey;
+import 'package:kryfo/main.dart'
+    show LinkKin, linkedRoleForTest, phoneAddsForTest, rootNavKey;
 import 'package:kryfo/rooms.dart';
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/kryfo_link_text.dart';
@@ -21,7 +22,7 @@ import 'package:kryfo/widgets/kryfo_link_text.dart';
 import 'source_body.dart';
 
 const _invite =
-    'kryfo://share?id=tourist-admit-sun&onion=abcdefghijklmnop.onion'
+    'kryfo://share?id=pilgrim-allow-sky&onion=abcdefghijklmnop.onion'
     '&v=3&bundle=QUJDRA';
 
 String _room({int hours = 2, String name = 'Night shift'}) => RoomLink(
@@ -135,15 +136,66 @@ void main() {
     expect(find.text(l10n.kryfoLinkTextAddThem), findsNothing);
   });
 
+  // once its phone said it adds for it, an invite is asked about as on a
+  // phone and goes on to the door, which hands it to the phone. a room
+  // stays the phone's
+  testWidgets('a linked device whose phone adds for it asks about an invite '
+      'and hands it on; a room it still sends to its phone', (t) async {
+    linkedDevicesForTest = true;
+    linkedRoleForTest = true;
+    phoneAddsForTest = true;
+    addTearDown(() {
+      linkedRoleForTest = false;
+      linkedDevicesForTest = false;
+      phoneAddsForTest = false;
+    });
+    final w = _World();
+    await w.start(t);
+    await w.open(t, _room());
+    expect(w.result, l10n.linkedLinkOnPhone);
+    expect(w.door.taken, isEmpty);
+    // an invite: nothing before the answer, and a no hands nothing on
+    await w.open(t, _invite);
+    expect(find.text(l10n.kryfoLinkTextAdd('pilgrim-allow-sky')), findsOne);
+    expect(w.door.taken, isEmpty);
+    await t.tap(find.text(l10n.kryfoLinkTextNotNow));
+    await t.pumpAndSettle();
+    expect(w.result, isNull);
+    expect(w.door.taken, isEmpty);
+    await w.open(t, _invite);
+    await t.tap(find.text(l10n.kryfoLinkTextAddThem));
+    await t.pumpAndSettle();
+    expect(w.door.taken, [_invite]);
+    // never under the lock
+    w.locked = true;
+    await w.open(t, _invite);
+    expect(w.result, isNull);
+    expect(w.door.taken, hasLength(1));
+    // a room pasted into the add sheet is the phone's too
+    w.locked = false;
+    String? own;
+    takeOwnLink(
+      w.ctx,
+      _room(),
+      guard: w.guard,
+      act: w.door.call,
+      here: (_) async => false,
+    ).then((r) => own = r);
+    await t.pumpAndSettle();
+    expect(own, l10n.linkedLinkOnPhone);
+    expect(w.door.taken, hasLength(1));
+    expect(find.text('Night shift'), findsNothing);
+  });
+
   testWidgets('an invite from outside asks first, and a no adds no one', (
     t,
   ) async {
     final w = _World();
     await w.start(t);
     await w.open(t, _invite);
-    expect(find.text(l10n.kryfoLinkTextAdd('tourist-admit-sun')), findsOne);
+    expect(find.text(l10n.kryfoLinkTextAdd('pilgrim-allow-sky')), findsOne);
     expect(
-      find.text(l10n.kryfoLinkTextThisIsAnInvite('tourist-admit-sun')),
+      find.text(l10n.kryfoLinkTextThisIsAnInvite('pilgrim-allow-sky')),
       findsOne,
     );
     expect(w.door.taken, isEmpty, reason: 'nothing before the answer');
@@ -235,7 +287,7 @@ void main() {
     await w.start(t);
     // words around it, or a second link behind it, do not change who it adds
     await w.open(t, 'kryfo://x?$_invite kryfo://share?id=other-name-here');
-    expect(find.text(l10n.kryfoLinkTextAdd('tourist-admit-sun')), findsOne);
+    expect(find.text(l10n.kryfoLinkTextAdd('pilgrim-allow-sky')), findsOne);
     await t.tap(find.text(l10n.kryfoLinkTextAddThem));
     await t.pumpAndSettle();
     expect(w.door.taken, [_invite]);
@@ -245,7 +297,7 @@ void main() {
       'says so and joins nothing', (t) async {
     final w = _World();
     await w.start(t);
-    await w.open(t, _invite, selfId: 'tourist-admit-sun');
+    await w.open(t, _invite, selfId: 'pilgrim-allow-sky');
     expect(find.text(l10n.kryfoLinkTextAddThem), findsNothing);
     // the door says what it is and adds nothing
     expect(w.door.taken, [_invite]);
@@ -300,7 +352,7 @@ void main() {
     await w.start(t);
     await w.open(t, _invite);
     expect(find.text(l10n.nameTakenTitle), findsOne);
-    expect(find.text(l10n.appLinkWordsTaken('tourist-admit-sun')), findsOne);
+    expect(find.text(l10n.appLinkWordsTaken('pilgrim-allow-sky')), findsOne);
     expect(find.text(l10n.kryfoLinkTextAddThem), findsNothing);
     await t.tap(find.text(l10n.appOk));
     await t.pumpAndSettle();
@@ -311,12 +363,12 @@ void main() {
 
   testWidgets('words someone here is called by are asked about as someone '
       'else', (t) async {
-    final w = _World()..kin = (LinkKin.lookalike, 'tourist-admit-sun');
+    final w = _World()..kin = (LinkKin.lookalike, 'pilgrim-allow-sky');
     await w.start(t);
     await w.open(t, _invite);
-    expect(find.text(l10n.kryfoLinkTextAdd('tourist-admit-sun')), findsOne);
+    expect(find.text(l10n.kryfoLinkTextAdd('pilgrim-allow-sky')), findsOne);
     expect(
-      find.text(l10n.kryfoLinkTextSomeoneElse('tourist-admit-sun')),
+      find.text(l10n.kryfoLinkTextSomeoneElse('pilgrim-allow-sky')),
       findsOne,
     );
     await t.tap(find.text(l10n.kryfoLinkTextAddThem));
@@ -328,8 +380,8 @@ void main() {
     final w = _World();
     await w.start(t);
     for (final id in [
-      'Tourist-admit-sun',
-      'tourist-admit-\u202Enus',
+      'Pilgrim-allow-sky',
+      'pilgrim-allow-\u202Eyks',
       'a b c',
     ]) {
       await w.open(
@@ -362,7 +414,7 @@ void main() {
     await w.open(t, _invite);
     expect(
       t
-          .widget<Text>(find.text(l10n.kryfoLinkTextAdd('tourist-admit-sun')))
+          .widget<Text>(find.text(l10n.kryfoLinkTextAdd('pilgrim-allow-sky')))
           .maxLines,
       2,
     );
@@ -401,7 +453,7 @@ void main() {
     final w = _World();
     await w.start(t);
     await w.tap(t, _invite);
-    expect(find.text(l10n.kryfoLinkTextAdd('tourist-admit-sun')), findsOne);
+    expect(find.text(l10n.kryfoLinkTextAdd('pilgrim-allow-sky')), findsOne);
     await t.tap(find.text(l10n.kryfoLinkTextAddThem));
     await t.pumpAndSettle();
     expect(w.door.taken, [_invite]);
@@ -433,7 +485,7 @@ void main() {
 
   testWidgets('words nobody checked go on to the door unasked: the door '
       'asks which one keeps them', (t) async {
-    final w = _World()..kin = (LinkKin.claimed, 'tourist-admit-sun');
+    final w = _World()..kin = (LinkKin.claimed, 'pilgrim-allow-sky');
     await w.start(t);
     await w.open(t, _invite);
     expect(find.text(l10n.kryfoLinkTextAddThem), findsNothing);
@@ -461,7 +513,7 @@ void main() {
     );
     // under the lock nothing is asked, and nothing is let go
     if (lockGuard.isLocked()) {
-      expect(await askTakeNameSheet('tourist-admit-sun', chat: false), isFalse);
+      expect(await askTakeNameSheet('pilgrim-allow-sky', chat: false), isFalse);
       await t.pump();
       expect(find.text(l10n.nameTakenTitle), findsNothing);
     }
@@ -471,10 +523,10 @@ void main() {
       (true, l10n.nameTakenKeep, false),
     ]) {
       bool? got;
-      askTakeNameSheet('tourist-admit-sun', chat: chat).then((r) => got = r);
+      askTakeNameSheet('pilgrim-allow-sky', chat: chat).then((r) => got = r);
       await t.pumpAndSettle();
       expect(find.text(l10n.nameTakenTitle), findsOneWidget);
-      expect(find.text('tourist-admit-sun'), findsOneWidget);
+      expect(find.text('pilgrim-allow-sky'), findsOneWidget);
       expect(
         find.text(chat ? l10n.nameTakenChatLine : l10n.nameTakenLine),
         findsOneWidget,

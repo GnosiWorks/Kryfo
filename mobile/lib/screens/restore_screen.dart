@@ -425,10 +425,11 @@ class _RestoreScreenState extends State<RestoreScreen> with PinShield {
           onProgress: (a, b) {
             if (mounted && b > 0) setState(() => _progress = a / b);
           },
+          keep: kept,
         );
         await _dropOwnCopy();
       } else {
-        await _here.blob(blob!, pw);
+        await _here.blob(blob!, pw, keep: kept);
       }
       // the same identity coming back, from a file made before handles or
       // the face were carried: the key still proves the handle, so keep the

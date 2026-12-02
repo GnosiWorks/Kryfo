@@ -717,3 +717,78 @@ func TestALateAcceptEndsTheJoiner(t *testing.T) {
 		t.Fatalf("a late accept: %+v", s)
 	}
 }
+
+// linked audit A2: the phone's first try was cut off after its accept, and
+// its end came with it: the joiner never answers that accept, its code ends
+// and the app makes a new one
+func TestAnAcceptAlreadyEndedIsNeverAnswered(t *testing.T) {
+	w := newLinkWorld(t)
+	j := link(t, "join_start", map[string]any{"key": hexKey(w.devKey.pub), "reg": 4321})
+	waitState(t, j.Link, lsOffer)
+	raw, _ := devices.ParseOfferText(j.Offer)
+	toJ, toP, _ := devices.Rendezvous(raw)
+	_, accept, err := devices.AcceptOffer(raw, w.phone.id.pub, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	end := make([]byte, 4+16)
+	copy(end, linkEndMagic)
+	// both at once, the accept first: one fetch reads them together
+	var evs []nostr.Event
+	for _, m := range [][]byte{accept, end} {
+		ev, _, err := linkEvent(toJ, m, time.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		evs = append(evs, ev)
+	}
+	w.relay.mu.Lock()
+	pk := evs[0].Tags.Find("p")[1]
+	w.relay.evs[pk] = append(w.relay.evs[pk], evs...)
+	w.relay.mu.Unlock()
+	if s := waitState(t, j.Link, lsFailed, lsDigits); s.St != lsFailed || s.Why != lsWhyGone {
+		t.Fatalf("an accept ended already: %+v", s)
+	}
+	if k := w.relay.kinds(t, toP); strings.Contains(k, "KLR2") {
+		t.Fatalf("a reveal went for it: %s", k)
+	}
+}
+
+// the door with a sender that writes a line slowly, piece by piece: a
+// slow bridge
+func slowDoor(piece int, gap time.Duration) linkDialer {
+	return func(ctx context.Context, onion, line string) error {
+		c, s := net.Pipe()
+		go handleConn(s)
+		defer c.Close()
+		c.SetDeadline(time.Now().Add(linkKeptWait + 5*time.Second))
+		b := []byte(line + "\n")
+		for len(b) > 0 {
+			k := min(piece, len(b))
+			if _, err := c.Write(b[:k]); err != nil {
+				return err
+			}
+			b = b[k:]
+			time.Sleep(gap)
+		}
+		ack := make([]byte, len(doorAck))
+		if _, err := io.ReadFull(c, ack); err != nil || string(ack) != doorAck {
+			return fmt.Errorf("no ack: %v", err)
+		}
+		return nil
+	}
+}
+
+// linked audit A5: a bundles line that takes longer than a message's wait
+// to come through still lands while the link waits for it
+func TestASlowBundlesLineStillLands(t *testing.T) {
+	w := newLinkWorld(t)
+	oldFirst := doorFirstLine
+	doorFirstLine = 40 * time.Millisecond
+	linkDialNow = slowDoor(512, 10*time.Millisecond)
+	t.Cleanup(func() { doorFirstLine = oldFirst })
+	jid, pid, _ := w.toDigits(t)
+	waitState(t, jid, lsDigits)
+	waitState(t, pid, lsDigits)
+	w.toBundles(t, jid, pid)
+}

@@ -256,6 +256,10 @@ extension AppStatePairing on AppState {
     // the developer never starts a chat this way, and no one else may
     // claim to be him
     if (devCardClaim(id: h, xPub: env.senderXPub)) return null;
+    // nor under this phone's own words, whoever opened it
+    if (ownWords(h) || ownWords(env.senderHaloId, env.senderEdPub)) {
+      return null;
+    }
     await _afterClose();
     if (_moveDone != null) await _afterMove(h, null);
     // a hidden chat's name stays with its key as well
@@ -292,6 +296,11 @@ extension AppStatePairing on AppState {
       // a removal under way, or a block that came meanwhile: nothing filed
       if (_removing.contains(h) ||
           await _keyBlockedHere(env.senderXPub ?? '')) {
+        return (h, RouteTo.dropped);
+      }
+      // a stranger turned away at their two is filed again by nothing
+      if (await _turnedAwayIn(db, h)) {
+        dlog('back-pair: turned away at their two, dropped');
         return (h, RouteTo.dropped);
       }
       filed = db;

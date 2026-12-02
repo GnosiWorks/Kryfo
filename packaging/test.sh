@@ -61,7 +61,7 @@ else
   mkdir -p "$LB/lib" "$LB/data/flutter_assets"
   printf '#!/bin/sh\n' > "$LB/kryfo" && chmod +x "$LB/kryfo"
   touch "$LB/lib/libapp.so" "$LB/lib/libflutter_linux_gtk.so" "$LB/lib/libhalo.so" "$LB/lib/libsqlcipher.so.0" \
-    "$LB/lib/libkryfo_signal.so" "$LB/lib/libflutter_zxing.so" "$LB/data/icudtl.dat" "$LB/data/kryfo.png" \
+    "$LB/lib/libkryfo_signal.so" "$LB/lib/libflutter_zxing.so" "$LB/data/icudtl.dat" "$LB/data/kryfo.png" "$LB/data/message.wav" \
     "$LB/data/flutter_assets/AssetManifest.bin"
   cp -a "$ROOT/mobile/linux/icons" "$LB/data/"
 fi
@@ -69,7 +69,7 @@ fi
 WB="$R/mobile/build/windows/x64/runner/Release"
 mkdir -p "$WB/data/flutter_assets"
 touch "$WB/kryfo.exe" "$WB/flutter_windows.dll" "$WB/flutter_secure_storage_windows_plugin.dll" \
-  "$WB/data/app.so" "$WB/data/icudtl.dat" "$WB/data/flutter_assets/AssetManifest.bin"
+  "$WB/data/app.so" "$WB/data/icudtl.dat" "$WB/data/message.wav" "$WB/data/flutter_assets/AssetManifest.bin"
 SD="$R/mobile/native/kryfo_signal/target/x86_64-pc-windows-gnu/release"
 mkdir -p "$SD" && touch "$SD/kryfo_signal.dll"
 
@@ -159,6 +159,33 @@ else
   skip "flatpak-builder --show-manifest (apt install flatpak-builder)"
 fi
 command -v iscc >/dev/null || skip "inno setup compile (windows only)"
+
+# install.sh and remove take what kryfo's own update kept beside the folder
+inst="$tmp/inst"
+mkdir -p "$inst/b/lib" "$inst/b/data" "$inst/home/.local/opt/.kryfo.previous/lib" \
+  "$inst/home/.local/opt/.kryfo.update-1"
+printf '#!/bin/sh\n' >"$inst/b/kryfo" && chmod +x "$inst/b/kryfo"
+cp "$HERE/linux/install.sh" "$inst/b/"
+echo 'tried 0.6.5' >"$inst/home/.local/opt/.kryfo.previous/.kryfo-update"
+for s in 16x16 22x22 24x24 32x32 48x48 64x64 128x128 256x256 512x512; do
+  mkdir -p "$inst/b/data/icons/hicolor/$s/apps"
+  echo png >"$inst/b/data/icons/hicolor/$s/apps/app.kryfo.Kryfo.png"
+done
+mkdir -p "$inst/b/data/icons/hicolor/scalable/apps"
+echo svg >"$inst/b/data/icons/hicolor/scalable/apps/app.kryfo.Kryfo.svg"
+printf '[Desktop Entry]\nExec=kryfo %%u\n' >"$inst/b/app.kryfo.Kryfo.desktop"
+if HOME="$inst/home" XDG_DATA_HOME= XDG_CONFIG_HOME= PATH="/usr/bin:/bin" \
+  sh "$inst/b/install.sh" >"$inst/log" 2>&1; then
+  [ ! -e "$inst/home/.local/opt/.kryfo.previous" ] && [ ! -e "$inst/home/.local/opt/.kryfo.update-1" ] \
+    && [ -x "$inst/home/.local/opt/kryfo/kryfo" ] \
+    && ok "install.sh clears the update's old folder" || no "install.sh left the update's old folder"
+  mkdir -p "$inst/home/.local/opt/.kryfo.previous"
+  HOME="$inst/home" XDG_DATA_HOME= XDG_CONFIG_HOME= sh "$inst/b/install.sh" --remove >/dev/null 2>&1
+  [ ! -e "$inst/home/.local/opt/.kryfo.previous" ] && [ ! -e "$inst/home/.local/opt/kryfo" ] \
+    && ok "install.sh --remove clears it too" || no "install.sh --remove left it"
+else
+  no "install.sh on a stand-in bundle: $(cat "$inst/log")"
+fi
 
 [ "$fail" = 0 ] && echo "packaging ok" || echo "packaging FAILED"
 exit "$fail"

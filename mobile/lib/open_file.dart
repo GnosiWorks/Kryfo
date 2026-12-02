@@ -94,7 +94,8 @@ Future<ShareEnd> shareFileOut(
   }
 }
 
-const _videoExts = {'mp4', 'm4v', 'mov', '3gp', '3g2', 'mkv', 'webm'};
+/// the endings a name says video by, here and in the files index
+const kVideoNameExts = {'mp4', 'm4v', 'mov', '3gp', '3g2', 'mkv', 'webm'};
 
 /// a file the chat draws as a video. by the name alone, the way the file
 /// card picks its icon; a name that lies gets a bubble with no picture and
@@ -103,7 +104,7 @@ bool nameSaysVideo(String? name) {
   if (name == null) return false;
   final dot = name.lastIndexOf('.');
   if (dot < 0) return false;
-  return _videoExts.contains(name.substring(dot + 1).toLowerCase());
+  return kVideoNameExts.contains(name.substring(dot + 1).toLowerCase());
 }
 
 class VideoInfo {

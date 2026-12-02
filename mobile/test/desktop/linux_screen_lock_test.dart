@@ -22,6 +22,7 @@ class _Caught extends QuietLinuxNotifications {
     required String title,
     required String body,
     String? payload,
+    bool quiet = false,
   }) async => posted.add((title, body));
 
   @override

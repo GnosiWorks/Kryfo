@@ -38,6 +38,40 @@
       ]
     },
     {
+      "from": "bn",
+      "to": "en",
+      "arch": "tiny",
+      "files": [
+        {
+          "kind": "model",
+          "name": "model.bnen.intgemm.alphas.bin",
+          "path": "bn-en/h1-2025_XcpBlhA1SyOJCH2UzoIMyQ/exported/model.bnen.intgemm.alphas.bin.gz",
+          "size": 17141051,
+          "sha256": "14c1d9e92918e8d04cb0ed351ae386c3b5d5c62a6dc601d9515f4c7e6c2a3a56",
+          "gzSize": 12665857,
+          "gzSha256": "1a2e5bfd8d75c8cddd6a802f9e2a2a82b626ec88fbcb5575e242a306bc1ebe9b"
+        },
+        {
+          "kind": "lex",
+          "name": "lex.50.50.bnen.s2t.bin",
+          "path": "bn-en/h1-2025_XcpBlhA1SyOJCH2UzoIMyQ/exported/lex.50.50.bnen.s2t.bin.gz",
+          "size": 4793596,
+          "sha256": "aea901a6bd8722962551c0349b8570af684444028b62bbff465be9931e6e9800",
+          "gzSize": 2264284,
+          "gzSha256": "8c4bf16a8a83f6c21a25f39eb1b1f935cb60e21a5afaa83b1e0fcd40e0180a82"
+        },
+        {
+          "kind": "vocab",
+          "name": "vocab.bnen.spm",
+          "path": "bn-en/h1-2025_XcpBlhA1SyOJCH2UzoIMyQ/exported/vocab.bnen.spm.gz",
+          "size": 981300,
+          "sha256": "8a6a4de992ccd47bae4227ec6420866374137d6cc88ed6e8b2f16b36322a9d37",
+          "gzSize": 437571,
+          "gzSha256": "11660de65a60243f944dc7a099beaeab8f061d8526aed15c476416a6dd906793"
+        }
+      ]
+    },
+    {
       "from": "de",
       "to": "en",
       "arch": "base-memory",
@@ -102,6 +136,40 @@
           "sha256": "8d93c54aa5e2044c416ec680b5ff9af0227bd698521666e8b1a1ea1b041fbae8",
           "gzSize": 418930,
           "gzSha256": "3a4b9e81c0f73ef8ed02c254b3ae99d64f8265afa54a6b838a0870bb4f9d0369"
+        }
+      ]
+    },
+    {
+      "from": "en",
+      "to": "bn",
+      "arch": "tiny",
+      "files": [
+        {
+          "kind": "model",
+          "name": "model.enbn.intgemm.alphas.bin",
+          "path": "en-bn/h1-2025_TYlSskC_Sk6lBlfWRetXmg/exported/model.enbn.intgemm.alphas.bin.gz",
+          "size": 17141051,
+          "sha256": "b63c8d5f8fdc1fcb8bbb2d20c751faab94af67ee1822427665119c93a11f6596",
+          "gzSize": 12821521,
+          "gzSha256": "df17fb759afe3172d4ea0ded8abbe5b74d945a8acb0cac99e8fd55f92f926d8b"
+        },
+        {
+          "kind": "lex",
+          "name": "lex.50.50.enbn.s2t.bin",
+          "path": "en-bn/h1-2025_TYlSskC_Sk6lBlfWRetXmg/exported/lex.50.50.enbn.s2t.bin.gz",
+          "size": 3207488,
+          "sha256": "74ad4234a0a9cf57b21d99b34fefc14f7c731d7e76da7940eb0155c13a234b5e",
+          "gzSize": 1607697,
+          "gzSha256": "912cd83ad6b07d9df92b073f1bcbd49303c2b2ddba0b4d29d85b66b6f0b67f95"
+        },
+        {
+          "kind": "vocab",
+          "name": "vocab.enbn.spm",
+          "path": "en-bn/h1-2025_TYlSskC_Sk6lBlfWRetXmg/exported/vocab.enbn.spm.gz",
+          "size": 981226,
+          "sha256": "8895bebb290adc2a5ef46710d81be13d341883a8c6c233e0c060f968df0deef4",
+          "gzSize": 437373,
+          "gzSha256": "96e8b61918f5307f368937ff59f4cfea0bb7eb816e34f81bea6ac09399ee4b30"
         }
       ]
     },
@@ -345,6 +413,92 @@
     },
     {
       "from": "en",
+      "to": "ja",
+      "arch": "base-memory",
+      "files": [
+        {
+          "kind": "model",
+          "name": "model.enja.intgemm.alphas.bin",
+          "path": "en-ja/llmaat_finetune10M_qe8_f2_ApiGGQIwTKuF9i_k3n9Q2Q/exported/model.enja.intgemm.alphas.bin.gz",
+          "size": 43849787,
+          "sha256": "59ae659f9bb63e4f81f474fe3c03d3f4499434b5f9e779fab7c12a45f31fd562",
+          "gzSize": 33052218,
+          "gzSha256": "99fc8fc120189930beadacb2eef4b049d0794ac6132d1266340e457c95730368"
+        },
+        {
+          "kind": "lex",
+          "name": "lex.50.50.enja.s2t.bin",
+          "path": "en-ja/llmaat_finetune10M_qe8_f2_ApiGGQIwTKuF9i_k3n9Q2Q/exported/lex.50.50.enja.s2t.bin.gz",
+          "size": 4128360,
+          "sha256": "edfb7eb47b98a2689b804ab3614c31b24f1257aa54b1154da3d85e1ae8152d9f",
+          "gzSize": 2341409,
+          "gzSha256": "7966382f7a9ba15993c67721526921d8901caa0f8add56eff04e4bb327d57c11"
+        },
+        {
+          "kind": "srcvocab",
+          "name": "srcvocab.enja.spm",
+          "path": "en-ja/llmaat_finetune10M_qe8_f2_ApiGGQIwTKuF9i_k3n9Q2Q/exported/srcvocab.enja.spm.gz",
+          "size": 796275,
+          "sha256": "970c98d174fc01e0339fbabbf45af36a4be3f26f819ec1a5ea1189f71e091889",
+          "gzSize": 404352,
+          "gzSha256": "12d8ffc83fc0bb61494d95701f6a298bbad5c999a043d4a48a1c1bd61e092167"
+        },
+        {
+          "kind": "trgvocab",
+          "name": "trgvocab.enja.spm",
+          "path": "en-ja/llmaat_finetune10M_qe8_f2_ApiGGQIwTKuF9i_k3n9Q2Q/exported/trgvocab.enja.spm.gz",
+          "size": 827144,
+          "sha256": "3b3d9f8f3a034d98d0a476f1794fa79c01e4e98a967ceb6777a66ba2d03ec1e1",
+          "gzSize": 431278,
+          "gzSha256": "be7fec234b5fc94616276ee6cca69f3a8cbfa6762fdf278dfc6b11eaf669cc48"
+        }
+      ]
+    },
+    {
+      "from": "en",
+      "to": "ko",
+      "arch": "base-memory",
+      "files": [
+        {
+          "kind": "model",
+          "name": "model.enko.intgemm.alphas.bin",
+          "path": "en-ko/cjk_retrain_base-memory_GP50C3MpQ9apCWZOW-f3PA/exported/model.enko.intgemm.alphas.bin.gz",
+          "size": 43849787,
+          "sha256": "ffe5ef2ce3f2e944055e35310bab186f6a70d533a0ee4394adf716a0e383afbb",
+          "gzSize": 33738001,
+          "gzSha256": "91ebb959edc11b6ff63d28b5e237106047673e5be2dfec99169352fd98f0f1be"
+        },
+        {
+          "kind": "lex",
+          "name": "lex.50.50.enko.s2t.bin",
+          "path": "en-ko/cjk_retrain_base-memory_GP50C3MpQ9apCWZOW-f3PA/exported/lex.50.50.enko.s2t.bin.gz",
+          "size": 6449612,
+          "sha256": "96efba97d4bb93ab362e5569bea0f115184d2f68d63b67305ee663c18e32fbeb",
+          "gzSize": 3471311,
+          "gzSha256": "062ceb1b1173f81c5ece40fb45affb5b7cbd8eaaf295e5744647d0e94b04beef"
+        },
+        {
+          "kind": "srcvocab",
+          "name": "srcvocab.enko.spm",
+          "path": "en-ko/cjk_retrain_base-memory_GP50C3MpQ9apCWZOW-f3PA/exported/srcvocab.enko.spm.gz",
+          "size": 791280,
+          "sha256": "8d4e3141868efd410eb86c2b60d41aa6bc6b46e4c4b2c0b85e3792493c69d802",
+          "gzSize": 402480,
+          "gzSha256": "2227e5841e4376a3de47010a22f77762d9259c7459959744f2505721b93134a3"
+        },
+        {
+          "kind": "trgvocab",
+          "name": "trgvocab.enko.spm",
+          "path": "en-ko/cjk_retrain_base-memory_GP50C3MpQ9apCWZOW-f3PA/exported/trgvocab.enko.spm.gz",
+          "size": 815353,
+          "sha256": "2ece21b28dd7022d36127d17423a74dabf544787dfc1cf614f7b565f93a4a1d3",
+          "gzSize": 412614,
+          "gzSha256": "676f821c4e0bab2f6b5af0e38fffdb7c053ad74ffa5a3e822e55fd2370af4008"
+        }
+      ]
+    },
+    {
+      "from": "en",
       "to": "pl",
       "arch": "base-memory",
       "files": [
@@ -510,6 +664,40 @@
           "sha256": "4dd6a91feff71e745395dcc0d52f885848ca0d843d5f70628ca51b3be1b70b45",
           "gzSize": 436850,
           "gzSha256": "3e8e291d2c09f9ef98bace26e8092269807bbdad69f367d9a11b5c7c2cc009bb"
+        }
+      ]
+    },
+    {
+      "from": "en",
+      "to": "ur",
+      "arch": "base-memory",
+      "files": [
+        {
+          "kind": "model",
+          "name": "model.enur.intgemm.alphas.bin",
+          "path": "en-ur/indictrans2_SUOSu0mESlOMc6IkS5_3sQ/exported/model.enur.intgemm.alphas.bin.gz",
+          "size": 31561787,
+          "sha256": "0c29a5776a42ccb68f7969f41e64c0cd7a16ff00a5bfed0ed2809039febc202e",
+          "gzSize": 22684591,
+          "gzSha256": "6cfe125daa21fcb9b3b602152fd4961ef47e609a9272ef14b788c1be2bd4435d"
+        },
+        {
+          "kind": "lex",
+          "name": "lex.50.50.enur.s2t.bin",
+          "path": "en-ur/indictrans2_SUOSu0mESlOMc6IkS5_3sQ/exported/lex.50.50.enur.s2t.bin.gz",
+          "size": 3067772,
+          "sha256": "64fb95c1f2c782cc76227b5d3a09e08cb30fea7b14a27aad69b929ad25f24401",
+          "gzSize": 1498625,
+          "gzSha256": "5b41a291b3e8bf5ea216a99c2e47d583427b16f6a3d173fdc1a4ff4b6f46efc8"
+        },
+        {
+          "kind": "vocab",
+          "name": "vocab.enur.spm",
+          "path": "en-ur/indictrans2_SUOSu0mESlOMc6IkS5_3sQ/exported/vocab.enur.spm.gz",
+          "size": 842549,
+          "sha256": "24be4dacbcb080e4dba5cd025fbb90113de346dcb49930520f49fed484ac2d1f",
+          "gzSize": 417745,
+          "gzSha256": "7d3a5e2f33c1e6959beadb7e31427046d13f588a7becbcb51f54bc1ea31862a1"
         }
       ]
     },
@@ -838,6 +1026,74 @@
       ]
     },
     {
+      "from": "ja",
+      "to": "en",
+      "arch": "base-memory",
+      "files": [
+        {
+          "kind": "model",
+          "name": "model.jaen.intgemm.alphas.bin",
+          "path": "ja-en/cjk_retrain_base-memory_NLRJLD_pQFyrvgKtbie2nA/exported/model.jaen.intgemm.alphas.bin.gz",
+          "size": 43977787,
+          "sha256": "3a603e20bfe1be86071913f9e23ab5129075bc0a8490151020ac4821e4f17302",
+          "gzSize": 32577435,
+          "gzSha256": "ae56ffbb5556d8e4240b2f208a7c7a2449a4b627ac9d673981ed29eaadaab79d"
+        },
+        {
+          "kind": "lex",
+          "name": "lex.50.50.jaen.s2t.bin",
+          "path": "ja-en/cjk_retrain_base-memory_NLRJLD_pQFyrvgKtbie2nA/exported/lex.50.50.jaen.s2t.bin.gz",
+          "size": 9348172,
+          "sha256": "525f412f0d210536c2933c78ae395fa0bf2b5ee6cc5dda61ebc2e79410ebaee4",
+          "gzSize": 4819610,
+          "gzSha256": "438152f5ccd982edb43e88ef51305e3ae7c7b66ee5c20a8fa425e9f1822f9b9b"
+        },
+        {
+          "kind": "vocab",
+          "name": "vocab.jaen.spm",
+          "path": "ja-en/cjk_retrain_base-memory_NLRJLD_pQFyrvgKtbie2nA/exported/vocab.jaen.spm.gz",
+          "size": 1443222,
+          "sha256": "5cb217758bae05877bb3f0c2f612e4e7c1e4cb03c10db11f4a47098d7ae62919",
+          "gzSize": 746616,
+          "gzSha256": "12d693f5055525d5cc1e133c8c1b8ed787c77b9bb797400d9a14382ac69c1236"
+        }
+      ]
+    },
+    {
+      "from": "ko",
+      "to": "en",
+      "arch": "base-memory",
+      "files": [
+        {
+          "kind": "model",
+          "name": "model.koen.intgemm.alphas.bin",
+          "path": "ko-en/cjk_retrain_base-memory_QgYNtG3BTzKBFSV1wl06Pg/exported/model.koen.intgemm.alphas.bin.gz",
+          "size": 43977787,
+          "sha256": "7cb30cbc0a86e242084756445268a2346136771c92b884d9b4ebb077f67d5507",
+          "gzSize": 32152814,
+          "gzSha256": "1fa9af76c6a954fce14243d698c02edea38b74b1f3d149ca6a4d7f8f88ba1b92"
+        },
+        {
+          "kind": "lex",
+          "name": "lex.50.50.koen.s2t.bin",
+          "path": "ko-en/cjk_retrain_base-memory_QgYNtG3BTzKBFSV1wl06Pg/exported/lex.50.50.koen.s2t.bin.gz",
+          "size": 8617516,
+          "sha256": "b26291f063ce216a74239275f0485534a38111203e59d42a2a56ba62d6eeb196",
+          "gzSize": 4381854,
+          "gzSha256": "92d595d9e7cab334cf4560c4f66d0439bc4b9aeb644852f4eb280ccaf9aed587"
+        },
+        {
+          "kind": "vocab",
+          "name": "vocab.koen.spm",
+          "path": "ko-en/cjk_retrain_base-memory_QgYNtG3BTzKBFSV1wl06Pg/exported/vocab.koen.spm.gz",
+          "size": 1410063,
+          "sha256": "1c72b740ab793cdc3a8f16913dd6b4e806c77421077dd2d85edeb7be38418598",
+          "gzSize": 706864,
+          "gzSha256": "3b17fba7f58bde82f4ebd7ea0f51fa96fc22c8c5c20a4e905e0498f6da0ca46c"
+        }
+      ]
+    },
+    {
       "from": "pl",
       "to": "en",
       "arch": "base-memory",
@@ -1004,6 +1260,40 @@
           "sha256": "8b51480dfc4ca2d7a08d2bfdaa9e57353ca97e6cf3d5f9aba4c0179d3665bfc0",
           "gzSize": 415266,
           "gzSha256": "7dbbba94effd24a118ade251686c0cea991217c29123362b36f56ea5f2de6362"
+        }
+      ]
+    },
+    {
+      "from": "ur",
+      "to": "en",
+      "arch": "base-memory",
+      "files": [
+        {
+          "kind": "model",
+          "name": "model.uren.intgemm.alphas.bin",
+          "path": "ur-en/indictrans2-bt_UkKC_Ph4SVqxtSbkfmVM2g/exported/model.uren.intgemm.alphas.bin.gz",
+          "size": 31561787,
+          "sha256": "4915518d1699fb72c390603605d3ead9fb87a8c2f70092089a27df22a7c540d0",
+          "gzSize": 22876447,
+          "gzSha256": "dfde841519ac46727898d96db8653d1815144febb89e6ba507d421090939e026"
+        },
+        {
+          "kind": "lex",
+          "name": "lex.50.50.uren.s2t.bin",
+          "path": "ur-en/indictrans2-bt_UkKC_Ph4SVqxtSbkfmVM2g/exported/lex.50.50.uren.s2t.bin.gz",
+          "size": 3518528,
+          "sha256": "afe891a57dc54974e322fc30feda41f32b5d7d2697a03bfc649dac5e079ae81e",
+          "gzSize": 1833159,
+          "gzSha256": "77c4db97cbeb355e17048e9bb2fa58fc9da51d426b63c764d28eee28a2aae10c"
+        },
+        {
+          "kind": "vocab",
+          "name": "vocab.uren.spm",
+          "path": "ur-en/indictrans2-bt_UkKC_Ph4SVqxtSbkfmVM2g/exported/vocab.uren.spm.gz",
+          "size": 843115,
+          "sha256": "48304e0f0e30cd69a0d50f0fc61ba6ac2d75f86bab70d7ee59f7af14099e2e28",
+          "gzSize": 418061,
+          "gzSha256": "a032fc0676566befe0cd7b1f4d56a52c13a716fd5ebad5f41b49c5e4c3796bc4"
         }
       ]
     },

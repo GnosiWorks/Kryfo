@@ -96,6 +96,33 @@ Future<void> _noteHowAdded(
   }
 }
 
+/// an add a linked device asked its phone for (devices_ask_app.dart): on
+/// the phone nothing opens and nothing is asked of the person, and what
+/// came of it is kept here as the word the device hears. anything the
+/// door turns away without a word of its own is done on the phone
+class RemoteAdd {
+  String outcome = kAskOnPhone;
+
+  /// who was added, saved already or sent a request
+  String? who;
+}
+
+// their chat opens on the phone that added them, or the inbox question
+// comes up. an add a device asked for opens nothing and asks nothing here
+Future<void> _addedShown(
+  AppState appState,
+  String id, {
+  required bool already,
+  RemoteAdd? remote,
+}) async {
+  if (remote != null) return;
+  if (!already && await appState.inboxChatOf(id)) {
+    askInboxMove(id);
+  } else {
+    openAddedChatLater(id);
+  }
+}
+
 // the result line, and whether the link left the person in the contacts
 // (added now, or already there). a caller that acts on that asks this; the
 // line is in the app's language and is not compared with anything, and
@@ -104,17 +131,69 @@ Future<void> _noteHowAdded(
 // [scanned]: read with the camera, as people add each other side by side.
 // it clears the marks, and proves only as much as the screen it was read off.
 // [pairOut]: a pair code's sharer adding the joiner whose invite the code
-// gave; their opener is waited for on this one-time invite of mine
+// gave; their opener is waited for on this one-time invite of mine.
+// [remote]: a linked device asked for this add (RemoteAdd)
 Future<(String, bool)> handleHaloUriAdded(
   String raw, {
   bool Function(String id)? hidden,
   bool Function(String keyHex)? shutKeys,
   bool scanned = false,
   InviteRow? pairOut,
+  RemoteAdd? remote,
   @visibleForTesting AppState? app,
+}) async {
+  // an add by @name keeps the name: the registry answered it for the very
+  // key that was added (resolveHandle checks the invite is the claimer's)
+  final via = <String>[];
+  final out = await _uriAdded(
+    raw,
+    hidden: hidden,
+    shutKeys: shutKeys,
+    scanned: scanned,
+    pairOut: pairOut,
+    remote: remote,
+    app: app,
+    via: via,
+  );
+  if (out.$2 && via.length == 2) {
+    try {
+      await session.setContactHandle(via[1], via[0]);
+    } catch (e) {
+      dlog('handle: not kept (${e.runtimeType})');
+      return out;
+    }
+    try {
+      await (app ?? _app).refreshContacts();
+    } catch (e) {
+      dlog('handle: list not read again (${e.runtimeType})');
+    }
+  }
+  return out;
+}
+
+Future<(String, bool)> _uriAdded(
+  String raw, {
+  bool Function(String id)? hidden,
+  bool Function(String keyHex)? shutKeys,
+  bool scanned = false,
+  InviteRow? pairOut,
+  RemoteAdd? remote,
+  AppState? app,
+  required List<String> via,
 }) async {
   // the one app on a phone; a test hands in the one it built
   final appState = app ?? _app;
+  // a linked device adds no one: it asks its phone, which does
+  if (linkedRole) {
+    if (remote != null || pairOut != null) return (l10n.linkedDoOnPhone, false);
+    return (await appState.askPhoneToAdd(raw), false);
+  }
+  // an add a device asked for is the everyday side's, never a decoy's, and
+  // never one the camera read side by side
+  if (remote != null &&
+      (sessionQuiet || lockState.inVault || scanned || pairOut != null)) {
+    return ('', false);
+  }
   // the invite page's link is the kryfo link it opens
   raw = kryfoInviteOf(raw);
   // @wren or the handle page link: ask the registry for the invite behind it
@@ -124,8 +203,12 @@ Future<(String, bool)> handleHaloUriAdded(
   // take says so as a lookup that failed, which any lookup can
   final viaHandle = h != null;
   if (h != null) {
-    // tor not up: nothing goes to the registry, nor another way
-    if (!appState.servicesReady) return (l10n.handleSearchNeedsTor, false);
+    // tor not up on private: nothing goes to the registry, nor another way.
+    // fast asks it straight
+    if (!appState.registryReady) {
+      remote?.outcome = kAskRegistry;
+      return (l10n.handleSearchNeedsTor, false);
+    }
     // a quiet session looks up as the everyday one does (kDecoyLooksUp),
     // or answers as an unreachable registry would
     if (sessionQuiet && !kDecoyLooksUp) {
@@ -141,6 +224,11 @@ Future<(String, bool)> handleHaloUriAdded(
     );
     // the lookup answers in fixed english words; the person reads their own
     if (r.startsWith('error:')) {
+      remote?.outcome = r.contains('nobody has claimed')
+          ? kAskNobody
+          : r.contains('not a handle')
+          ? kAskBad
+          : kAskRegistry;
       return (
         r.contains('nobody has claimed')
             ? l10n.handleNobodyHasClaimed('@$h')
@@ -153,11 +241,14 @@ Future<(String, bool)> handleHaloUriAdded(
       );
     }
     raw = r;
+    via.add(h);
   }
   // the link, out of whatever was pasted around it
   raw = firstKryfoLink(raw) ?? raw;
   final room = RoomLink.parse(raw);
   if (room != null) {
+    // a room is joined on the phone, by the person there
+    if (remote != null) return ('', false);
     final r = await appState.joinRoom(room);
     // a join opens the room, waiting to be let in, and says nothing: the
     // room is the answer
@@ -179,12 +270,22 @@ Future<(String, bool)> handleHaloUriAdded(
       parsed = v4Parsed(v4, bundle: false);
       qrHello = parsed != null;
     }
-    if (parsed == null) return (l10n.appInvalidUri, false);
+    if (parsed == null) {
+      remote?.outcome = kAskBad;
+      return (l10n.appInvalidUri, false);
+    }
   }
-  if (parsed == null) return (l10n.appInvalidUri, false);
+  if (parsed == null) {
+    remote?.outcome = kAskBad;
+    return (l10n.appInvalidUri, false);
+  }
   // one's own invite adds no one: a row and a session with oneself would
   // only put oneself in the chat list
-  if (parsed['id'] == appState.sessionId) return (l10n.appYourOwnInvite, false);
+  if (via.length == 1) via.add(parsed['id']!);
+  if (parsed['id'] == appState.sessionId) {
+    remote?.outcome = kAskOwn;
+    return (l10n.appYourOwnInvite, false);
+  }
   // a card naming the developer is taken on his keys alone: his own opens
   // his chat and adds nothing, one with his words and another key is
   // refused, and a dev chat id is never a card's
@@ -196,10 +297,13 @@ Future<(String, bool)> handleHaloUriAdded(
     case DevCard.none:
       break;
     case DevCard.refused:
+      remote?.outcome = kAskBad;
       return (l10n.appInvalidUri, false);
     case DevCard.mismatch:
       return (l10n.devLinkMismatch, false);
     case DevCard.dev:
+      // his chat is opened on the phone, by the person there
+      if (remote != null) return ('', false);
       String? chat;
       try {
         final row = await session.devChat.load();
@@ -221,7 +325,10 @@ Future<(String, bool)> handleHaloUriAdded(
   final cardKey = parsed['bundle'] != null
       ? _bundleIdentity(parsed['bundle']!)
       : _xIdentity(parsed['xpub']!.toLowerCase());
-  if (cardKey == null) return (l10n.appInvalidUri, false);
+  if (cardKey == null) {
+    remote?.outcome = kAskBad;
+    return (l10n.appInvalidUri, false);
+  }
   // a key "this isn't them" blocked here takes no link, whatever words it
   // gives, and says so before anything a shut vault holds is asked
   if (await session.keyBlocked(_keyHex(cardKey))) {
@@ -288,6 +395,9 @@ Future<(String, bool)> handleHaloUriAdded(
     final row = await session.getContact(id);
     final hold = await appState._nameHold(id, row);
     if (hold == NameHold.kept) return refused(row);
+    // a name taken over lets a chat go: only the person at the phone says
+    // so, never a device
+    if (remote != null) return ('', false);
     // the card has to be one a session can be built on before anything
     // here is let go for it
     final bundle = parsed['bundle'];
@@ -324,7 +434,9 @@ Future<(String, bool)> handleHaloUriAdded(
     }
   } else if (bound == null && await appState._tombed(parsed['id']!)) {
     // words "this isn't them" let go: this add, the person's own, takes
-    // them once asked, and only once the contact is written
+    // them once asked, and only once the contact is written. a device's
+    // ask is no answer to that question
+    if (remote != null) return ('', false);
     if (!await askTakeName(parsed['id']!, chat: false, tombed: true)) {
       return ('', false);
     }
@@ -356,6 +468,7 @@ Future<(String, bool)> handleHaloUriAdded(
       scanned: scanned,
       taken: taken,
       untombed: untombed,
+      remote: remote,
     );
   }
   if (v4 != null) {
@@ -412,11 +525,10 @@ Future<(String, bool)> handleHaloUriAdded(
     await appState.subscribePeer(id, fresh: true);
     if (asked || theirs) await appState.afterAccept(id);
     await appState.refreshContacts();
-    if (!already && await appState.inboxChatOf(id)) {
-      askInboxMove(id);
-    } else {
-      openAddedChatLater(id);
-    }
+    await _addedShown(appState, id, already: already, remote: remote);
+    remote
+      ?..who = id
+      ..outcome = already ? kAskHave : kAskOk;
     return (already ? l10n.appAlreadySaved(id) : '', true);
   }
   if (helloFc != null) {
@@ -437,6 +549,7 @@ Future<(String, bool)> handleHaloUriAdded(
       scanned: scanned,
       taken: taken,
       untombed: untombed,
+      remote: remote,
     );
   }
   if (parsed['v'] == '2' || parsed['v'] == '3') {
@@ -494,11 +607,10 @@ Future<(String, bool)> handleHaloUriAdded(
     await appState.refreshContacts();
     // asked once, as they are taken in: a re-add asks nothing. the
     // question is the answer then, and their chat stays where it is
-    if (!already && await appState.inboxChatOf(id)) {
-      askInboxMove(id);
-    } else {
-      openAddedChatLater(id);
-    }
+    await _addedShown(appState, id, already: already, remote: remote);
+    remote
+      ?..who = id
+      ..outcome = already ? kAskHave : kAskOk;
     return (already ? l10n.appAlreadySaved(id) : '', true);
   } else {
     final id = parsed['id']!;
@@ -525,11 +637,10 @@ Future<(String, bool)> handleHaloUriAdded(
     // home and the pickers show them now, and their chat opens as a v2
     // add's does
     await appState.refreshContacts();
-    if (!wasIn && await appState.inboxChatOf(id)) {
-      askInboxMove(id);
-    } else {
-      openAddedChatLater(id);
-    }
+    await _addedShown(appState, id, already: wasIn, remote: remote);
+    remote
+      ?..who = id
+      ..outcome = wasIn ? kAskHave : kAskOk;
     return (wasIn ? l10n.appAlreadySaved(id) : '', true);
   }
 }
@@ -608,8 +719,10 @@ Future<(String, bool)> _addV3ByHello(
   required bool scanned,
   required bool taken,
   required bool untombed,
+  RemoteAdd? remote,
 }) async {
   if (cardKey.length != 33 || cardKey[0] != 0x05) {
+    remote?.outcome = kAskBad;
     return (l10n.appInvalidUri, false);
   }
   final already = await session.isAccepted(id);
@@ -701,11 +814,14 @@ Future<(String, bool)> _addV3ByHello(
   // for them opens
   if (asked || waits) await appState.afterAccept(id);
   await appState.refreshContacts();
-  if (!already && await appState.inboxChatOf(id)) {
-    askInboxMove(id);
-  } else {
-    openAddedChatLater(id);
-  }
+  await _addedShown(appState, id, already: already, remote: remote);
+  remote
+    ?..who = id
+    ..outcome = !settled && !theirs
+        ? kAskSent
+        : already
+        ? kAskHave
+        : kAskOk;
   return (
     !settled && !theirs
         ? (answers == null ? l10n.helloSentOld : l10n.helloSent)
@@ -984,6 +1100,113 @@ Map<String, String>? linkPartsOf(String link) {
     return null;
   }
 }
+
+/// the registry's search, over the lane people search takes: the decoy's
+/// own, or a fresh circuit each time on private, straight on fast. a quiet
+/// session looks up as the everyday one does (kDecoyLooksUp)
+Future<String> registryPost(String url, String body) {
+  final stood = peoplePostForTest;
+  if (stood != null) return stood(url, body);
+  if (sessionQuiet && !kDecoyLooksUp) {
+    return unreachedLater(kRegistryNotReached);
+  }
+  return sessionQuiet
+      ? engine.decoyTorPost(url, body)
+      : engine.searchPost(url, body);
+}
+
+// the old exact read by url, the lane adding by @name takes
+Future<String> _registryGet(String url) {
+  final stood = handleFetchForTest;
+  if (stood != null) return stood(url);
+  if (sessionQuiet && !kDecoyLooksUp) {
+    return unreachedLater(kRegistryNotReached);
+  }
+  return sessionQuiet ? engine.decoyTorGetJson(url) : engine.torGetJson(url);
+}
+
+/// the registry's own onion, empty while it answers on none. a read there
+/// goes over tor on every route
+const kRegistryOnion = 'uipb5znsyf7nm2sjqsoryzzlnrwofou2caiy4kps2tetf7wtvdpzhsid.onion';
+
+/// the onion the reads use: [kRegistryOnion], stood in by the tests
+String? registryOnionForTest;
+String get registryOnion => registryOnionForTest ?? kRegistryOnion;
+
+/// someone's @name hint, a stranger's or a contact's: one exact read of it,
+/// the one adding by @name makes, on the lane hintLaneFor picks. what it
+/// gave, typed. the caller checks hintRegistryReady and the session first,
+/// and binds the invite to the key
+Future<RegistryAnswer> requestRegistryRead(String hint, {bool? private}) =>
+    readHandle(
+      hint,
+      switch (hintLaneFor(
+        private: private ?? appState.sendMode == 'private',
+        onion: registryOnion,
+      )) {
+        HintLane.fresh => _registryFreshGet,
+        HintLane.onion => _registryOnionGet,
+        HintLane.direct => _registryGet,
+      },
+      idOf: nameIdOfForTest ?? engine.idFromEdPub,
+      v4FaceOf: v4FaceOfLink,
+    );
+
+// the exact read on a tor circuit made for it alone, on every route
+// (engine freshTorGetJSON: a new socks name each call and no kept
+// connection, services.go searchTorClient): at the registry's host on
+// private, at its onion on fast
+Future<String> _registryFreshGet(String url) {
+  final stood = handleFetchForTest;
+  if (stood != null) return stood(url);
+  if (sessionQuiet) return unreachedLater(kRegistryNotReached);
+  return engine.freshTorGetJson(url);
+}
+
+Future<String> _registryOnionGet(String url) => _registryFreshGet(
+  url.replaceFirst(kHandleRegistry, 'http://$registryOnion'),
+);
+
+/// the x key (hex) an add of [invite] binds to, as the add reads it: the
+/// card's identity on a v2 or v3 link, the xpub on a v1, the invite's
+/// identity on a v4. null when none reads
+String? inviteXOf(String invite) {
+  final p = linkPartsOf(invite);
+  if (p == null) return null;
+  final bundle = p['bundle'];
+  final xpub = p['xpub'];
+  final k = bundle != null
+      ? _bundleIdentity(bundle)
+      : xpub == null
+      ? null
+      : _xIdentity(xpub.toLowerCase());
+  if (k == null || k.length != 33 || k[0] != 0x05) return null;
+  return _keyHex(k);
+}
+
+/// find by @name: one exact lookup of [name]. the caller checks
+/// registryReady first
+Future<({PublicHandle? who, PeopleError error})> lookupNameExact(String name) =>
+    lookupExact(
+      name,
+      post: registryPost,
+      fetch: _registryGet,
+      idOf: nameIdOfForTest ?? engine.idFromEdPub,
+      v4FaceOf: v4FaceOfLink,
+    );
+
+/// the exact name by url, for a registry whose search does not answer it
+Future<({PublicHandle? who, PeopleError error})> nameExactByUrl(String name) =>
+    exactByUrl(
+      name,
+      _registryGet,
+      idOf: nameIdOfForTest ?? engine.idFromEdPub,
+      v4FaceOf: v4FaceOfLink,
+    );
+
+/// the words of a key, stood in by a test of find by @name
+@visibleForTesting
+String Function(String pub)? nameIdOfForTest;
 
 /// the face key (hex) of a v4 link that passes every reader check and
 /// shows a face, null for any other

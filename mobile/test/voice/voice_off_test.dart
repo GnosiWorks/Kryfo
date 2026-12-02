@@ -202,6 +202,14 @@ void main() {
     final releasing = File('../docs/RELEASING.md').readAsStringSync();
     expect(releasing, contains('whisper.cpp@$commit'));
     expect(releasing, contains('KV_WHISPER_DIR=\$\$whisper.cpp\$\$'));
+    // the srclib's working tree is f-droid's to rewrite: only the commit and
+    // the unpacked tree are checked
+    final fetch = File(
+      '../engine/voice/native/fetch-whisper.sh',
+    ).readAsStringSync();
+    expect(fetch, isNot(contains('status --porcelain')));
+    expect(fetch, contains('cat-file -e "\$WHISPER_COMMIT^{commit}"'));
+    expect(fetch, contains('rev-parse "\$WHISPER_COMMIT^{tree}"'));
     expect(
       releasing,
       contains('KV_JNI_LIBS_DIR=\$(pwd)/android/app/src/main/jniLibs'),

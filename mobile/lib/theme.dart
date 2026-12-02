@@ -83,25 +83,27 @@ class AccentTones {
 
 /// the colour buttons, own bubbles, links and the nav pill wear: chrome
 /// only. a status or a warning never takes it (HaloColors.warn). the app
-/// icon, notifications and the website keep the yellow whatever is picked.
+/// icon and notifications keep the wax whatever is picked.
 /// every tone is held to its contrast, and kept clear of the status
 /// colours, in accent_contrast_test.
 enum HaloAccent {
+  // the brand wax. the name stays yellow: it is what settings saved
   yellow(
     dark: AccentTones(
-      Color(0xFFF59E0B),
-      Color(0xFFD97706),
-      Color(0x24F59E0B),
+      Color(0xFFE58A2B),
+      Color(0xFFC8701A),
+      Color(0x24E58A2B),
       Color(0xFF1A0F04),
-      Color(0xFFF59E0B),
+      Color(0xFFE58A2B),
     ),
-    // a shade under the old b66a07: the cream on it reaches 4.5
+    // the wax itself is ~2.2:1 on the light pages, so light wears its
+    // deeper shade with the cream on it
     light: AccentTones(
-      Color(0xFFA55F06),
-      Color(0xFF8F5205),
-      Color(0x1FA55F06),
+      Color(0xFFA45D14),
+      Color(0xFF8E5011),
+      Color(0x1FA45D14),
       Color(0xFFFFFBF4),
-      Color(0xFF824900),
+      Color(0xFF7E4407),
     ),
   ),
   grey(
@@ -202,6 +204,25 @@ enum HaloAccent {
   }
 }
 
+/// the old yellow: warnings and someone's look (avatars, the gold tier),
+/// never the brand accent
+const _gold = (
+  dark: AccentTones(
+    Color(0xFFF59E0B),
+    Color(0xFFD97706),
+    Color(0x24F59E0B),
+    Color(0xFF1A0F04),
+    Color(0xFFF59E0B),
+  ),
+  light: AccentTones(
+    Color(0xFFA55F06),
+    Color(0xFF8F5205),
+    Color(0x1FA55F06),
+    Color(0xFFFFFBF4),
+    Color(0xFF824900),
+  ),
+);
+
 class HaloColors {
   static const Color amberInk = Color(0xFF1A0F04);
   static const Color qrPaper = Color(0xFFF5F1EA);
@@ -254,7 +275,8 @@ class HaloColors {
 
   // the yellow, whatever the accent: avatars and the gold tier are
   // someone's look, not the app's
-  static AccentTones get _y => HaloAccent.yellow.tones(isLight);
+  static AccentTones get _y => isLight ? _gold.light : _gold.dark;
+  static AccentTones get gold => _y;
   static Color get yellow => _y.accent;
   static Color get yellowDeep => _y.deep;
   static Color get onYellow => _y.on;
@@ -303,40 +325,62 @@ class HaloColors {
   static Color get onRose => isLight ? const Color(0xFFFFFFFF) : amberInk;
 }
 
-// persian and arabic join their letters. letter spacing pulls the joins
-// apart, and their fonts have no italic, so a slant would be faked: in
+// persian, arabic and urdu join their letters. letter spacing pulls the
+// joins apart, and their fonts have no italic, so a slant would be faked: in
 // those languages text is set with no tracking and upright (the accent
 // words keep their colour).
-bool get _joinedScript => const {'fa', 'ar'}.contains(l10nLocale.languageCode);
+bool get _joinedScript =>
+    const {'fa', 'ar', 'ur'}.contains(l10nLocale.languageCode);
 
-// hindi's devanagari hangs a word from one line along its top, which
-// tracking breaks into pieces, and its font has no italic either
-bool get _devanagari => l10nLocale.languageCode == 'hi';
+// devanagari and bengali hang a word from one line along its top, which
+// tracking breaks into pieces; burmese stacks its letters and marks. their
+// fonts have no italic either
+bool get _stacked => const {'hi', 'bn', 'my'}.contains(l10nLocale.languageCode);
+
+// japanese, korean and amharic have no italic: a slant would be faked
+bool get _noItalic =>
+    _joinedScript ||
+    _stacked ||
+    const {'ja', 'ko', 'am'}.contains(l10nLocale.languageCode);
 
 /// letter spacing, or none where the script joins its letters
-double track(double v) => _joinedScript || _devanagari ? 0 : v;
+double track(double v) => _joinedScript || _stacked ? 0 : v;
 
 /// italic, or upright where the script has no italic
-FontStyle slant() =>
-    _joinedScript || _devanagari ? FontStyle.normal : FontStyle.italic;
+FontStyle slant() => _noItalic ? FontStyle.normal : FontStyle.italic;
+
+// the japanese or korean subset, in that language only: elsewhere a han
+// character it has would come out in a different hand from the phone's
+// next to it
+List<String> get _cjk => switch (l10nLocale.languageCode) {
+  'ja' => const ['Noto Sans JP'],
+  'ko' => const ['Noto Sans KR'],
+  _ => const [],
+};
 
 class HaloType {
   // what draws the letters our own fonts do not have. flutter asks these,
   // in order, for any character the family lacks, before the phone's fonts;
-  // they carry only cyrillic, arabic and devanagari, so latin never reaches
-  // them. jetbrains mono has cyrillic itself; nothing monospaced has arabic
-  // or devanagari.
+  // they carry only cyrillic, arabic, devanagari, bengali, burmese and
+  // ethiopic, so latin never reaches them. jetbrains mono has cyrillic
+  // itself; nothing monospaced has the others.
   static const serifFallback = [
     'Noto Serif Cyrillic',
     'Noto Naskh Arabic',
-    'Noto Sans Devanagari',
+    ..._indic,
   ];
   static const sansFallback = [
     'Noto Sans Cyrillic',
     'Noto Sans Arabic',
-    'Noto Sans Devanagari',
+    ..._indic,
   ];
-  static const monoFallback = ['Noto Sans Arabic', 'Noto Sans Devanagari'];
+  static const monoFallback = ['Noto Sans Arabic', ..._indic];
+  static const _indic = [
+    'Noto Sans Devanagari',
+    'Noto Sans Bengali',
+    'Noto Sans Myanmar',
+    'Noto Sans Ethiopic',
+  ];
 
   // instrument sans has no vietnamese letters with stacked or hooked accents
   // (ế, ự, ỹ...), and a fallback letter mid-word shows in another typeface,
@@ -348,30 +392,35 @@ class HaloType {
       ? 'Noto Sans Vietnamese'
       : 'Instrument Sans';
 
-  // in persian and arabic the arabic-script font leads and ours follow for
-  // the latin words. led by fraunces, a zero-width non-joiner leaves the
+  // in persian, arabic and urdu the arabic-script font leads and ours follow
+  // for the latin words. led by fraunces, a zero-width non-joiner leaves the
   // letters after it unjoined.
   static String get serifFamily =>
       _joinedScript ? 'Noto Naskh Arabic' : 'Fraunces';
   static String get monoFamily =>
       _joinedScript ? 'Noto Sans Arabic' : 'JetBrains Mono';
   static List<String> get serifFallbackNow => _joinedScript
-      ? const ['Fraunces', 'Noto Serif Cyrillic', 'Noto Sans Devanagari']
-      : serifFallback;
+      ? const ['Fraunces', 'Noto Serif Cyrillic', ..._indic]
+      : [..._cjk, ...serifFallback];
   // vietnamese's noto subset has no arrows (continue →): instrument sans
   // draws them
   static List<String> get sansFallbackNow => _joinedScript
-      ? const ['Instrument Sans', 'Noto Sans Cyrillic', 'Noto Sans Devanagari']
+      ? const ['Instrument Sans', 'Noto Sans Cyrillic', ..._indic]
       : l10nLocale.languageCode == 'vi'
       ? const ['Instrument Sans', ...sansFallback]
-      : sansFallback;
+      : [..._cjk, ...sansFallback];
   static List<String> get monoFallbackNow => _joinedScript
-      ? const ['JetBrains Mono', 'Noto Sans Devanagari']
-      : monoFallback;
+      ? const ['JetBrains Mono', ..._indic]
+      : [..._cjk, ...monoFallback];
 
-  // devanagari's vowel signs stand above and below the letters: a line set
-  // as tight as a latin headline would touch the next one
-  static double _lineHeight(double h) => _devanagari && h < 1.3 ? 1.3 : h;
+  // devanagari's and bengali's vowel signs stand above and below the
+  // letters, burmese stacks higher still: a line set as tight as a latin
+  // headline would touch the next one
+  static double _lineHeight(double h) {
+    if (!_stacked) return h;
+    final least = l10nLocale.languageCode == 'my' ? 1.45 : 1.3;
+    return h < least ? least : h;
+  }
 
   static TextStyle serif({
     double size = 26,
@@ -438,16 +487,31 @@ class HaloType {
 // bar icons by theme. the bars stay transparent from MainActivity: a colour
 // here makes the engine call window setters android 15 deprecates.
 // [underNav] false: the app stops above the navigation bar (android 9 and
-// older are not edge to edge), which is then dark whatever the theme
-SystemUiOverlayStyle haloOverlayStyle({bool underNav = true}) {
+// older are not edge to edge), which is then dark whatever the theme.
+// [buttons]: three buttons, which some phones (one ui) draw on a black bar
+// of their own: light buttons there in both themes
+SystemUiOverlayStyle haloOverlayStyle({
+  bool underNav = true,
+  bool buttons = false,
+}) {
   final pale = HaloColors.isLight;
   return SystemUiOverlayStyle(
     statusBarIconBrightness: pale ? Brightness.dark : Brightness.light,
     statusBarBrightness: pale ? Brightness.light : Brightness.dark,
-    systemNavigationBarIconBrightness: pale && underNav
+    systemNavigationBarIconBrightness: pale && underNav && !buttons
         ? Brightness.dark
         : Brightness.light,
   );
+}
+
+/// a three-button bar is at least this tall; a gesture handle's is shorter
+const kButtonBarMin = 40.0;
+
+/// the bar icons for where [context] sits: above or under the navigation
+/// bar, and whether that bar holds three buttons
+SystemUiOverlayStyle haloOverlayFor(BuildContext context) {
+  final nav = MediaQuery.viewPaddingOf(context).bottom;
+  return haloOverlayStyle(underNav: nav > 0, buttons: nav >= kButtonBarMin);
 }
 
 /// light icons, for screens that are black in both themes
@@ -717,7 +781,7 @@ class _Toast extends StatefulWidget {
 class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
   late final _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 280),
+    duration: const Duration(milliseconds: 240),
     reverseDuration: const Duration(milliseconds: 180),
   );
   Timer? _timer;
@@ -758,10 +822,10 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
         builder: (_, child) {
           final t = _c.value;
           if (still) return Opacity(opacity: t, child: child);
-          // in: a drop with a little overshoot. out: up and gone
+          // in: a short drop, eased out. out: up and gone
           final e = _leaving
               ? Curves.easeIn.transform(t)
-              : Curves.easeOutBack.transform(t);
+              : Curves.easeOutCubic.transform(t);
           return Opacity(
             opacity: t.clamp(0.0, 1.0),
             child: Transform.translate(

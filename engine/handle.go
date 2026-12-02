@@ -32,7 +32,7 @@ import (
 import "C"
 
 // the service lives on the same box as the relay, and is reached over tor
-// on every route (services.go). a var so tests can point it at a stand-in.
+// on private, straight on fast (services.go). a var so tests can point it at a stand-in.
 var handleBase = "https://relay.kryfo.app"
 
 // lowercase, digits and underscore, 3-20. no unicode: a handle that can be
@@ -51,9 +51,25 @@ func handleReleaseMsg(h string, ts int64) string {
 	return fmt.Sprintf("kryfo-handle-release-v2:%s:%d", h, ts)
 }
 
-func handleClaimBody(priv ed25519.PrivateKey, h, invite, bio string, ts int64) []byte {
+// a release signs its lock in (server/handle, releaseMsgV3)
+func handleReleaseMsgV3(h string, ts int64, lock string) string {
+	return fmt.Sprintf("kryfo-handle-release-v3:%s:%d:%s", h, ts, lock)
+}
+
+// the text whose signature locks a released handle for 30 days. ed25519
+// signs it the same every time: the release sends its hash, a reclaim the
+// signature itself, so the registry keeps nothing that names the key
+func handleLockMsg(h string) string { return "kryfo-handle-lock-v1:" + h }
+
+func handleLockSig(priv ed25519.PrivateKey, h string) []byte {
+	return ed25519.Sign(priv, []byte(handleLockMsg(h)))
+}
+
+// [back]: a handle this key let go in the last 30 days, taken back by
+// showing the lock's signature
+func handleClaimBody(priv ed25519.PrivateKey, h, invite, bio string, ts int64, back bool) []byte {
 	sig := ed25519.Sign(priv, []byte(handleClaimMsg(h, invite, ts)))
-	body, _ := json.Marshal(map[string]string{
+	m := map[string]string{
 		"handle": h,
 		"invite": invite,
 		"bio":    bio,
@@ -61,16 +77,23 @@ func handleClaimBody(priv ed25519.PrivateKey, h, invite, bio string, ts int64) [
 		"v":      "2",
 		"pubkey": hex.EncodeToString(priv.Public().(ed25519.PublicKey)),
 		"sig":    hex.EncodeToString(sig),
-	})
+	}
+	if back {
+		m["unlock"] = hex.EncodeToString(handleLockSig(priv, h))
+	}
+	body, _ := json.Marshal(m)
 	return body
 }
 
 func handleReleaseBody(priv ed25519.PrivateKey, h string, ts int64) []byte {
-	sig := ed25519.Sign(priv, []byte(handleReleaseMsg(h, ts)))
+	sum := sha256.Sum256(handleLockSig(priv, h))
+	lock := hex.EncodeToString(sum[:])
+	sig := ed25519.Sign(priv, []byte(handleReleaseMsgV3(h, ts, lock)))
 	body, _ := json.Marshal(map[string]string{
 		"handle": h,
 		"ts":     fmt.Sprint(ts),
 		"v":      "2",
+		"lock":   lock,
 		"pubkey": hex.EncodeToString(priv.Public().(ed25519.PublicKey)),
 		"sig":    hex.EncodeToString(sig),
 	})
@@ -82,8 +105,9 @@ func handleKey() ed25519.PrivateKey {
 }
 
 // the own handle's lane, apart from people search and the circuits that
-// carry the contacts, over tor on every route. a tor still starting is
-// waited for inside the call's bound. a var so the tests can stand in for it
+// carry the contacts: over tor on private, straight on fast. a tor still
+// starting is waited for inside the call's bound. a var so the tests can
+// stand in for it
 var handleHTTP = func() (*http.Client, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), handleWait)
 	defer cancel()
@@ -124,8 +148,8 @@ func handleClient(ctx context.Context) (*http.Client, error) {
 // all, each on a new circuit, all inside handleWait. a var for the tests
 var handleBackoff = []time.Duration{2 * time.Second, 5 * time.Second}
 
-// tor carries, on any route: the registry is reached over it on every one.
-// a call that got no answer while it does not says so. a var for the tests
+// tor carries: the registry is reached over it on private. a call there
+// that got no answer while it does not says so. a var for the tests
 var handleTorUp = torCarriesNow
 
 // the own handle's lane takes a new socks name, so its next streams take a
@@ -146,7 +170,7 @@ var handleNewCircuit = func() {
 // named, since the registry was never asked. "no answer" tells the app a
 // claim may have landed all the same
 func handleNoAnswer(err error) string {
-	if !handleTorUp() {
+	if modeNeedsTor() && !handleTorUp() {
 		return "error: no tor"
 	}
 	return "error: no answer: " + err.Error()
@@ -264,7 +288,19 @@ func HaloHandleClaim(cHandle *C.char, cInvite *C.char, cBio *C.char) *C.char {
 	return C.CString(handleClaim(goStr(cHandle), goStr(cInvite), goStr(cBio)))
 }
 
+// take back a handle this key let go in the last 30 days: a claim that
+// shows the lock's signature
+//
+//export HaloHandleReclaim
+func HaloHandleReclaim(cHandle *C.char, cInvite *C.char, cBio *C.char) *C.char {
+	return C.CString(handleClaimAs(goStr(cHandle), goStr(cInvite), goStr(cBio), true))
+}
+
 func handleClaim(raw, invite, bio string) string {
+	return handleClaimAs(raw, invite, bio, false)
+}
+
+func handleClaimAs(raw, invite, bio string, back bool) string {
 	h := strings.ToLower(strings.TrimSpace(raw))
 	if !handleOK.MatchString(h) {
 		return "error: 3-20 characters, letters numbers underscore"
@@ -279,7 +315,7 @@ func handleClaim(raw, invite, bio string) string {
 	if priv == nil {
 		return "error: no identity yet"
 	}
-	body := handleClaimBody(priv, h, invite, bio, time.Now().Unix())
+	body := handleClaimBody(priv, h, invite, bio, time.Now().Unix(), back)
 	// the key goes before the network wait, not after it
 	clear(priv)
 	return handlePost("/handle/claim", body)
@@ -298,9 +334,34 @@ func handleRelease(raw string) string {
 	if priv == nil {
 		return "error: no identity yet"
 	}
-	body := handleReleaseBody(priv, h, time.Now().Unix())
+	ts := time.Now().Unix()
+	body := handleReleaseBody(priv, h, ts)
+	plain := handleReleasePlainBody(priv, h, ts)
 	clear(priv)
-	return handlePost("/handle/release", body)
+	r := handlePost("/handle/release", body)
+	// a registry from before the lock reads the v3 text as another key's:
+	// the plain release once more. it lets the name go with no lock, which
+	// the app says without the 30 days or a way back
+	if r != "error: not yours" {
+		return r
+	}
+	if r = handlePost("/handle/release", plain); r == "ok" {
+		return "ok nolock"
+	}
+	return r
+}
+
+// the release as registries before the lock take it: no lock, v2 text
+func handleReleasePlainBody(priv ed25519.PrivateKey, h string, ts int64) []byte {
+	sig := ed25519.Sign(priv, []byte(handleReleaseMsg(h, ts)))
+	body, _ := json.Marshal(map[string]string{
+		"handle": h,
+		"ts":     fmt.Sprint(ts),
+		"v":      "2",
+		"pubkey": hex.EncodeToString(priv.Public().(ed25519.PublicKey)),
+		"sig":    hex.EncodeToString(sig),
+	})
+	return body
 }
 
 // the registry's words never go further than here: the app gets one of a

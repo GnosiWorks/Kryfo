@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../../theme.dart';
 import '../../translate/downloads.dart';
 import '../../translate/lang_names.dart' show packSize;
+import '../../translate/pack_words.dart';
 import '../../widgets/confirm_sheet.dart';
 import '../../widgets/halo_rows.dart';
 import '../../widgets/stagger_in.dart';
@@ -81,6 +82,8 @@ class _VoiceTxScreenState extends State<VoiceTxScreen> {
                   padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 0),
                   child: Text(l10n.voiceOffDeletes, style: note),
                 ),
+                HaloSection(l10n.voiceHowTitle),
+                _HowCard(size: packSize(hub.modelSize)),
                 HaloSection(l10n.voiceModelTitle),
                 _ModelCard(hub: hub),
                 HaloSection(l10n.translatePrivacyTitle),
@@ -134,7 +137,7 @@ class _ModelCard extends StatelessWidget {
         final s = hub.downloads.of(kVoiceModelId);
         final status = switch (s.phase) {
           DlPhase.installed => l10n.translateInstalledShown(packSize(s.onDisk)),
-          DlPhase.running || DlPhase.starting => l10n.translateDownloading,
+          DlPhase.running || DlPhase.starting => packDownloadingFor(packsFast),
           _ => l10n.translateNotDownloaded(packSize(hub.modelSize)),
         };
         return Container(
@@ -218,6 +221,61 @@ class _ModelCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+// what voice to text is, where it runs, why the model is the size it is,
+// and how it goes again
+class _HowCard extends StatelessWidget {
+  final String size;
+  const _HowCard({required this.size});
+
+  @override
+  Widget build(BuildContext context) {
+    final line = HaloType.sans(size: 13, color: HaloColors.text, height: 1.4);
+    Widget row(IconData icon, String text) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(
+            color: HaloColors.amberSoft,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          alignment: Alignment.center,
+          child: Icon(icon, size: 16, color: HaloColors.amber),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 5),
+            child: Text(text, style: line),
+          ),
+        ),
+      ],
+    );
+    return Container(
+      key: const ValueKey('voice-tx-how'),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: HaloColors.surface2,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: HaloColors.line, width: 0.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          row(Icons.notes_rounded, l10n.voiceHowWhat),
+          const SizedBox(height: 14),
+          row(Icons.phone_android_rounded, l10n.voiceHowHereShown),
+          const SizedBox(height: 14),
+          row(Icons.download_rounded, l10n.voiceHowSize(size)),
+          const SizedBox(height: 14),
+          row(Icons.delete_outline, l10n.voiceHowDelete(l10n.voiceModelTitle)),
+        ],
+      ),
     );
   }
 }

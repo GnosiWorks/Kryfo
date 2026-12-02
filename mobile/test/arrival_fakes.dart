@@ -13,6 +13,7 @@ import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/group_media_send.dart' show groupOwedGap;
 import 'package:kryfo/group_shots.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead, readHandle;
 import 'package:kryfo/first_contact.dart' show firstKeepFits, firstRetryGap;
 import 'package:kryfo/main.dart'
     show
@@ -26,9 +27,13 @@ import 'package:kryfo/main.dart'
         kAdminGone,
         PhotoPeer,
         photoTables,
+        NamePeer,
+        NameWait,
+        nameTables,
         session;
 import 'package:kryfo/media_resend.dart';
 import 'package:kryfo/profile_photo.dart' show PhotoFrame, PhotoSendFacts;
+import 'package:kryfo/my_name.dart' show NameFrame, NameTargetFacts;
 import 'package:sqflite_sqlcipher/sqflite.dart' show Database;
 
 import 'sqlite_ffi.dart';
@@ -160,6 +165,30 @@ class ArrivalSeal implements VaultSeal {
 }
 
 class ArrivalIo implements AppIo {
+  // what the registry answers a stranger's @name hint with, by hint (a
+  // registry json, as the registry would send it), and each one asked
+  final handleAnswers = <String, String>{};
+  final handleAsks = <String>[];
+  // a read held open
+  Completer<void>? handleHold;
+  @override
+  Future<({HandleRead read, String? invite})> requestRegistry(
+    String hint,
+  ) async {
+    handleAsks.add(hint);
+    await handleHold?.future;
+    final body = handleAnswers[hint];
+    return readHandle(hint, (_) async => body ?? 'error: status 404');
+  }
+
+  // each request named in the shade after it rang
+  final retitled = <(String, String, String)>[];
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async => retitled.add((payload, title, body));
   @override
   Future<String> pinFirst(List<(int, String)> peers) async => 'ok';
   // the top chats told at a start, each time
@@ -616,6 +645,41 @@ class ArrivalRows implements HaloDb {
   }
 
   @override
+  Future<bool> setRequestHandle(
+    String haloId,
+    String handle,
+    String xpub,
+  ) async {
+    _hit('setRequestHandle', haloId, null);
+    final p = people[haloId];
+    if (p == null ||
+        p['xpub'] != xpub ||
+        p['handle'] != null ||
+        p['accepted'] != 0) {
+      return false;
+    }
+    p['handle'] = handle;
+    return true;
+  }
+
+  @override
+  Future<void> setHintOff(String haloId) async =>
+      people[haloId]?['hint_off'] = 1;
+
+  @override
+  Future<void> setContactHandle(String haloId, String? handle) async {
+    _hit('setContactHandle', haloId, null);
+    people[haloId]?['handle'] = handle;
+  }
+
+  @override
+  Future<Map<String, String>> requestHandles() async => {
+    for (final e in people.entries)
+      if (e.value['accepted'] == 0 && e.value['handle'] is String)
+        e.key: e.value['handle'] as String,
+  };
+
+  @override
   Future<void> setNameCheck(String haloId, int flags) async {
     _hit('setNameCheck', haloId, null);
     people[haloId]?['name_check'] = flags;
@@ -879,6 +943,10 @@ class ArrivalRows implements HaloDb {
   Future<bool> isMuted(String haloId) async =>
       _hit('isMuted', haloId, people[haloId]?['muted'] == 1);
   @override
+  Future<bool> theyAsked(String peerId) async =>
+      people[peerId]?['they_asked'] == 1;
+
+  @override
   Future<bool> isBackPaired(String peerId) async =>
       _hit('isBackPaired', peerId, people[peerId]?['back_paired'] == 1);
   @override
@@ -984,6 +1052,60 @@ class ArrivalRows implements HaloDb {
             )
             .length,
       );
+  // the request counts, as the real rows keep them: on the row, never
+  // taken back by a delete
+  int _ins(String peerId) => msgs
+      .where(
+        (m) =>
+            m['peer_id'] == peerId &&
+            m['direction'] == 'in' &&
+            m['group_id'] == null,
+      )
+      .length;
+  @override
+  Future<int> requestsFrom(String peerId) async => _hit(
+    'requestsFrom',
+    peerId,
+    max((people[peerId]?['req_recv'] as int?) ?? 0, _ins(peerId)),
+  );
+  @override
+  Future<bool> takeRequestSlot(String peerId, {int? cap}) async {
+    _hit('takeRequestSlot', peerId, null);
+    final p = people[peerId];
+    if (p == null) return false;
+    if (p['accepted'] == 1) return true;
+    final had = max((p['req_recv'] as int?) ?? 0, _ins(peerId));
+    if (cap != null && had >= cap) return false;
+    p['req_recv'] = had + 1;
+    return true;
+  }
+
+  @override
+  Future<bool> countedRequest(String peerId) async {
+    final p = people[peerId];
+    if (p == null || p['accepted'] == 1) return false;
+    return max((p['req_recv'] as int?) ?? 0, _ins(peerId)) > 0;
+  }
+
+  @override
+  Future<bool> turnedAway(String peerId) async {
+    _hit('turnedAway', peerId, null);
+    final p = people[peerId];
+    if (p == null || p['accepted'] == 1) return false;
+    if (p['archived'] != 1) return false;
+    return max((p['req_recv'] as int?) ?? 0, _ins(peerId)) >= 2;
+  }
+
+  @override
+  Future<void> giveRequestSlot(String peerId, {String? uid}) async {
+    _hit('giveRequestSlot', peerId, null);
+    final p = people[peerId];
+    if (p == null || p['accepted'] == 1) return;
+    if (uid != null && msg(uid) != null) return;
+    final had = (p['req_recv'] as int?) ?? 0;
+    if (had > _ins(peerId)) p['req_recv'] = had - 1;
+  }
+
   @override
   Future<Map<String, Object?>?> shieldFor(String haloId) async =>
       _hit('shieldFor', haloId, shields[haloId]);
@@ -1254,6 +1376,7 @@ class ArrivalRows implements HaloDb {
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {
     _hit('markDelivered', msgUid, null);
     delivered.add('$msgUid from $from');
@@ -2535,6 +2658,189 @@ class ArrivalRows implements HaloDb {
   @override
   Future<void> dropPhotosOf(String id) async =>
       (await _photos()).dropPhotosOf(id);
+
+  // ---- @names (database_names.dart), on the host's sqlite ----
+
+  _PhotoHost? _nameHost;
+  SqliteMem? get nameMem => _nameHost?.mem;
+
+  // one name call at a time on the host's sqlite, as the app's one
+  // connection would queue them
+  Future<void> _nameTurn = Future.value();
+  Future<T> _named<T>(Future<T> Function(HaloDb h) f) {
+    final run = _nameTurn.then((_) async => f(await _names()));
+    _nameTurn = run.then((_) {}, onError: (Object _) {});
+    return run;
+  }
+
+  // the rows the name sql reads, as the maps hold them now
+  Future<HaloDb> _names() async {
+    var h = _nameHost;
+    if (h == null) {
+      final mem = SqliteMem.open()!;
+      await mem.execute('''
+        CREATE TABLE contacts (halo_id TEXT PRIMARY KEY,
+          accepted INTEGER NOT NULL DEFAULT 1,
+          back_paired INTEGER NOT NULL DEFAULT 0,
+          blocked INTEGER NOT NULL DEFAULT 0,
+          archived INTEGER NOT NULL DEFAULT 0,
+          caps TEXT NOT NULL DEFAULT '',
+          xpub TEXT,
+          handle TEXT,
+          ident INTEGER NOT NULL DEFAULT 0)
+      ''');
+      await mem.execute('''
+        CREATE TABLE groups (group_id TEXT PRIMARY KEY, room_pub TEXT,
+          ended_at INTEGER)
+      ''');
+      await mem.execute('''
+        CREATE TABLE group_members (group_id TEXT NOT NULL,
+          halo_id TEXT NOT NULL, PRIMARY KEY (group_id, halo_id))
+      ''');
+      await nameTables(mem);
+      h = _nameHost = _PhotoHost(mem, _container);
+    }
+    final mem = h.mem;
+    final ids = people.keys.toList();
+    await mem.execute(
+      'DELETE FROM contacts WHERE halo_id NOT IN '
+      '(${List.filled(ids.length, '?').join(', ')}${ids.isEmpty ? "''" : ''})',
+      ids,
+    );
+    for (final r in people.values) {
+      await mem.execute(
+        'INSERT INTO contacts (halo_id, accepted, back_paired, blocked, '
+        'archived, caps, xpub, handle, ident) '
+        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) '
+        'ON CONFLICT(halo_id) DO UPDATE SET '
+        'accepted = excluded.accepted, back_paired = excluded.back_paired, '
+        'blocked = excluded.blocked, archived = excluded.archived, '
+        'caps = excluded.caps, xpub = excluded.xpub, '
+        'handle = excluded.handle, ident = excluded.ident',
+        [
+          r['halo_id'],
+          r['accepted'] ?? 1,
+          r['back_paired'] ?? 0,
+          r['blocked'] ?? 0,
+          r['archived'] ?? 0,
+          r['caps'] ?? '',
+          r['xpub'],
+          r['handle'],
+          r['ident'] ?? 0,
+        ],
+      );
+    }
+    await mem.execute('DELETE FROM groups');
+    await mem.execute('DELETE FROM group_members');
+    for (final g in groupRows.values) {
+      await mem.execute(
+        'INSERT INTO groups (group_id, room_pub, ended_at) VALUES (?, ?, ?)',
+        [g['group_id'], g['room_pub'], g['ended_at']],
+      );
+    }
+    for (final MapEntry(key: g, value: who) in members.entries) {
+      for (final m in who) {
+        await mem.execute(
+          'INSERT OR IGNORE INTO group_members (group_id, halo_id) '
+          'VALUES (?, ?)',
+          [g, m],
+        );
+      }
+    }
+    return h;
+  }
+
+  // what the sql wrote to contacts.handle, back on the maps
+  Future<void> _namesBack() async {
+    final mem = _nameHost?.mem;
+    if (mem == null) return;
+    for (final r in await mem.rawQuery(
+      'SELECT halo_id, handle FROM contacts',
+    )) {
+      people[r['halo_id']]?['handle'] = r['handle'];
+    }
+  }
+
+  @override
+  Future<({String handle, int ver})?> myNameSent() async =>
+      _named((h) => h.myNameSent());
+  @override
+  Future<void> putMyName(String handle, int ver) async =>
+      _named((h) => h.putMyName(handle, ver));
+  @override
+  Future<List<({NameTargetFacts facts, NamePeer peer})>> namePeople(
+    String me,
+  ) async => _named((h) => h.namePeople(me));
+  @override
+  Future<void> oweName(
+    String id,
+    int? want, {
+    required int at,
+    String? via,
+  }) async => _named((h) => h.oweName(id, want, at: at, via: via));
+  @override
+  Future<List<NamePeer>> dueNamePeers(int now) async =>
+      _named((h) => h.dueNamePeers(now));
+  @override
+  Future<int?> nextNameDue() async => _named((h) => h.nextNameDue());
+  @override
+  Future<void> nameSent(String id, int want) async =>
+      _named((h) => h.nameSent(id, want));
+  @override
+  Future<void> nameLater(String id, int want, int at) async =>
+      _named((h) => h.nameLater(id, want, at));
+  @override
+  Future<bool> takeName(
+    String id,
+    String xpub,
+    NameFrame f, {
+    required int now,
+    required int readAt,
+  }) async {
+    _hit('takeName', id, null);
+    final r = await _named(
+      (h) => h.takeName(id, xpub, f, now: now, readAt: readAt),
+    );
+    await _namesBack();
+    return r;
+  }
+
+  @override
+  Future<List<NameWait>> namesToCheck({
+    Set<String> also = const {},
+    int? now,
+  }) async {
+    _hit('namesToCheck', null, null);
+    return _named((h) => h.namesToCheck(also: also, now: now));
+  }
+
+  @override
+  Future<int?> nextNameRead({bool Function(String id)? can}) async =>
+      _named((h) => h.nextNameRead(can: can));
+  @override
+  Future<List<String>> lateNameReads(int before) async =>
+      _named((h) => h.lateNameReads(before));
+  @override
+  Future<void> setNameReadAt(String id, int at) async =>
+      _named((h) => h.setNameReadAt(id, at));
+  @override
+  Future<bool> nameChecked(NameWait w) async {
+    final r = await _named((h) => h.nameChecked(w));
+    await _namesBack();
+    return r;
+  }
+
+  @override
+  Future<void> nameRefused(NameWait w) async => _named((h) => h.nameRefused(w));
+  @override
+  Future<Map<String, String>> memberHandles() async => {
+    // as the sql reads them, off the maps: no sqlite in a widget's fake time
+    for (final e in people.entries)
+      if (e.value['accepted'] == 0 &&
+          e.value['blocked'] != 1 &&
+          e.value['handle'] is String)
+        e.key: e.value['handle'] as String,
+  };
 
   @override
   dynamic noSuchMethod(Invocation i) =>

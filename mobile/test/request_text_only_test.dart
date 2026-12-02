@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/widgets/plus_sheet.dart' show FoldWhileTyping;
 import 'package:kryfo/devchat/dev_chat.dart' show devChatTables;
 import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/main.dart'
@@ -135,7 +136,8 @@ void main() {
   // what the composer offers besides words
   void offers(bool media) {
     final m = media ? findsOneWidget : findsNothing;
-    expect(find.bySemanticsLabel('Attach a photo'), m);
+    // the camera's place beside the +, and the sheet's photos and file
+    expect(find.byType(FoldWhileTyping), m);
     if (!Platform.isLinux && !Platform.isWindows && !Platform.isMacOS) {
       expect(find.bySemanticsLabel('Open the camera'), m);
     }

@@ -580,13 +580,19 @@ class EngineFiles {
     final mem = memory;
     // the memory folder is read here, its copies sealed off the screen's
     final held = mem == null ? null : marksIn(mem);
-    final anchors = await runSealed(
-      () => held == null
-          ? keepMarksIn(d, st, writer: 'tick')
-          : keepMarkMap(held, st, writer: 'tick'),
-    );
+    final anchors = await _keepMarksSealed(d, st, held);
     await _keepAnchors(vault, anchors);
   }
+
+  static Future<Map<String, String>> _keepMarksSealed(
+    String d,
+    String st,
+    Map<String, String>? held,
+  ) => runSealed(
+    () => held == null
+        ? keepMarksIn(d, st, writer: 'tick')
+        : keepMarkMap(held, st, writer: 'tick'),
+  );
 
   Future<void> _keepAnchors(DesktopVault vault, Map<String, String> a) async {
     if (a.isEmpty) return;

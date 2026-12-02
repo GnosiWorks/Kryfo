@@ -56,8 +56,7 @@ List<String> greyText(String path) {
   final bad = <String>[];
   for (final m in RegExp(r'HaloColors\.text[23]\b').allMatches(s)) {
     final before = s.substring(0, m.start);
-    int last(List<String> ts) =>
-        ts.map(before.lastIndexOf).reduce(math.max);
+    int last(List<String> ts) => ts.map(before.lastIndexOf).reduce(math.max);
     if (last(textHolders) > last(iconHolders)) {
       final line = '\n'.allMatches(before).length + 1;
       bad.add('$path:$line');
@@ -104,6 +103,8 @@ class _Db extends DevTestDb {
 class _Engine implements HaloEngine {
   @override
   String bridgeLineChecks() => '[]';
+  @override
+  List? relayRows() => transportState()['relays'] as List?;
   @override
   Map<String, dynamic> transportState() => {
     'relays': const [],
@@ -160,7 +161,10 @@ void main() {
       for (final light in [false, true]) {
         testWidgets('$name in ${light ? 'light' : 'dark'}', (t) async {
           final m = t.binding.defaultBinaryMessenger;
-          m.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+          m.setMockMethodCallHandler(
+            SystemChannels.platform,
+            (_) async => null,
+          );
           addTearDown(
             () => m.setMockMethodCallHandler(SystemChannels.platform, null),
           );
@@ -182,7 +186,9 @@ void main() {
             final ground = groundOf(e);
             span.visitChildren((s) {
               final c = s.style?.color;
-              if (c == null || s is! TextSpan || (s.text ?? '').trim().isEmpty) {
+              if (c == null ||
+                  s is! TextSpan ||
+                  (s.text ?? '').trim().isEmpty) {
                 return true;
               }
               seen++;

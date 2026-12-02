@@ -72,7 +72,9 @@ void main() {
       for (final f in Directory('lib').listSync(recursive: true))
         if (f is File &&
             f.path.endsWith('.dart') &&
-            !f.path.contains('${sep}l10n$sep'))
+            !f.path.contains('${sep}l10n$sep') &&
+            // the reactions are emoji, drawn by an emoji font
+            !f.path.contains('${sep}reactions$sep'))
           for (final (i, line) in f.readAsLinesSync().indexed)
             if (!line.trimLeft().startsWith('//') &&
                 glyph.hasMatch(line) &&

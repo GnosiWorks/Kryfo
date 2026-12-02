@@ -52,3 +52,22 @@ Copyright (c) 2010, Google Inc.).
 98932f75cc3f796ce77bbb3b7306c9e09756b099d7fd4335219eec73a9ea0bf8), used under
 the MIT licence that project offers (dual licensed, MIT or Apache 2.0).
 Copyright 2020 Adobe.
+
+# Test files made here
+
+## upgrade_*/*.db
+
+The databases the upgrade tests open. Each folder's `make_*.sh` runs its
+`make_*.dart` inside a checkout of that release, so the schema and every row
+come from that version's own code. The identities, onion addresses, contacts
+and messages are made up, every key is a throwaway test key, keys.json holds
+the fixed database passphrases that version kept, and the files are stored
+without the cipher. `upgrade_06x/regen.sh` makes the 0.5.3 and later ones
+again.
+
+## upgrade_053/phone/a.db, b.db
+
+Two test identities made for this test on a phone running the 0.5.3
+release, each holding a short chat with the other, read out of their own
+backups and stored without the cipher. They were never anyone's identity
+and are not used anywhere else. expected.json holds what the phone showed.

@@ -12,3 +12,16 @@ class TextGround extends StatelessWidget {
   Widget build(BuildContext context) =>
       Material(type: MaterialType.transparency, child: child);
 }
+
+/// the app's own text style under everything its navigator holds, so an
+/// entry or a raw route that misses its ground still draws plain text
+class AppTextGround extends StatelessWidget {
+  final Widget child;
+  const AppTextGround({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) => DefaultTextStyle(
+    style: Theme.of(context).textTheme.bodyMedium ?? const TextStyle(),
+    child: child,
+  );
+}

@@ -17,10 +17,12 @@ import 'package:sqflite_sqlcipher/sqflite.dart';
 import 'container.dart';
 import 'devices/device_state.dart' show linkedDevicesOn;
 import 'devices/own_sync.dart' show frameOfGroup, ownFrameNames;
+import 'format/format_rows.dart' show makeFormatTable;
 import 'heal.dart' show vaultMadeAfterRestore;
 import 'lock_state.dart' show LockState, lockState;
 import 'main.dart' show HaloDb, deviceState, engine, shredFile;
 import 'notifications.dart' show clearAllNotifications, clearNotificationsFor;
+import 'reactions/replay_rows.dart' show makeReplayTable;
 import 'chat_shots.dart' show ShotsWord;
 import 'router.dart';
 import 'search.dart' show searchBody;
@@ -199,6 +201,9 @@ class LiveVaultHost implements VaultHost {
 
   @override
   Future<HaloDb> openVault(HaloContainer vault, String keyHex) async {
+    // one an older version made under the name from before: settled now
+    // that the key is here
+    await settleOldName(vault, "x'$keyHex'");
     // opening a file that is not there would make one
     if (!await File(await vault.dbPath()).exists()) {
       throw StateError('no vault here');
@@ -298,6 +303,9 @@ const _peerRows = {
   'frame_order': 'msg_uid IN {uids}',
   'wallpapers': 'chat = ?1',
   'drafts': 'chat = ?1',
+  // a message's formatting and the effects it still owes, made on first use
+  'msg_format': 'chat = ?1',
+  'fx_owed': 'msg_uid IN {uids}',
   // a photo set for them or theirs, and what they hold of ours
   'contact_photos': 'halo_id = ?1',
   'photo_parts': 'halo_id = ?1',
@@ -352,6 +360,12 @@ Map<String, String> _goneOf(ChatRef c) => {
   'own_gone': c.group ? "chat = 'g:' || ?1" : "chat = 'p:' || ?1",
 };
 
+// what a clear for both left of a person (clear_chat.dart), kept by name
+// beside the signal store: it goes with their chat both ways
+Map<String, String> _clearOf(ChatRef c) => c.group
+    ? const {}
+    : const {'signal_meta': "k = 'clear_in:' || ?1 OR k = 'clear_out:' || ?1"};
+
 Map<String, String> _ownOf(ChatRef c) => {
   for (final e in _ownRows.entries)
     e.key: e.value.replaceAll('{c}', c.group ? "'g:' || ?1" : "'p:' || ?1"),
@@ -362,12 +376,18 @@ const _blockRows = ['block_spans', 'blocked_drops'];
 // made after the chat tables, the drafts' in a try of its own: one side
 // may lack them, and a move then goes on without their rows
 const _mayLack = {
+  'signal_meta',
+  'msg_format',
+  'fx_owed',
   'taken_out',
   'wallpapers',
   'drafts',
   'contact_photos',
   'photo_parts',
   'photo_peers',
+  'group_photos',
+  'group_photo_parts',
+  'group_photo_line',
   'roster_invites',
   'heal_lines',
   'heal_nonces',
@@ -409,6 +429,12 @@ const _groupRows = {
   'gone_in': "substr(peer_id, 1, length(?1) + 7) = 'group:' || ?1 || ':'",
   'wallpapers': "chat = 'group:' || ?1",
   'drafts': "chat = 'group:' || ?1",
+  'msg_format': "chat = 'group:' || ?1",
+  'fx_owed': 'msg_uid IN {uids}',
+  // its photo, the slices of one coming in, the line where it changed
+  'group_photos': 'group_id = ?1',
+  'group_photo_parts': 'group_id = ?1',
+  'group_photo_line': 'group_id = ?1',
 };
 
 // every table a chat's rows sit in. msg_fts and polls_gone follow its
@@ -575,6 +601,22 @@ class SqlChatMover implements ChatMover {
     );
   }
 
+  // formatting and owed effects are made on first use: where this side
+  // has them, the other gets the tables before their rows come
+  Future<void> _besideRows(DatabaseExecutor t, String src, String dst) async {
+    if ((await _cols(t, src, 'msg_format')).isNotEmpty) {
+      await makeFormatTable(t, schema: src);
+      await makeFormatTable(t, schema: dst);
+      _colsOf
+        ..remove('$src.msg_format')
+        ..remove('$dst.msg_format');
+    }
+    if ((await _cols(t, src, 'fx_owed')).isNotEmpty) {
+      await makeReplayTable(t, schema: dst);
+      _colsOf.remove('$dst.fx_owed');
+    }
+  }
+
   // a chat's rows from one database into the other, its messages as new
   // rows with their search words, paths moved to the other's folders
   Future<void> _copy(
@@ -605,6 +647,24 @@ class SqlChatMover implements ChatMover {
         'WHERE halo_id IN (${_peopleOf(src)})',
         [c.id],
       );
+      // their request counts go into the vault with them, and a turned away
+      // request's park, so it stays turned away there. none comes out, where
+      // the everyday side kept its own
+      if (dst == 'v') {
+        await t.execute(
+          'UPDATE $dst.contacts SET req_recv = MAX(req_recv, IFNULL((SELECT '
+          'x.req_recv FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 0)), req_sent = MAX(req_sent, IFNULL((SELECT '
+          'x.req_sent FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 0)), archived = CASE WHEN accepted = 0 AND '
+          'IFNULL((SELECT x.accepted FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 1) = 0 THEN MAX(IFNULL(archived, 0), IFNULL(('
+          'SELECT x.archived FROM $src.contacts x WHERE x.halo_id = '
+          'contacts.halo_id), 0)) ELSE archived END '
+          'WHERE halo_id IN (${_peopleOf(src)})',
+          [c.id],
+        );
+      }
       // and their blocks with them, or one blocked lands there blocked with
       // nothing of when, and what they sent in it comes in after an unblock
       for (final who in fresh) {
@@ -624,6 +684,7 @@ class SqlChatMover implements ChatMover {
         to,
       );
     }
+    await _besideRows(t, src, dst);
     final top =
         Sqflite.firstIntValue(
           await t.rawQuery('SELECT IFNULL(MAX(id), 0) FROM $dst.messages'),
@@ -648,6 +709,7 @@ class SqlChatMover implements ChatMover {
     for (final e in {
       ...(c.group ? _groupRows : _peerRows),
       ..._goneOf(c),
+      ..._clearOf(c),
     }.entries) {
       await _put(t, e.key, e.value, c, src, dst, from, to);
     }
@@ -704,6 +766,7 @@ class SqlChatMover implements ChatMover {
     for (final e in {
       ...(c.group ? _groupRows : _peerRows),
       ..._goneOf(c),
+      ..._clearOf(c),
       if (!c.group) ..._devicesOf,
     }.entries) {
       if (_mayLack.contains(e.key) && (await _cols(t, s, e.key)).isEmpty) {
@@ -782,6 +845,8 @@ class SqlChatMover implements ChatMover {
     await t.execute('DELETE FROM $s.contacts WHERE halo_id = ?1', [c.id]);
     if (row.isEmpty || !await _named(t, s, c.id)) return;
     final r = row.first;
+    // the key left behind has no request counts, as a member's stub: the
+    // vault's row brings them back with the chat
     await t.execute(
       'INSERT INTO $s.contacts (halo_id, onion, xpub, first_seen, '
       'last_seen, back_paired, blocked, accepted, ident, ikey) '
@@ -851,10 +916,12 @@ class SqlChatMover implements ChatMover {
     return r.isNotEmpty;
   }
 
-  // a key-only row nothing there needs any more
+  // a key-only row nothing there needs any more. one that counts a
+  // request stands on its own, as a turned away request's does
   Future<bool> _unheld(DatabaseExecutor t, String s, String who) async {
     final r = await t.rawQuery(
       'SELECT 1 FROM $s.contacts WHERE halo_id = ?1 AND accepted = 0 '
+      'AND IFNULL(req_recv, 0) = 0 AND IFNULL(req_sent, 0) = 0 '
       'AND NOT EXISTS (SELECT 1 FROM $s.group_members WHERE halo_id = ?1) '
       'AND NOT EXISTS (SELECT 1 FROM $s.messages WHERE peer_id = ?1) '
       'AND NOT EXISTS (SELECT 1 FROM $s.held_onion WHERE peer_id = ?1) '

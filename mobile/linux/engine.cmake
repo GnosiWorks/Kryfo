@@ -48,6 +48,10 @@ endif()
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/kryfo.png"
   DESTINATION "${INSTALL_BUNDLE_DATA_DIR}" RENAME "kryfo.png"
   COMPONENT Runtime)
+# kryfo's own message sound, played by the app beside a silent notification
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../sounds/message.wav"
+  DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
+  COMPONENT Runtime)
 # the menu's icon in every hicolor size and as svg, for install.sh and the flatpak
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/icons"
   DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"

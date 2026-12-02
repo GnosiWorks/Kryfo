@@ -11,7 +11,7 @@ People who don't want their messages tied to a phone number or a real name. Jour
 
 - **No phone number, email or account.** Your identity is three words, made on your phone. Nobody can look you up unless you pick a public @name, and that is off until you do.
 - **Tor by default.** On Private, the default, messages go phone to phone over Tor when both phones are online, and otherwise wait sealed on Nostr relays, reached through Tor. When Tor is blocked, automatic mode tries bridges (Snowflake, WebTunnel, obfs4) and keeps the first one that works. Tested in heavily censored countries. Fast skips Tor and connects straight to our two relays, which then see your IP address and don't write it down. THREAT_MODEL.md says what it gives up.
-- **Signal protocol, post-quantum.** Chats use libsignal. Between 0.6 phones a chat starts with PQXDH and runs SPQR, Signal's post-quantum ratchet, next to the double ratchet. Older chats move over once both sides have 0.6. docs/FORWARD_SECRECY.md has the details.
+- **Signal protocol with post-quantum protection.** Chats use libsignal, with post-quantum protection as Signal ships it. Between 0.6 phones a chat starts with PQXDH and runs SPQR, Signal's post-quantum ratchet, next to the double ratchet. Older chats move over once both sides have 0.6. docs/FORWARD_SECRECY.md has the details.
 - **Decoy PIN and hidden chats.** A decoy PIN opens an empty Kryfo, as if just installed. Hidden chats open only with their own PIN and leave no trace in the everyday app. A wipe PIN removes Kryfo from the phone.
 - **Our servers keep no logs.** No accounts, no IP logs, no contact lists, no member lists. When the other side is offline, a message waits sealed for up to 14 days: on Private on our two relays and a few public ones, on Fast on our two relays, with public ones only as a backup through Tor while ours are down. A relay can't read it and doesn't learn who sent it. docs/SERVERS.md lists what each server could see.
 - **No contact upload, no analytics, no ads.**
@@ -38,6 +38,8 @@ Install Kryfo only from these four places:
 - **Google Play:** [play.google.com/store/apps/details?id=app.kryfo](https://play.google.com/store/apps/details?id=app.kryfo)
 
 Copies on other sites, such as APK mirrors, are not ours, even when they look the same.
+
+**Updates without a store:** [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://kryfo.app/download) watches kryfo.app/download and installs each new version. Pick the arm64-v8a APK (armeabi-v7a on older phones). Android takes an update only with the same signing key.
 
 Windows and Linux (beta) are on the releases page and on kryfo.app. The Windows installer is not signed yet, so SmartScreen warns before it runs. The Linux build needs glibc 2.38 or newer: Ubuntu 24.04 or newer, Debian 13, Fedora 39 or newer.
 
@@ -80,7 +82,7 @@ The Windows build runs in public on GitHub Actions (.github/workflows/windows.ym
 
 ## Languages
 
-17 languages: English, Arabic, Chinese (simplified and traditional), French, German, Hindi, Indonesian, Italian, Persian, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian and Vietnamese. Corrections from native speakers are welcome, see CONTRIBUTING.md.
+23 languages: English, Amharic, Arabic, Bengali, Burmese, Chinese (simplified and traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Persian, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian, Urdu and Vietnamese. Corrections from native speakers are welcome, see CONTRIBUTING.md.
 
 ## Contributing and security
 

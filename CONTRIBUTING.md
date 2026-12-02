@@ -6,7 +6,7 @@ Security problems don't go in public issues. See SECURITY.md.
 
 ## Translations
 
-Kryfo is in 17 languages. Every word the app shows lives in `mobile/lib/l10n/app_<locale>.arb`. `app_en.arb` is the source: every key starts there.
+Kryfo is in 23 languages. Every word the app shows lives in `mobile/lib/l10n/app_<locale>.arb`. `app_en.arb` is the source: every key starts there.
 
 Not a coder? Open an issue with the language, the screen, the text you see and what it should say. A screenshot helps, as long as it shows no names or messages.
 

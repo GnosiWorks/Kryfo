@@ -33,6 +33,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get atmosphereWaves => '波浪';
 
   @override
+  String get atmosphereDoodle => '涂鸦';
+
+  @override
   String get atmosphereRain => '雨';
 
   @override
@@ -407,6 +410,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appSomeoneYouHaveNot => '有个你没添加的人给你发了消息';
+
+  @override
+  String appRequestFrom(String name) {
+    return '$name 给你发了消息';
+  }
 
   @override
   String get appSettingUpYourKeys => '正在设置你的密钥';
@@ -979,6 +987,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupPassphraseMustBeAt => '密码短语至少要 12 个字符';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '至少 $countString 个字符';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => '两次输入的密码短语不一致';
 
   @override
@@ -1092,6 +1108,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupNoSpaceDesk => '电脑可用空间不足，无法完成备份。请清理一些空间后再试一次。';
+
+  @override
+  String get commonPhoneFull => '手机存储空间已满。请清理一些空间后再试一次。';
+
+  @override
+  String get commonPhoneFullDesk => '电脑存储空间已满。请清理一些空间后再试一次。';
 
   @override
   String get backupHiddenNotIn => '隐藏聊天不在其中。';
@@ -1299,10 +1321,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatUnsendMessage => '撤回消息';
 
   @override
-  String get chatItDisappearsWithNo => '它会从双方的手机上删除，除非已被保存。此操作无法撤销。';
-
-  @override
-  String get chatItDisappearsWithNoDesk => '它会从双方的设备上删除，除非已被保存。此操作无法撤销。';
+  String get chatItDisappearsWithNo => '将为所有人删除。';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -1398,6 +1417,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatCouldNotReadThat => '无法读取这个文件';
 
   @override
+  String get chatFileEmpty => '这个文件是空的';
+
+  @override
   String get chatCouldNotCleanThat => '无法清理这个视频';
 
   @override
@@ -1452,9 +1474,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatWallpaper => '壁纸';
 
   @override
-  String get chatClearConversation => '清空聊天记录';
-
-  @override
   String get chatNoteOnThisContact => '联系人备注';
 
   @override
@@ -1482,9 +1501,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatNoteSaved => '备注已保存';
 
   @override
-  String get chatClearThisConversation => '清空这段聊天记录？';
-
-  @override
   String get chatEveryMessageHereIs => '这里的每条消息都会从这部手机上清除。这只清除你这边的副本——不会动到对方的设备。';
 
   @override
@@ -1492,6 +1508,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatClear => '清空';
+
+  @override
+  String get chatClearChatTitle => '清空聊天';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '同时为 $name 清空';
+  }
+
+  @override
+  String get chatClearOnlyYou => '仅为你清空？';
+
+  @override
+  String get chatClearForBoth => '为你们双方清空？';
+
+  @override
+  String get chatClearNeedsLatest => '需要对方使用最新版 Kryfo';
 
   @override
   String get chatBlockThisContact => '屏蔽这位联系人？';
@@ -1558,13 +1591,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatMessageRequest => '消息请求';
 
   @override
-  String get chatTheyNeedToAccept => '对方接受之后，你们才能继续聊。';
+  String get chatSeesInRequests => '对方会在请求里看到，并可以接受。';
 
   @override
   String get chatWaitingForThemTo => '正在等待对方接受你的请求';
 
   @override
   String get chatWaitsToSend => '等待发送';
+
+  @override
+  String get chatSendsWhenAccepted => '对方接受后发送';
 
   @override
   String get chatTheyMayNotKnow => '对方可能还不知道你已接受';
@@ -1643,7 +1679,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatSayHi => '打个招呼。';
 
   @override
+  String get chatTheirWordsComing => '对方的消息正在路上…';
+
+  @override
   String get chatJustTheTwoOf => '只有你们两个人，端到端加密。';
+
+  @override
+  String get chatSealLine => '端到端加密';
 
   @override
   String get chatSayHiSoThey => '打个招呼，让对方看到你';
@@ -1682,9 +1724,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatOpenTheCamera => '打开相机';
-
-  @override
-  String get chatAttachAPhoto => '添加照片';
 
   @override
   String get chatMessage => '消息';
@@ -2125,10 +2164,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get donateWeCanTVerify => '要验证这条链，我们就得向外部服务获取你的情况，所以我们不验证。你愿意的话照样可以发送。它不会解锁徽章。';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 徽章需要 onion 模式';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 徽章需要私密';
 
   @override
-  String get donateSwitchToOnion => '切换到 onion';
+  String get donateSwitchToOnion => '切换到私密';
 
   @override
   String get donatePayWithBitcoin => '用 bitcoin 支付  →';
@@ -2186,7 +2225,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get donateUseTheAddressInstead => '改用地址';
 
   @override
-  String get donateThePaymentServiceIs => '支付服务是一个 onion 服务，只有 onion 模式才能连上。现在什么都没有发送。';
+  String get donateThePaymentServiceIs => '支付服务是一个 onion 服务，只有私密才能连上。现在什么都没有发送。';
 
   @override
   String get donateTorWasSlowTo => 'Tor 连接支付服务太慢了。你可以向下面的地址捐款——只是徽章不会自动解锁。想要徽章的话，稍后再试。';
@@ -2423,10 +2462,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupChatUnsendMessage => '撤回消息';
 
   @override
-  String get groupChatItDisappearsWithNo => '它会从所有人的手机上删除，除非已被保存。此操作无法撤销。';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => '它会从所有人的设备上删除，除非已被保存。此操作无法撤销。';
+  String get groupChatItDisappearsWithNo => '将为所有人删除。';
 
   @override
   String get groupChatUnsend => '撤回';
@@ -2520,19 +2556,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupChatReplyingToYou => '回复你';
 
   @override
-  String get groupChatTimedMessages => '限时消息';
-
-  @override
   String get groupChatOpenTheCamera => '打开相机';
 
   @override
-  String get groupChatAttachAPhoto => '添加照片';
-
-  @override
   String get groupChatMessage => '消息';
-
-  @override
-  String get groupChatSupporter => '支持者';
 
   @override
   String get groupChatEdited => '已编辑';
@@ -2642,7 +2669,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonRemove => '移除';
 
   @override
-  String get groupInfoClearThisConversation => '清空这段聊天记录？';
+  String get groupInfoClearChat => '要清空聊天吗？';
 
   @override
   String get groupInfoEveryMessageHereIs => '这里的每条消息都会从这部手机上清除。这只清除你的副本，其他成员的还在。';
@@ -2654,7 +2681,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupInfoClear => '清空';
 
   @override
-  String get groupInfoConversationCleared => '聊天记录已清空';
+  String get groupInfoChatCleared => '聊天已清空';
 
   @override
   String get groupInfoLeaveRoom => '退出聊天室？';
@@ -2735,9 +2762,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupInfoSharedMedia => '共享的媒体';
 
   @override
-  String get groupInfoClearConversation => '清空聊天记录';
-
-  @override
   String get groupInfoLeaveRoom2 => '退出聊天室';
 
   @override
@@ -2755,9 +2779,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String handleYouAre(Object h) {
     return '你是 @$h';
   }
-
-  @override
-  String get handleHandleDeletedThePage => '用户名已删除 · 页面已不存在';
 
   @override
   String get handlePublicHandle => '公开用户名';
@@ -2784,21 +2805,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get handleLinkCopied => '链接已复制';
 
   @override
-  String get handleDeleteThisHandle => '删除这个用户名';
+  String get handleDeleteThisHandle => '移除我的 @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '删除 @$handle？';
+    return '移除 @$handle？';
   }
 
   @override
-  String get handleDeleteLine => '你的公开页面会消失，任何人都可以认领这个名字。已有的聊天保持不变。';
+  String get handleDeleteLine => 'Kryfo 不再发送它。对方手机检查后，你的联系人会看到他们给你起的名字，或你的三个词。';
 
   @override
-  String get handleDeleteYes => '删除用户名';
+  String get handleDeleteYes => '移除我的 @name';
 
   @override
-  String get handleDeleting => '正在删除…';
+  String get handleDeleting => '正在移除…';
 
   @override
   String get handleChecking => '正在检查…';
@@ -2810,7 +2831,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get handleAlreadyTaken => '已被占用';
 
   @override
-  String get handleNameRule => '3 到 20 个字符：a-z、0-9 或 _';
+  String get handleNameRule => '5 到 20 个字符：a-z、0-9 或 _';
 
   @override
   String get handleWhatAHandleDoes => '用户名有什么用';
@@ -2963,7 +2984,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => '还没有 Kryfo 联系人。';
+  String get homeNoKryfosYet => '你的聊天会显示在这里';
 
   @override
   String get homeScanTheirCodeSend => '扫描对方的二维码、给对方发链接，或者输入对方给你的 @用户名。';
@@ -3019,9 +3040,6 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => '支持者';
 
   @override
   String get homeUnmute => '取消静音';
@@ -3193,6 +3211,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return '和 $peerName 核对全部 12 组数字，当面或通过你信任的通话。每一组都一致，就说明中间没有别人，你们的消息只属于你们两个人。';
   }
+
+  @override
+  String get keyVerificationOtherChannel => '也可以用文字核对：通过 Kryfo 以外的渠道发送，比如邮件或其他聊天软件。';
 
   @override
   String get keyVerificationVerified => '已验证';
@@ -3516,13 +3537,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => '如果这个链接流传到了你不希望的地方，请在设置里重置它。到时候，每个拿着它的人都需要一个新链接。';
 
   @override
+  String get myKryfoWayQr => '出示二维码';
+
+  @override
+  String get myKryfoWayQrLine => '两人在一起时最方便';
+
+  @override
+  String get myKryfoWayCode => '念一个码';
+
+  @override
+  String get myKryfoWayCodeLine => '八位数字，十分钟';
+
+  @override
+  String get myKryfoWayLink => '发送链接';
+
+  @override
+  String get myKryfoWayLinkLine => '用任何聊天软件';
+
+  @override
+  String get myKryfoWayIntro => '请朋友介绍';
+
+  @override
+  String get myKryfoWayIntroLine => '你们都认识的朋友';
+
+  @override
+  String get myKryfoWayName => '输入对方的 @名字';
+
+  @override
+  String get myKryfoWayNameLine => '对方认领过用户名才有效';
+
+  @override
+  String get myKryfoMakeACode => '生成一个码';
+
+  @override
   String get myKryfoAlreadyShareAFriend => '你们在 Kryfo 上已经有共同的朋友？对方可以在自己的聊天里介绍你们认识，这样就不用走请求了。';
 
   @override
   String get myKryfoHandleCopied => '用户名已复制';
-
-  @override
-  String get myKryfoTheyReHereWith => '对方就在我身边';
 
   @override
   String get myKryfoPointYourPhonesAt => '把两部手机对准彼此。不经过任何服务器。';
@@ -3535,12 +3586,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => '对方念一个码给你';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => '对方不在身边';
-
-  @override
-  String get myKryfoSendThemALink => '给对方发一个链接。打开就直接进入添加。';
 
   @override
   String get myKryfoYourLinkAppearsOnce => '连接后会显示你的链接';
@@ -3562,12 +3607,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => '联系人文件';
-
-  @override
-  String get myKryfoIKnowTheirHandle => '我知道对方的用户名';
-
-  @override
-  String get myKryfoTypeTheNameThey => '输入对方给你的 @名字。对方认领过用户名才有效。';
 
   @override
   String get myKryfoTheLookupAsksFor => '查找只发送这一个名字，不带任何关于你的信息。你发给对方的第一条消息仍会作为请求送达。';
@@ -3928,9 +3967,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pairCodeUnreached => '联系不上中继。请稍后再试。';
-
-  @override
-  String get fastRoomsWaitForTor => '聊天室、配对码和首次联系始终通过 Tor，快速模式下也一样。Tor 一连上就能用。';
 
   @override
   String get pairCodeFailed => '没有成功。请再试一次。';
@@ -4348,6 +4384,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get requestsAccepted => '已接受';
+
+  @override
+  String get requestsDeclinedNotKept => '已拒绝。对方的新消息将不会保留。';
 
   @override
   String requestsBlock(Object id) {
@@ -4881,6 +4920,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAppLock => '应用锁';
 
   @override
+  String get settingsCoverTraffic => '轻量掩护流量';
+
+  @override
+  String get settingsCoverTrafficLine => '使用 Kryfo 时向你自己的收件箱发送少量占位消息。';
+
+  @override
   String get settingsBlockedByAndroid => '被 Android 拦截';
 
   @override
@@ -4936,16 +4981,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get typingNow => '正在输入';
 
   @override
+  String get recordingVoiceNow => '正在录制语音消息';
+
+  @override
+  String get recordingVoiceShort => '正在录音';
+
+  @override
   String get settingsTypingIndicator => '输入状态提示';
 
   @override
-  String get settingsTypingIndicatorHint => '对方在输入时，你们双方都能看到。提示经 Tor 直接发给对方，从不经过中继。';
+  String get settingsTypingIndicatorHint => '对方在输入或录制语音消息时，你们双方都能看到。提示经 Tor 直接发给对方，从不经过中继。';
 
   @override
-  String get settingsTypingOnionOnly => '在 Onion 线路上可用';
+  String get settingsTypingOnionOnly => '在私密下可用';
 
   @override
   String get settingsTypingBridgesOff => '使用网桥时关闭：监视你连接的人可能会对上输入提示的信号。关闭网桥后会自动恢复。';
+
+  @override
+  String get contactTypingPhoneOnly => '输入状态只在你的手机上显示。';
 
   @override
   String get settingsLightTheme => '浅色主题';
@@ -6529,6 +6583,57 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsOff => '关';
 
   @override
+  String get settingsPaused => '已暂停';
+
+  @override
+  String get settingsCoverFast => '快速模式下已暂停';
+
+  @override
+  String get settingsCoverAlwaysOn => '需要始终在线';
+
+  @override
+  String get settingsCoverSaver => '流量节省开启时已暂停';
+
+  @override
+  String get settingsCoverPush => '推送后暂停一段时间';
+
+  @override
+  String get settingsCoverOffline => '离线时已暂停';
+
+  @override
+  String get settingsCoverStarting => '启动中…';
+
+  @override
+  String get settingsCoverStartingLine => '正在等待我们的服务器就绪';
+
+  @override
+  String get coverInfoLabel => '关于轻量掩护流量';
+
+  @override
+  String get coverInfoBody => '使用 Kryfo 时向你自己的收件箱发送少量占位消息，让你的真实消息更难被识别。';
+
+  @override
+  String get coverInfoRunsWhen => '运行条件：';
+
+  @override
+  String get coverInfoPrivate => '私密模式已开启';
+
+  @override
+  String get coverInfoSaverOff => '流量节省已关闭';
+
+  @override
+  String get coverInfoOpen => 'Kryfo 已打开（PC 上在托盘中也可以）';
+
+  @override
+  String get coverInfoGotIt => '知道了';
+
+  @override
+  String get coverInfoMet => '是';
+
+  @override
+  String get coverInfoNotMet => '暂未满足';
+
+  @override
   String get settingsNotifications => '通知';
 
   @override
@@ -6670,6 +6775,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bridgesThroughABridge => '经由网桥';
 
   @override
+  String get bridgesAskingForAFreshBridge => '正在向 Tor 项目请求新的网桥';
+
+  @override
   String get bridgesBuiltIn => '内置';
 
   @override
@@ -6751,6 +6859,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bridgesSwitchToAutomatic => '切换到自动';
+
+  @override
+  String get bridgesClockWrong => '手机的日期或时间似乎不对';
+
+  @override
+  String get bridgesClockWrongDesk => '电脑的日期或时间似乎不对';
+
+  @override
+  String get bridgesClockWrongFix => '请在手机设置中更正。';
+
+  @override
+  String get bridgesClockWrongFixDesk => '请在电脑设置中更正。';
 
   @override
   String get torBootSplashTorIsBlockedHere => '这里 Tor 被封锁或监控';
@@ -7057,7 +7177,40 @@ class AppLocalizationsZh extends AppLocalizations {
   String get languageNamePl => '波兰语';
 
   @override
+  String get languageNameJa => '日语';
+
+  @override
+  String get languageNameKo => '韩语';
+
+  @override
+  String get languageNameBn => '孟加拉语';
+
+  @override
+  String get languageNameMy => '缅甸语';
+
+  @override
+  String get languageNameUr => '乌尔都语';
+
+  @override
+  String get languageNameAm => '阿姆哈拉语';
+
+  @override
   String get languageLaterLine => '你随时可以在设置里更改。';
+
+  @override
+  String get plusAdd => '添加到聊天';
+
+  @override
+  String get plusPhotos => '照片和视频';
+
+  @override
+  String get plusFile => '文件';
+
+  @override
+  String get plusIntroduce => '介绍某人';
+
+  @override
+  String get plusSendFile => '发送文件';
 
   @override
   String get pollAttach => '投票';
@@ -7223,9 +7376,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get handleShowInSearch => '在搜索中显示我';
-
-  @override
-  String get handleShowInSearchLine => '任何人都能找到这个用户名并给你发消息。';
 
   @override
   String handleShownAs(Object name) {
@@ -7511,10 +7661,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultDigits => '你的 PIN 码也最好用六位或更多，因为旁边看着的人能数出圆点。';
 
   @override
-  String get flowVaultReplace => '这会替换这部手机上已有的任何隐藏聊天。';
+  String get flowVaultReplace => '已经设置过了？用隐藏聊天 PIN 打开 Kryfo，在任意聊天的菜单里选“隐藏此聊天”。这会替换这部手机上已有的任何隐藏聊天。';
 
   @override
-  String get flowVaultReplaceDesk => '这会替换这台电脑上已有的任何隐藏聊天。';
+  String get flowVaultReplaceDesk => '已经设置过了？用隐藏聊天 PIN 打开 Kryfo，在任意聊天的菜单里选“隐藏此聊天”。这会替换这台电脑上已有的任何隐藏聊天。';
 
   @override
   String get flowVaultChoose => '选择一个隐藏聊天 PIN';
@@ -7561,6 +7711,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultBackupTitle => '现在备份吗？';
 
   @override
+  String get flowBackupFirst => '先备份一下吗？';
+
+  @override
   String get flowVaultBackupLine => '现在做的备份也包含你的隐藏聊天，用它自己的密码短语保护。如果你忘了隐藏聊天 PIN，这是找回它们的唯一办法。';
 
   @override
@@ -7573,7 +7726,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultDone => '隐藏聊天已设置';
 
   @override
-  String get flowVaultDoneLine => '在锁屏上输入隐藏聊天 PIN 就能看到它们。切到别的应用，它们就又藏起来了。';
+  String get flowVaultDoneLine => '在锁屏上输入隐藏聊天 PIN 就能看到它们。切到别的应用，它们就又藏起来了。以后想再隐藏一个聊天，用这个 PIN 打开 Kryfo，在它的菜单里选“隐藏此聊天”。';
 
   @override
   String get flowVaultChanged => '隐藏聊天 PIN 已更改';
@@ -7582,10 +7735,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flowVaultChangedLine => '你的隐藏聊天现在用新的打开。旧的什么也打不开了。';
 
   @override
-  String get howVault => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码和指纹打开的则没有。重新设置隐藏聊天，会替换这部手机上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
+  String get howVault => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码和指纹打开的则没有。想隐藏更多聊天，用它打开 Kryfo，选“隐藏此聊天”。重新设置隐藏聊天，会替换这部手机上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
 
   @override
-  String get howVaultDesk => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码打开的则没有。重新设置隐藏聊天，会替换这台电脑上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
+  String get howVaultDesk => '隐藏聊天 PIN 打开的 Kryfo 带着隐藏聊天，你的 PIN 码打开的则没有。想隐藏更多聊天，用它打开 Kryfo，选“隐藏此聊天”。重新设置隐藏聊天，会替换这台电脑上已有的。忘了隐藏聊天 PIN，它们就永远没了。';
 
   @override
   String get chatHide => '隐藏此聊天';
@@ -8130,12 +8283,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => '发送这个文件？';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '发送这 $count 个文件？',
-      one: '发送这个文件？',
     );
     return '$_temp0';
   }
@@ -8201,10 +8356,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => '可在 Android 版 Kryfo 中使用';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo 在两部手机上禁止截屏和录制此聊天，也禁止复制、转发或保存彼此的消息。它挡不住获准读取屏幕的应用，或经过改动来绕过它的手机和应用。';
+  String get chatShotsBothPhones => 'Kryfo 在两部手机上禁止截屏和录制此聊天，也禁止复制、转发或保存彼此的消息。';
 
   @override
-  String get chatShotsBlocksBoth => '在两部手机上禁止截屏和录屏，也禁止复制、转发或保存彼此的消息。它挡不住获准读取屏幕的应用，或经过改动来绕过它的手机和应用。';
+  String get chatShotsBlocksBoth => '在两部手机上禁止截屏和录屏，也禁止复制、转发或保存彼此的消息。';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo 已在此聊天中禁止截屏';
@@ -8257,7 +8412,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo 在这个聊天室的每部手机上禁止截屏和录屏，也禁止复制、转发或保存别人的消息。它挡不住获准读取屏幕的应用，或经过改动来绕过它的手机和应用。';
+  String get roomShotsBlocked => 'Kryfo 在这个聊天室的每部手机上禁止截屏和录屏，也禁止复制、转发或保存别人的消息。';
 
   @override
   String get roomShotsBlockedDesk => '此聊天室中不能复制、转发或保存彼此的消息。Android 版 Kryfo 还会禁止截屏和录屏。';
@@ -8379,10 +8534,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => '这个文件会原样发出。Kryfo 只清理 JPEG、PNG、WebP、HEIC、AVIF、GIF、MP4 和 MOV。';
+  String get fileGoesAsItIs => '这个文件会原样发出。Kryfo 会清理照片、视频、PDF、Office 和 OpenDocument 文件以及音频。';
 
   @override
-  String get fileSomeGoAsTheyAre => '照片和视频会被清理。其他文件按原样发送。';
+  String get fileSomeGoAsTheyAre => '照片、视频、文档和音频会被清理。其他文件按原样发送。';
 
   @override
   String get voiceStoppedAtLimit => '语音消息最长 30 分钟，已自动停止。听一遍后再发送。';
@@ -8391,7 +8546,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gettingMessagesHelperBody => '它的服务器能看到你的 IP 地址和消息到达的时间。\n但从不知道内容。即时且省电。';
 
   @override
-  String get gettingMessagesHelperUseOnion => '切换到 Onion';
+  String get gettingMessagesHelperUseOnion => '切换到私密';
 
   @override
   String get gettingMessagesHelperSetUp => '设置';
@@ -8400,7 +8555,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gettingMessagesHelperNote => '其中混有假的唤醒，让辅助应用的服务器更难分辨真消息何时到达。自建的辅助服务器会让我们的中继知道它的地址。隐藏聊天、前几个之后的房间，以及偶尔（大约五个月中有一个月）某位普通联系人，要等 Kryfo 每 15 分钟一次的定时查收。';
 
   @override
-  String get gettingMessagesHelperOnionOnly => '需要私密路线';
+  String get gettingMessagesHelperOnionOnly => '需要私密';
 
   @override
   String get gettingMessagesHelperChecking => '正在检查…';
@@ -8571,9 +8726,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateFailed => '无法翻译';
 
   @override
+  String translateNotAvailable(String language) {
+    return '暂不支持翻译$language';
+  }
+
+  @override
   String translateFrom(Object language) {
     return '译自$language';
   }
+
+  @override
+  String get translateViaEnglish => '经英语翻译';
 
   @override
   String get translateLangZh => '中文';
@@ -8596,6 +8759,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return '消息在这台电脑上翻译，从不离开电脑。这需要$language语言包，约 $size，通过 Tor 下载一次。';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return '消息在这部手机上翻译，从不离开手机。这需要$language语言包，约 $size，从我们的服务器下载一次。';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return '消息在这台电脑上翻译，从不离开电脑。这需要$language语言包，约 $size，从我们的服务器下载一次。';
   }
 
   @override
@@ -8640,7 +8813,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateNeedsWifiDesk => '“仅限 Wi-Fi”已开启，而这台电脑没有连接 Wi-Fi。';
 
   @override
-  String get translateFailNoTor => 'Tor 还没有连接。语言包只通过 Tor 下载，请在连接后重试。';
+  String get translateFailNoTor => 'Tor 还没有连接。请在连接后重试。';
 
   @override
   String get translateFailNetwork => '下载已中断。重试后会从中断处继续。';
@@ -8683,13 +8856,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateDownloading => '正在通过 Tor 下载';
 
   @override
+  String get translateDownloadingFast => '正在下载...';
+
+  @override
   String get translateLanguagesSection => '语言';
 
   @override
   String get translateMyLanguages => '我能读的语言';
 
   @override
-  String get translateMyLanguagesHint => '这些语言的消息不会提示翻译。应用的语言始终包括在内。';
+  String get translateMyLanguagesHint => '这些语言的消息不会提示翻译。';
 
   @override
   String get translateInto => '翻译成';
@@ -8717,6 +8893,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => '翻译在这台电脑上完成。任何消息都不会被发送到别处去翻译。下载语言包会让服务器知道是哪个语言包。下载经由 Tor，所以服务器不知道是谁请求的。';
+
+  @override
+  String get translatePrivacyNoteFast => '翻译在这部手机上完成。任何消息都不会被发送到别处去翻译。下载语言包会让服务器知道是哪个语言包。在快速模式下，它直接来自我们的服务器。我们能看到是哪个语言包，但不做任何记录。';
+
+  @override
+  String get translatePrivacyNoteFastDesk => '翻译在这台电脑上完成。任何消息都不会被发送到别处去翻译。下载语言包会让服务器知道是哪个语言包。在快速模式下，它直接来自我们的服务器。我们能看到是哪个语言包，但不做任何记录。';
 
   @override
   String get translateAutoInChat => '自动翻译';
@@ -8982,9 +9164,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockStateUnlockPlain => '解锁';
 
   @override
-  String get iconSheetOthers => '手机上的其他应用仍能看到已安装 Kryfo，Android 自己的对话框和提示也可能显示它的名称。';
-
-  @override
   String get iconSheetSaves => '使用简洁图标时，新的照片、视频和文件会以普通的名称存进手机常用的文件夹。之前保存的内容留在原处。';
 
   @override
@@ -9189,10 +9368,15 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return '在所有人更新 Kryfo 之前，这个聊天里的文件最大为 $max。这个更大。';
+  }
+
+  @override
   String get fileDayLimit => '你今天已经发送了很多大文件，请明天再试。';
 
   @override
-  String get groupShotsBlocksAll => '在这个群组的每部手机上禁止截屏和录屏，也禁止复制、转发或保存彼此的消息。它挡不住获准读取屏幕的应用，或经过改动来绕过它的手机和应用。';
+  String get groupShotsBlocksAll => '在这个群组的每部手机上禁止截屏和录屏，也禁止复制、转发或保存彼此的消息。';
 
   @override
   String get groupShotsBlocksAllDesk => '在这里关闭复制、转发和保存彼此的消息。Android 版 Kryfo 还会禁止截屏和录屏。';
@@ -9338,6 +9522,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get devicesNotUsedYet => '还没用过';
 
   @override
+  String get devicesUnlinksToday => '今天不打开就会解除关联';
+
+  @override
+  String get devicesUnlinksTomorrow => '明天不打开就会解除关联';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9346,8 +9536,6 @@ class AppLocalizationsZh extends AppLocalizations {
       days,
       locale: localeName,
       other: '$daysString 天内不打开就会解除关联',
-      one: '明天不打开就会解除关联',
-      zero: '今天不打开就会解除关联',
     );
     return '$_temp0';
   }
@@ -9391,7 +9579,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => '等你的联系人的应用收到这项更改后，它就不会再收到新消息，也不能以你的身份发送。下次联网时，它会抹除自己上面的聊天。被人动过手脚的设备可能会留下它已有的内容。';
+  String get devicesRemoveLine => '等你的联系人的应用收到这项更改后，它就不会再收到新消息，也不能以你的身份发送。下次联网时，它会抹除自己上面的聊天。';
 
   @override
   String get devicesRemove => '移除';
@@ -9662,9 +9850,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get desktopRunSection => '在这台电脑上';
 
   @override
-  String get desktopTrayRow => '在系统托盘中保持运行';
-
-  @override
   String get desktopTrayHint => '关闭窗口后，消息照常到达。';
 
   @override
@@ -9865,33 +10050,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get seenIpWhy => '私密模式下一切都经 Tor 发出，我们的服务器看到的是出口节点，永远不是你。快速模式下连接直达我们的两台服务器：你连接期间它们能看到你的 IP 地址，但不留任何记录。第一台停摆期间，快速模式也会使用公共中继，而且只经 Tor 连接。';
 
   @override
-  String get chatAlbumItDisappearsWithNo => '这个相册会从双方的手机上删除，除非已被保存。此操作无法撤销。';
+  String get chatAlbumItDisappearsWithNo => '将为所有人删除。';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => '这个相册会从双方的设备上删除，除非已被保存。此操作无法撤销。';
+  String get groupChatAlbumItDisappearsWithNo => '将为所有人删除。';
 
   @override
-  String get groupChatAlbumItDisappearsWithNo => '这个相册会从所有人的手机上删除，除非已被保存。此操作无法撤销。';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => '这个相册会从所有人的设备上删除，除非已被保存。此操作无法撤销。';
-
-  @override
-  String get homeInviteSomeone => '邀请一个人';
-
-  @override
-  String get onboardingNameHeadline => '如果你愿意，起一个公开的 *@名字*。';
-
-  @override
-  String get onboardingNameLine => '公开的 @名字能让别人找到你。\n跳过会更私密。\n你以后可以再加。';
-
-  @override
-  String get onboardingNameSkip => '先跳过 →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '使用 @$handle →';
-  }
+  String get homeInviteSomeone => '邀请朋友使用 Kryfo';
 
   @override
   String get onboardingInviteHeadline => '现在，*邀请一个人*。';
@@ -9973,6 +10138,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String photoOf(Object name) {
     return '$name的照片';
   }
+
+  @override
+  String get groupPhotoTitle => '群组照片';
+
+  @override
+  String get groupPhotoLine => '群组里的每个人都能看到，端到端加密。';
 
   @override
   String get historyChatStaysShots => '此聊天禁止截屏，所以只留在你的手机上。';
@@ -10267,6 +10438,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return '等待 Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => '点按获取';
 
   @override
@@ -10383,10 +10559,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo 无法用你的 Windows 账户保存它的密钥，所以密码短语会保留。';
 
   @override
-  String get desktopBackupCardTitle => '留一份 Kryfo 备份';
+  String get desktopBackupCardTitle => '不时备份一下';
 
   @override
-  String get desktopBackupCardLine => '这台电脑上的 Windows 账户保管着 Kryfo 的密钥。如果电脑或账户被重置，Kryfo 备份能找回一切。';
+  String get desktopBackupCardLine => '万一出了什么事，备份能找回一切。';
 
   @override
   String get desktopBackupHint => '如果这台电脑被重置，它能找回一切。';
@@ -10546,12 +10722,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceNotNow => '暂不';
 
   @override
-  String get linkCheckTitle => '正在确认这台电脑仍已关联';
-
-  @override
-  String get linkCheckLine => 'Kryfo 会先读取你手机上最新的设备列表，随后立即打开你的聊天。';
-
-  @override
   String get linkCheckWaitLine => '确认这台电脑仍已关联后，才会发送。';
 
   @override
@@ -10651,7 +10821,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => '声音';
 
   @override
-  String get notificationsPlaySound => '播放提示音';
+  String get notificationsDeskSound => '通知声音';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Kryfo 提示音';
+
+  @override
+  String get notificationsDeskSoundSystem => '系统提示音';
 
   @override
   String get notificationsPlaySoundHint => '这台电脑上的每条通知都会响';
@@ -10687,6 +10863,36 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => '请在手机上操作。';
+
+  @override
+  String get linkedAskSent => '已发送到手机。手机添加后，对方会出现在这里。';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name 已在联系人中。';
+  }
+
+  @override
+  String get linkedGroupAskSent => '已发送到手机。手机创建后，群组会出现在这里。';
+
+  @override
+  String get linkedChangeAskSent => '已发送到手机。手机完成更改后，会显示在这里。';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name 已在你的群组中。';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => '在手机上移除成员。';
+
+  @override
+  String get groupMadeFromComputer => '由你的电脑创建。';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '由 $name 创建。';
+  }
 
   @override
   String get tipsTitle => '支持 Kryfo';
@@ -10801,9 +11007,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notesDropToKeep => '拖到这里松开即可保存';
-
-  @override
-  String get notesOnAllDevices => '在你所有的设备上';
 
   @override
   String get notesKeepAnything => '在这里保存文字、照片和文件。它们会出现在你所有的设备上。';
@@ -10943,6 +11146,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String translateLineNotYet(Object language) {
+    return '暂不支持翻译$language消息';
+  }
+
+  @override
   String get translateWaitsWifi => '正在等待 Wi-Fi。这部手机连上 Wi-Fi 后会自动开始下载。';
 
   @override
@@ -10952,6 +11160,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translateWaitsWifiShort => '正在等待 Wi-Fi';
 
   @override
+  String get translateWaitingTor => '正在等待 Tor';
+
+  @override
+  String get translateStalled => '一分钟内没有收到任何内容。仍在尝试。';
+
+  @override
   String translatePackLineTwo(Object language, Object other, Object size) {
     return '消息在这部手机上翻译，绝不会离开它。这需要$language和$other语言包，共约 $size，通过 Tor 下载一次。';
   }
@@ -10959,6 +11173,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return '消息在这台电脑上翻译，绝不会离开它。这需要$language和$other语言包，共约 $size，通过 Tor 下载一次。';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return '消息在这部手机上翻译，绝不会离开它。这需要$language和$other语言包，共约 $size，从我们的服务器下载一次。';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return '消息在这台电脑上翻译，绝不会离开它。这需要$language和$other语言包，共约 $size，从我们的服务器下载一次。';
   }
 
   @override
@@ -11025,6 +11249,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name 在一小时内试图删除你超过 $count 条消息。如果不是你，请移除它。';
+  }
+
+  @override
   String get fileViewInKryfo => '在 Kryfo 中查看';
 
   @override
@@ -11084,6 +11313,69 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fileSearchHint => '在此 PDF 中查找文字';
+
+  @override
+  String get fileCopyOutside => '一份副本会保存在 Kryfo 之外。';
+
+  @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 个工作表',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 张幻灯片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => '在此文件中查找';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 行',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => '以表格显示';
+
+  @override
+  String get fileShowText => '以文本显示';
+
+  @override
+  String fileTableRow(String n) {
+    return '第 $n 行';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return '这里显示前 $n 行。其他应用可以打开全部内容。';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return '这里显示前 $n 列。其他应用可以打开全部内容。';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo 无法在这里显示此图片。你可以保存它，或用其他应用打开。';
+
+  @override
+  String get fileSvgSimple => '以简化形式显示。其他应用可以显示全部细节。';
 
   @override
   String get fileZoomIn => '放大';
@@ -11332,12 +11624,20 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String trayMost(String size) {
-    return '每个文件最多 $size';
+  String get trayTimeSoonDirect => '不到一分钟';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '约 $n 分钟';
   }
 
   @override
-  String get trayTooBig => '文件过大';
+  String get torNeedsTrying => '需要 Tor 连接，正在尝试…';
+
+  @override
+  String trayMost(String size) {
+    return '每个文件最多 $size';
+  }
 
   @override
   String get trayRenameHint => '长按以重命名';
@@ -11598,6 +11898,1413 @@ class AppLocalizationsZh extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => '群组里的每个人都能看到';
+
+  @override
+  String get groupPhotoYouChanged => '你更换了群组照片';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name 更换了群组照片';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => '你移除了群组照片';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name 移除了群组照片';
+  }
+
+  @override
+  String get docTraceNames => '作者姓名';
+
+  @override
+  String get docTraceDates => '日期';
+
+  @override
+  String get docTraceApp => '应用和设备名称';
+
+  @override
+  String get docTraceHistory => '编辑记录';
+
+  @override
+  String get docTracePaths => '文件夹路径';
+
+  @override
+  String get docTracePreview => '预览图';
+
+  @override
+  String get docTraceTags => '歌曲信息';
+
+  @override
+  String get docTracePhotoDetails => '照片信息';
+
+  @override
+  String get docTraceOther => '其他隐藏信息';
+
+  @override
+  String get docListSep => '、';
+
+  @override
+  String docCleanedLine(String list) {
+    return '发送前已清理：$list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => '按原样发送？';
+
+  @override
+  String get docCantCleanLine => 'Kryfo 无法清理这个文件。它会原样发出。';
+
+  @override
+  String get docCantCleanLocked => '它有密码保护，所以 Kryfo 无法清理。它会原样发出。';
+
+  @override
+  String get docCantCleanSigned => '它带有签名，清理会破坏签名。它会原样发出。';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo 无法清理这张照片。它会原样发出。';
+
+  @override
+  String get docSendAsItIs => '按原样发送';
+
+  @override
+  String get deskBarMinimize => '最小化';
+
+  @override
+  String get deskBarMaximize => '最大化';
+
+  @override
+  String get deskBarRestore => '向下还原';
+
+  @override
+  String get appearanceSystemBar => '使用系统标题栏';
+
+  @override
+  String get appearanceSystemBarHint => '下次启动 Kryfo 时生效';
+
+  @override
+  String get reactHeart => '爱心';
+
+  @override
+  String get reactThumbsUp => '点赞';
+
+  @override
+  String get reactLaughing => '大笑';
+
+  @override
+  String get reactSurprised => '惊讶';
+
+  @override
+  String get reactSad => '难过';
+
+  @override
+  String get reactFire => '火';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name，你的';
+  }
+
+  @override
+  String get reactHoldHint => '播放大特效';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name，$count 个，含你的。轻点即可撤回';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name，$count 个。轻点加上你的';
+  }
+
+  @override
+  String get fmtBarLabel => '格式';
+
+  @override
+  String get fmtBold => '粗体';
+
+  @override
+  String get fmtItalic => '斜体';
+
+  @override
+  String get fmtUnderline => '下划线';
+
+  @override
+  String get fmtStrike => '删除线';
+
+  @override
+  String get fmtCode => '代码';
+
+  @override
+  String get fmtSpoiler => '剧透';
+
+  @override
+  String get fmtLink => '链接';
+
+  @override
+  String get fmtQuote => '引用';
+
+  @override
+  String get fmtList => '列表';
+
+  @override
+  String get fmtLinkHint => '粘贴或输入链接';
+
+  @override
+  String get fmtLinkAdd => '添加链接';
+
+  @override
+  String get fmtLinkCancel => '保留原文';
+
+  @override
+  String get fmtLinkSheetTitle => '打开这个链接？';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return '文字写的是“$words”。它真正指向这里：';
+  }
+
+  @override
+  String get fmtLinkOpen => '打开';
+
+  @override
+  String get fmtLinkCopy => '复制地址';
+
+  @override
+  String get fmtLinkCopied => '地址已复制';
+
+  @override
+  String get fmtSpoilerHidden => '隐藏的文字，轻点显示';
+
+  @override
+  String get fmtCodeLabel => '代码';
+
+  @override
+  String get fmtCopy => '复制';
+
+  @override
+  String get fmtCopied => '已复制';
+
+  @override
+  String get fmtCopyCode => '复制代码';
+
+  @override
+  String get reactHoldPill => '长按 ❤️ 🔥 😂 或 Fokia 播放大特效';
+
+  @override
+  String get fmtTipLead => '选中文字即可设置格式，或输入';
+
+  @override
+  String get fmtTipSamples => '**粗体** _斜体_ ||剧透||';
+
+  @override
+  String get backupTipPill => '不时做一次备份，以防万一';
+
+  @override
+  String get linkCheckPillChecking => '正在检查关联…';
+
+  @override
+  String get linkCheckPillRetrying => '无法检查，正在重试';
+
+  @override
+  String get sendSheetOpenInGallery => '在相册中打开';
+
+  @override
+  String get pickNotOnPhone => '没有收到照片。如果它只在云端，请先在 Google 相册中打开它。';
+
+  @override
+  String get settingsBlockAi => '阻止 AI 和截屏';
+
+  @override
+  String get settingsBlockAiLine => '禁止截屏，并阻止 Gemini 和其他助手读取 Kryfo。';
+
+  @override
+  String get settingsBlockAiLineDesk => '禁止对 Kryfo 窗口截屏和录屏，并让它不进入 Windows Recall。';
+
+  @override
+  String get shareOfflineRow => '离线分享 Kryfo';
+
+  @override
+  String get shareOfflineRowHint => '无需网络';
+
+  @override
+  String get shareNoKryfoYet => '对方还没有 Kryfo？';
+
+  @override
+  String get shareGiveOffline => '离线给对方，手机传手机';
+
+  @override
+  String get sharePickTitle => '分享 Kryfo';
+
+  @override
+  String get sharePickHead => '没有网络？\n*传下去。*';
+
+  @override
+  String get sharePickLine => '把 Kryfo 给身边的人。不用应用商店，不用网络，没有中间人。';
+
+  @override
+  String get shareHow => '方式';
+
+  @override
+  String get sharePhoneToPhone => '手机传手机';
+
+  @override
+  String get shareBest => '推荐';
+
+  @override
+  String get sharePhoneHint => '你的手机建一个小 Wi-Fi。对方扫码，然后下载。';
+
+  @override
+  String get sharePhoneHintOwn => '打开你的热点。对方扫码，然后下载。';
+
+  @override
+  String get shareSendFileHint => 'Quick Share、蓝牙或任何应用';
+
+  @override
+  String get shareUsb => '存到 U 盘或 SD 卡';
+
+  @override
+  String get shareUsbHint => '给以后见到的人';
+
+  @override
+  String get shareYourWords => '你的 Kryfo 的 4 个词';
+
+  @override
+  String get shareTheirsShowSame => '对方的 Kryfo 装好后会显示同样的 4 个词。';
+
+  @override
+  String sharePickFoot(String version, String size) {
+    return 'Kryfo $version · $size · 适用于 Android 手机。iPhone 只能从 App Store 安装。';
+  }
+
+  @override
+  String shareMb(int mb) {
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String mbString = mbNumberFormat.format(mb);
+
+    return '$mbString MB';
+  }
+
+  @override
+  String get shareStepOneTheirs => '第 1 步，共 2 步 · 对方的手机';
+
+  @override
+  String get shareMakingWifi => '正在建一个小 Wi-Fi';
+
+  @override
+  String get shareMakingWifiLine => '只给这台手机和对方的手机用。几秒钟。';
+
+  @override
+  String get shareScanToJoin => '扫码加入我的 Wi-Fi';
+
+  @override
+  String get shareQrJoinLabel => '加入 Wi-Fi 的二维码';
+
+  @override
+  String get shareNetwork => '网络';
+
+  @override
+  String get sharePassword => '密码';
+
+  @override
+  String get shareOnlyTheseTwo => '只给这台手机和对方的手机用。它没有连接互联网。';
+
+  @override
+  String get shareLeftWifi => '你的手机为此断开了自己的 Wi-Fi。在你停止分享之前，Kryfo 使用移动数据。';
+
+  @override
+  String get shareTheyreConnected => '对方已连上';
+
+  @override
+  String get shareStepOneHotspot => '第 1 步，共 2 步 · 你的热点';
+
+  @override
+  String get shareTurnOnHotspot => '打开你的热点';
+
+  @override
+  String get shareOwnLine => '在这个 Android 版本上，Kryfo 不能自己建 Wi-Fi。在设置里打开一个开关就行。';
+
+  @override
+  String get shareOpenHotspotSettings => '打开热点设置';
+
+  @override
+  String get shareOwnStep2 => '打开 Wi-Fi 热点';
+
+  @override
+  String get shareOwnStep3 => '回到 Kryfo';
+
+  @override
+  String get shareHotspotOn => '你的热点已打开';
+
+  @override
+  String get shareWaitingHotspot => '正在等你的热点';
+
+  @override
+  String get shareOwnJoinLine => '对方在自己的 Wi-Fi 设置里加入，用你设置里显示的名称和密码。如果你的移动数据开着，对方连着时也能用。';
+
+  @override
+  String get shareStepTwo => '第 2 步，共 2 步 · 对方的相机';
+
+  @override
+  String get shareScanToDownload => '扫码下载';
+
+  @override
+  String get shareQrPageLabel => '下载 Kryfo 的二维码';
+
+  @override
+  String shareOrOpen(String link) {
+    return '或打开 $link';
+  }
+
+  @override
+  String get shareWhileOpen => '这个码在此页面打开时有效。';
+
+  @override
+  String shareDownloadsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '次下载完成',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareDownloading(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '正在下载 · $doneString / $totalString MB';
+  }
+
+  @override
+  String get shareReadyNext => '可以给下一个人了';
+
+  @override
+  String get shareWaitingThem => '正在等对方';
+
+  @override
+  String get shareTheirsWillShow => '对方的 Kryfo 会显示';
+
+  @override
+  String get shareCheckTogether => '一起核对';
+
+  @override
+  String get shareKeepOpen => '对方完成前，请保持此页面打开。';
+
+  @override
+  String get shareStop => '停止分享';
+
+  @override
+  String get shareCheckTitle => '核对 4 个词';
+
+  @override
+  String get shareSameWords => '*4 个词*一样吗？';
+
+  @override
+  String get shareSameOk => '这 4 个词能帮你发现弄混的副本。要确定是正版，请用你自己的 Wi-Fi 或数据线分享。';
+
+  @override
+  String get shareSameBad => '词不一样：告诉对方不要用，并删掉它。';
+
+  @override
+  String get shareBackToSharing => '回到分享';
+
+  @override
+  String get shareDoneHead => 'Kryfo *已传下去*';
+
+  @override
+  String shareDoneLine(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString 个人从你这里拿到了它。',
+    );
+    return '$_temp0请他们在使用前核对 4 个词。';
+  }
+
+  @override
+  String get shareDoneOwn => '分享已关闭。你的热点还开着，用完记得关掉。';
+
+  @override
+  String get shareNothingKept => '不会保留任何关于谁下载过的信息。';
+
+  @override
+  String get shareWifiOffKept => '小 Wi-Fi 已经关了。不会保留任何关于谁下载过的信息。';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return '对方也应显示 Kryfo $version。版本更旧？请对方删掉它。';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return '这个副本是 Kryfo $version。你朋友的屏幕上应显示相同的版本。';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return '这是 Kryfo $version。第一次打开时会显示相同的版本。';
+  }
+
+  @override
+  String get sharePageAfter => '安装后，删掉下载的文件，并忘记这个 Wi-Fi。';
+
+  @override
+  String get shareDeskOwnUnchecked => '还没有和正式发布版核对。Tor 连上后 Kryfo 会核对。';
+
+  @override
+  String get shareDeskOwnOther => '与正式发布版不符，所以 Kryfo 不会分享它。';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo 只分享核对过的安装程序';
+
+  @override
+  String get shareWifiOffKryfoKept => '小 Wi-Fi 已经关了。Kryfo 不保留任何关于谁下载过的信息。';
+
+  @override
+  String get shareShowMyQr => '显示我的二维码来加我';
+
+  @override
+  String get shareStopped => '分享已停止';
+
+  @override
+  String get shareStoppedZero => '这次没人下载。小 Wi-Fi 已经关了。';
+
+  @override
+  String get shareStoppedZeroOwn => '这次没人下载。你的热点还开着，随时可以在设置里关掉。';
+
+  @override
+  String get shareStoppedLeft => '你离开了分享页面，所以 Kryfo 停止了分享。正在进行的下载有 2 分钟可以完成。';
+
+  @override
+  String get shareStoppedLock => 'Kryfo 已锁定，所以分享停止了。正在进行的下载有 2 分钟可以完成。';
+
+  @override
+  String get shareStoppedGuess => '有人试了太多错误链接，为了安全 Kryfo 停止了。重新开始可以得到新码。';
+
+  @override
+  String get shareStartAgain => '重新开始';
+
+  @override
+  String get shareFailedHead => '你的手机没有启动 Wi-Fi';
+
+  @override
+  String get shareFailedLine => '当你的热点或其他 Wi-Fi 共享已经开着时会这样。关掉它，然后再试一次。';
+
+  @override
+  String get shareFileInstead => '改为发送应用文件';
+
+  @override
+  String shareSignedSize(String size) {
+    return '$size · 由 Kryfo 签名';
+  }
+
+  @override
+  String get shareFileLine => 'Quick Share 和蓝牙不需要网络。对方装好后，一起核对 4 个词。';
+
+  @override
+  String get shareChooseApp => '选择应用';
+
+  @override
+  String get shareUsbLine => '插上 U 盘或放入存储卡，然后选择它。Kryfo 会保存应用文件和一份写着 4 个词的简短说明。';
+
+  @override
+  String get shareUsbNoteHint => '4 个词和核对方法';
+
+  @override
+  String get shareChooseWhere => '选择位置';
+
+  @override
+  String get shareUsbPlace => 'U 盘或存储卡';
+
+  @override
+  String get shareSaveToUsb => '存到 USB';
+
+  @override
+  String shareCopyingTo(String place) {
+    return '正在把 Kryfo 复制到 $place';
+  }
+
+  @override
+  String get shareKeepPlugged => '完成前请保持插着。';
+
+  @override
+  String shareSavedTo(String place) {
+    return '已存到 *$place*';
+  }
+
+  @override
+  String get shareSavedLater => '以后拿到它的人：安装应用，然后核对它的 4 个词和说明里的一样。';
+
+  @override
+  String shareNoSpace(String place) {
+    return '$place 空间不足';
+  }
+
+  @override
+  String shareNoSpaceLine(String need, String free) {
+    return 'Kryfo 需要 $need。现在有 $free 可用。';
+  }
+
+  @override
+  String get shareSaveFailed => 'Kryfo 没能存到那里';
+
+  @override
+  String get shareSaveFailedLine => 'U 盘或存储卡可能被拔出了。再试一次，或选择其他位置。';
+
+  @override
+  String get shareChooseAnother => '选择其他位置';
+
+  @override
+  String shareNoteTitle(String version) {
+    return 'Kryfo $version（Android 版）';
+  }
+
+  @override
+  String shareNoteHow(String file) {
+    return '安装 $file，然后打开。Kryfo 第一次打开时会显示 4 个词。它们必须是：';
+  }
+
+  @override
+  String get shareNoteSame => '来自 F-Droid、GitHub 和 kryfo.app 的每个副本都显示这些词。词不一样？别用，删掉它。';
+
+  @override
+  String shareWordsSaid(String words) {
+    return '4 个词：$words';
+  }
+
+  @override
+  String get sharePageFriend => '有人正在和你分享 Kryfo。无需网络。';
+
+  @override
+  String sharePageDownload(String size) {
+    return '下载 Kryfo · $size';
+  }
+
+  @override
+  String get sharePageForAndroid => '适用于 Android 手机';
+
+  @override
+  String get sharePageForAndroidNewer => '适用于 Android 手机。这个文件适用于较新的手机。如果旧手机提示“未安装应用”，以后从 kryfo.app 或 F-Droid 获取 Kryfo。';
+
+  @override
+  String get sharePageThen => '然后';
+
+  @override
+  String get sharePageStep1 => '如果浏览器询问，点“保留”';
+
+  @override
+  String get sharePageStep2 => '打开文件，允许从这个浏览器安装';
+
+  @override
+  String get sharePageStep3 => '打开 Kryfo，和分享的人核对 4 个词';
+
+  @override
+  String get sharePageWordsLabel => '分享者的 Kryfo 显示这 4 个词';
+
+  @override
+  String get sharePageWordsLine => '第一次打开 Kryfo 时会显示它们。词不一样？别用，删掉它。';
+
+  @override
+  String sharePageVerifier(String start, String end) {
+    return '有 AppVerifier？指纹以 $start 开头，以 $end 结尾。';
+  }
+
+  @override
+  String get sharePageIosA => '此页面提供的是 Android 手机版 Kryfo。';
+
+  @override
+  String get sharePageIosB => 'iPhone 只能从 App Store 安装应用。';
+
+  @override
+  String get shareRxIsReal => '这是真的 Kryfo 吗？';
+
+  @override
+  String get shareRxCompare => '核对这 *4 个词*';
+
+  @override
+  String get shareRxLine => '分享者看到的是同样的 4 个词。它们能帮你发现弄混的副本。要确定是正版，请通过朋友自己的 Wi-Fi 或数据线获取。';
+
+  @override
+  String get shareRxSigned => 'F-Droid、GitHub 和 kryfo.app 上的每个安卓副本都是这几个词';
+
+  @override
+  String get shareRxDifferent => '词不一样？别用。删掉它，重新获取 Kryfo。';
+
+  @override
+  String get shareRxTheyDont => '不一致';
+
+  @override
+  String get shareRxTheyMatch => '一致';
+
+  @override
+  String get shareRxWelcome => '欢迎使用 *Kryfo*';
+
+  @override
+  String get shareRxWelcomeLine => '词一致。我们来设置吧。';
+
+  @override
+  String get shareRxSetUp => '设置 Kryfo';
+
+  @override
+  String get shareGiveOfflinePc => '从这台电脑离线给他们';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo Windows 版';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo Linux 版';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo 安卓手机版';
+
+  @override
+  String get shareDeskPickLine => '直接从这台电脑把 Kryfo 给身边的人。不用应用商店，没有中间人。';
+
+  @override
+  String get shareDeskSmallWifi => '建一个小 Wi-Fi';
+
+  @override
+  String get shareDeskSmallHintWin => '只给这台电脑和对方用，在公共场所最安全。如果 Windows 建不了，我们会打开它的热点设置。';
+
+  @override
+  String get shareDeskSmallHintLinux => '只给这台电脑和对方用，在公共场所最安全。';
+
+  @override
+  String get shareDeskLan => '在这个 Wi-Fi 或网络上';
+
+  @override
+  String get shareDeskLanHint => '给其他电脑用。对方打开链接，然后下载。';
+
+  @override
+  String get shareDeskLanPhones => '安卓手机从小 Wi-Fi 或 U 盘获取，这样这个网络上的人都没法调包文件。';
+
+  @override
+  String get shareDeskLanPhonesUsb => '安卓手机从 U 盘获取，这样这个网络上的人都没法调包文件。';
+
+  @override
+  String get sharePageAndroidLan => '这台电脑只通过它自己的 Wi-Fi 或 U 盘提供安卓版 Kryfo，这样共享网络上的人都没法调包文件。请向朋友要其中一种。';
+
+  @override
+  String get shareDeskReplaceHead => '替换同名文件？';
+
+  @override
+  String get shareDeskReplaceLine => '这个文件夹里已有同名文件。Kryfo 的副本会替换它们。';
+
+  @override
+  String get shareDeskReplace => '替换';
+
+  @override
+  String get shareDeskUsb => '存到 U 盘或文件夹';
+
+  @override
+  String get shareDeskWhat => '这台电脑分享的内容';
+
+  @override
+  String get shareDeskReady => '就绪';
+
+  @override
+  String get shareDeskNoCopy => '这台电脑上还没有安装程序的副本';
+
+  @override
+  String get shareDeskAndroidRow => '安卓手机';
+
+  @override
+  String get shareDeskAndroidGet => '这台电脑上还没有。通过 Tor 获取一次即可。';
+
+  @override
+  String get shareDeskMakingLine => '只给这台电脑和对方的手机用。几秒钟就好。';
+
+  @override
+  String get shareDeskOnlyTwo => '只给这台电脑和对方的手机用。它没有连接互联网。';
+
+  @override
+  String get shareDeskOnlineLine => '只给这台电脑和对方的手机用。连接期间，对方可以用这台电脑的网络。';
+
+  @override
+  String get shareDeskLeftWifi => '这台电脑为此离开了自己的 Wi-Fi。停止分享后会重新连上。';
+
+  @override
+  String get shareDeskStepWin => '第 1 步，共 2 步 · Windows 热点';
+
+  @override
+  String get shareDeskTurnOnWin => '在 Windows 中打开移动热点';
+
+  @override
+  String get shareDeskWinLine => '这台电脑的 Wi-Fi 无法为 Kryfo 建网络。Windows 可以，只需一个开关。';
+
+  @override
+  String get shareDeskWinStep2 => '打开移动热点';
+
+  @override
+  String get shareDeskWinOn => '移动热点已打开';
+
+  @override
+  String get shareDeskWinWaiting => '正在等待移动热点';
+
+  @override
+  String get shareDeskWinJoin => '对方用 Windows 在那里显示的名称和密码连接。如果这台电脑联网，对方连接期间可以用它的网络。';
+
+  @override
+  String get shareDeskOnWifi => '在这个 Wi-Fi 上';
+
+  @override
+  String get shareDeskFirewall => 'Windows 会询问是否允许 Kryfo 访问这个网络。请选择专用网络。';
+
+  @override
+  String get shareDeskOnlyNetwork => '只在这个网络上。从互联网无法访问。';
+
+  @override
+  String get shareDeskOnlySmall => '只在这个小 Wi-Fi 上。';
+
+  @override
+  String get shareDeskNewLink => '每次打开这里，链接都是新的。';
+
+  @override
+  String get shareDeskPublicHint => '在咖啡馆或其他公共 Wi-Fi，请改为建一个小 Wi-Fi 或用 U 盘。';
+
+  @override
+  String get shareDeskPublicHintUsb => '在咖啡馆或其他公共 Wi-Fi，请改用 U 盘。';
+
+  @override
+  String get shareDeskCanGet => '对方能获取的内容 · 核对 4 个词';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command 以 $hex 开头';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'F-Droid、GitHub 和 kryfo.app 上的每个安卓副本都是这几个词';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return '打开链接的手机会看到“这台电脑只有 $name”。';
+  }
+
+  @override
+  String get shareDeskKeepOpen => '对方完成前，请保持这个窗口打开。';
+
+  @override
+  String get shareDeskBlockedHead => '另一台设备连不上这台电脑';
+
+  @override
+  String get shareDeskBlockedWin => '确认你们在同一个 Wi-Fi 上。如果 Windows 询问过 Kryfo，请允许它访问专用网络。';
+
+  @override
+  String get shareDeskBlockedLinux => '这台电脑上的防火墙可能拦住了 Kryfo。请允许它，或者用 U 盘。';
+
+  @override
+  String get shareDeskUseUsb => '改用 U 盘';
+
+  @override
+  String get shareDeskUseUsbShort => '用 U 盘';
+
+  @override
+  String get shareDeskPublicHead => '这个网络不能用来分享';
+
+  @override
+  String get shareDeskPublicLine => '在这里这台电脑能从互联网访问，所以 Kryfo 不会在上面开页面。请改为建一个小 Wi-Fi 或用 U 盘。';
+
+  @override
+  String get shareDeskPublicLineUsb => '在这里这台电脑能从互联网访问，所以 Kryfo 不会在上面开页面。请改用 U 盘。';
+
+  @override
+  String get shareDeskOfflineHead => '这台电脑没有连上任何网络';
+
+  @override
+  String get shareDeskOfflineLine => '连接一个 Wi-Fi、建一个小 Wi-Fi，或用 U 盘。';
+
+  @override
+  String get shareDeskOfflineLineUsb => '连接一个 Wi-Fi 或网络，或者用 U 盘。';
+
+  @override
+  String get shareDeskFailedHead => '这台电脑没有启动 Wi-Fi';
+
+  @override
+  String get shareDeskFailedLine => '它的 Wi-Fi 可能正忙或已关闭。请重试，或改在这个 Wi-Fi 上分享。';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo 无法打开它的页面';
+
+  @override
+  String get shareDeskNoPageLine => '请重试。如果一直这样，请用 U 盘。';
+
+  @override
+  String get shareDeskPageOff => '页面已关闭，端口也已关闭。';
+
+  @override
+  String get shareDeskWinOffLine => 'Kryfo 的页面已关闭。完成后请在 Windows 设置中关闭移动热点。';
+
+  @override
+  String get shareDeskStoppedZero => '这次没有人下载。页面已关闭，端口也已关闭。';
+
+  @override
+  String get shareDeskUsbLine => '选择要保存的内容，然后选择 U 盘或文件夹。会附上一份写着 4 个词的简短说明。';
+
+  @override
+  String get shareDeskNoteHint => '4 个词和哈希命令';
+
+  @override
+  String get shareDeskTotal => '总计';
+
+  @override
+  String get shareDeskChooseFolder => '选择文件夹';
+
+  @override
+  String get shareDeskOpenFolder => '打开文件夹';
+
+  @override
+  String get shareDeskSavedLater => '之后拿到的人：运行前请用说明核对文件的 4 个词或哈希。';
+
+  @override
+  String get shareDeskSpaceFewer => '取消勾选一个文件，或换个位置。';
+
+  @override
+  String get shareDeskSpaceOther => '换个位置。';
+
+  @override
+  String get shareDeskPickFewer => '少选几个文件';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version，离线传递';
+  }
+
+  @override
+  String get shareDeskNoteCheck => '运行或安装文件前请先核对。电脑文件的 SHA-256 哈希开头与下方的字符相同。安卓文件会在 Kryfo 第一次打开时显示它的 4 个词。';
+
+  @override
+  String get shareDeskNoCopyHead => '这台电脑还没有安装程序的副本';
+
+  @override
+  String get shareDeskNoCopyWin => '用安装文件安装时，Kryfo 会保留一份。zip 版和较旧的安装没有。';
+
+  @override
+  String get shareDeskNoCopyLinux => '把下载的 tar.gz 交给 install.sh 时，Kryfo 会保留一份。';
+
+  @override
+  String get shareDeskStillAndroid => '它仍然可以分发 Kryfo 安卓手机版。';
+
+  @override
+  String get shareDeskGetAndroidLine => '通过 Tor 获取后，它就可以分发 Kryfo 安卓手机版。';
+
+  @override
+  String get shareDeskGetAndroid => '获取安卓版';
+
+  @override
+  String get shareDeskOtherTitle => '获取其他版本';
+
+  @override
+  String get shareDeskOtherHead => '*通过 Tor* 获取';
+
+  @override
+  String get shareDeskOtherHeadRunning => '正在*通过 Tor* 获取';
+
+  @override
+  String get shareDeskOtherLine => '来自 Kryfo 的发布页面。每个文件在保留前都会用 Kryfo 的校验和与签名密钥核对。';
+
+  @override
+  String get shareDeskOtherKeep => '同时你可以继续使用 Kryfo。';
+
+  @override
+  String get shareDeskOtherTor => '只获取这个 Kryfo 版本的文件。不会自动开始。';
+
+  @override
+  String shareDeskAlready(String size) {
+    return '已在这台电脑上 · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => '安卓 · 大多数手机';
+
+  @override
+  String get shareDeskAndroidOlder => '安卓 · 较旧的手机';
+
+  @override
+  String get shareDeskMostHint => '较小的文件，适合大多数手机';
+
+  @override
+  String get shareDeskChecked => '已核对';
+
+  @override
+  String get shareDeskNext => '下一个';
+
+  @override
+  String get shareDeskNotKept => '未保留';
+
+  @override
+  String get shareDeskConnecting => '正在通过 Tor 连接';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get shareDeskFetchSig => '不是 Kryfo 签名的，已删除';
+
+  @override
+  String get shareDeskFetchHash => '与 Kryfo 的校验和不符，已删除';
+
+  @override
+  String get shareDeskFetchSpace => '这台电脑空间不足';
+
+  @override
+  String get shareDeskFetchNet => '连接断了。重试即可从中断处继续。';
+
+  @override
+  String get shareDeskStoppedGetting => '已停止。重试即可从中断处继续。';
+
+  @override
+  String get shareDeskGetThem => '获取';
+
+  @override
+  String get shareDeskStopGetting => '停止获取';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return '下载 $name · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => '这里还有：';
+
+  @override
+  String get sharePageBeforeRun => '运行前';
+
+  @override
+  String get sharePageCheckPs => '在 PowerShell 中核对文件：';
+
+  @override
+  String get sharePageCheckTerm => '在终端中核对文件：';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return '哈希以 $hex 开头。你朋友的屏幕上显示的一样，还有这 4 个词：';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows 可能会说它保护了你的电脑。请选“更多信息”，再选“仍要运行”。';
+
+  @override
+  String get sharePageDiffStart => '开头不一样？不要运行。删除它。';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return '这台电脑只有 $name。';
+  }
+
+  @override
+  String get sharePageAskAndroid => '请朋友先获取安卓版，或用其他方式把应用文件发给你。';
+
+  @override
+  String get shareRxBadHead => '不要用这个副本';
+
+  @override
+  String get shareRxBadLine => '现在就删掉。然后从 kryfo.app、F-Droid 或你信任的人那里获取 Kryfo。';
+
+  @override
+  String get shareRxDelete => '删除这个应用';
+
+  @override
+  String get shareRxCompareAgain => '再核对一次';
+
+  @override
+  String get shareRxRedHead => '这个副本不是 Kryfo 签名的';
+
+  @override
+  String get shareRxRedLine => '它的 4 个词不是 Kryfo 的。别用。删掉它，重新获取 Kryfo。';
+
+  @override
+  String shareRxRedCard(String words) {
+    return 'Kryfo 自己的词是 $words，来自 F-Droid、GitHub 和 kryfo.app 的每个副本都一样。';
+  }
+
+  @override
+  String get shareAppFile => '发送应用文件';
+
+  @override
+  String get shareWordsAskLine => '请对方念出他们的 Kryfo 显示的 4 个词。这些是你的。';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 个视频',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已保存 $n 个照片和视频',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '已保存 $saved/$total。其余的可在查看器中打开后保存。';
+  }
+
+  @override
+  String photoQualityAbout(String size) {
+    return '约 $size';
+  }
+
+  @override
+  String get voiceHowTitle => '工作原理';
+
+  @override
+  String get voiceHowWhat => '语音消息会变成文字，就显示在每条消息下面。';
+
+  @override
+  String get voiceHowHere => '一切都在这部手机上完成，没有网络也行。你听到的内容不会被发送到任何地方。';
+
+  @override
+  String get voiceHowHereDesk => '一切都在这台电脑上完成，没有网络也行。你听到的内容不会被发送到任何地方。';
+
+  @override
+  String voiceHowSize(String size) {
+    return '语音模型 Whisper 约 $size，正因如此它才能离线听懂多种语言。只需下载一次，除非你更改设置，否则仅在 Wi-Fi 下下载。';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return '要删除它，请点“$model”旁边的垃圾桶。已生成的文字会保留。';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 条新消息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c 个聊天中有 $m 条新消息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '关闭窗口时';
+
+  @override
+  String get desktopCloseKeep => '保持运行';
+
+  @override
+  String get desktopCloseQuit => '退出 Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo 留在托盘中，消息会继续送达。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo 会退出。再次打开时消息会送达。';
+
+  @override
+  String get desktopStartRowWindows => '随 Windows 启动 Kryfo';
+
+  @override
+  String get shareInChat => '在 Kryfo 聊天中发送';
+
+  @override
+  String get shareInChatHint => '发给用最新版 Kryfo、能把它传下去的联系人';
+
+  @override
+  String get shareChatLimit => '文件最大 50 MB。只有 Kryfo 自己的应用文件可以超过这个大小。';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version Android 版';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo Android 版';
+
+  @override
+  String get shareChatNeedsLatest => '需要最新版 Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name 需要最新版 Kryfo 才能收到。对方更新后再试一次。';
+  }
+
+  @override
+  String get shareChatUnknown => '对方给你发消息后，Kryfo 就能看到其版本';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name 给你发消息后，Kryfo 就能看到对方的版本。然后再试一次。';
+  }
+
+  @override
+  String get shareChatCantTake => '对方的 Kryfo 无法接收应用文件';
+
+  @override
+  String get shareChatOnPhone => '在手机上打开';
+
+  @override
+  String get shareChatNotSent => 'Kryfo 无法确认这个副本的签名，所以它留在这里。';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return '正在发送 · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return '下载 · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return '空间不足。需要 $need，可用 $free。';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '它的 4 个词：$words';
+  }
+
+  @override
+  String get shareChatSave => '保存';
+
+  @override
+  String get shareChatPass => '传下去';
+
+  @override
+  String get shareChatInstallLine => '保存的文件可在“文件”应用中安装。';
+
+  @override
+  String get shareChatRefused => '这个文件不是 Kryfo 签名的，所以 Kryfo 已将其删除。';
+
+  @override
+  String get linkConfirmTitle => '在手机上确认';
+
+  @override
+  String get linkConfirmLine => '在手机上打开 Kryfo。手机确认这台电脑仍已关联后，你的消息就会从这里发出。';
+
+  @override
+  String get devicesLinkOwnWarning => '只关联你自己的、就在你面前的电脑。你关联的任何人都能读取并发送你的所有消息。';
+
+  @override
+  String get devicesNewComputerNotice => '已关联新电脑';
+
+  @override
+  String get devicesNewComputerShade => '它可以读取和发送你的消息。如果不是你的电脑，请打开 Kryfo 将其移除。';
+
+  @override
+  String get notesSyncedWithDevices => '已与你的设备同步';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version 已就绪';
+  }
+
+  @override
+  String get pcUpdateReadyLine => '已下载并校验。Kryfo 将重新启动以完成更新。';
+
+  @override
+  String get pcUpdateNow => '更新';
+
+  @override
+  String get pcUpdateLater => '稍后';
+
+  @override
+  String get pcUpdateRefused => '此下载与签名的发布版本不符，因此没有安装任何内容。请从下载页面获取 Kryfo。';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo 无法在这里更新自己的文件夹。新版本在下载页面上。';
+
+  @override
+  String get pcUpdateCouldNotStart => '无法开始更新。请稍后再试。';
+
+  @override
+  String get findNameRow => '按 @name 查找';
+
+  @override
+  String get findNameRowLine => '用公开名称查找某人';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => '至少输入 3 个字母或数字';
+
+  @override
+  String get settingsCantStop => 'Kryfo 无法阻止的事';
+
+  @override
+  String get cantStopLede => 'Kryfo 的每项功能都做到它所说的。这里写明每一项在哪里止步。';
+
+  @override
+  String get cantStopShotsHead => '聊天、群组和房间里的截屏禁止';
+
+  @override
+  String get cantStopShotsA11y => '你允许读取屏幕的应用（无障碍应用）仍能读取聊天内容。';
+
+  @override
+  String get cantStopShotsMod => '已 root 或被改动的手机，或被改成无视禁止的 Kryfo 副本。';
+
+  @override
+  String get cantStopShotsDesk => '在 Linux 电脑上无法禁止截屏。在 Windows 上，由“阻止 AI 和截屏”负责。';
+
+  @override
+  String get cantStopAiHead => '阻止 AI 和截屏';
+
+  @override
+  String get cantStopAiA11y => '在 Android 8 到 13 上，你给了屏幕访问权限的应用（无障碍）仍能读取 Kryfo。从 Android 14 起，只有 TalkBack 这类真正的无障碍工具可以。';
+
+  @override
+  String get cantStopAiGemini => 'Gemini 较新的屏幕自动操作（Android 16，部分 Pixel 和 Galaxy 手机）只在你选定的应用里工作，Kryfo 不在其中。我们还没能测试它。';
+
+  @override
+  String get cantStopAiKeyboard => '你的键盘应用能看到你输入的内容，在 Kryfo 里和在任何应用里一样。请使用你信任的键盘。';
+
+  @override
+  String get cantStopAiDesk => '在 Windows 上，Recall 和屏幕捕获都被阻止。Linux 无法阻止它们。';
+
+  @override
+  String get cantStopIconHead => '隐藏应用图标';
+
+  @override
+  String get cantStopIconApps => '手机上的其他应用仍能看到 Kryfo 已安装。';
+
+  @override
+  String get cantStopIconAndroid => 'Android 自己的对话框和提示可能会显示它的名字。';
+
+  @override
+  String get cantStopDeviceHead => '移除已关联的设备';
+
+  @override
+  String get cantStopDeviceKept => '被人动过手脚的设备可能会留下它已有的消息。';
+
+  @override
+  String get cantStopCleanHead => '清理照片和视频';
+
+  @override
+  String get cantStopCleanMarks => '不可见的水印和相机传感器自身的指纹会留在图片里。';
+
+  @override
+  String get cantStopCleanShown => '图片里拍到的内容（人脸、地点、倒影）也会留下。';
+
+  @override
+  String get cantStopPassHead => '电脑上的密码短语';
+
+  @override
+  String get cantStopPassGuess => '复制了 Kryfo 文件夹的人可以在自己的电脑上尝试密码短语。四个或更多随机单词撑得住，短的密码短语撑不住。';
+
+  @override
+  String get cantStopOnSite => '在 kryfo.app 上阅读';
+
+  @override
+  String get trayVideoDeskLine => '从电脑发送时，视频保持原画质。';
+
+  @override
+  String get fileNeedsTor => '大文件通过 Tor 发送。Tor 连接后点按即可发送。';
+
+  @override
+  String get shareKryfoOlder => '适用于旧手机的 Kryfo';
+
+  @override
+  String get sharePickFirst => '先选第一个。装不上的话，再试另一个。';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return '先获取 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '适用于装不上第一个的手机';
+
+  @override
+  String get shareFetchSpacePhone => '这部手机空间不足';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '先获取 · 约 $size';
+  }
+
+  @override
+  String get nameOfferTitle => '获取 @name';
+
+  @override
+  String get nameOfferLine => '让别人能按名字添加你';
+
+  @override
+  String get nameOfferYours => '你的 @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 天内任何人都无法认领 @$handle。';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '已移除 @$handle';
+  }
+
+  @override
+  String get handleListOff => '关闭：别人输入你完整的 @name 仍然可以添加你。';
+
+  @override
+  String get handleListOn => '开启：别人在搜索中输入其中一部分时，会出现你的 @name。';
+
+  @override
+  String get handleTakeBack => '你最近放弃了它。只有你能把它拿回来。';
+
+  @override
+  String get contactWhoTheyAre => '对方是谁';
+
+  @override
+  String get contactWordsAreTheirs => '对方的三个词。安全码可以证明就是对方本人。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -11627,6 +13334,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get atmosphereWaves => '波浪';
+
+  @override
+  String get atmosphereDoodle => '塗鴉';
 
   @override
   String get atmosphereRain => '雨';
@@ -12003,6 +13713,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get appSomeoneYouHaveNot => '有個你還沒新增的人傳訊息給你';
+
+  @override
+  String appRequestFrom(String name) {
+    return '$name 傳訊息給你';
+  }
 
   @override
   String get appSettingUpYourKeys => '正在設定你的金鑰';
@@ -12575,6 +14290,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get backupPassphraseMustBeAt => '密碼短語至少要 12 個字元';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '至少 $countString 個字元';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => '密碼短語不一致';
 
   @override
@@ -12688,6 +14411,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get backupNoSpaceDesk => '電腦可用空間不足，無法完成備份。請清理一些空間後再試一次。';
+
+  @override
+  String get commonPhoneFull => '手機儲存空間已滿。請清理一些空間後再試一次。';
+
+  @override
+  String get commonPhoneFullDesk => '電腦儲存空間已滿。請清理一些空間後再試一次。';
 
   @override
   String get backupHiddenNotIn => '隱藏聊天不在其中。';
@@ -12895,10 +14624,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatUnsendMessage => '收回訊息';
 
   @override
-  String get chatItDisappearsWithNo => '訊息會從雙方的手機上刪除，除非已被儲存。這個動作無法復原。';
-
-  @override
-  String get chatItDisappearsWithNoDesk => '訊息會從雙方的裝置上刪除，除非已被儲存。這個動作無法復原。';
+  String get chatItDisappearsWithNo => '將為所有人刪除。';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -12994,6 +14720,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatCouldNotReadThat => '無法讀取那個檔案';
 
   @override
+  String get chatFileEmpty => '那個檔案是空的';
+
+  @override
   String get chatCouldNotCleanThat => '無法清理那段影片';
 
   @override
@@ -13048,9 +14777,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatWallpaper => '桌布';
 
   @override
-  String get chatClearConversation => '清空對話';
-
-  @override
   String get chatNoteOnThisContact => '這位聯絡人的備註';
 
   @override
@@ -13078,9 +14804,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatNoteSaved => '備註已儲存';
 
   @override
-  String get chatClearThisConversation => '要清空這段對話嗎？';
-
-  @override
   String get chatEveryMessageHereIs => '這裡的每則訊息都會從這支手機上抹除。這只會清空你的副本，不會動到對方的裝置。';
 
   @override
@@ -13088,6 +14811,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatClear => '清空';
+
+  @override
+  String get chatClearChatTitle => '清空對話';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return '同時為 $name 清空';
+  }
+
+  @override
+  String get chatClearOnlyYou => '只為你清空嗎？';
+
+  @override
+  String get chatClearForBoth => '為你們雙方清空嗎？';
+
+  @override
+  String get chatClearNeedsLatest => '需要對方使用最新版 Kryfo';
 
   @override
   String get chatBlockThisContact => '要封鎖這位聯絡人嗎？';
@@ -13154,13 +14894,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatMessageRequest => '訊息請求';
 
   @override
-  String get chatTheyNeedToAccept => '對方需要先接受，你們才能繼續聊天。';
+  String get chatSeesInRequests => '對方會在請求中看到，並可以接受。';
 
   @override
   String get chatWaitingForThemTo => '正在等對方接受你的請求';
 
   @override
   String get chatWaitsToSend => '等待傳送';
+
+  @override
+  String get chatSendsWhenAccepted => '對方接受後傳送';
 
   @override
   String get chatTheyMayNotKnow => '對方可能還不知道你已接受';
@@ -13239,7 +14982,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatSayHi => '打聲招呼吧。';
 
   @override
+  String get chatTheirWordsComing => '對方的訊息正在路上…';
+
+  @override
   String get chatJustTheTwoOf => '只有你們兩個，端對端加密。';
+
+  @override
+  String get chatSealLine => '端對端加密';
 
   @override
   String get chatSayHiSoThey => '打聲招呼，讓對方看到你';
@@ -13278,9 +15027,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatOpenTheCamera => '開啟相機';
-
-  @override
-  String get chatAttachAPhoto => '附加照片';
 
   @override
   String get chatMessage => '訊息';
@@ -13721,10 +15467,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get donateWeCanTVerify => '要驗證這條鏈，就得向外部服務查詢關於你的資訊，所以我們不這麼做。想捐還是可以捐。這不會解鎖徽章。';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 徽章需要 Onion 模式';
+  String get donateBitcoinBadgesNeedOnion => 'Bitcoin 徽章需要私密';
 
   @override
-  String get donateSwitchToOnion => '切換到 Onion';
+  String get donateSwitchToOnion => '切換到私密';
 
   @override
   String get donatePayWithBitcoin => '用 bitcoin 付款  →';
@@ -13782,7 +15528,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get donateUseTheAddressInstead => '改用地址';
 
   @override
-  String get donateThePaymentServiceIs => '付款服務是 onion 服務，只有 Onion 模式才能連上。現在沒有傳送任何東西。';
+  String get donateThePaymentServiceIs => '付款服務是 onion 服務，只有私密才能連上。現在沒有傳送任何東西。';
 
   @override
   String get donateTorWasSlowTo => 'Tor 連到付款服務太慢了。你可以捐款到下方的地址，只是徽章不會自動解鎖。想要徽章的話，請稍後再試。';
@@ -14019,10 +15765,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupChatUnsendMessage => '收回訊息';
 
   @override
-  String get groupChatItDisappearsWithNo => '訊息會從所有人的手機上刪除，除非已被儲存。這個動作無法復原。';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => '訊息會從所有人的裝置上刪除，除非已被儲存。這個動作無法復原。';
+  String get groupChatItDisappearsWithNo => '將為所有人刪除。';
 
   @override
   String get groupChatUnsend => '收回';
@@ -14116,19 +15859,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupChatReplyingToYou => '回覆你';
 
   @override
-  String get groupChatTimedMessages => '限時訊息';
-
-  @override
   String get groupChatOpenTheCamera => '開啟相機';
 
   @override
-  String get groupChatAttachAPhoto => '附加照片';
-
-  @override
   String get groupChatMessage => '訊息';
-
-  @override
-  String get groupChatSupporter => '支持者';
 
   @override
   String get groupChatEdited => '已編輯';
@@ -14238,7 +15972,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get commonRemove => '移除';
 
   @override
-  String get groupInfoClearThisConversation => '要清空這段對話嗎？';
+  String get groupInfoClearChat => '要清空對話嗎？';
 
   @override
   String get groupInfoEveryMessageHereIs => '這裡的每則訊息都會從這支手機上抹除。這只會清空你的副本，其他成員的副本會保留。';
@@ -14250,7 +15984,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupInfoClear => '清空';
 
   @override
-  String get groupInfoConversationCleared => '對話已清空';
+  String get groupInfoChatCleared => '對話已清空';
 
   @override
   String get groupInfoLeaveRoom => '要離開聊天室嗎？';
@@ -14331,9 +16065,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get groupInfoSharedMedia => '分享的媒體';
 
   @override
-  String get groupInfoClearConversation => '清空對話';
-
-  @override
   String get groupInfoLeaveRoom2 => '離開聊天室';
 
   @override
@@ -14351,9 +16082,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String handleYouAre(Object h) {
     return '你是 @$h';
   }
-
-  @override
-  String get handleHandleDeletedThePage => '使用者名稱已刪除 · 頁面已移除';
 
   @override
   String get handlePublicHandle => '公開使用者名稱';
@@ -14380,21 +16108,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get handleLinkCopied => '已複製連結';
 
   @override
-  String get handleDeleteThisHandle => '刪除這個使用者名稱';
+  String get handleDeleteThisHandle => '移除我的 @name';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '刪除 @$handle？';
+    return '移除 @$handle？';
   }
 
   @override
-  String get handleDeleteLine => '你的公開頁面會消失，任何人都可以認領這個名稱。現有的聊天維持不變。';
+  String get handleDeleteLine => 'Kryfo 不再傳送它。對方手機檢查後，你的聯絡人會看到他們給你取的名字，或你的三個詞。';
 
   @override
-  String get handleDeleteYes => '刪除使用者名稱';
+  String get handleDeleteYes => '移除我的 @name';
 
   @override
-  String get handleDeleting => '刪除中…';
+  String get handleDeleting => '移除中…';
 
   @override
   String get handleChecking => '檢查中…';
@@ -14406,7 +16134,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get handleAlreadyTaken => '已被使用';
 
   @override
-  String get handleNameRule => '3 到 20 個字元：a-z、0-9 或 _';
+  String get handleNameRule => '5 到 20 個字元：a-z、0-9 或 _';
 
   @override
   String get handleWhatAHandleDoes => '使用者名稱的用途';
@@ -14559,7 +16287,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get homeNoKryfosYet => '還沒有 Kryfo 聯絡人。';
+  String get homeNoKryfosYet => '你的聊天會顯示在這裡';
 
   @override
   String get homeScanTheirCodeSend => '掃描對方的 QR 碼、傳連結給對方，或輸入對方給你的 @使用者名稱。';
@@ -14615,9 +16343,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => '支持者';
 
   @override
   String get homeUnmute => '取消靜音';
@@ -14789,6 +16514,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String keyVerificationCompareAll(Object peerName) {
     return '和 $peerName 核對全部 12 組數字，當面或透過你信任的通話。每一組都一致，就代表中間沒有別人，你們的訊息只屬於你們兩個人。';
   }
+
+  @override
+  String get keyVerificationOtherChannel => '也可以用文字核對：透過 Kryfo 以外的管道傳送，例如電子郵件或其他通訊軟體。';
 
   @override
   String get keyVerificationVerified => '已驗證';
@@ -15112,13 +16840,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get myKryfoIfThisLinkEnds => '如果這個連結流傳到你不希望的地方，請到設定中重設。之後所有持有它的人都需要新的連結。';
 
   @override
+  String get myKryfoWayQr => '出示 QR 碼';
+
+  @override
+  String get myKryfoWayQrLine => '兩人在一起時最方便';
+
+  @override
+  String get myKryfoWayCode => '唸一組碼';
+
+  @override
+  String get myKryfoWayCodeLine => '八位數字，十分鐘';
+
+  @override
+  String get myKryfoWayLink => '傳送連結';
+
+  @override
+  String get myKryfoWayLinkLine => '用任何通訊軟體';
+
+  @override
+  String get myKryfoWayIntro => '請朋友介紹';
+
+  @override
+  String get myKryfoWayIntroLine => '你們都認識的朋友';
+
+  @override
+  String get myKryfoWayName => '輸入對方的 @名稱';
+
+  @override
+  String get myKryfoWayNameLine => '對方有認領名稱才有效';
+
+  @override
+  String get myKryfoMakeACode => '產生配對碼';
+
+  @override
   String get myKryfoAlreadyShareAFriend => '你們在 Kryfo 上有共同的朋友嗎？對方可以在聊天中介紹你們認識，你們就不用送出請求。';
 
   @override
   String get myKryfoHandleCopied => '已複製使用者名稱';
-
-  @override
-  String get myKryfoTheyReHereWith => '對方就在我身邊';
 
   @override
   String get myKryfoPointYourPhonesAt => '把你們的手機對準彼此。不會經過任何伺服器。';
@@ -15131,12 +16889,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myKryfoTheyReadYouA => '對方唸一組碼給你';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => '對方在別的地方';
-
-  @override
-  String get myKryfoSendThemALink => '傳連結給對方。點開就會直接進入新增畫面。';
 
   @override
   String get myKryfoYourLinkAppearsOnce => '連線後就會顯示你的連結';
@@ -15158,12 +16910,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myKryfoContactFile => '聯絡人檔案';
-
-  @override
-  String get myKryfoIKnowTheirHandle => '我知道對方的使用者名稱';
-
-  @override
-  String get myKryfoTypeTheNameThey => '輸入對方給你的 @名稱。對方有認領名稱才有效。';
 
   @override
   String get myKryfoTheLookupAsksFor => '查詢只會送出那一個名稱，不含任何關於你的資訊。你傳給對方的第一則訊息仍會以請求的形式送達。';
@@ -15524,9 +17270,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pairCodeUnreached => '聯絡不上中繼。請稍後再試。';
-
-  @override
-  String get fastRoomsWaitForTor => '聊天室、配對碼和首次聯繫始終透過 Tor，快速模式下也一樣。Tor 一連上就能用。';
 
   @override
   String get pairCodeFailed => '沒有成功。請再試一次。';
@@ -15944,6 +17687,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get requestsAccepted => '已接受';
+
+  @override
+  String get requestsDeclinedNotKept => '已拒絕。對方的新訊息將不會保留。';
 
   @override
   String requestsBlock(Object id) {
@@ -16477,6 +18223,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsAppLock => '應用程式鎖';
 
   @override
+  String get settingsCoverTraffic => '輕量掩護流量';
+
+  @override
+  String get settingsCoverTrafficLine => '使用 Kryfo 時向你自己的收件匣傳送少量佔位訊息。';
+
+  @override
   String get settingsBlockedByAndroid => '被 Android 阻擋';
 
   @override
@@ -16532,16 +18284,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get typingNow => '正在輸入';
 
   @override
+  String get recordingVoiceNow => '正在錄製語音訊息';
+
+  @override
+  String get recordingVoiceShort => '正在錄音';
+
+  @override
   String get settingsTypingIndicator => '輸入狀態提示';
 
   @override
-  String get settingsTypingIndicatorHint => '對方在輸入時，你們雙方都看得到。提示經 Tor 直接傳給對方，從不經過中繼。';
+  String get settingsTypingIndicatorHint => '對方在輸入或錄製語音訊息時，你們雙方都看得到。提示經 Tor 直接傳給對方，從不經過中繼。';
 
   @override
-  String get settingsTypingOnionOnly => '在 Onion 路線上可用';
+  String get settingsTypingOnionOnly => '在私密下可用';
 
   @override
   String get settingsTypingBridgesOff => '使用橋接時關閉：監視你連線的人可能會對上輸入提示的訊號。關閉橋接後會自動恢復。';
+
+  @override
+  String get contactTypingPhoneOnly => '輸入狀態只在你的手機上顯示。';
 
   @override
   String get settingsLightTheme => '淺色主題';
@@ -18125,6 +19886,57 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsOff => '關閉';
 
   @override
+  String get settingsPaused => '已暫停';
+
+  @override
+  String get settingsCoverFast => '快速模式下已暫停';
+
+  @override
+  String get settingsCoverAlwaysOn => '需要始終在線';
+
+  @override
+  String get settingsCoverSaver => '數據節省開啟時已暫停';
+
+  @override
+  String get settingsCoverPush => '推播後暫停一段時間';
+
+  @override
+  String get settingsCoverOffline => '離線時已暫停';
+
+  @override
+  String get settingsCoverStarting => '啟動中…';
+
+  @override
+  String get settingsCoverStartingLine => '正在等待我們的伺服器就緒';
+
+  @override
+  String get coverInfoLabel => '關於輕量掩護流量';
+
+  @override
+  String get coverInfoBody => '使用 Kryfo 時向你自己的收件匣傳送少量佔位訊息，讓你的真實訊息更難被辨識。';
+
+  @override
+  String get coverInfoRunsWhen => '執行條件：';
+
+  @override
+  String get coverInfoPrivate => '私密模式已開啟';
+
+  @override
+  String get coverInfoSaverOff => '數據節省已關閉';
+
+  @override
+  String get coverInfoOpen => 'Kryfo 已開啟（PC 上在系統匣中也可以）';
+
+  @override
+  String get coverInfoGotIt => '知道了';
+
+  @override
+  String get coverInfoMet => '是';
+
+  @override
+  String get coverInfoNotMet => '暫未符合';
+
+  @override
   String get settingsNotifications => '通知';
 
   @override
@@ -18266,6 +20078,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get bridgesThroughABridge => '透過橋接';
 
   @override
+  String get bridgesAskingForAFreshBridge => '正在向 Tor 專案請求新的橋接';
+
+  @override
   String get bridgesBuiltIn => '內建';
 
   @override
@@ -18347,6 +20162,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get bridgesSwitchToAutomatic => '改用自動';
+
+  @override
+  String get bridgesClockWrong => '手機的日期或時間似乎不對';
+
+  @override
+  String get bridgesClockWrongDesk => '電腦的日期或時間似乎不對';
+
+  @override
+  String get bridgesClockWrongFix => '請在手機設定中更正。';
+
+  @override
+  String get bridgesClockWrongFixDesk => '請在電腦設定中更正。';
 
   @override
   String get torBootSplashTorIsBlockedHere => '這裡 Tor 被封鎖或監控';
@@ -18653,7 +20480,40 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get languageNamePl => '波蘭文';
 
   @override
+  String get languageNameJa => '日文';
+
+  @override
+  String get languageNameKo => '韓文';
+
+  @override
+  String get languageNameBn => '孟加拉文';
+
+  @override
+  String get languageNameMy => '緬甸文';
+
+  @override
+  String get languageNameUr => '烏爾都文';
+
+  @override
+  String get languageNameAm => '阿姆哈拉文';
+
+  @override
   String get languageLaterLine => '你隨時可以在設定中更改。';
+
+  @override
+  String get plusAdd => '加入對話';
+
+  @override
+  String get plusPhotos => '相片和影片';
+
+  @override
+  String get plusFile => '檔案';
+
+  @override
+  String get plusIntroduce => '介紹某人';
+
+  @override
+  String get plusSendFile => '傳送檔案';
 
   @override
   String get pollAttach => '投票';
@@ -18819,9 +20679,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get handleShowInSearch => '在搜尋中顯示我';
-
-  @override
-  String get handleShowInSearchLine => '任何人都能找到這個使用者名稱並傳訊息給你。';
 
   @override
   String handleShownAs(Object name) {
@@ -19107,10 +20964,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultDigits => '你的 PIN 碼也最好用六位數或更多，因為旁邊看著的人數得出圓點。';
 
   @override
-  String get flowVaultReplace => '這會取代這支手機上已有的任何隱藏聊天。';
+  String get flowVaultReplace => '已經設定過了？用隱藏聊天 PIN 開啟 Kryfo，在任一聊天的選單裡選「隱藏此聊天」。這會取代這支手機上已有的任何隱藏聊天。';
 
   @override
-  String get flowVaultReplaceDesk => '這會取代這台電腦上已有的任何隱藏聊天。';
+  String get flowVaultReplaceDesk => '已經設定過了？用隱藏聊天 PIN 開啟 Kryfo，在任一聊天的選單裡選「隱藏此聊天」。這會取代這台電腦上已有的任何隱藏聊天。';
 
   @override
   String get flowVaultChoose => '選擇一組隱藏聊天 PIN';
@@ -19157,6 +21014,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultBackupTitle => '現在備份嗎？';
 
   @override
+  String get flowBackupFirst => '先備份一下嗎？';
+
+  @override
   String get flowVaultBackupLine => '現在做的備份也包含你的隱藏聊天，用它自己的密碼短語保護。如果你忘了隱藏聊天 PIN，這是找回它們的唯一辦法。';
 
   @override
@@ -19169,7 +21029,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultDone => '已設定隱藏聊天';
 
   @override
-  String get flowVaultDoneLine => '在鎖定畫面輸入隱藏聊天 PIN 就能看到它們。切換到別的應用程式，它們就又藏起來了。';
+  String get flowVaultDoneLine => '在鎖定畫面輸入隱藏聊天 PIN 就能看到它們。切換到別的應用程式，它們就又藏起來了。之後想再隱藏一個聊天，用這個 PIN 開啟 Kryfo，在它的選單裡選「隱藏此聊天」。';
 
   @override
   String get flowVaultChanged => '已變更隱藏聊天 PIN';
@@ -19178,10 +21038,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flowVaultChangedLine => '你的隱藏聊天現在用新的開啟。舊的什麼也打不開了。';
 
   @override
-  String get howVault => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼和指紋開啟的則沒有。重新設定隱藏聊天，會取代這支手機上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
+  String get howVault => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼和指紋開啟的則沒有。想隱藏更多聊天，用它開啟 Kryfo，選「隱藏此聊天」。重新設定隱藏聊天，會取代這支手機上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
 
   @override
-  String get howVaultDesk => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼開啟的則沒有。重新設定隱藏聊天，會取代這台電腦上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
+  String get howVaultDesk => '隱藏聊天 PIN 開啟的 Kryfo 帶著隱藏聊天，你的 PIN 碼開啟的則沒有。想隱藏更多聊天，用它開啟 Kryfo，選「隱藏此聊天」。重新設定隱藏聊天，會取代這台電腦上已有的。忘了隱藏聊天 PIN，它們就永遠沒了。';
 
   @override
   String get chatHide => '隱藏此聊天';
@@ -19608,12 +21468,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get shareSendFile => '傳送這個檔案？';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '傳送這 $count 個檔案？',
-      one: '傳送這個檔案？',
     );
     return '$_temp0';
   }
@@ -19679,10 +21541,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatShotsWhenTheyUpdateDesk => '可在 Android 版 Kryfo 中使用';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo 在兩支手機上禁止截圖和錄製此聊天，也禁止複製、轉傳或儲存彼此的訊息。它擋不住獲准讀取螢幕的應用程式，或經過改動來繞過它的手機和應用程式。';
+  String get chatShotsBothPhones => 'Kryfo 在兩支手機上禁止截圖和錄製此聊天，也禁止複製、轉傳或儲存彼此的訊息。';
 
   @override
-  String get chatShotsBlocksBoth => '在兩支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存彼此的訊息。它擋不住獲准讀取螢幕的應用程式，或經過改動來繞過它的手機和應用程式。';
+  String get chatShotsBlocksBoth => '在兩支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存彼此的訊息。';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo 已在此聊天中禁止截圖';
@@ -19735,7 +21597,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo 在這個聊天室的每支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存別人的訊息。它擋不住獲准讀取螢幕的應用程式，或經過改動來繞過它的手機和應用程式。';
+  String get roomShotsBlocked => 'Kryfo 在這個聊天室的每支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存別人的訊息。';
 
   @override
   String get roomShotsBlockedDesk => '此聊天室中不能複製、轉傳或儲存彼此的訊息。Android 版 Kryfo 還會禁止截圖和螢幕錄影。';
@@ -19857,10 +21719,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get fileGoesAsItIs => '這個檔案會原樣送出。Kryfo 只清理 JPEG、PNG、WebP、HEIC、AVIF、GIF、MP4 和 MOV。';
+  String get fileGoesAsItIs => '這個檔案會原樣送出。Kryfo 會清理照片、影片、PDF、Office 和 OpenDocument 檔案以及音訊。';
 
   @override
-  String get fileSomeGoAsTheyAre => '照片和影片會被清理。其他檔案按原樣傳送。';
+  String get fileSomeGoAsTheyAre => '照片、影片、文件和音訊會被清理。其他檔案按原樣傳送。';
 
   @override
   String get voiceStoppedAtLimit => '語音訊息最長 30 分鐘，已自動停止。聽一遍後再傳送。';
@@ -19869,7 +21731,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get gettingMessagesHelperBody => '它的伺服器能看到你的 IP 位址和訊息送達的時間。\n但從不知道內容。即時且省電。';
 
   @override
-  String get gettingMessagesHelperUseOnion => '改用 Onion';
+  String get gettingMessagesHelperUseOnion => '改用私密';
 
   @override
   String get gettingMessagesHelperSetUp => '設定';
@@ -19878,7 +21740,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get gettingMessagesHelperNote => '其中混有假的喚醒，讓輔助應用程式的伺服器更難分辨真訊息何時送達。自架的輔助伺服器會讓我們的中繼知道它的位址。隱藏聊天、前幾個之後的房間，以及偶爾（大約五個月中有一個月）某位一般聯絡人，要等 Kryfo 每 15 分鐘一次的定時查收。';
 
   @override
-  String get gettingMessagesHelperOnionOnly => '需要私密路線';
+  String get gettingMessagesHelperOnionOnly => '需要私密';
 
   @override
   String get gettingMessagesHelperChecking => '檢查中…';
@@ -20049,9 +21911,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateFailed => '無法翻譯';
 
   @override
+  String translateNotAvailable(String language) {
+    return '暫不支援翻譯$language';
+  }
+
+  @override
   String translateFrom(Object language) {
     return '譯自$language';
   }
+
+  @override
+  String get translateViaEnglish => '經英文翻譯';
 
   @override
   String get translateLangZh => '中文';
@@ -20074,6 +21944,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return '訊息在這台電腦上翻譯，從不離開電腦。這需要$language語言包，約 $size，透過 Tor 下載一次。';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return '訊息在這支手機上翻譯，從不離開手機。這需要$language語言包，約 $size，從我們的伺服器下載一次。';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return '訊息在這台電腦上翻譯，從不離開電腦。這需要$language語言包，約 $size，從我們的伺服器下載一次。';
   }
 
   @override
@@ -20118,7 +21998,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateNeedsWifiDesk => '「僅限 Wi-Fi」已開啟，而這台電腦沒有連上 Wi-Fi。';
 
   @override
-  String get translateFailNoTor => 'Tor 還沒有連線。語言包只透過 Tor 下載，請在連線後再試一次。';
+  String get translateFailNoTor => 'Tor 還沒有連線。請在連線後再試一次。';
 
   @override
   String get translateFailNetwork => '下載已中斷。再試一次會從中斷處繼續。';
@@ -20161,13 +22041,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateDownloading => '正在透過 Tor 下載';
 
   @override
+  String get translateDownloadingFast => '正在下載...';
+
+  @override
   String get translateLanguagesSection => '語言';
 
   @override
   String get translateMyLanguages => '我能讀的語言';
 
   @override
-  String get translateMyLanguagesHint => '這些語言的訊息不會提示翻譯。應用程式的語言一律包含在內。';
+  String get translateMyLanguagesHint => '這些語言的訊息不會提示翻譯。';
 
   @override
   String get translateInto => '翻譯成';
@@ -20195,6 +22078,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get translatePrivacyNoteDesk => '翻譯在這台電腦上完成。任何訊息都不會被傳送到別處翻譯。下載語言包會讓伺服器知道是哪個語言包。下載經由 Tor，所以伺服器不知道是誰要求的。';
+
+  @override
+  String get translatePrivacyNoteFast => '翻譯在這支手機上完成。任何訊息都不會被傳送到別處翻譯。下載語言包會讓伺服器知道是哪個語言包。在快速模式下，它直接來自我們的伺服器。我們能看到是哪個語言包，但不做任何記錄。';
+
+  @override
+  String get translatePrivacyNoteFastDesk => '翻譯在這台電腦上完成。任何訊息都不會被傳送到別處翻譯。下載語言包會讓伺服器知道是哪個語言包。在快速模式下，它直接來自我們的伺服器。我們能看到是哪個語言包，但不做任何記錄。';
 
   @override
   String get translateAutoInChat => '自動翻譯';
@@ -20460,9 +22349,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get lockStateUnlockPlain => '解鎖';
 
   @override
-  String get iconSheetOthers => '手機上的其他應用程式仍能看到已安裝 Kryfo，Android 本身的對話框和提示也可能顯示它的名稱。';
-
-  @override
   String get iconSheetSaves => '使用簡潔圖示時，新的照片、影片和檔案會以普通的名稱存進手機常用的資料夾。之前儲存的內容留在原處。';
 
   @override
@@ -20667,10 +22553,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return '在所有人更新 Kryfo 之前，這個聊天裡的檔案最大為 $max。這個更大。';
+  }
+
+  @override
   String get fileDayLimit => '你今天已經傳送了很多大檔案，請明天再試。';
 
   @override
-  String get groupShotsBlocksAll => '在這個群組的每支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存彼此的訊息。它擋不住獲准讀取螢幕的應用程式，或經過改動來繞過它的手機和應用程式。';
+  String get groupShotsBlocksAll => '在這個群組的每支手機上禁止截圖和螢幕錄影，也禁止複製、轉傳或儲存彼此的訊息。';
 
   @override
   String get groupShotsBlocksAllDesk => '在這裡關閉複製、轉傳和儲存彼此的訊息。Android 版 Kryfo 還會禁止截圖和螢幕錄影。';
@@ -20816,6 +22707,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get devicesNotUsedYet => '還沒用過';
 
   @override
+  String get devicesUnlinksToday => '今天不開啟就會解除連結';
+
+  @override
+  String get devicesUnlinksTomorrow => '明天不開啟就會解除連結';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -20824,8 +22721,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       days,
       locale: localeName,
       other: '$daysString 天內不開啟就會解除連結',
-      one: '明天不開啟就會解除連結',
-      zero: '今天不開啟就會解除連結',
     );
     return '$_temp0';
   }
@@ -20869,7 +22764,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get devicesRemoveLine => '等你的聯絡人的 App 收到這項變更後，它就不會再收到新訊息，也不能以你的身分傳送。下次連上網路時，它會抹除自己上面的聊天。被人動過手腳的裝置可能會留下它已有的內容。';
+  String get devicesRemoveLine => '等你的聯絡人的 App 收到這項變更後，它就不會再收到新訊息，也不能以你的身分傳送。下次連上網路時，它會抹除自己上面的聊天。';
 
   @override
   String get devicesRemove => '移除';
@@ -21140,9 +23035,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get desktopRunSection => '在這台電腦上';
 
   @override
-  String get desktopTrayRow => '在系統匣中保持執行';
-
-  @override
   String get desktopTrayHint => '關閉視窗後，訊息照常送達。';
 
   @override
@@ -21343,33 +23235,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get seenIpWhy => '私密模式下一切都經 Tor 送出，我們的伺服器看到的是出口節點，永遠不是你。快速模式下連線直達我們的兩台伺服器：你連線期間它們能看到你的 IP 位址，但不留任何紀錄。第一台停擺期間，快速模式也會使用公共中繼，而且只經 Tor 連線。';
 
   @override
-  String get chatAlbumItDisappearsWithNo => '這個相簿會從雙方的手機上刪除，除非已被儲存。這個動作無法復原。';
+  String get chatAlbumItDisappearsWithNo => '將為所有人刪除。';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => '這個相簿會從雙方的裝置上刪除，除非已被儲存。這個動作無法復原。';
+  String get groupChatAlbumItDisappearsWithNo => '將為所有人刪除。';
 
   @override
-  String get groupChatAlbumItDisappearsWithNo => '這個相簿會從所有人的手機上刪除，除非已被儲存。這個動作無法復原。';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => '這個相簿會從所有人的裝置上刪除，除非已被儲存。這個動作無法復原。';
-
-  @override
-  String get homeInviteSomeone => '邀請一個人';
-
-  @override
-  String get onboardingNameHeadline => '如果你願意，取一個公開的 *@名字*。';
-
-  @override
-  String get onboardingNameLine => '公開的 @名字能讓別人找到你。\n跳過會更私密。\n你之後可以再加。';
-
-  @override
-  String get onboardingNameSkip => '先跳過 →';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return '使用 @$handle →';
-  }
+  String get homeInviteSomeone => '邀請朋友使用 Kryfo';
 
   @override
   String get onboardingInviteHeadline => '現在，*邀請一個人*。';
@@ -21451,6 +23323,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String photoOf(Object name) {
     return '$name的照片';
   }
+
+  @override
+  String get groupPhotoTitle => '群組照片';
+
+  @override
+  String get groupPhotoLine => '群組裡的每個人都看得到，端對端加密。';
 
   @override
   String get historyChatStaysShots => '此聊天禁止截圖，所以只留在你的手機上。';
@@ -21745,6 +23623,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return '等待 Wi-Fi · $detail';
+  }
+
+  @override
   String get transferTapToDownload => '輕觸即可取得';
 
   @override
@@ -21861,10 +23744,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get desktopPassStaysWindows => 'Kryfo 無法用你的 Windows 帳戶保存它的金鑰，所以密碼短語會保留。';
 
   @override
-  String get desktopBackupCardTitle => '留一份 Kryfo 備份';
+  String get desktopBackupCardTitle => '不時備份一下';
 
   @override
-  String get desktopBackupCardLine => '這台電腦上的 Windows 帳戶保管著 Kryfo 的金鑰。如果電腦或帳戶被重設，Kryfo 備份能找回一切。';
+  String get desktopBackupCardLine => '萬一出了什麼事，備份能找回一切。';
 
   @override
   String get desktopBackupHint => '如果這台電腦被重設，它能找回一切。';
@@ -22024,12 +23907,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get voiceNotNow => '以後再說';
 
   @override
-  String get linkCheckTitle => '正在確認這台電腦仍已連結';
-
-  @override
-  String get linkCheckLine => 'Kryfo 會先讀取你手機上最新的裝置列表，隨後立即打開你的聊天。';
-
-  @override
   String get linkCheckWaitLine => '確認這台電腦仍已連結後，才會傳送。';
 
   @override
@@ -22129,7 +24006,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notificationsSoundAndVibrationDesk => '聲音';
 
   @override
-  String get notificationsPlaySound => '播放提示音';
+  String get notificationsDeskSound => '通知聲音';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'Kryfo 提示音';
+
+  @override
+  String get notificationsDeskSoundSystem => '系統提示音';
 
   @override
   String get notificationsPlaySoundHint => '這台電腦上的每則通知都會響';
@@ -22165,6 +24048,36 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linkedDoOnPhone => '請在手機上操作。';
+
+  @override
+  String get linkedAskSent => '已傳送到手機。手機新增後，對方會出現在這裡。';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '$name 已在聯絡人中。';
+  }
+
+  @override
+  String get linkedGroupAskSent => '已傳送到手機。手機建立後，群組會出現在這裡。';
+
+  @override
+  String get linkedChangeAskSent => '已傳送到手機。手機完成變更後，會顯示在這裡。';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name 已在你的群組中。';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => '在手機上移除成員。';
+
+  @override
+  String get groupMadeFromComputer => '由你的電腦建立。';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return '由 $name 建立。';
+  }
 
   @override
   String get tipsTitle => '支持 Kryfo';
@@ -22279,9 +24192,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get notesDropToKeep => '拖到這裡放開即可保存';
-
-  @override
-  String get notesOnAllDevices => '在你所有的裝置上';
 
   @override
   String get notesKeepAnything => '在這裡保存文字、照片和檔案。它們會出現在你所有的裝置上。';
@@ -22421,6 +24331,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String translateLineNotYet(Object language) {
+    return '暫不支援翻譯$language訊息';
+  }
+
+  @override
   String get translateWaitsWifi => '正在等待 Wi-Fi。這支手機連上 Wi-Fi 後會自動開始下載。';
 
   @override
@@ -22430,6 +24345,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get translateWaitsWifiShort => '正在等待 Wi-Fi';
 
   @override
+  String get translateWaitingTor => '正在等待 Tor';
+
+  @override
+  String get translateStalled => '一分鐘內沒有收到任何內容。仍在嘗試。';
+
+  @override
   String translatePackLineTwo(Object language, Object other, Object size) {
     return '訊息在這支手機上翻譯，絕不會離開它。這需要$language和$other語言包，共約 $size，透過 Tor 下載一次。';
   }
@@ -22437,6 +24358,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return '訊息在這台電腦上翻譯，絕不會離開它。這需要$language和$other語言包，共約 $size，透過 Tor 下載一次。';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return '訊息在這支手機上翻譯，絕不會離開它。這需要$language和$other語言包，共約 $size，從我們的伺服器下載一次。';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return '訊息在這台電腦上翻譯，絕不會離開它。這需要$language和$other語言包，共約 $size，從我們的伺服器下載一次。';
   }
 
   @override
@@ -22503,6 +24434,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name 在一小時內試圖刪除你超過 $count 則訊息。如果不是你，請移除它。';
+  }
+
+  @override
   String get fileViewInKryfo => '在 Kryfo 中檢視';
 
   @override
@@ -22562,6 +24498,69 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get fileSearchHint => '在此 PDF 中尋找文字';
+
+  @override
+  String get fileCopyOutside => '一份副本會儲存在 Kryfo 之外。';
+
+  @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 個工作表',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 張投影片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => '在此檔案中尋找';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 列',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => '以表格顯示';
+
+  @override
+  String get fileShowText => '以文字顯示';
+
+  @override
+  String fileTableRow(String n) {
+    return '第 $n 列';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return '這裡顯示前 $n 列。其他 App 可以開啟全部內容。';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return '這裡顯示前 $n 欄。其他 App 可以開啟全部內容。';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo 無法在這裡顯示此圖片。你可以儲存它，或用其他 App 開啟。';
+
+  @override
+  String get fileSvgSimple => '以簡化形式顯示。其他 App 可以顯示所有細節。';
 
   @override
   String get fileZoomIn => '放大';
@@ -22810,12 +24809,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String trayMost(String size) {
-    return '每個檔案最多 $size';
+  String get trayTimeSoonDirect => '不到一分鐘';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return '約 $n 分鐘';
   }
 
   @override
-  String get trayTooBig => '檔案過大';
+  String get torNeedsTrying => '需要 Tor 連線，正在嘗試…';
+
+  @override
+  String trayMost(String size) {
+    return '每個檔案最多 $size';
+  }
 
   @override
   String get trayRenameHint => '長按以重新命名';
@@ -23076,4 +25083,1411 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String gifFavTileA11y(String number) {
     return '收藏的 GIF $number';
   }
+
+  @override
+  String get groupPhotoRowHint => '群組裡的每個人都看得到';
+
+  @override
+  String get groupPhotoYouChanged => '你更換了群組照片';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '$name 更換了群組照片';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => '你移除了群組照片';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '$name 移除了群組照片';
+  }
+
+  @override
+  String get docTraceNames => '作者姓名';
+
+  @override
+  String get docTraceDates => '日期';
+
+  @override
+  String get docTraceApp => 'App 和裝置名稱';
+
+  @override
+  String get docTraceHistory => '編輯記錄';
+
+  @override
+  String get docTracePaths => '資料夾路徑';
+
+  @override
+  String get docTracePreview => '預覽圖';
+
+  @override
+  String get docTraceTags => '歌曲資訊';
+
+  @override
+  String get docTracePhotoDetails => '照片資訊';
+
+  @override
+  String get docTraceOther => '其他隱藏資訊';
+
+  @override
+  String get docListSep => '、';
+
+  @override
+  String docCleanedLine(String list) {
+    return '傳送前已清理：$list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => '按原樣傳送？';
+
+  @override
+  String get docCantCleanLine => 'Kryfo 無法清理這個檔案。它會原樣送出。';
+
+  @override
+  String get docCantCleanLocked => '它有密碼保護，所以 Kryfo 無法清理。它會原樣送出。';
+
+  @override
+  String get docCantCleanSigned => '它帶有簽章，清理會破壞簽章。它會原樣送出。';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo 無法清理這張照片。它會原樣送出。';
+
+  @override
+  String get docSendAsItIs => '按原樣傳送';
+
+  @override
+  String get deskBarMinimize => '最小化';
+
+  @override
+  String get deskBarMaximize => '最大化';
+
+  @override
+  String get deskBarRestore => '往下還原';
+
+  @override
+  String get appearanceSystemBar => '使用系統標題列';
+
+  @override
+  String get appearanceSystemBarHint => '下次啟動 Kryfo 時生效';
+
+  @override
+  String get reactHeart => '愛心';
+
+  @override
+  String get reactThumbsUp => '讚';
+
+  @override
+  String get reactLaughing => '大笑';
+
+  @override
+  String get reactSurprised => '驚訝';
+
+  @override
+  String get reactSad => '難過';
+
+  @override
+  String get reactFire => '火';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name，你的';
+  }
+
+  @override
+  String get reactHoldHint => '播放大特效';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name，$count 個，含你的。輕點即可收回';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name，$count 個。輕點加上你的';
+  }
+
+  @override
+  String get fmtBarLabel => '格式';
+
+  @override
+  String get fmtBold => '粗體';
+
+  @override
+  String get fmtItalic => '斜體';
+
+  @override
+  String get fmtUnderline => '底線';
+
+  @override
+  String get fmtStrike => '刪除線';
+
+  @override
+  String get fmtCode => '程式碼';
+
+  @override
+  String get fmtSpoiler => '劇透';
+
+  @override
+  String get fmtLink => '連結';
+
+  @override
+  String get fmtQuote => '引用';
+
+  @override
+  String get fmtList => '清單';
+
+  @override
+  String get fmtLinkHint => '貼上或輸入連結';
+
+  @override
+  String get fmtLinkAdd => '加入連結';
+
+  @override
+  String get fmtLinkCancel => '保留原文';
+
+  @override
+  String get fmtLinkSheetTitle => '開啟這個連結？';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return '文字寫的是「$words」。它真正指向這裡：';
+  }
+
+  @override
+  String get fmtLinkOpen => '開啟';
+
+  @override
+  String get fmtLinkCopy => '複製網址';
+
+  @override
+  String get fmtLinkCopied => '網址已複製';
+
+  @override
+  String get fmtSpoilerHidden => '隱藏的文字，輕點顯示';
+
+  @override
+  String get fmtCodeLabel => '程式碼';
+
+  @override
+  String get fmtCopy => '複製';
+
+  @override
+  String get fmtCopied => '已複製';
+
+  @override
+  String get fmtCopyCode => '複製程式碼';
+
+  @override
+  String get reactHoldPill => '長按 ❤️ 🔥 😂 或 Fokia 播放大特效';
+
+  @override
+  String get fmtTipLead => '選取文字即可設定格式，或輸入';
+
+  @override
+  String get fmtTipSamples => '**粗體** _斜體_ ||劇透||';
+
+  @override
+  String get backupTipPill => '不時做一次備份，以防萬一';
+
+  @override
+  String get linkCheckPillChecking => '正在檢查連結…';
+
+  @override
+  String get linkCheckPillRetrying => '無法檢查，正在重試';
+
+  @override
+  String get sendSheetOpenInGallery => '在相簿中開啟';
+
+  @override
+  String get pickNotOnPhone => '沒有收到相片。如果它只在雲端，請先在 Google 相簿中開啟它。';
+
+  @override
+  String get settingsBlockAi => '阻擋 AI 和截圖';
+
+  @override
+  String get settingsBlockAiLine => '禁止截圖，並阻止 Gemini 和其他助理讀取 Kryfo。';
+
+  @override
+  String get settingsBlockAiLineDesk => '禁止對 Kryfo 視窗截圖和錄影，並讓它不進入 Windows Recall。';
+
+  @override
+  String get shareOfflineRow => '離線分享 Kryfo';
+
+  @override
+  String get shareOfflineRowHint => '不需要網路';
+
+  @override
+  String get shareNoKryfoYet => '對方還沒有 Kryfo？';
+
+  @override
+  String get shareGiveOffline => '離線給對方，手機傳手機';
+
+  @override
+  String get sharePickTitle => '分享 Kryfo';
+
+  @override
+  String get sharePickHead => '沒有網路？\n*傳下去。*';
+
+  @override
+  String get sharePickLine => '把 Kryfo 給身邊的人。不用應用程式商店，不用網路，沒有中間人。';
+
+  @override
+  String get shareHow => '方式';
+
+  @override
+  String get sharePhoneToPhone => '手機傳手機';
+
+  @override
+  String get shareBest => '推薦';
+
+  @override
+  String get sharePhoneHint => '你的手機建立一個小 Wi-Fi。對方掃描，然後下載。';
+
+  @override
+  String get sharePhoneHintOwn => '開啟你的熱點。對方掃描，然後下載。';
+
+  @override
+  String get shareSendFileHint => 'Quick Share、藍牙或任何應用程式';
+
+  @override
+  String get shareUsb => '存到隨身碟或 SD 卡';
+
+  @override
+  String get shareUsbHint => '給之後才見到的人';
+
+  @override
+  String get shareYourWords => '你的 Kryfo 的 4 個字詞';
+
+  @override
+  String get shareTheirsShowSame => '對方的 Kryfo 安裝好後會顯示同樣的 4 個字詞。';
+
+  @override
+  String sharePickFoot(String version, String size) {
+    return 'Kryfo $version · $size · 適用於 Android 手機。iPhone 只能從 App Store 安裝。';
+  }
+
+  @override
+  String shareMb(int mb) {
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String mbString = mbNumberFormat.format(mb);
+
+    return '$mbString MB';
+  }
+
+  @override
+  String get shareStepOneTheirs => '第 1 步，共 2 步 · 對方的手機';
+
+  @override
+  String get shareMakingWifi => '正在建立小 Wi-Fi';
+
+  @override
+  String get shareMakingWifiLine => '只給這支手機和對方的手機用。幾秒鐘。';
+
+  @override
+  String get shareScanToJoin => '掃描加入我的 Wi-Fi';
+
+  @override
+  String get shareQrJoinLabel => '加入 Wi-Fi 的 QR 碼';
+
+  @override
+  String get shareNetwork => '網路';
+
+  @override
+  String get sharePassword => '密碼';
+
+  @override
+  String get shareOnlyTheseTwo => '只給這支手機和對方的手機用。它沒有連上網際網路。';
+
+  @override
+  String get shareLeftWifi => '你的手機為此離開了自己的 Wi-Fi。在你停止分享前，Kryfo 會使用行動數據。';
+
+  @override
+  String get shareTheyreConnected => '對方已連上';
+
+  @override
+  String get shareStepOneHotspot => '第 1 步，共 2 步 · 你的熱點';
+
+  @override
+  String get shareTurnOnHotspot => '開啟你的熱點';
+
+  @override
+  String get shareOwnLine => '在這個 Android 版本上，Kryfo 無法自己建立 Wi-Fi。在設定裡開一個開關就好。';
+
+  @override
+  String get shareOpenHotspotSettings => '開啟熱點設定';
+
+  @override
+  String get shareOwnStep2 => '開啟 Wi-Fi 熱點';
+
+  @override
+  String get shareOwnStep3 => '回到 Kryfo';
+
+  @override
+  String get shareHotspotOn => '你的熱點已開啟';
+
+  @override
+  String get shareWaitingHotspot => '正在等你的熱點';
+
+  @override
+  String get shareOwnJoinLine => '對方在自己的 Wi-Fi 設定裡加入，使用你設定中顯示的名稱和密碼。如果你的行動數據開著，對方連線時也能使用。';
+
+  @override
+  String get shareStepTwo => '第 2 步，共 2 步 · 對方的相機';
+
+  @override
+  String get shareScanToDownload => '掃描下載';
+
+  @override
+  String get shareQrPageLabel => '下載 Kryfo 的 QR 碼';
+
+  @override
+  String shareOrOpen(String link) {
+    return '或開啟 $link';
+  }
+
+  @override
+  String get shareWhileOpen => '這個碼在此畫面開著時有效。';
+
+  @override
+  String shareDownloadsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '次下載完成',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareDownloading(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '正在下載 · $doneString / $totalString MB';
+  }
+
+  @override
+  String get shareReadyNext => '可以給下一個人了';
+
+  @override
+  String get shareWaitingThem => '正在等對方';
+
+  @override
+  String get shareTheirsWillShow => '對方的 Kryfo 會顯示';
+
+  @override
+  String get shareCheckTogether => '一起核對';
+
+  @override
+  String get shareKeepOpen => '對方完成前，請讓這個畫面保持開啟。';
+
+  @override
+  String get shareStop => '停止分享';
+
+  @override
+  String get shareCheckTitle => '核對 4 個字詞';
+
+  @override
+  String get shareSameWords => '*4 個字詞*一樣嗎？';
+
+  @override
+  String get shareSameOk => '這 4 個字詞能幫你發現弄混的副本。要確定是正版，請用你自己的 Wi-Fi 或傳輸線分享。';
+
+  @override
+  String get shareSameBad => '字詞不一樣：告訴對方不要使用，並刪除它。';
+
+  @override
+  String get shareBackToSharing => '回到分享';
+
+  @override
+  String get shareDoneHead => 'Kryfo *已傳下去*';
+
+  @override
+  String shareDoneLine(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString 個人從你這裡拿到了它。',
+    );
+    return '$_temp0請他們在使用前核對 4 個字詞。';
+  }
+
+  @override
+  String get shareDoneOwn => '分享已關閉。你的熱點還開著，用完記得關掉。';
+
+  @override
+  String get shareNothingKept => '不會保留任何關於誰下載過的資訊。';
+
+  @override
+  String get shareWifiOffKept => '小 Wi-Fi 已經關閉。不會保留任何關於誰下載過的資訊。';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return '對方也應顯示 Kryfo $version。版本較舊？請對方刪除它。';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return '這個副本是 Kryfo $version。你朋友的螢幕上應顯示相同的版本。';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return '這是 Kryfo $version。第一次開啟時會顯示相同的版本。';
+  }
+
+  @override
+  String get sharePageAfter => '安裝後，刪除下載的檔案，並忘記這個 Wi-Fi。';
+
+  @override
+  String get shareDeskOwnUnchecked => '還沒有和正式發布版核對。Tor 連上後 Kryfo 會核對。';
+
+  @override
+  String get shareDeskOwnOther => '與正式發布版不符，所以 Kryfo 不會分享它。';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo 只分享核對過的安裝程式';
+
+  @override
+  String get shareWifiOffKryfoKept => '小 Wi-Fi 已經關閉。Kryfo 不保留任何關於誰下載過的資訊。';
+
+  @override
+  String get shareShowMyQr => '顯示我的 QR 碼來加我';
+
+  @override
+  String get shareStopped => '分享已停止';
+
+  @override
+  String get shareStoppedZero => '這次沒人下載。小 Wi-Fi 已經關閉。';
+
+  @override
+  String get shareStoppedZeroOwn => '這次沒人下載。你的熱點還開著，隨時可以在設定裡關掉。';
+
+  @override
+  String get shareStoppedLeft => '你離開了分享畫面，所以 Kryfo 停止分享。正在進行的下載有 2 分鐘可以完成。';
+
+  @override
+  String get shareStoppedLock => 'Kryfo 已鎖定，所以分享停止了。正在進行的下載有 2 分鐘可以完成。';
+
+  @override
+  String get shareStoppedGuess => '有人試了太多錯誤連結，為了安全 Kryfo 停止了。重新開始可以取得新碼。';
+
+  @override
+  String get shareStartAgain => '重新開始';
+
+  @override
+  String get shareFailedHead => '你的手機沒有啟動 Wi-Fi';
+
+  @override
+  String get shareFailedLine => '當你的熱點或其他 Wi-Fi 分享已經開著時會這樣。關掉它，然後再試一次。';
+
+  @override
+  String get shareFileInstead => '改為傳送應用程式檔案';
+
+  @override
+  String shareSignedSize(String size) {
+    return '$size · 由 Kryfo 簽署';
+  }
+
+  @override
+  String get shareFileLine => 'Quick Share 和藍牙不需要網路。對方安裝好後，一起核對 4 個字詞。';
+
+  @override
+  String get shareChooseApp => '選擇應用程式';
+
+  @override
+  String get shareUsbLine => '插上隨身碟或放入記憶卡，然後選擇它。Kryfo 會儲存應用程式檔案和一份寫著 4 個字詞的簡短說明。';
+
+  @override
+  String get shareUsbNoteHint => '4 個字詞和核對方式';
+
+  @override
+  String get shareChooseWhere => '選擇位置';
+
+  @override
+  String get shareUsbPlace => '隨身碟或記憶卡';
+
+  @override
+  String get shareSaveToUsb => '存到 USB';
+
+  @override
+  String shareCopyingTo(String place) {
+    return '正在把 Kryfo 複製到 $place';
+  }
+
+  @override
+  String get shareKeepPlugged => '完成前請保持插著。';
+
+  @override
+  String shareSavedTo(String place) {
+    return '已存到 *$place*';
+  }
+
+  @override
+  String get shareSavedLater => '之後拿到它的人：安裝應用程式，然後核對它的 4 個字詞和說明裡的一樣。';
+
+  @override
+  String shareNoSpace(String place) {
+    return '$place 空間不足';
+  }
+
+  @override
+  String shareNoSpaceLine(String need, String free) {
+    return 'Kryfo 需要 $need。目前有 $free 可用。';
+  }
+
+  @override
+  String get shareSaveFailed => 'Kryfo 無法存到那裡';
+
+  @override
+  String get shareSaveFailedLine => '隨身碟或記憶卡可能被拔出了。再試一次，或選擇其他位置。';
+
+  @override
+  String get shareChooseAnother => '選擇其他位置';
+
+  @override
+  String shareNoteTitle(String version) {
+    return 'Kryfo $version（Android 版）';
+  }
+
+  @override
+  String shareNoteHow(String file) {
+    return '安裝 $file，然後開啟。Kryfo 第一次開啟時會顯示 4 個字詞。它們必須是：';
+  }
+
+  @override
+  String get shareNoteSame => '來自 F-Droid、GitHub 和 kryfo.app 的每個副本都顯示這些字詞。字詞不一樣？別用，刪除它。';
+
+  @override
+  String shareWordsSaid(String words) {
+    return '4 個字詞：$words';
+  }
+
+  @override
+  String get sharePageFriend => '有人正在和你分享 Kryfo。不需要網路。';
+
+  @override
+  String sharePageDownload(String size) {
+    return '下載 Kryfo · $size';
+  }
+
+  @override
+  String get sharePageForAndroid => '適用於 Android 手機';
+
+  @override
+  String get sharePageForAndroidNewer => '適用於 Android 手機。這個檔案適用於較新的手機。如果舊手機顯示「未安裝應用程式」，之後再從 kryfo.app 或 F-Droid 取得 Kryfo。';
+
+  @override
+  String get sharePageThen => '然後';
+
+  @override
+  String get sharePageStep1 => '如果瀏覽器詢問，點「保留」';
+
+  @override
+  String get sharePageStep2 => '開啟檔案，並允許從這個瀏覽器安裝';
+
+  @override
+  String get sharePageStep3 => '開啟 Kryfo，和分享的人核對 4 個字詞';
+
+  @override
+  String get sharePageWordsLabel => '分享者的 Kryfo 顯示這 4 個字詞';
+
+  @override
+  String get sharePageWordsLine => '第一次開啟 Kryfo 時會顯示它們。字詞不一樣？別用，刪除它。';
+
+  @override
+  String sharePageVerifier(String start, String end) {
+    return '有 AppVerifier？指紋以 $start 開頭，以 $end 結尾。';
+  }
+
+  @override
+  String get sharePageIosA => '此頁面提供的是 Android 手機版 Kryfo。';
+
+  @override
+  String get sharePageIosB => 'iPhone 只能從 App Store 安裝應用程式。';
+
+  @override
+  String get shareRxIsReal => '這是真的 Kryfo 嗎？';
+
+  @override
+  String get shareRxCompare => '核對這 *4 個字詞*';
+
+  @override
+  String get shareRxLine => '分享者看到的是同樣的 4 個字詞。它們能幫你發現弄混的副本。要確定是正版，請透過朋友自己的 Wi-Fi 或傳輸線取得。';
+
+  @override
+  String get shareRxSigned => 'F-Droid、GitHub 和 kryfo.app 上的每個 Android 副本都是這幾個字詞';
+
+  @override
+  String get shareRxDifferent => '字詞不一樣？別用。刪除它，重新取得 Kryfo。';
+
+  @override
+  String get shareRxTheyDont => '不一致';
+
+  @override
+  String get shareRxTheyMatch => '一致';
+
+  @override
+  String get shareRxWelcome => '歡迎使用 *Kryfo*';
+
+  @override
+  String get shareRxWelcomeLine => '字詞一致。我們來設定吧。';
+
+  @override
+  String get shareRxSetUp => '設定 Kryfo';
+
+  @override
+  String get shareGiveOfflinePc => '從這台電腦離線給他們';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo Windows 版';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo Linux 版';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo Android 手機版';
+
+  @override
+  String get shareDeskPickLine => '直接從這台電腦把 Kryfo 給身邊的人。不用應用程式商店，沒有中間人。';
+
+  @override
+  String get shareDeskSmallWifi => '建立小 Wi-Fi';
+
+  @override
+  String get shareDeskSmallHintWin => '只給這台電腦和對方用，在公共場所最安全。如果 Windows 建立不了，我們會開啟它的熱點設定。';
+
+  @override
+  String get shareDeskSmallHintLinux => '只給這台電腦和對方用，在公共場所最安全。';
+
+  @override
+  String get shareDeskLan => '在這個 Wi-Fi 或網路上';
+
+  @override
+  String get shareDeskLanHint => '給其他電腦用。對方開啟連結，然後下載。';
+
+  @override
+  String get shareDeskLanPhones => 'Android 手機從小 Wi-Fi 或隨身碟取得，這樣這個網路上的人都沒辦法調包檔案。';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'Android 手機從隨身碟取得，這樣這個網路上的人都沒辦法調包檔案。';
+
+  @override
+  String get sharePageAndroidLan => '這台電腦只透過自己的 Wi-Fi 或隨身碟提供 Android 版 Kryfo，這樣共用網路上的人都沒辦法調包檔案。請向朋友要其中一種。';
+
+  @override
+  String get shareDeskReplaceHead => '取代同名檔案？';
+
+  @override
+  String get shareDeskReplaceLine => '這個資料夾裡已有同名檔案。Kryfo 的副本會取代它們。';
+
+  @override
+  String get shareDeskReplace => '取代';
+
+  @override
+  String get shareDeskUsb => '存到隨身碟或資料夾';
+
+  @override
+  String get shareDeskWhat => '這台電腦分享的內容';
+
+  @override
+  String get shareDeskReady => '就緒';
+
+  @override
+  String get shareDeskNoCopy => '這台電腦上還沒有安裝程式的副本';
+
+  @override
+  String get shareDeskAndroidRow => 'Android 手機';
+
+  @override
+  String get shareDeskAndroidGet => '這台電腦上還沒有。透過 Tor 取得一次即可。';
+
+  @override
+  String get shareDeskMakingLine => '只給這台電腦和對方的手機用。幾秒鐘就好。';
+
+  @override
+  String get shareDeskOnlyTwo => '只給這台電腦和對方的手機用。它沒有連上網際網路。';
+
+  @override
+  String get shareDeskOnlineLine => '只給這台電腦和對方的手機用。連線期間，對方可以用這台電腦的網路。';
+
+  @override
+  String get shareDeskLeftWifi => '這台電腦為此離開了自己的 Wi-Fi。停止分享後會重新連上。';
+
+  @override
+  String get shareDeskStepWin => '第 1 步，共 2 步 · Windows 熱點';
+
+  @override
+  String get shareDeskTurnOnWin => '在 Windows 中開啟行動熱點';
+
+  @override
+  String get shareDeskWinLine => '這台電腦的 Wi-Fi 無法為 Kryfo 建立網路。Windows 可以，只需一個開關。';
+
+  @override
+  String get shareDeskWinStep2 => '開啟行動熱點';
+
+  @override
+  String get shareDeskWinOn => '行動熱點已開啟';
+
+  @override
+  String get shareDeskWinWaiting => '正在等待行動熱點';
+
+  @override
+  String get shareDeskWinJoin => '對方用 Windows 在那裡顯示的名稱和密碼連線。如果這台電腦連上網路，對方連線期間可以用它的網路。';
+
+  @override
+  String get shareDeskOnWifi => '在這個 Wi-Fi 上';
+
+  @override
+  String get shareDeskFirewall => 'Windows 會詢問是否允許 Kryfo 存取這個網路。請選擇私人網路。';
+
+  @override
+  String get shareDeskOnlyNetwork => '只在這個網路上。從網際網路無法存取。';
+
+  @override
+  String get shareDeskOnlySmall => '只在這個小 Wi-Fi 上。';
+
+  @override
+  String get shareDeskNewLink => '每次開啟這裡，連結都是新的。';
+
+  @override
+  String get shareDeskPublicHint => '在咖啡廳或其他公共 Wi-Fi，請改為建立小 Wi-Fi 或用隨身碟。';
+
+  @override
+  String get shareDeskPublicHintUsb => '在咖啡廳或其他公共 Wi-Fi，請改用隨身碟。';
+
+  @override
+  String get shareDeskCanGet => '對方能取得的內容 · 核對 4 個字詞';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '$command 以 $hex 開頭';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'F-Droid、GitHub 和 kryfo.app 上的每個 Android 副本都是這幾個字詞';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return '開啟連結的手機會看到「這台電腦只有 $name」。';
+  }
+
+  @override
+  String get shareDeskKeepOpen => '對方完成前，請讓這個視窗保持開啟。';
+
+  @override
+  String get shareDeskBlockedHead => '另一台裝置連不到這台電腦';
+
+  @override
+  String get shareDeskBlockedWin => '確認你們在同一個 Wi-Fi 上。如果 Windows 詢問過 Kryfo，請允許它存取私人網路。';
+
+  @override
+  String get shareDeskBlockedLinux => '這台電腦上的防火牆可能擋住了 Kryfo。請允許它，或者用隨身碟。';
+
+  @override
+  String get shareDeskUseUsb => '改用隨身碟';
+
+  @override
+  String get shareDeskUseUsbShort => '用隨身碟';
+
+  @override
+  String get shareDeskPublicHead => '這個網路不能用來分享';
+
+  @override
+  String get shareDeskPublicLine => '在這裡這台電腦能從網際網路存取，所以 Kryfo 不會在上面開頁面。請改為建立小 Wi-Fi 或用隨身碟。';
+
+  @override
+  String get shareDeskPublicLineUsb => '在這裡這台電腦能從網際網路存取，所以 Kryfo 不會在上面開頁面。請改用隨身碟。';
+
+  @override
+  String get shareDeskOfflineHead => '這台電腦沒有連上任何網路';
+
+  @override
+  String get shareDeskOfflineLine => '連上一個 Wi-Fi、建立小 Wi-Fi，或用隨身碟。';
+
+  @override
+  String get shareDeskOfflineLineUsb => '連上一個 Wi-Fi 或網路，或者用隨身碟。';
+
+  @override
+  String get shareDeskFailedHead => '這台電腦沒有啟動 Wi-Fi';
+
+  @override
+  String get shareDeskFailedLine => '它的 Wi-Fi 可能正忙或已關閉。請重試，或改在這個 Wi-Fi 上分享。';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo 無法開啟它的頁面';
+
+  @override
+  String get shareDeskNoPageLine => '請重試。如果一直這樣，請用隨身碟。';
+
+  @override
+  String get shareDeskPageOff => '頁面已關閉，連接埠也已關閉。';
+
+  @override
+  String get shareDeskWinOffLine => 'Kryfo 的頁面已關閉。完成後請在 Windows 設定中關閉行動熱點。';
+
+  @override
+  String get shareDeskStoppedZero => '這次沒有人下載。頁面已關閉，連接埠也已關閉。';
+
+  @override
+  String get shareDeskUsbLine => '選擇要儲存的內容，再選擇隨身碟或資料夾。會附上一份寫著 4 個字詞的簡短說明。';
+
+  @override
+  String get shareDeskNoteHint => '4 個字詞和雜湊指令';
+
+  @override
+  String get shareDeskTotal => '總計';
+
+  @override
+  String get shareDeskChooseFolder => '選擇資料夾';
+
+  @override
+  String get shareDeskOpenFolder => '開啟資料夾';
+
+  @override
+  String get shareDeskSavedLater => '之後拿到的人：執行前請用說明核對檔案的 4 個字詞或雜湊。';
+
+  @override
+  String get shareDeskSpaceFewer => '取消勾選一個檔案，或換個位置。';
+
+  @override
+  String get shareDeskSpaceOther => '換個位置。';
+
+  @override
+  String get shareDeskPickFewer => '少選幾個檔案';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo $version，離線傳遞';
+  }
+
+  @override
+  String get shareDeskNoteCheck => '執行或安裝檔案前請先核對。電腦檔案的 SHA-256 雜湊開頭與下方的字元相同。Android 檔案會在 Kryfo 第一次開啟時顯示它的 4 個字詞。';
+
+  @override
+  String get shareDeskNoCopyHead => '這台電腦還沒有安裝程式的副本';
+
+  @override
+  String get shareDeskNoCopyWin => '用安裝檔安裝時，Kryfo 會保留一份。zip 版和較舊的安裝沒有。';
+
+  @override
+  String get shareDeskNoCopyLinux => '把下載的 tar.gz 交給 install.sh 時，Kryfo 會保留一份。';
+
+  @override
+  String get shareDeskStillAndroid => '它仍然可以分發 Kryfo Android 手機版。';
+
+  @override
+  String get shareDeskGetAndroidLine => '透過 Tor 取得後，它就可以分發 Kryfo Android 手機版。';
+
+  @override
+  String get shareDeskGetAndroid => '取得 Android 版';
+
+  @override
+  String get shareDeskOtherTitle => '取得其他版本';
+
+  @override
+  String get shareDeskOtherHead => '*透過 Tor* 取得';
+
+  @override
+  String get shareDeskOtherHeadRunning => '正在*透過 Tor* 取得';
+
+  @override
+  String get shareDeskOtherLine => '來自 Kryfo 的發布頁面。每個檔案在保留前都會用 Kryfo 的檢查碼與簽署金鑰核對。';
+
+  @override
+  String get shareDeskOtherKeep => '同時你可以繼續使用 Kryfo。';
+
+  @override
+  String get shareDeskOtherTor => '只取得這個 Kryfo 版本的檔案。不會自動開始。';
+
+  @override
+  String shareDeskAlready(String size) {
+    return '已在這台電腦上 · $size';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · 大多數手機';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · 較舊的手機';
+
+  @override
+  String get shareDeskMostHint => '較小的檔案，適合大多數手機';
+
+  @override
+  String get shareDeskChecked => '已核對';
+
+  @override
+  String get shareDeskNext => '下一個';
+
+  @override
+  String get shareDeskNotKept => '未保留';
+
+  @override
+  String get shareDeskConnecting => '正在透過 Tor 連線';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get shareDeskFetchSig => '不是 Kryfo 簽署的，已刪除';
+
+  @override
+  String get shareDeskFetchHash => '與 Kryfo 的檢查碼不符，已刪除';
+
+  @override
+  String get shareDeskFetchSpace => '這台電腦空間不足';
+
+  @override
+  String get shareDeskFetchNet => '連線中斷了。重試即可從中斷處繼續。';
+
+  @override
+  String get shareDeskStoppedGetting => '已停止。重試即可從中斷處繼續。';
+
+  @override
+  String get shareDeskGetThem => '取得';
+
+  @override
+  String get shareDeskStopGetting => '停止取得';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return '下載 $name · $size';
+  }
+
+  @override
+  String get sharePageAlsoHere => '這裡還有：';
+
+  @override
+  String get sharePageBeforeRun => '執行前';
+
+  @override
+  String get sharePageCheckPs => '在 PowerShell 中核對檔案：';
+
+  @override
+  String get sharePageCheckTerm => '在終端機中核對檔案：';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return '雜湊以 $hex 開頭。你朋友的螢幕上顯示的一樣，還有這 4 個字詞：';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'Windows 可能會說它保護了你的電腦。請選「其他資訊」，再選「仍要執行」。';
+
+  @override
+  String get sharePageDiffStart => '開頭不一樣？不要執行。刪除它。';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return '這台電腦只有 $name。';
+  }
+
+  @override
+  String get sharePageAskAndroid => '請朋友先取得 Android 版，或用其他方式把應用程式檔案傳給你。';
+
+  @override
+  String get shareRxBadHead => '不要使用這個副本';
+
+  @override
+  String get shareRxBadLine => '現在就刪除。然後從 kryfo.app、F-Droid 或你信任的人那裡取得 Kryfo。';
+
+  @override
+  String get shareRxDelete => '刪除這個應用程式';
+
+  @override
+  String get shareRxCompareAgain => '再核對一次';
+
+  @override
+  String get shareRxRedHead => '這個副本不是由 Kryfo 簽署';
+
+  @override
+  String get shareRxRedLine => '它的 4 個字詞不是 Kryfo 的。別用。刪除它，重新取得 Kryfo。';
+
+  @override
+  String shareRxRedCard(String words) {
+    return 'Kryfo 自己的字詞是 $words，來自 F-Droid、GitHub 和 kryfo.app 的每個副本都一樣。';
+  }
+
+  @override
+  String get shareAppFile => '傳送應用程式檔案';
+
+  @override
+  String get shareWordsAskLine => '請對方唸出他們的 Kryfo 顯示的 4 個字詞。這些是你的。';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 張相片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 部影片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已儲存 $n 個相片和影片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '已儲存 $saved/$total。其餘的可在檢視器中開啟後儲存。';
+  }
+
+  @override
+  String photoQualityAbout(String size) {
+    return '約 $size';
+  }
+
+  @override
+  String get voiceHowTitle => '運作方式';
+
+  @override
+  String get voiceHowWhat => '語音訊息會變成文字，就顯示在每則訊息下面。';
+
+  @override
+  String get voiceHowHere => '一切都在這支手機上完成，沒有網路也行。你聽到的內容不會被傳送到任何地方。';
+
+  @override
+  String get voiceHowHereDesk => '一切都在這台電腦上完成，沒有網路也行。你聽到的內容不會被傳送到任何地方。';
+
+  @override
+  String voiceHowSize(String size) {
+    return '語音模型 Whisper 約 $size，正因如此它才能離線聽懂多種語言。只需下載一次，除非你變更設定，否則僅在 Wi-Fi 下下載。';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return '要刪除它，請點「$model」旁邊的垃圾桶。已產生的文字會保留。';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n 則新訊息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$c 個聊天中有 $m 則新訊息',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => '關閉視窗時';
+
+  @override
+  String get desktopCloseKeep => '保持執行';
+
+  @override
+  String get desktopCloseQuit => '結束 Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo 留在系統匣中，訊息會繼續送達。';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo 會結束。再次開啟時訊息會送達。';
+
+  @override
+  String get desktopStartRowWindows => '隨 Windows 啟動 Kryfo';
+
+  @override
+  String get shareInChat => '在 Kryfo 聊天中傳送';
+
+  @override
+  String get shareInChatHint => '傳給使用最新版 Kryfo、能把它傳下去的聯絡人';
+
+  @override
+  String get shareChatLimit => '檔案最大 50 MB。只有 Kryfo 自己的應用程式檔案可以超過這個大小。';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo $version Android 版';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo Android 版';
+
+  @override
+  String get shareChatNeedsLatest => '需要最新版 Kryfo';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '$name 需要最新版 Kryfo 才能收到。對方更新後再試一次。';
+  }
+
+  @override
+  String get shareChatUnknown => '對方傳訊息給你後，Kryfo 就能看到其版本';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return '$name 傳訊息給你後，Kryfo 就能看到對方的版本。然後再試一次。';
+  }
+
+  @override
+  String get shareChatCantTake => '對方的 Kryfo 無法接收應用程式檔案';
+
+  @override
+  String get shareChatOnPhone => '在手機上開啟';
+
+  @override
+  String get shareChatNotSent => 'Kryfo 無法確認這個副本的簽署，所以它留在這裡。';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return '正在傳送 · $done / $total MB';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return '下載 · $size';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '$done / $total MB';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return '空間不足。需要 $need，可用 $free。';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '它的 4 個字詞：$words';
+  }
+
+  @override
+  String get shareChatSave => '儲存';
+
+  @override
+  String get shareChatPass => '傳下去';
+
+  @override
+  String get shareChatInstallLine => '儲存的檔案可在「檔案」應用程式中安裝。';
+
+  @override
+  String get shareChatRefused => '這個檔案不是由 Kryfo 簽署的，所以 Kryfo 已將其刪除。';
+
+  @override
+  String get linkConfirmTitle => '在手機上確認';
+
+  @override
+  String get linkConfirmLine => '在手機上開啟 Kryfo。手機確認這台電腦仍已連結後，你的訊息就會從這裡送出。';
+
+  @override
+  String get devicesLinkOwnWarning => '只連結你自己的、就在你面前的電腦。你連結的任何人都能讀取並傳送你的所有訊息。';
+
+  @override
+  String get devicesNewComputerNotice => '已連結新電腦';
+
+  @override
+  String get devicesNewComputerShade => '它可以讀取和傳送你的訊息。如果不是你的電腦，請開啟 Kryfo 將它移除。';
+
+  @override
+  String get notesSyncedWithDevices => '已與你的裝置同步';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version 已就緒';
+  }
+
+  @override
+  String get pcUpdateReadyLine => '已下載並驗證。Kryfo 將重新啟動以完成更新。';
+
+  @override
+  String get pcUpdateNow => '更新';
+
+  @override
+  String get pcUpdateLater => '稍後';
+
+  @override
+  String get pcUpdateRefused => '此下載與簽署的發行版本不符，因此沒有安裝任何內容。請從下載頁面取得 Kryfo。';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo 無法在這裡更新自己的資料夾。新版本在下載頁面上。';
+
+  @override
+  String get pcUpdateCouldNotStart => '無法開始更新。請稍後再試。';
+
+  @override
+  String get findNameRow => '依 @name 尋找';
+
+  @override
+  String get findNameRowLine => '用公開名稱尋找某人';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => '至少輸入 3 個字母或數字';
+
+  @override
+  String get settingsCantStop => 'Kryfo 無法阻止的事';
+
+  @override
+  String get cantStopLede => 'Kryfo 的每項功能都做到它所說的。這裡寫明每一項在哪裡止步。';
+
+  @override
+  String get cantStopShotsHead => '聊天、群組和房間裡的截圖禁止';
+
+  @override
+  String get cantStopShotsA11y => '你允許讀取螢幕的應用程式（無障礙應用程式）仍能讀取聊天內容。';
+
+  @override
+  String get cantStopShotsMod => '已 root 或被改動的手機，或被改成無視禁止的 Kryfo 副本。';
+
+  @override
+  String get cantStopShotsDesk => '在 Linux 電腦上無法禁止截圖。在 Windows 上，由「阻擋 AI 和截圖」負責。';
+
+  @override
+  String get cantStopAiHead => '阻擋 AI 和截圖';
+
+  @override
+  String get cantStopAiA11y => '在 Android 8 到 13 上，你給了螢幕存取權限的應用程式（無障礙）仍能讀取 Kryfo。從 Android 14 起，只有 TalkBack 這類真正的無障礙工具可以。';
+
+  @override
+  String get cantStopAiGemini => 'Gemini 較新的螢幕自動操作（Android 16，部分 Pixel 和 Galaxy 手機）只在你選定的應用程式裡運作，Kryfo 不在其中。我們還沒能測試它。';
+
+  @override
+  String get cantStopAiKeyboard => '你的鍵盤應用程式能看到你輸入的內容，在 Kryfo 裡和在任何應用程式裡一樣。請使用你信任的鍵盤。';
+
+  @override
+  String get cantStopAiDesk => '在 Windows 上，Recall 和螢幕擷取都被阻擋。Linux 無法阻擋它們。';
+
+  @override
+  String get cantStopIconHead => '隱藏應用程式圖示';
+
+  @override
+  String get cantStopIconApps => '手機上的其他應用程式仍能看到 Kryfo 已安裝。';
+
+  @override
+  String get cantStopIconAndroid => 'Android 自己的對話框和提示可能會顯示它的名字。';
+
+  @override
+  String get cantStopDeviceHead => '移除已連結的裝置';
+
+  @override
+  String get cantStopDeviceKept => '被人動過手腳的裝置可能會留下它已有的訊息。';
+
+  @override
+  String get cantStopCleanHead => '清理照片和影片';
+
+  @override
+  String get cantStopCleanMarks => '看不見的浮水印和相機感光元件自身的指紋會留在圖片裡。';
+
+  @override
+  String get cantStopCleanShown => '圖片裡拍到的內容（人臉、地點、倒影）也會留下。';
+
+  @override
+  String get cantStopPassHead => '電腦上的密碼短語';
+
+  @override
+  String get cantStopPassGuess => '複製了 Kryfo 資料夾的人可以在自己的電腦上嘗試密碼短語。四個或更多隨機單字撐得住，短的密碼短語撐不住。';
+
+  @override
+  String get cantStopOnSite => '在 kryfo.app 上閱讀';
+
+  @override
+  String get trayVideoDeskLine => '從電腦傳送時，影片保持原始畫質。';
+
+  @override
+  String get fileNeedsTor => '大型檔案經由 Tor 傳送。Tor 連線後輕觸即可傳送。';
+
+  @override
+  String get shareKryfoOlder => '適用於舊手機的 Kryfo';
+
+  @override
+  String get sharePickFirst => '先選第一個。裝不上的話，再試另一個。';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · $size';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return '先取得 · $size';
+  }
+
+  @override
+  String get shareOlderHint => '適用於裝不上第一個的手機';
+
+  @override
+  String get shareFetchSpacePhone => '這支手機空間不足';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return '先取得 · 約 $size';
+  }
+
+  @override
+  String get nameOfferTitle => '取得 @name';
+
+  @override
+  String get nameOfferLine => '讓別人能用名字加你';
+
+  @override
+  String get nameOfferYours => '你的 @name';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return '30 天內任何人都無法認領 @$handle。';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '已移除 @$handle';
+  }
+
+  @override
+  String get handleListOff => '關閉：別人輸入你完整的 @name 仍然可以加你。';
+
+  @override
+  String get handleListOn => '開啟：別人在搜尋中輸入其中一部分時，會出現你的 @name。';
+
+  @override
+  String get handleTakeBack => '你最近放掉了它。只有你能把它拿回來。';
+
+  @override
+  String get contactWhoTheyAre => '對方是誰';
+
+  @override
+  String get contactWordsAreTheirs => '對方的三個詞。安全碼可以證明就是對方本人。';
 }

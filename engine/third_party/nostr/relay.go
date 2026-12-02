@@ -49,6 +49,9 @@ type Relay struct {
 	URL           string
 	requestHeader http.Header // e.g. for origin header
 
+	// kryfo: when a ping last got its pong, unix nanoseconds, 0 for never
+	pongAt atomic.Int64
+
 	// websocket connection
 	conn       *ws.Conn
 	writeQueue chan writeRequest
@@ -189,6 +192,15 @@ func (r *Relay) String() string {
 // It will be closed when the relay is disconnected.
 func (r *Relay) Context() context.Context { return r.connectionContext }
 
+// kryfo: when a ping last got its pong on this connection, zero for never.
+// a pong crossed the whole way to the relay and back
+func (r *Relay) PongAt() time.Time {
+	if n := r.pongAt.Load(); n != 0 {
+		return time.Unix(0, n)
+	}
+	return time.Time{}
+}
+
 // IsConnected returns true if the connection to this relay seems to be active.
 func (r *Relay) IsConnected() bool {
 	r.connMu.Lock()
@@ -300,7 +312,16 @@ func (r *Relay) newConnection(ctx context.Context, httpClient *http.Client) erro
 	r.connMu.Unlock()
 
 	connCtx := r.connectionContext
+	// kryfo: when the read loop last took a frame, unix nanoseconds
+	var lastRead atomic.Int64
+	lastRead.Store(time.Now().UnixNano())
+	// kryfo: the ping runs on its own, so the main loop keeps taking frames
+	// while it waits for the pong. upstream waits inside the main loop: a
+	// catch-up coming faster than it is handled fills readQueue, the reader
+	// stops, the pong is never read and the socket closes on a perfect
+	// link. a ping whose pong is late while frames kept coming is no failure
 	go func() {
+		defer ticker.Stop()
 		pingAttempt := 0
 
 		for {
@@ -309,10 +330,14 @@ func (r *Relay) newConnection(ctx context.Context, httpClient *http.Client) erro
 				return
 			case <-ticker.C:
 				debugLogf("{%s} pinging\n", r.URL)
+				sent := time.Now().UnixNano()
 				pingCtx, cancel := context.WithTimeoutCause(connCtx, pongTimeout, errors.New("ping took too long"))
 				err := c.Ping(pingCtx)
 				cancel()
 
+				if err != nil && connCtx.Err() == nil && lastRead.Load() >= sent {
+					err = nil
+				}
 				if err != nil {
 					pingAttempt++
 					debugLogf("{%s} error writing ping (attempt %d): %v", r.URL, pingAttempt, err)
@@ -328,6 +353,16 @@ func (r *Relay) newConnection(ctx context.Context, httpClient *http.Client) erro
 				// ping was OK
 				debugLogf("{%s} ping OK", r.URL)
 				pingAttempt = 0
+				r.pongAt.Store(time.Now().UnixNano())
+			}
+		}
+	}()
+
+	go func() {
+		for {
+			select {
+			case <-connCtx.Done():
+				return
 			case wr := <-r.writeQueue:
 				debugLogf("{%s} sending '%v'\n", r.URL, string(wr.msg))
 				writeCtx, cancel := context.WithTimeoutCause(connCtx, time.Second*10, errors.New("write took too long"))
@@ -371,6 +406,7 @@ func (r *Relay) newConnection(ctx context.Context, httpClient *http.Client) erro
 			}
 
 			msg := string(buf.Bytes())
+			lastRead.Store(time.Now().UnixNano())
 			select {
 			case readQueue <- msg:
 			case <-connCtx.Done():

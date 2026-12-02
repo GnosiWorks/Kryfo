@@ -182,6 +182,8 @@ class _NotesScreenState extends State<NotesScreen> {
     super.initState();
     _load();
     notesMoved.addListener(_load);
+    // a device linked or removed anywhere: the line follows
+    notesSynced.addListener(_readShared);
     _tray.addListener(_trayMoved);
     _readShared();
     SharedPreferences.getInstance().then((p) {
@@ -265,6 +267,7 @@ class _NotesScreenState extends State<NotesScreen> {
   @override
   void dispose() {
     notesMoved.removeListener(_load);
+    notesSynced.removeListener(_readShared);
     // the row stays with the notes for their next opening
     _tray.removeListener(_trayMoved);
     _input.dispose();
@@ -433,12 +436,6 @@ class _NotesScreenState extends State<NotesScreen> {
             onTap: _video,
           ),
           AttachItem(
-            icon: (c) => Icon(Icons.gif_box_outlined, color: c),
-            tint: HaloColors.violet,
-            label: l10n.chatGifFromPhoneShown,
-            onTap: _gif,
-          ),
-          AttachItem(
             icon: (c) => Icon(Icons.attach_file, color: c),
             tint: HaloColors.amber,
             label: l10n.chatFile2,
@@ -451,8 +448,10 @@ class _NotesScreenState extends State<NotesScreen> {
 
   // the in-app camera: a stripped photo, or a clip cleaned as a file
   Future<void> _camera() async {
+    // over the whole app, as on a phone: never in a tablet's pane
     final r = await Navigator.of(
       context,
+      rootNavigator: true,
     ).push<CaptureResult>(haloRoute<CaptureResult>(const CameraScreen()));
     if (r == null || !mounted) return;
     final photo = r.photo;
@@ -687,6 +686,9 @@ class _NotesScreenState extends State<NotesScreen> {
     _heldOnce();
     final text = n['plaintext'] as String? ?? '';
     final path = (n['file_path'] ?? n['media_path']) as String?;
+    // words can be edited; a photo, a file, a voice note or a sticker is
+    // what it is
+    final words = path == null && n['sticker'] == null && text.isNotEmpty;
     showMenuSheet<String>(
       context,
       label: l10n.a11yMessageActions,
@@ -704,6 +706,12 @@ class _NotesScreenState extends State<NotesScreen> {
                 icon: Icons.download_outlined,
                 label: l10n.fileSaveToDevice,
                 onTap: () => pick('save'),
+              ),
+            if (words)
+              MenuSheetRow(
+                icon: Icons.edit_outlined,
+                label: l10n.commonEdit,
+                onTap: () => pick('edit'),
               ),
           ],
           [
@@ -726,10 +734,35 @@ class _NotesScreenState extends State<NotesScreen> {
           if (path != null) {
             saveReceivedFile(context, path, n['file_name'] as String?);
           }
+        case 'edit':
+          _edit(n, text);
         case 'delete':
           _delete(n);
       }
     });
+  }
+
+  Future<void> _edit(Map<String, Object?> n, String was) async {
+    final result = await showInputSheet(
+      context,
+      title: l10n.commonEdit,
+      initial: was,
+      multiline: true,
+    );
+    final text = result?.trim();
+    if (text == null || text.isEmpty || text == was || !mounted) return;
+    // notes kept before they had a uid are given one now, by their time
+    var uid = n['msg_uid'] as String?;
+    if (uid == null) {
+      uid = newMsgUid();
+      await session.assignUidIfMissing(
+        kNotesPeerId,
+        n['sent_at'] as int? ?? 0,
+        uid,
+      );
+    }
+    await editNote(uid, text);
+    if (mounted) await _load();
   }
 
   Future<void> _delete(Map<String, Object?> n) async {
@@ -811,7 +844,7 @@ class _NotesScreenState extends State<NotesScreen> {
                   title: l10n.notesNoteToSelf,
                   sub: Text(
                     _shared
-                        ? l10n.notesOnAllDevices
+                        ? l10n.notesSyncedWithDevices
                         : l10n.notesOnlyOnThisPhoneShown,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

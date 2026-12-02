@@ -181,7 +181,13 @@ const ptArgsMax = 510
 
 func parseBridgeLine(s string) (bridgeLine, error) {
 	var b bridgeLine
-	f := strings.Fields(strings.TrimSpace(s))
+	// tor's SETCONF and the plugins take each word as it is: printable
+	// ascii only, as every real line is. the whole line is checked before
+	// it is split, so a tab, return or other space never passes as a gap
+	if !plainBridgeText(s) {
+		return b, fmt.Errorf("not plain ascii")
+	}
+	f := strings.Fields(s)
 	if len(f) > 0 {
 		if _, _, err := net.SplitHostPort(f[0]); err == nil {
 			f = append([]string{vanillaName}, f...)
@@ -233,6 +239,16 @@ func parseBridgeLine(s string) (bridgeLine, error) {
 		b.kv = append(b.kv, kv)
 	}
 	return b, nil
+}
+
+// printable ascii and the plain space, nothing else
+func plainBridgeText(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] < 0x20 || s[i] > 0x7e {
+			return false
+		}
+	}
+	return true
 }
 
 func isFingerprint(s string) bool {
@@ -561,8 +577,10 @@ func torArgs() []string {
 	a = append(a, censorTorArgs()...)
 	// an explicit socks port, so a DisableNetwork bounce reopens the same one
 	// and a dialer built before it keeps working. see socksport.go.
+	// ExtendedErrors: an onion that fails says why (descriptor, intro,
+	// rendezvous) instead of a general failure, which torhealth reads
 	if p := socksPin(); p != 0 {
-		a = append(a, "--SocksPort", strconv.Itoa(p))
+		a = append(a, "--SocksPort", strconv.Itoa(p)+" ExtendedErrors")
 	}
 	return append(a, bridgeTorArgs()...)
 }

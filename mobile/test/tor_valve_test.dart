@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
 import 'package:kryfo/drafts.dart';
 import 'package:kryfo/l10n/l10n.dart';
+import 'package:kryfo/media_progress.dart';
 import 'package:kryfo/tor_valve.dart';
 import 'package:kryfo/widgets/card_action.dart';
 import 'package:kryfo/widgets/reconnect_valve.dart';
@@ -53,6 +54,7 @@ void main() {
     Duration? triedAgo,
     bool failed = false,
     bool blocked = false,
+    bool moving = false,
   }) => valveStageAt(
     private: private,
     quiet: quiet,
@@ -64,7 +66,54 @@ void main() {
     triedAt: triedAgo == null ? null : t0.add(waited).subtract(triedAgo),
     triedFailed: failed,
     restartBlocked: blocked,
+    moving: moving,
   );
+
+  // a photo at 90 % over tor, and the chat said "Still
+  // connecting" with a reconnect. bytes moving are the connection working
+  test('a transfer moving keeps the way out hidden, however long the wait', () {
+    expect(at(const Duration(minutes: 3), moving: true), ValveStage.hidden);
+    expect(
+      at(
+        const Duration(minutes: 3),
+        moving: true,
+        triedAgo: const Duration(minutes: 2),
+        failed: true,
+      ),
+      ValveStage.hidden,
+    );
+    final v = TorValve(
+      reconnect: () async => 'ok',
+      restart: () async {},
+      clock: () => t0.add(const Duration(minutes: 3)),
+    );
+    addTearDown(() => transferMovedAt(null));
+    transferMovedAt(
+      t0.add(const Duration(minutes: 3) - const Duration(seconds: 10)),
+    );
+    expect(
+      v.stageFor(
+        private: true,
+        quiet: false,
+        online: true,
+        waitingSince: t0,
+        linkUp: false,
+      ),
+      ValveStage.hidden,
+    );
+    // the bytes stopped half a minute ago: the way out comes back
+    transferMovedAt(t0.add(const Duration(minutes: 2)));
+    expect(
+      v.stageFor(
+        private: true,
+        quiet: false,
+        online: true,
+        waitingSince: t0,
+        linkUp: false,
+      ),
+      ValveStage.offer,
+    );
+  });
 
   test('nothing in the first minute, a reconnect after it', () {
     expect(at(const Duration(seconds: 59)), ValveStage.hidden);

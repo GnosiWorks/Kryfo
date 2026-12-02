@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../devices/own_answer.dart' show kOwnAnswersAnHour;
+import '../devices/own_device_store.dart' show kOwnDeletesAnHour;
 import '../devices/own_devices.dart';
 import '../l10n/dates.dart' show dayMonthMaybeYear;
 import '../l10n/l10n.dart';
@@ -28,6 +29,14 @@ import '../widgets/unfold.dart';
 import 'link_screens.dart';
 import 'scan_screen.dart';
 import '../wide/read_width.dart' show DeskPage;
+
+// the amber line under a device about to unlink. today and tomorrow are
+// their own messages: a plural's "one" is also 21 in russian and ukrainian
+String unlinksSoonLine(AppLocalizations l10n, int days) => switch (days) {
+  <= 0 => l10n.devicesUnlinksToday,
+  1 => l10n.devicesUnlinksTomorrow,
+  _ => l10n.devicesUnlinksSoon(days),
+};
 
 /// the settings row's value: the other devices by name, never a count
 String devicesRowValue(List<OwnDevice> all) {
@@ -70,6 +79,21 @@ String devicesRowValue(List<OwnDevice> all) {
       ),
     );
   }
+  // a device that deleted more of my messages in an hour than the phone
+  // takes
+  final dels = [
+    for (final n in all)
+      if (n.why == 'deletes') n,
+  ];
+  if (dels.isNotEmpty) {
+    return (
+      title: l10n.devicesManyAnswersNotice,
+      line: l10n.devicesManyDeletesLine(
+        dels.first.name,
+        whole(kOwnDeletesAnHour),
+      ),
+    );
+  }
   final gone = [
     for (final n in all)
       if (n.why != null) n,
@@ -92,7 +116,7 @@ String devicesRowValue(List<OwnDevice> all) {
   if (all.length == 1) {
     final n = all.single;
     return (
-      title: l10n.devicesNewNotice,
+      title: l10n.devicesNewComputerNotice,
       line: l10n.devicesNewNoticeLine(
         n.name,
         dayMonthMaybeYear(n.at, now: now),
@@ -134,7 +158,15 @@ class LinkedDevicesScreen extends StatefulWidget {
   final DateTime Function()? now;
   // the history copy's page, opened from a link that took
   final WidgetBuilder? copyPage;
-  const LinkedDevicesScreen({super.key, this.source, this.now, this.copyPage});
+  // a device whose removal is asked as the page opens (a new device's card)
+  final String? removeFirst;
+  const LinkedDevicesScreen({
+    super.key,
+    this.source,
+    this.now,
+    this.copyPage,
+    this.removeFirst,
+  });
 
   @override
   State<LinkedDevicesScreen> createState() => _LinkedDevicesScreenState();
@@ -163,9 +195,22 @@ class _LinkedDevicesScreenState extends State<LinkedDevicesScreen> {
     super.dispose();
   }
 
+  bool _askedFirst = false;
+
   Future<void> _load() async {
     final all = await _source.load();
-    if (mounted) setState(() => _devices = all);
+    if (!mounted) return;
+    setState(() => _devices = all);
+    // the card's Remove: the same question as the row's, once
+    final first = widget.removeFirst;
+    if (first == null || _askedFirst) return;
+    _askedFirst = true;
+    for (final d in all) {
+      if (d.id == first && !d.thisDevice) {
+        await _remove(d);
+        return;
+      }
+    }
   }
 
   List<OwnDevice> get _others => [
@@ -522,7 +567,7 @@ class _DeviceRow extends StatelessWidget {
                     if (soon) ...[
                       const SizedBox(height: 4),
                       Text(
-                        l10n.devicesUnlinksSoon(days),
+                        unlinksSoonLine(l10n, days),
                         style: HaloType.sans(
                           size: 12.5,
                           weight: FontWeight.w500,

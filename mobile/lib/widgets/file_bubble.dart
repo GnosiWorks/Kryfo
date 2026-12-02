@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../file_kind.dart';
+import '../file_pages.dart';
 import '../file_peek.dart';
 import '../pdf_pages.dart';
 import '../file_save.dart' show savingFiles;
@@ -33,8 +34,10 @@ import 'motion.dart' show kHouseCurve, motionStill;
 import 'preview_bleed.dart';
 import 'archive_glance.dart' show ArchiveGlanceOf, zipGlanceKept;
 import '../zip_glance.dart' show zipGlanced;
+import 'svg_view.dart' show SvgGlance, svgOpenedByHand;
 import 'swap.dart';
 import 'media_bubbles.dart' show humanFileSize, splitFileName;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 final _rtlStart = RegExp(
   '^[^A-Za-z]*[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]',
@@ -49,9 +52,15 @@ TextDirection fileNameDir(String stem) =>
 /// layout of its own
 const kFilePreviewWidth = 236.0;
 
-/// the line under the name: the size, after the extension when the tile
-/// shows a glyph instead of it
-String fileMetaLine(FileFacts facts, int? size) {
+/// the line under the name: a pdf's pages, then the size, after the
+/// extension when the tile shows a glyph instead of it
+String fileMetaLine(
+  FileFacts facts,
+  int? size, {
+  int? pages,
+  int? sheets,
+  int? slides,
+}) {
   final kind = facts.ext.isEmpty
       ? l10n.mediaBubblesFile
       : facts.ext.toUpperCase();
@@ -59,9 +68,15 @@ String fileMetaLine(FileFacts facts, int? size) {
       facts.installer ||
       facts.ext.isEmpty ||
       fileToneOf(facts) == FileTone.audio ||
-      fileToneOf(facts) == FileTone.video;
-  if (size == null) return glyph ? kind : '';
-  return glyph ? '$kind · ${humanFileSize(size)}' : humanFileSize(size);
+      fileToneOf(facts) == FileTone.video ||
+      (officeFile(facts) && facts.ext.isEmpty);
+  return [
+    if (glyph) kind,
+    if (pages != null) l10n.filePages(pages, whole(pages)),
+    if (sheets != null) l10n.fileSheets(sheets, whole(sheets)),
+    if (slides != null) l10n.fileSlides(slides, whole(slides)),
+    if (size != null) humanFileSize(size),
+  ].join(' · ');
 }
 
 class FileCard extends StatefulWidget {
@@ -102,6 +117,10 @@ class FileCard extends StatefulWidget {
 class _FileCardState extends State<FileCard> {
   FileFacts? _facts;
   int? _size;
+  // a pdf's pages, from its first page when drawn, else told by its bytes
+  int? _pages;
+  // a workbook's sheets or a deck's slides, by the names in its zip
+  ({int? sheets, int? slides})? _parts;
   // the last share its ring showed, and a tick for a moment once it is up
   bool _ticked = false;
   // done: the ring runs to full before the tick
@@ -148,6 +167,8 @@ class _FileCardState extends State<FileCard> {
     final p = widget.path;
     _facts = p == null ? null : fileFactsNow(p, widget.name);
     _size = null;
+    _pages = p == null ? null : filePagesNow(p);
+    _parts = p == null ? null : officePartsNow(p);
     if (p != null) _read(p, widget.name);
   }
 
@@ -164,6 +185,16 @@ class _FileCardState extends State<FileCard> {
       _facts = facts;
       _size = size;
     });
+    if (officeFile(facts) && _parts == null) {
+      final parts = await officeParts(p, facts);
+      if (!mounted || p != widget.path || name != widget.name) return;
+      if (parts != null) setState(() => _parts = parts);
+      return;
+    }
+    if (facts.kind != FileKind.pdf || _pages != null) return;
+    final pages = pdfGlanceNow(p)?.pages ?? await pdfPageCount(p);
+    if (!mounted || p != widget.path || name != widget.name) return;
+    if (pages != null) setState(() => _pages = pages);
   }
 
   @override
@@ -180,7 +211,7 @@ class _FileCardState extends State<FileCard> {
         // one of a set waiting its turn: its ring is there, empty, so the
         // row does not change shape when it starts
         if (v == null) {
-          return widget.queued
+          return widget.queued || mediaWaitingNet.contains(uid)
               ? _card(context, (uid, -1))
               : _card(context, null);
         }
@@ -207,11 +238,6 @@ class _FileCardState extends State<FileCard> {
     final size = _size;
     // theirs whose download was removed: the message stays, the file not
     final gone = widget.path == null && !isOut && widget.name != null;
-    final meta = going != null
-        ? _goingLine(going.$1, going.$2)
-        : gone
-        ? l10n.fileNotHere
-        : fileMetaLine(facts, size);
     final still = motionStill(context);
     final nameStyle = HaloType.sans(
       size: 14,
@@ -223,6 +249,18 @@ class _FileCardState extends State<FileCard> {
     final preview = path != null && !installer
         ? _previewFor(path, facts)
         : null;
+    final meta = going != null
+        ? _goingLine(going.$1, going.$2)
+        : gone
+        ? l10n.fileNotHere
+        : fileMetaLine(
+            facts,
+            size,
+            // the first page drawn above says its pages itself
+            pages: preview is PdfFirstPage ? null : _pages,
+            sheets: _parts?.sheets,
+            slides: _parts?.slides,
+          );
     return ValueListenableBuilder<Set<String>>(
       valueListenable: savingFiles,
       builder: (context, saving, _) {
@@ -303,8 +341,10 @@ class _FileCardState extends State<FileCard> {
             installer ? l10n.fileAppInstaller : kind,
             if (going != null)
               _goingLine(going.$1, going.$2)
-            else if (size != null)
-              humanFileSize(size),
+            else ...[
+              if (_pages != null) l10n.filePages(_pages!, whole(_pages!)),
+              if (size != null) humanFileSize(size),
+            ],
             if (installer) l10n.fileInstallerLine,
           ].join(', '),
           hint: path == null
@@ -458,7 +498,11 @@ class _FileCardState extends State<FileCard> {
   }
 
   String _goingLine(String uid, double v) {
-    if (v < 0) return l10n.chatWaitsToSend;
+    if (v < 0) {
+      return mediaWaitingNet.contains(uid)
+          ? l10n.bridgesConnectingDots
+          : l10n.chatWaitsToSend;
+    }
     // preparing until a byte goes, then sending: never "0 b" first
     if (mediaPreparing.contains(uid) || v == 0) {
       return l10n.mediaProgressPreparingNow;
@@ -473,6 +517,13 @@ class _FileCardState extends State<FileCard> {
     // a photo among files: the picture itself above its row
     if (widget.queued && facts.kind == FileKind.picture) {
       return SetPicture(path: path);
+    }
+    // an svg: its picture, drawn by kryfo's own reader, for a file from
+    // someone known or one opened by hand, as a pdf's first page
+    if (facts.kind == FileKind.picture &&
+        facts.ext == 'svg' &&
+        (widget.glance || svgOpenedByHand.contains(path))) {
+      return SvgGlance(path: path, width: kFilePreviewWidth);
     }
     if (textViewable(facts.ext)) {
       return FileTextPreview(path: path, isOut: widget.isOut);
@@ -875,7 +926,7 @@ Rect? pdfGlanceRect(String path, Rect? tapped) {
   for (final c in _glancesShown[path] ?? const <BuildContext>[]) {
     final b = c.findRenderObject();
     if (b is! RenderBox || !b.attached || !b.hasSize) continue;
-    final r = b.localToGlobal(Offset.zero) & b.size;
+    final r = deskBoxRect(b);
     if (tapped == null || tapped.overlaps(r)) return r;
     any ??= r;
   }

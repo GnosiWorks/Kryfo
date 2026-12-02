@@ -751,4 +751,49 @@ void main() {
     await setHideNotifContent(true);
     expect(shade.shown.last.d.timeoutAfter, isNull);
   });
+
+  group('a request named after it rang', () {
+    test('the request up takes the checked name, with no sound', () async {
+      final shade = _start(popups: true);
+      await _ring(
+        'stranger',
+        'Someone wrote',
+        title: 'New request',
+        uid: 'r1',
+        request: true,
+      );
+      final n = shade.shown.length;
+      await retitleRequestFold('stranger', 'New request', '@wren_k wrote');
+      expect(shade.shown, hasLength(n + 1));
+      final s = _lastOf(shade, 'stranger');
+      expect(_words(s), contains('@wren_k wrote'));
+      expect(_words(s), isNot(contains('Someone wrote')));
+      expect(s.d.channelId, 'kryfo_requests');
+      expect(s.d.silent, isTrue);
+    });
+
+    test('plain, previews off, a swiped one or a chat now: nothing', () async {
+      for (final how in ['plain', 'hide', 'gone', 'chat']) {
+        final shade = _start(popups: true, hide: how == 'hide');
+        if (how == 'plain') await setNotifPlain(true);
+        await _ring(
+          'stranger',
+          'Someone wrote',
+          title: 'New request',
+          uid: 'r1',
+          request: true,
+        );
+        if (how == 'gone') shade.posted.clear();
+        // accepted: its next message rang it as a chat
+        if (how == 'chat') await _ring('stranger', 'hi', uid: 'm2');
+        final n = shade.shown.length;
+        await retitleRequestFold('stranger', 'New request', '@wren_k wrote');
+        expect(shade.shown, hasLength(n), reason: how);
+        for (final s in shade.shown) {
+          expect(_words(s), isNot(contains('wren_k')), reason: how);
+        }
+        if (how == 'plain') await setNotifPlain(false);
+      }
+    });
+  });
 }

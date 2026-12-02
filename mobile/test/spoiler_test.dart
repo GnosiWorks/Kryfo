@@ -81,18 +81,18 @@ void main() {
       if (docs.existsSync()) docs.deleteSync(recursive: true);
     });
 
-    test('the step to 97 adds the mark and keeps every row (now 98)', () async {
+    test('the step to 97 adds the mark and keeps every row (now 99)', () async {
       if (sql == null) return markTestSkipped('no sqlite on this host');
       final db = HaloDb();
       final raw = await db.open();
-      expect(await raw.getVersion(), 98);
+      expect(await raw.getVersion(), 100);
       await db.saveMessage('amber-otter-lake', 'in', 'before', msgUid: 'u0');
       await raw.execute('ALTER TABLE messages DROP COLUMN spoiler');
       await raw.setVersion(96);
       await db.close();
       final again = HaloDb();
       final up = await again.open();
-      expect(await up.getVersion(), 98);
+      expect(await up.getVersion(), 100);
       await again.saveMessage(
         'amber-otter-lake',
         'in',

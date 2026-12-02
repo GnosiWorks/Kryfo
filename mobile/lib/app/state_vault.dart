@@ -6,6 +6,11 @@ part of '../main.dart';
 // marks the zone of a vault job, so one never waits on its own chain
 const _kVaultJob = #kryfoVaultJob;
 
+// who has a clear kept past a flood while the vault is shut: one each.
+// in memory alone, so nothing outside the seal names a hidden sender; a
+// restart lets one more of theirs be kept
+final _clearKeptFrom = Expando<Set<String>>();
+
 extension AppStateVault on AppState {
   // an arrival for a hidden chat while the vault is shut: sealed to the
   // vault as it came, and nothing else happens. a 1:1 message still gets
@@ -39,10 +44,19 @@ extension AppStateVault on AppState {
       return;
     }
     _lastSealAt = DateTime.now().millisecondsSinceEpoch;
-    final uid = env.msgUid;
+    // a clear is kept once by its own id
+    final uid = env.msgUid ?? env.clear?.id;
     final total = env.chunkTotal;
     final sliced = env.mediaId != null && total != null && total > 1;
-    final part = sliced ? env.chunkIndex ?? 0 : null;
+    var part = sliced ? env.chunkIndex ?? 0 : null;
+    // one clear a sender outlasts a flood of arrivals; one naming a group
+    // (refused at the open) and more of theirs wait as any arrival does
+    final clear = env.clear;
+    if (clear != null) {
+      if (await _router.sealedHas(clear.id, kKeepPart)) return;
+      final kept = _clearKeptFrom[this] ??= <String>{};
+      if (env.groupId == null && kept.add(sender)) part = kKeepPart;
+    }
     final previewOnly =
         env.preview != null &&
         env.message.isEmpty &&
@@ -52,6 +66,8 @@ extension AppStateVault on AppState {
     final ticks =
         env.groupId == null &&
         uid != null &&
+        // a clear is never answered, sealed or not
+        env.clear == null &&
         sender != myId &&
         env.deliveredUid == null &&
         env.reaction == null &&
@@ -80,10 +96,14 @@ extension AppStateVault on AppState {
       ),
       uid: uid,
       part: part,
-      // a hidden group's end outlasts a flood of arrivals while it waits
-      keep: env.groupControl?.type == 'end',
+      // a hidden group's end, or a sender's one kept clear, outlasts a
+      // flood of arrivals while it waits
+      keep: env.groupControl?.type == 'end' || part == kKeepPart,
     );
     if (!kept) {
+      if (part == kKeepPart && clear != null) {
+        _clearKeptFrom[this]?.remove(sender);
+      }
       dlog('seal: not kept');
       return;
     }
@@ -115,7 +135,11 @@ extension AppStateVault on AppState {
       }
       while (!haloWiping && identical(_openVault, vault) && _moveDone == null) {
         final batch = await _router.openOldest(priv, after: _sealedPast);
-        if (batch.isEmpty) break;
+        if (batch.isEmpty) {
+          // all of it opened: each sender may keep a clear again
+          _clearKeptFrom[this]?.clear();
+          break;
+        }
         for (final (id, u) in batch) {
           if (!identical(_openVault, vault) || _moveDone != null) return;
           if (id > _sealedPast) _sealedPast = id;
@@ -229,12 +253,34 @@ extension AppStateVault on AppState {
           }
           if (!stays) await _router.forgetSealed(id);
         }
+        // what it filed is the session's own from now on
+        await _heldAgain(vault);
         await refreshContacts();
         await refreshGroups();
         await Future.delayed(const Duration(milliseconds: 60));
       }
     } finally {
       _unsealing = false;
+    }
+  }
+
+  // the open session read again from [vault]'s rows, for chats an unseal
+  // filed there. a lock or vault change meanwhile keeps what it left, and
+  // a hide or removal that swapped the session first is read again
+  Future<void> _heldAgain(HaloDb vault) async {
+    for (var i = 0; i < 3; i++) {
+      final was = _session;
+      if (!identical(_openVault, vault)) return;
+      try {
+        final now = await Session.withVault(was.primary, vault);
+        if (identical(_session, was)) {
+          _session = now;
+          return;
+        }
+      } catch (e) {
+        dlog('unseal: session not rebuilt (${e.runtimeType})');
+        return;
+      }
     }
   }
 

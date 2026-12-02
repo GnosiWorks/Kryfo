@@ -145,42 +145,75 @@ void startPhoneHistoryCopy(String uid) {
   );
 }
 
+/// a linked device's copy that waits for its phone tries again now, and
+/// one that is not running starts
+void deviceCopyWake() {
+  final c = _deviceCopy;
+  if (c != null) {
+    c.wake();
+    return;
+  }
+  startDeviceHistoryCopy();
+}
+
 /// a linked device takes its copy in, from where it was
 void startDeviceHistoryCopy() {
-  if (!_copiesHere || !linkedRole || _deviceCopy != null) return;
+  if (!_copiesHere || !linkedRole || _deviceCopy != null || _deviceCopying) {
+    return;
+  }
+  // claimed before the first await: the link's end and the start's resume
+  // both ask, and two runs would take one copy in side by side
+  _deviceCopying = true;
+  deviceCopyRunsForTest++;
   unawaited(() async {
-    final db = await live.open();
-    final place = await linkPlaceOf(db);
-    final key = await linkStreamOf(db);
-    if (place == null) return;
-    final kept = await DeviceHistoryCopy.kept(db);
-    if (key == null && (kept == null || !historyCopyOver(kept.step))) return;
-    final c = _deviceCopy = DeviceHistoryCopy(
-      db: db,
-      mediaDir: (await HaloContainer.everyday.mediaDir()).path,
-      wire: EngineHistoryWire(
-        onion: place.onion,
-        keyHex: key == null ? '' : historyHex(key),
-        bindHex: place.bind,
-      ),
-      identityHex: place.identity,
-      bindHex: place.bind,
-      landed: (lists) => _copyLanded(db, lists),
-      unlanded: _copyTakenBack,
-      forgetKey: () => forgetLinkStream(db),
-      coming: historyFilesComing,
-      rowsIn: _copyRowsIn,
-    );
-    _showCopy(c.stage);
-    await _copyEnded();
     try {
-      await c.run();
+      await _deviceHistoryCopy();
     } catch (e) {
-      dlog('history: the copy stopped (${e.runtimeType})');
+      dlog('history: the copy did not start (${e.runtimeType})');
     } finally {
-      if (_deviceCopy == c) _deviceCopy = null;
+      _deviceCopying = false;
     }
   }());
+}
+
+bool _deviceCopying = false;
+
+/// how many device copies started in this process
+@visibleForTesting
+int deviceCopyRunsForTest = 0;
+
+Future<void> _deviceHistoryCopy() async {
+  final db = await live.open();
+  final place = await linkPlaceOf(db);
+  final key = await linkStreamOf(db);
+  if (place == null) return;
+  final kept = await DeviceHistoryCopy.kept(db);
+  if (key == null && (kept == null || !historyCopyOver(kept.step))) return;
+  final c = _deviceCopy = DeviceHistoryCopy(
+    db: db,
+    mediaDir: (await HaloContainer.everyday.mediaDir()).path,
+    wire: EngineHistoryWire(
+      onion: place.onion,
+      keyHex: key == null ? '' : historyHex(key),
+      bindHex: place.bind,
+    ),
+    identityHex: place.identity,
+    bindHex: place.bind,
+    landed: (lists) => _copyLanded(db, lists),
+    unlanded: _copyTakenBack,
+    forgetKey: () => forgetLinkStream(db),
+    coming: historyFilesComing,
+    rowsIn: _copyRowsIn,
+  );
+  _showCopy(c.stage);
+  await _copyEnded();
+  try {
+    await c.run();
+  } catch (e) {
+    dlog('history: the copy stopped (${e.runtimeType})');
+  } finally {
+    if (_deviceCopy == c) _deviceCopy = null;
+  }
 }
 
 // chats and messages of the copy came in: the home list shows them as they

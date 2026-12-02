@@ -83,6 +83,9 @@ func HaloSetDebug(on C.int) {
 		v = 1
 	}
 	atomic.StoreInt32(&debugOn, v)
+	if v == 1 {
+		torCountsWatch()
+	}
 	mu.Lock()
 	dbg := debugTorWriter
 	mu.Unlock()
@@ -1418,8 +1421,8 @@ func torStop() string {
 	mu.Lock()
 	t := torNode
 	mu.Unlock()
-	// in the background, as in reconnectOn: this takes cachedNostrClientMu,
-	// which a dialer being built holds for up to half a minute.
+	// in the background, as in reconnectOn: it closes kept sockets and door
+	// streams on the way.
 	go nostrResetClient()
 	if t == nil || t.Control == nil {
 		setStatus("off")
@@ -1581,9 +1584,14 @@ func handleConn(conn net.Conn) {
 		}
 		return time.Now().Add(d)
 	}
-	conn.SetReadDeadline(deadline(10 * time.Second))
+	conn.SetReadDeadline(deadline(doorFirstLine))
 	r := bufio.NewReaderSize(conn, 64<<10)
 	for n := 0; n < doorLinesPerStream; n++ {
+		// a linking device's bundles line is long (~87 KB): over a slow
+		// bridge it gets longer, while a link waits for it
+		if b, err := r.Peek(len(linkLinePrefix)); err == nil && string(b) == linkLinePrefix && linkWaiting() {
+			conn.SetReadDeadline(deadline(linkLineWait))
+		}
 		line, err := readDoorLine(r)
 		if err != nil {
 			if err != io.EOF {
@@ -2049,6 +2057,7 @@ var (
 )
 
 func watchBootstrap(t *tor.Tor) {
+	clockTorClear()
 	lastPct := -1
 	gen := routeGeneration()
 	began := time.Now()
@@ -2087,6 +2096,7 @@ func watchBootstrap(t *tor.Tor) {
 			silent = 0
 		}
 		if err == nil && len(kv) > 0 {
+			noteTorPhaseClock(kv[0].Val)
 			pct := parseBootstrapPct(kv[0].Val)
 			if pct != lastPct {
 				lastPct = pct

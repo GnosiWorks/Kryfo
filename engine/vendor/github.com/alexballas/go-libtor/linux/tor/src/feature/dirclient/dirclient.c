@@ -674,9 +674,10 @@ directory_choose_address_routerstatus(const routerstatus_t *status,
 
   /* ORPort connections */
   if (indirection == DIRIND_ANONYMOUS) {
-    if (!tor_addr_is_null(&status->ipv4_addr)) {
+    if (tor_addr_port_is_valid(&status->ipv4_addr, status->ipv4_orport, 0)) {
       /* Since we're going to build a 3-hop circuit and ask the 2nd relay
-       * to extend to this address, always use the primary (IPv4) OR address */
+       * to extend to this address, always use the primary (IPv4) OR address.
+       * If it has an ORPort of 0, skip it (see bug 41476). */
       tor_addr_copy(&use_or_ap->addr, &status->ipv4_addr);
       use_or_ap->port = status->ipv4_orport;
       have_or = 1;
@@ -2054,9 +2055,16 @@ connection_dir_client_reached_eof(dir_connection_t *conn)
     total_dl[conn->base_.purpose][bootstrapped] += received_bytes;
   }
 
+  size_t max_bodylen = MAX_DIR_DL_SIZE;
+  if (authdir_mode_v3(get_options())) {
+    /* Let dir auth fetches be twice as big, to allow for the fact that
+     * 9 votes can exceed 16mbytes even compressed. This is just a
+     * bandaid; see bug 41471. */
+    max_bodylen *= 2;
+  }
   switch (connection_fetch_from_buf_http(TO_CONN(conn),
                               &headers, MAX_HEADERS_SIZE,
-                              &body, &body_len, MAX_DIR_DL_SIZE,
+                              &body, &body_len, max_bodylen,
                               allow_partial)) {
     case -1: /* overflow */
       log_warn(LD_PROTOCOL,

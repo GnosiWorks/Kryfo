@@ -21,6 +21,8 @@ import 'dev_chat_fakes.dart';
 
 class _Engine implements HaloEngine {
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {
     'relays': [
       {'url': 'wss://relay.example', 'fails': 0},

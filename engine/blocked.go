@@ -263,6 +263,10 @@ func (a *attemptSeen) blockedWhy(now time.Time) string {
 		return "relays cut off"
 	}
 	if a.phaseOK {
+		// a clock off by hours stalls tor the same way, and no bridge helps
+		if a.phase.Reason == "CLOCK_SKEW" {
+			return ""
+		}
 		if connTags[a.phase.Tag] && now.Sub(a.tagSince) >= directTagStuck {
 			return "stuck connecting"
 		}

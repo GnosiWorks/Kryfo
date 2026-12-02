@@ -44,3 +44,33 @@ bool maySaveOut({
   spoiler: spoiler,
   hidden: hidden,
 );
+
+/// a photo or video saved to the device, from the viewer or a long press:
+/// its own file under the viewer's name, or null where the chat's rules
+/// keep it in ([mayLeave])
+({String path, String name})? mediaSaveOf({
+  required String? mediaPath,
+  required String? filePath,
+  required String? fileName,
+  required DateTime when,
+  required bool blocking,
+  bool room = false,
+  bool timed = false,
+  bool marked = false,
+  bool spoiler = false,
+  bool hidden = false,
+}) {
+  final path = mediaPath ?? filePath;
+  if (path == null) return null;
+  if (!mayLeave(
+    blocking: blocking,
+    room: room,
+    timed: timed,
+    marked: marked,
+    spoiler: spoiler,
+    hidden: hidden,
+  )) {
+    return null;
+  }
+  return (path: path, name: fileName ?? savedPhotoName(path, when));
+}

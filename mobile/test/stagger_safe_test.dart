@@ -37,6 +37,8 @@ class _Engine implements HaloEngine {
   @override
   String nostrInit(String relaysCSV) => 'ok';
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': const []};
   @override
   dynamic noSuchMethod(Invocation i) =>
@@ -327,7 +329,7 @@ void main() {
               ),
             );
             await settle(t);
-            t.widget<PageView>(find.byType(PageView)).controller!.jumpToPage(3);
+            t.widget<PageView>(find.byType(PageView)).controller!.jumpToPage(2);
             await settle(t);
             there(t, private(), 'private');
             await t.ensureVisible(fast());

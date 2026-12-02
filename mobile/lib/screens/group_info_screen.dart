@@ -4,16 +4,21 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../devices/own_ask.dart' show kAskGroupAdd, kAskGroupName;
 import '../lock_state.dart' show lockState;
 import '../main.dart'
     show
+        AppStateNames,
         ownClearLine,
         linkedRole,
+        phoneGroups,
+        AppStateAsks,
         appState,
         session,
         sessionQuiet,
         GroupFull,
         AppStateGroupShots,
+        AppStateGroupPhotos,
         AppStateScreen,
         AppStateMessages,
         AppStatePrefs,
@@ -21,8 +26,16 @@ import '../main.dart'
         AppStateSession,
         AppStateRooms;
 import '../atmosphere.dart' show Atmo;
+import '../contact_name.dart';
 import '../theme.dart';
 import '../widgets/halo_hero.dart';
+import '../desktop/desktop_mode.dart' show onDesktop;
+import '../widgets/group_face.dart';
+import '../widgets/face_view.dart' show faceOpens, openFace;
+import '../widgets/photo_sheet.dart';
+import '../group_photo.dart' show groupPhotoKey;
+import '../photo_pick.dart' show PhotoPicked, pickProfilePhoto;
+import '../profile_photo.dart' show photoAddOffered, photoBook;
 import '../widgets/kryfo_avatar.dart';
 import '../rooms.dart';
 import 'room_link_sheet.dart';
@@ -69,9 +82,8 @@ String memberLabel(String id) => looksLikeRoomKey(id) ? roomTag(id) : id;
 String endedLine(GroupEnd end) {
   String name = memberLabel(end.by);
   for (final c in appState.contacts) {
-    if (c.haloId == end.by && (c.nickname?.isNotEmpty ?? false)) {
-      name = c.nickname!;
-    }
+    final n = contactName(end.by, c.nickname);
+    if (c.haloId == end.by && n.named) name = n.main;
   }
   return endLine(end, me: appState.sessionId, name: name);
 }
@@ -115,6 +127,11 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
   // a group's controls are its phone's on a linked device (GroupOnPhone):
   // the admin's ways to change it are not offered here
   bool get _changes => _isAdmin && !_ended && !linkedRole;
+
+  // a linked device asks its phone to rename the group or add people; the
+  // phone makes the change and it comes back as all do. removing someone,
+  // the block, the photo and the end stay the phone's
+  bool get _asks => _isAdmin && !_ended && linkedRole && phoneGroups.value;
   // room fields, null for a plain group
   String? _roomPub;
   bool get _isRoom => _roomPub != null;
@@ -240,6 +257,10 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       }
     }
     if (!mounted || gen != _loadGen) return;
+    // members on screen: a name they sent may be read now
+    if (g?['room_pub'] == null) {
+      unawaited(appState.askNamesOf(widget.groupId, members, opening: this));
+    }
     setState(() {
       _held = held;
       _name = (g?['name'] as String?) ?? l10n.groupInfoGroup;
@@ -272,8 +293,8 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       for (final m in groupShotsWaitsFor(_members, appState.sessionId, _caps))
         ShotsWaiter(
           id: m,
-          name: _contactOf(m)?.nickname ?? memberLabel(m),
-          named: _contactOf(m)?.nickname != null,
+          name: _nameOf(m),
+          named: contactName(m, _contactOf(m)?.nickname).named,
           face: _contactOf(m)?.avatar,
           blocked: _blockedHere.contains(m),
         ),
@@ -320,6 +341,12 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
     });
   }
 
+  // your name for a member, else their three words or the room's tag
+  String _nameOf(String id) {
+    final n = contactName(id, _contactOf(id)?.nickname);
+    return n.named ? n.main : memberLabel(id);
+  }
+
   ContactPreview? _contactOf(String id) {
     for (final c in appState.contacts) {
       if (c.haloId == id) return c;
@@ -329,7 +356,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
 
   // a held member: the notice and its two ways out
   Future<void> _openHeld(String id) async {
-    final name = _contactOf(id)?.nickname ?? memberLabel(id);
+    final name = _nameOf(id);
     await showKeyHeldSheet(context, id, name);
     await _load();
   }
@@ -362,6 +389,15 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       save: l10n.groupInfoRename,
     ))?.trim();
     if (newName != null && newName.isNotEmpty && newName != _name) {
+      if (linkedRole) {
+        final line = await appState.askPhoneForGroup(
+          kAskGroupName,
+          group: widget.groupId,
+          name: newName,
+        );
+        if (mounted) showHaloToast(context, line);
+        return;
+      }
       await appState.renameGroupAndAnnounce(widget.groupId, newName);
       await _load();
     }
@@ -410,6 +446,20 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       );
       if (!ok) return;
     }
+    if (picked != null && picked.isNotEmpty && linkedRole) {
+      // an add that would pause the block is asked on the phone
+      if (_shots.on) {
+        if (mounted) showHaloToast(context, l10n.linkedDoOnPhone);
+        return;
+      }
+      final line = await appState.askPhoneForGroup(
+        kAskGroupAdd,
+        group: widget.groupId,
+        members: picked.toList(),
+      );
+      if (mounted) showHaloToast(context, line);
+      return;
+    }
     if (picked != null && picked.isNotEmpty) {
       try {
         await appState.addMembersToGroup(widget.groupId, picked.toList());
@@ -428,9 +478,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
   }
 
   Future<void> _confirmRemove(String haloId) async {
-    final title = l10n.groupInfoRemove(
-      _contactOf(haloId)?.nickname ?? memberLabel(haloId),
-    );
+    final title = l10n.groupInfoRemove(_nameOf(haloId));
     if (!_isRoom) {
       final ok = await showConfirmSheet(
         context,
@@ -504,6 +552,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       hasPhoto: !follows && now.photo != null,
       photo: now.photo,
       defaultPhoto: byDefault.photo,
+      defaultAtmo: byDefault.atmo,
     );
     if (!mounted) return;
     if (picked is WallpaperFromPhotos) {
@@ -543,14 +592,13 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
     blocking:
         _isRoom || _shots.blocking || appState.shotsBlocksGroup(widget.groupId),
     room: _isRoom,
-    nameOf: (id) =>
-        id == null ? null : _contactOf(id)?.nickname ?? memberLabel(id),
+    nameOf: (id) => id == null ? null : _nameOf(id),
   );
 
   Future<void> _confirmClear() async {
     final ok = await showConfirmSheet(
       context,
-      title: l10n.groupInfoClearThisConversation,
+      title: l10n.groupInfoClearChat,
       line: ownClearLine(group: true),
       yes: l10n.groupInfoClear,
     );
@@ -558,7 +606,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
       await session.clearGroupConversation(widget.groupId);
       await _loadMedia();
       if (!mounted) return;
-      showHaloToast(context, l10n.groupInfoConversationCleared);
+      showHaloToast(context, l10n.groupInfoChatCleared);
     }
   }
 
@@ -672,15 +720,28 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                 child: Column(
                   children: [
                     // the same tile flies here from the chat's header
-                    HaloHero(
-                      tag: 'group-${widget.groupId}',
-                      flightShuttleBuilder: (_, _, _, _, _) =>
-                          FittedBox(child: _tile(_name)),
-                      child: _tile(_name),
+                    ListenableBuilder(
+                      listenable: photoBook,
+                      builder: (context, child) => _photoTaps
+                          ? PressScale(
+                              label: _photoAdds
+                                  ? l10n.groupPhotoTitle
+                                  : l10n.photoView,
+                              scale: 0.96,
+                              onTap: _photoTapped,
+                              child: child!,
+                            )
+                          : child!,
+                      child: HaloHero(
+                        tag: 'group-${widget.groupId}',
+                        flightShuttleBuilder: (_, _, _, _, _) =>
+                            FittedBox(child: _face(_name)),
+                        child: _face(_name),
+                      ),
                     ),
                     const SizedBox(height: 14),
                     PressScale(
-                      onTap: _changes && !_isRoom ? _rename : null,
+                      onTap: (_changes || _asks) && !_isRoom ? _rename : null,
                       scale: 0.97,
                       haptic: false,
                       child: Row(
@@ -699,7 +760,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                               ),
                             ),
                           ),
-                          if (_changes && !_isRoom) ...[
+                          if ((_changes || _asks) && !_isRoom) ...[
                             const SizedBox(width: 8),
                             Icon(
                               Icons.edit_outlined,
@@ -820,6 +881,20 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                   // the same switch as "always translate this chat" in it
                   if (translationHubIfOn() case final hub? when hub.on)
                     AutoTranslateRow(chatId: widget.groupId, hub: hub),
+                  // its admin's: a photo for everyone in it, as the
+                  // contact page sets one. the tile's tap does the same
+                  if (_photoRow)
+                    ListenableBuilder(
+                      listenable: photoBook,
+                      builder: (context, _) => HaloRow(
+                        icon: Icons.add_a_photo_outlined,
+                        label: photoBook.has(_photoKey)
+                            ? l10n.photoChangeTheirs
+                            : l10n.photoSetTheirs,
+                        hint: l10n.groupPhotoRowHint,
+                        onTap: _photoTapped,
+                      ),
+                    ),
                   // a group's: its admin's switch, read only for the rest
                   if (!_isRoom && !_roomAtOpen) _shotsRow(),
                   // always on in a room, on every phone in it
@@ -894,7 +969,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                             }
                           },
                         ),
-                      if (_changes && !_isRoom)
+                      if ((_changes || _asks) && !_isRoom)
                         _Pill(
                           icon: Icons.add_rounded,
                           label: l10n.commonAdd,
@@ -929,8 +1004,14 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                     ),
                   ),
                   // where the admin's add, remove and rename would be
+                  // with rename and add asked from here, removing is left
                   if (linkedRole && _isAdmin && !_ended && !_isRoom)
-                    const _OnPhoneLine(key: ValueKey('members-on-phone')),
+                    _OnPhoneLine(
+                      key: const ValueKey('members-on-phone'),
+                      line: _asks
+                          ? l10n.linkedRemoveOnPhone
+                          : l10n.linkedDoOnPhone,
+                    ),
                 ],
               ),
             ),
@@ -942,7 +1023,7 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
                 if (!_ended)
                   HaloRow(
                     icon: Icons.delete_sweep_outlined,
-                    label: l10n.groupInfoClearConversation,
+                    label: l10n.chatClearChatTitle,
                     rose: true,
                     onTap: _confirmClear,
                   ),
@@ -1051,6 +1132,87 @@ class _GroupInfoScreenState extends State<GroupInfoScreen> {
           : KeyedSubtree(key: ValueKey(key), child: child),
     ),
   );
+
+  // the group's photo where its admin set one, in the tile's place
+  Widget _face(String name, {double size = 72}) => GroupFace(
+    groupId: widget.groupId,
+    size: size,
+    radius: 20 * size / 72,
+    on: !_isRoom && !_roomAtOpen && !_ended,
+    child: size == 72 ? _tile(name) : FittedBox(child: _tile(name)),
+  );
+
+  String get _photoKey => groupPhotoKey(widget.groupId);
+
+  // the admin may set or change it: a group that runs, on the phone
+  bool get _photoAdds =>
+      _changes &&
+      !_isRoom &&
+      !_roomAtOpen &&
+      photoAddOffered(desktop: onDesktop);
+
+  // the row on the page: the admin's, where a photo can be set, or one
+  // set already can be changed or taken back
+  bool get _photoRow =>
+      _photoAdds ||
+      (_changes && !_isRoom && !_roomAtOpen && photoBook.has(_photoKey));
+
+  bool get _photoTaps =>
+      _photoAdds || (!_isRoom && !_ended && faceOpens(_photoKey));
+
+  // a look at the photo, and for its admin a new one or none
+  Future<void> _photoTapped() async {
+    final has = photoBook.has(_photoKey);
+    final admin = _changes && !_isRoom && !_roomAtOpen;
+    if (!admin) {
+      if (has) {
+        await openFace(
+          context,
+          _photoKey,
+          label: l10n.photoOf(_name),
+          tag: 'group-${widget.groupId}',
+          radius: 20,
+        );
+      }
+      return;
+    }
+    final c = await showPhotoSheet(
+      context,
+      title: l10n.groupPhotoTitle,
+      line: l10n.groupPhotoLine,
+      seed: widget.groupId,
+      face: _face(_name, size: 52),
+      add: photoAddOffered(desktop: onDesktop),
+      has: has,
+    );
+    if (!mounted || c == null) return;
+    switch (c) {
+      case PhotoChoice.view:
+        await openFace(context, _photoKey, label: l10n.photoOf(_name));
+      case PhotoChoice.remove:
+        HapticFeedback.mediumImpact();
+        await appState.setGroupPhoto(widget.groupId, null);
+      case PhotoChoice.camera || PhotoChoice.gallery:
+        final at = session;
+        final r = await pickProfilePhoto(
+          context,
+          camera: c == PhotoChoice.camera,
+          got: (photo) async {
+            // a lock or another pin meanwhile: it goes nowhere
+            if (!session.holdsSame(at)) return;
+            final kept = await appState.setGroupPhoto(widget.groupId, photo);
+            if (!kept && mounted) {
+              showHaloToast(context, l10n.photoCouldNotUse);
+            }
+          },
+        );
+        if (r == PhotoPicked.unclean && mounted) {
+          showHaloToast(context, l10n.photoCouldNotUse);
+        }
+      case PhotoChoice.faces:
+        break;
+    }
+  }
 
   // the group's face: its first letter on an amber tile, square where a
   // person's is round. a room's is violet, as on the chat list
@@ -1228,8 +1390,8 @@ class _MembersCardState extends State<MembersCard> {
     final me = widget.isMe(m);
     final room = looksLikeRoomKey(m);
     final c = me || room ? null : widget.contactOf?.call(m);
-    final nick = c?.nickname;
-    final name = nick != null && nick.isNotEmpty ? nick : null;
+    final cn = contactName(m, c?.nickname);
+    final name = cn.named ? cn.main : null;
     final held = !me && !room && widget.held.contains(m);
     final onHeld = widget.onHeld;
     final open = held && onHeld != null
@@ -1259,9 +1421,9 @@ class _MembersCardState extends State<MembersCard> {
                           color: HaloColors.text,
                         ),
                 ),
-                if (name != null)
+                if (cn.under case final u?)
                   Text(
-                    m,
+                    u,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: HaloType.mono(size: 10, color: HaloColors.text),
@@ -1451,7 +1613,8 @@ class _AddMemberSheetState extends State<_AddMemberSheet> {
 // a linked device's line where a group's controls would be: they are the
 // phone's (GroupOnPhone)
 class _OnPhoneLine extends StatelessWidget {
-  const _OnPhoneLine({super.key});
+  const _OnPhoneLine({super.key, required this.line});
+  final String line;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -1462,7 +1625,7 @@ class _OnPhoneLine extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: Text(
-            l10n.linkedDoOnPhone,
+            line,
             style: HaloType.sans(size: 12.5, color: HaloColors.text),
           ),
         ),

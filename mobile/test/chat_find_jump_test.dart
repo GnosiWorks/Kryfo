@@ -2,7 +2,7 @@
 // a 1:1 chat finds a word over the whole chat, not only the page it holds:
 // "1 of 3" from the index, the far one brought in from a little above it
 // (never the whole thread), a quote that points far up jumps there, and one
-// that is gone says so
+// that is gone says so. opened on a far message, it comes in the same way
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -10,6 +10,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/devchat/dev_chat.dart' show devChatTables;
+import 'package:kryfo/format/format_spans.dart';
+import 'package:kryfo/format/format_store.dart' show formatCache;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart' show lockState;
 import 'package:kryfo/main.dart'
@@ -19,6 +21,7 @@ import 'package:kryfo/main.dart'
         appState,
         useDatabasesForTest,
         useEngineForTest,
+        AppStateMessages,
         AppStateRoute,
         AppStateRefresh;
 import 'package:kryfo/screens/chat_screen.dart';
@@ -215,6 +218,9 @@ class _Db extends DevTestDb {
   }) async => [];
   @override
   Future<bool> messageExists(String msgUid) async => true;
+  @override
+  Future<({bool sent, bool delivered})> sendState(String msgUid) async =>
+      (sent: true, delivered: true);
 }
 
 class _Engine implements HaloEngine {
@@ -273,12 +279,13 @@ void main() {
     docs.deleteSync(recursive: true);
   });
 
-  Widget chat() => const ChatScreen(
+  Widget chat({String? jumpTo}) => ChatScreen(
     peerHaloId: _peer,
     peerOnion: '',
     peerXPub:
         'abababababababababababababababababababababababababababababababab',
     avatarSeed: _peer,
+    jumpToUid: jumpTo,
   );
 
   Future<void> frames(WidgetTester t, [int n = 40]) async {
@@ -328,6 +335,50 @@ void main() {
     await frames(t, 120);
   });
 
+  testWidgets('opened on a far message (a search hit from home), a window '
+      'comes in around it, never the whole chat', (t) async {
+    // the test's own rows are made before the count starts
+    expect(_Db._rows, hasLength(_count));
+    final rss = ProcessInfo.currentRss;
+    await t.pumpWidget(devApp(chat(jumpTo: 'u$_mid')));
+    await frames(t, 80);
+    expect(db.asks, isNot(contains('all')));
+    expect(db.asks, contains('between ${_mid - 30} ${_mid + 60}'));
+    expect(db.most, lessThanOrEqualTo(100));
+    expect(
+      find.textContaining('a pelican again', findRichText: true),
+      findsOneWidget,
+    );
+    // a window's rows, not a hundred thousand: well under 64 MB more
+    // the rows read are the measure (above); the process size only catches
+    // a gross jump, it moves with whatever else the host runs
+    final grew = ProcessInfo.currentRss - rss;
+    // ignore: avoid_print
+    print('far jump: process grew ${grew >> 20} MB');
+    expect(grew, lessThan(256 << 20));
+    expect(t.takeException(), isNull);
+    await frames(t, 120);
+  });
+
+  testWidgets('at the very top of the chat, a reload reads the window, '
+      'never the whole chat', (t) async {
+    await t.pumpWidget(devApp(chat(jumpTo: 'u5')));
+    await frames(t, 80);
+    expect(find.textContaining('line 6', findRichText: true), findsWidgets);
+    // up to the first message there is
+    await t.drag(find.byType(Scrollable).first, const Offset(0, 4000));
+    await frames(t, 20);
+    db.asks.clear();
+    db.most = 0;
+    // their rows changed from outside: the screen reads again
+    appState.chatChanged(_peer);
+    await frames(t, 20);
+    expect(db.asks, isNot(contains('all')));
+    expect(db.most, lessThanOrEqualTo(100));
+    expect(t.takeException(), isNull);
+    await frames(t, 120);
+  });
+
   testWidgets('a quote far up reads its words and jumps there', (t) async {
     await t.pumpWidget(devApp(chat()));
     await frames(t);
@@ -355,6 +406,60 @@ void main() {
     await t.tap(gone);
     await frames(t, 20);
     expect(find.text(l10n.chatMessageGone), findsOneWidget);
+    await frames(t, 120);
+  });
+
+  // a spoiler over a quoted message's word and a found one's: their words
+  // stay hidden in the quote and in the hit
+  void spoilers() {
+    final was = formatCache.read;
+    formatCache
+      ..clear()
+      ..read = (keys) async => {
+        for (final k in keys.keys)
+          if (k.uid == 'u5' && k.from == _peer)
+            k: const [FormatSpan(Fmt.spoiler, 8, 15)]
+          else if (k.uid == 'u$_late' && k.from == '')
+            k: const [FormatSpan(Fmt.spoiler, 0, 7)],
+      };
+    addTearDown(() {
+      formatCache
+        ..read = was
+        ..clear();
+    });
+  }
+
+  testWidgets('a quote shows no spoiler\'s words', (t) async {
+    spoilers();
+    await t.pumpWidget(devApp(chat()));
+    await frames(t);
+    expect(
+      find.textContaining('the old pelican', findRichText: true),
+      findsNothing,
+    );
+    expect(
+      find.textContaining('the old $kSpoilerMask story', findRichText: true),
+      findsOneWidget,
+    );
+    await frames(t, 120);
+  });
+
+  testWidgets('a search hit shows no spoiler\'s words', (t) async {
+    spoilers();
+    await t.pumpWidget(devApp(chat()));
+    await frames(t);
+    await t.tap(find.byTooltip(l10n.chatSearchThisChat));
+    await frames(t, 20);
+    await t.enterText(find.byType(TextField).first, 'last');
+    await frames(t);
+    expect(
+      find.textContaining('pelican, last one', findRichText: true),
+      findsNothing,
+    );
+    expect(
+      find.textContaining('$kSpoilerMask, last one', findRichText: true),
+      findsOneWidget,
+    );
     await frames(t, 120);
   });
 }

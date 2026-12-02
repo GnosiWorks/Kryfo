@@ -106,7 +106,7 @@ Uint8List _icc({bool v4 = false, String desc = 'DELL U2720Q'}) {
   List<int> xyz() => [...t('XYZ '), 0, 0, 0, 0, ...List.filled(12, 1)];
   final tags = <(String, List<int>)>[
     ('desc', v4 ? mluc(desc) : descTag(desc)),
-    ('cprt', v4 ? mluc('Calibrated by Mario') : text('Calibrated by Mario')),
+    ('cprt', v4 ? mluc('Calibrated by Jonas') : text('Calibrated by Jonas')),
     ('dmdd', v4 ? mluc('Studio Display') : descTag('Studio Display')),
     ('wtpt', xyz()),
   ];

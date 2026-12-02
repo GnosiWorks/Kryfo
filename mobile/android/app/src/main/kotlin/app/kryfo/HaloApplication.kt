@@ -19,13 +19,16 @@ open class HaloApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         DebugLog.on = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-        // the reopen screen's process runs nothing of the app
+        // the reopen screen's process runs nothing of the app, and the
+        // parse process must not: no flutter, no engine, no keys there
+        if (ParseService.inOwnProcess()) return
         if (ReopenActivity.inOwnProcess()) return
         val engine = FlutterEngine(this)
         engine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
         FlutterEngineCache.getInstance().put(ENGINE_ID, engine)
+        ProcessTextWarm.install(engine)
         // here, not on a screen: a process the service started has none
         MethodChannel(engine.dartExecutor.binaryMessenger, "halo/restart")
             .setMethodCallHandler { call, result ->
@@ -33,6 +36,12 @@ open class HaloApplication : Application() {
                     "clock" -> result.success(QuietRestart.clock(this))
                     "arm" -> result.success(QuietRestart.arm(this))
                     "end" -> result.success(QuietRestart.end())
+                    // "Restart Kryfo" when the screen's channel did not take
+                    // it: a new process all the same
+                    "reopen" -> {
+                        result.success(null)
+                        ReopenActivity.start(this)
+                    }
                     else -> result.notImplemented()
                 }
             }

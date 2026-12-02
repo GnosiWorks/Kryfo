@@ -3,15 +3,22 @@
 // strangers, so it says what that costs first and is off until asked for.
 // claiming or deleting fades one page into the other.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../handle_repoint.dart' show handleRefusalLine;
 import '../main.dart'
-    show appState, sessionQuiet, AppStateProfile, AppStateSession;
+    show
+        appState,
+        sessionQuiet,
+        AppStateProfile,
+        AppStateRoute,
+        AppStateSession;
 import 'bridge_sheets.dart' show showFriendLinesSheet;
 import '../handle_claim.dart';
+import '../name_offer.dart' show kNameLockLive;
 import '../theme.dart';
 import '../widgets/confirm_sheet.dart';
 import '../widgets/copied_mark.dart';
@@ -40,6 +47,8 @@ class _HandleScreenState extends State<HandleScreen> {
   final _bio = TextEditingController();
   late final _c = HandleClaimer(_ctrl)..addListener(_redraw);
   String? _claimed;
+  // claimed on this visit: the search switch glows once so it is seen
+  bool _fresh = false;
 
   String get _state => _c.state;
   bool get _busy => _c.busy;
@@ -57,7 +66,8 @@ class _HandleScreenState extends State<HandleScreen> {
       _ctrl.text = _claimed!;
       // ask the registry whose it is, so the card below tells the truth
       appState.checkHandle().then((_) {
-        if (mounted) setState(() {});
+        // a restore whose handle was let go since: the phone forgot it
+        if (mounted) setState(() => _claimed = appState.myHandle);
       });
     }
   }
@@ -75,7 +85,11 @@ class _HandleScreenState extends State<HandleScreen> {
     final r = await _c.claim(bio: _bio.text.trim());
     if (r == null || !mounted) return;
     if (r == 'ok') {
-      setState(() => _claimed = h);
+      HapticFeedback.mediumImpact();
+      setState(() {
+        _claimed = h;
+        _fresh = true;
+      });
       showHaloToast(context, l10n.handleYouAre(h));
     } else {
       showHaloToast(context, handleRefusalLine(r, h));
@@ -97,11 +111,14 @@ class _HandleScreenState extends State<HandleScreen> {
   Future<void> _release() async {
     final h = _claimed;
     if (h == null) return;
-    // the name goes back to the registry for anyone to take: asked first
+    // the name leaves the registry and this phone stops sending it: asked
+    // first. the 30 days are said once the registry keeps them
     final sure = await showConfirmSheet(
       context,
       title: l10n.handleDeleteTitle(h),
-      line: l10n.handleDeleteLine,
+      line: kNameLockLive
+          ? '${l10n.handleDeleteLine} ${l10n.handleRemoveLock(h)}'
+          : l10n.handleDeleteLine,
       yes: l10n.handleDeleteYes,
     );
     if (!sure || !mounted || _claimed != h) return;
@@ -121,8 +138,10 @@ class _HandleScreenState extends State<HandleScreen> {
         _ctrl.clear();
       });
       _c.reset();
-      showHaloToast(context, l10n.handleHandleDeletedThePage);
+      HapticFeedback.mediumImpact();
+      showHaloToast(context, l10n.handleRemoved(h));
     } else {
+      HapticFeedback.heavyImpact();
       showHaloToast(context, handleRefusalLine(r, h));
     }
   }
@@ -167,7 +186,7 @@ class _HandleScreenState extends State<HandleScreen> {
   }
 
   List<Widget> _page() {
-    final free = _state == 'free';
+    final free = _c.free;
     if (_claimed != null && appState.handleForeign) {
       return [
         _ForeignCard(handle: _claimed!, onForget: _forget),
@@ -179,7 +198,7 @@ class _HandleScreenState extends State<HandleScreen> {
         _ClaimedCard(handle: _claimed!, busy: _busy, onRelease: _release),
         HandleSlowLine(show: _busy && _slow),
         const SizedBox(height: 14),
-        _ListingCard(handle: _claimed!),
+        _ListingCard(handle: _claimed!, fresh: _fresh),
         const SizedBox(height: 22),
       ];
     }
@@ -231,13 +250,38 @@ class _HandleScreenState extends State<HandleScreen> {
 // on asks for a name to show beside the handle, and says what it costs.
 class _ListingCard extends StatefulWidget {
   final String handle;
-  const _ListingCard({required this.handle});
+  // just claimed: the card's edge glows once
+  final bool fresh;
+  const _ListingCard({required this.handle, this.fresh = false});
   @override
   State<_ListingCard> createState() => _ListingCardState();
 }
 
-class _ListingCardState extends State<_ListingCard> {
+class _ListingCardState extends State<_ListingCard>
+    with SingleTickerProviderStateMixin {
   bool _busy = false;
+  // up and back down over 1200 ms, after the page has faded in
+  late final _glow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1200),
+  );
+  Timer? _glowWait;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.fresh || _glowWait != null || motionStill(context)) return;
+    _glowWait = Timer(const Duration(milliseconds: 300), () {
+      if (mounted) _glow.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _glowWait?.cancel();
+    _glow.dispose();
+    super.dispose();
+  }
 
   Future<void> _set(bool on) async {
     var name = '';
@@ -307,12 +351,23 @@ class _ListingCardState extends State<_ListingCard> {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      l10n.handleShowInSearchLine,
-                      style: HaloType.sans(
-                        size: 12.5,
-                        color: HaloColors.text,
-                        height: 1.4,
+                    // what each side does, crossfading as it flips
+                    AnimatedSwitcher(
+                      duration: motionStill(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 160),
+                      layoutBuilder: (cur, prev) => Stack(
+                        alignment: AlignmentDirectional.topStart,
+                        children: [...prev, ?cur],
+                      ),
+                      child: Text(
+                        on ? l10n.handleListOn : l10n.handleListOff,
+                        key: ValueKey(on),
+                        style: HaloType.sans(
+                          size: 12.5,
+                          color: HaloColors.text,
+                          height: 1.4,
+                        ),
                       ),
                     ),
                   ],
@@ -363,7 +418,28 @@ class _ListingCardState extends State<_ListingCard> {
           scale: 0.99,
           haptic: false,
           onTap: _busy ? null : () => _set(!on),
-          child: card,
+          child: AnimatedBuilder(
+            animation: _glow,
+            child: card,
+            builder: (_, child) {
+              final g = math.sin(_glow.value * math.pi);
+              final t = Curves.easeOutCubic.transform(g.clamp(0.0, 1.0));
+              // one box always, so the card under it keeps its state
+              return DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: [
+                    if (t > 0)
+                      BoxShadow(
+                        color: HaloColors.amber.withValues(alpha: 0.28),
+                        spreadRadius: 3 * t,
+                      ),
+                  ],
+                ),
+                child: child,
+              );
+            },
+          ),
         ),
       ),
     );
@@ -484,6 +560,10 @@ class _ClaimedCardState extends State<_ClaimedCard> {
   }
 }
 
+// the slow line speaks of tor: said only where the registry is asked over
+// it. fast asks it straight
+bool get _registryOverTor => appState.sendMode == 'private';
+
 // a registry call that is taking its time. it opens its room
 // and fades in, and folds away when the answer comes
 class HandleSlowLine extends StatelessWidget {
@@ -496,7 +576,7 @@ class HandleSlowLine extends StatelessWidget {
       duration: motionStill(context)
           ? Duration.zero
           : const Duration(milliseconds: 220),
-      child: show
+      child: show && _registryOverTor
           ? Padding(
               key: const ValueKey('slow'),
               padding: const EdgeInsetsDirectional.only(top: 10, start: 2),
@@ -539,7 +619,9 @@ class HandleAvailability extends StatelessWidget {
     late final String txt;
     late final Color c;
     if (state == 'checking') {
-      txt = slow ? l10n.handleStillReaching : l10n.handleChecking;
+      txt = slow && _registryOverTor
+          ? l10n.handleStillReaching
+          : l10n.handleChecking;
       c = HaloColors.text;
     } else if (state == 'free') {
       txt = l10n.handleAvailable;
@@ -547,6 +629,9 @@ class HandleAvailability extends StatelessWidget {
     } else if (state == 'taken') {
       txt = l10n.handleAlreadyTaken;
       c = HaloColors.roseText;
+    } else if (state == 'back') {
+      txt = l10n.handleTakeBack;
+      c = HaloColors.greenText;
     } else if (state == 'shape') {
       txt = l10n.handleNameRule;
       c = HaloColors.amberText;

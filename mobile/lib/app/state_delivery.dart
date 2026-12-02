@@ -3,6 +3,58 @@
 
 part of '../main.dart';
 
+/// a computer's window away this long: back in front, its relays are asked
+const kDeskKickAway = Duration(minutes: 1);
+
+// when the window last left the front
+DateTime? _leftFrontAt;
+
+// what the engine was last told of cover traffic
+bool? _coverTold;
+// the settings switch, and android's data saver as the net watch said
+bool _coverSwitch = true;
+bool _coverSaver = false;
+// the blocked list as last told, as json
+String? _coverBlockedTold;
+// whether the app's own gates let cover run, the switch aside: the mode,
+// a linked device, forgets left, data saver. false until first told
+bool _coverAppOk = false;
+// the app's gates read once this run, and forgets left as last read
+bool _coverAsked = false;
+bool _coverLeft = false;
+// the blocked list's tells, one at a time: the last one in reads newest
+Future<void>? _coverBlockedRun;
+// bumped by every tell and every off: an older tell sees it moved
+int _coverGen = 0;
+
+@visibleForTesting
+void Function(bool on) engineCoverSet = (on) => engine.coverSet(on);
+
+@visibleForTesting
+void Function(String peersJson) engineCoverBlocked = (j) =>
+    engine.coverBlocked(j);
+
+@visibleForTesting
+String Function() engineCoverHeld = () => engine.coverHeld();
+
+@visibleForTesting
+void Function(bool ok) engineCoverGates = (ok) => engine.coverGates(ok);
+
+@visibleForTesting
+void Function() engineCoverOldKnocks = () => engine.coverOldKnocks();
+
+@visibleForTesting
+void coverToldResetForTest() {
+  _coverTold = null;
+  _coverBlockedTold = null;
+  _coverSwitch = true;
+  _coverSaver = false;
+  _coverAppOk = false;
+  _coverAsked = false;
+  _coverLeft = false;
+  _coverBlockedRun = null;
+}
+
 extension AppStateDelivery on AppState {
   void _beat() {
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -35,14 +87,23 @@ extension AppStateDelivery on AppState {
     unawaited(_writeBeat());
   }
 
+  // each write rewrites the whole prefs file on a phone: only what moved
+  // since the last one goes
   Future<void> _writeBeat() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt('hb.listen', _lastListenAt);
-      await prefs.setInt('hb.drain', _lastDrainAt);
-      await prefs.setStringList('hb.gaps', _gaps);
-      await prefs.setInt('hb.jobs', _jobRuns);
-      await prefs.setInt('hb.jobAt', _lastJobAt);
+      Future<void> put(String k, int v) async {
+        if (prefs.getInt(k) != v) await prefs.setInt(k, v);
+      }
+
+      await put('hb.listen', _lastListenAt);
+      await put('hb.drain', _lastDrainAt);
+      final had = prefs.getStringList('hb.gaps');
+      if (had == null || had.join(',') != _gaps.join(',')) {
+        await prefs.setStringList('hb.gaps', List.of(_gaps));
+      }
+      await put('hb.jobs', _jobRuns);
+      await put('hb.jobAt', _lastJobAt);
     } catch (_) {
       // a record only: a miss reads as an older time
     }
@@ -168,6 +229,82 @@ extension AppStateDelivery on AppState {
     final at = (mem['lastEvRecv'] as num?)?.toInt() ?? 0;
     if (at > 0 && _maySealedAt(at * 1000)) return _lastDrainAt ~/ 1000;
     return at;
+  }
+
+  /// when the decoy opened, or null outside one or with no time noted
+  DateTime? get quietSinceAt => sessionQuiet && _quietSince > 0
+      ? DateTime.fromMillisecondsSinceEpoch(_quietSince)
+      : null;
+
+  @visibleForTesting
+  void quietStartsForTest() => _quietStarts();
+
+  // the decoy opens now: what tor did before is the everyday side's
+  void _quietStarts() {
+    _quietSince = DateTime.now().millisecondsSinceEpoch;
+    _quietJobs = _jobRuns;
+    try {
+      _quietTor = engine.transportState();
+      _quietReconnect = engine.lastReconnect();
+    } catch (_) {
+      // no engine yet: nothing of it to hide
+      _quietTor = const {};
+      _quietReconnect = '';
+    }
+  }
+
+  /// tor's record in the engine's [tx] as the screens show it: in a decoy
+  /// only what came after it opened, as a Kryfo just set up would show
+  Map<String, dynamic> shownTor(Map<String, dynamic> tx) {
+    if (!sessionQuiet) return tx;
+    final out = Map<String, dynamic>.of(tx);
+    if (_quietSince <= 0) {
+      out
+        ..['bounce_counts'] = const <String, int>{}
+        ..['bounces'] = const []
+        ..['ctrl_dials'] = 0
+        ..['ctrl_timeouts'] = 0;
+      return out;
+    }
+    int less(Object? now, Object? then) =>
+        max(0, (now is int ? now : 0) - (then is int ? then : 0));
+    final had = _quietTor['bounce_counts'];
+    final counts = tx['bounce_counts'];
+    out['bounce_counts'] = <String, int>{
+      if (counts is Map)
+        for (final e in counts.entries)
+          if (e.key is String)
+            e.key as String: less(e.value, had is Map ? had[e.key] : 0),
+    };
+    final since = _quietSince ~/ 1000;
+    final bounces = tx['bounces'];
+    out['bounces'] = [
+      if (bounces is List)
+        for (final b in bounces)
+          if (b is Map && b['at'] is int && (b['at'] as int) >= since) b,
+    ];
+    for (final k in const ['ctrl_dials', 'ctrl_timeouts']) {
+      out[k] = less(tx[k], _quietTor[k]);
+    }
+    return out;
+  }
+
+  /// the engine's last reconnect line [now] as the screens show it: in a
+  /// decoy none until one ran after it opened. [tx] the engine's state
+  String shownReconnect(String now, Map<String, dynamic> tx) {
+    if (!sessionQuiet) return now;
+    if (_quietSince <= 0) return '';
+    final counts = shownTor(tx)['bounce_counts'];
+    final since = counts is Map && counts.values.any((v) => v is int && v > 0);
+    return since || now != _quietReconnect ? now : '';
+  }
+
+  /// how long this process has run, [up] ms, as the screens show it: in a
+  /// decoy no longer than the decoy has been open
+  int? shownUptime(int? up) {
+    if (!sessionQuiet || up == null) return up;
+    if (_quietSince <= 0) return null;
+    return min(up, max(0, DateTime.now().millisecondsSinceEpoch - _quietSince));
   }
 
   // a computer is quit, not killed: the card names a phone
@@ -311,6 +448,8 @@ extension AppStateDelivery on AppState {
     if (m == _deliveryMode) return;
     final was = _deliveryMode;
     _deliveryMode = m;
+    // a knock mode: cover off before anything of it can register
+    if (knockMode(m)) _coverOff();
     if (knockMode(was) && !left) unawaited(helperOff(from: _pushOf(was)));
     await saveDeliveryMode(m);
     try {
@@ -325,8 +464,179 @@ extension AppStateDelivery on AppState {
       _scheduleSleep();
     }
     _startHeartbeat();
+    await _tellCover();
     notifyListeners();
   }
+
+  /// the settings switch for light cover traffic
+  bool get coverSwitch => _coverSwitch;
+
+  /// off stops the engine's cover at once, before the switch is saved
+  Future<void> setCoverSwitch(bool on) async {
+    if (on == _coverSwitch) return;
+    _coverSwitch = on;
+    if (!on) _coverOff();
+    notifyListeners();
+    await saveCoverOn(on);
+    await _tellCover();
+  }
+
+  // android's data saver came on or went off (the net watch)
+  void _coverSaverIs(bool on) {
+    if (on == _coverSaver) return;
+    _coverSaver = on;
+    if (on) _coverOff();
+    if (on && _coverAppOk) _coverGatesAre(false);
+    unawaited(_tellCover());
+  }
+
+  // the app's gates changed: the row reads them, and the engine asks the
+  // stores while they are open, whatever the switch
+  void _coverGatesAre(bool ok) {
+    _coverAppOk = ok;
+    try {
+      engineCoverGates(ok);
+    } catch (e) {
+      dlog('cover: gates not told (${e.runtimeType})');
+    }
+    notifyListeners();
+  }
+
+  // the engine's cover off now, with nothing to wait for
+  void _coverOff() {
+    _coverGen++;
+    if (_coverTold == false) return;
+    _coverTold = false;
+    try {
+      engineCoverSet(false);
+    } catch (e) {
+      dlog('cover: not told (${e.runtimeType})');
+    }
+  }
+
+  // the engine hears whether cover may run, on a change only. the blocked
+  // list goes first, whatever the switch: the engine sends none before it
+  // has one, and the decoy's row reads the same gates
+  Future<void> _tellCover() async {
+    // a newer tell or an off since this one began has the last word
+    final gen = ++_coverGen;
+    var left = false;
+    try {
+      left = await helper.forgetsLeft();
+    } catch (e) {
+      // not known: as if some were left
+      left = true;
+    }
+    if (gen != _coverGen) return;
+    if (!_coverAsked || left != _coverLeft) {
+      _coverAsked = true;
+      _coverLeft = left;
+      notifyListeners();
+    }
+    final ok = coverWanted(
+      mode: _deliveryMode,
+      linked: linkedRole,
+      forgetsLeft: left,
+      dataSaver: _coverSaver,
+    );
+    final on = ok && _coverSwitch;
+    if (ok != _coverAppOk) _coverGatesAre(ok);
+    if (ok) await _tellCoverBlocked();
+    if (gen != _coverGen || on == _coverTold) return;
+    _coverTold = on;
+    try {
+      engineCoverSet(on);
+    } catch (e) {
+      // an engine without it, as in tests
+      dlog('cover: not told (${e.runtimeType})');
+    }
+  }
+
+  // everyone blocked on the everyday side, by the key their address is
+  // heard on: never a cover target. [also]: one being blocked right now.
+  // one tell at a time, each reading the list when its turn comes
+  Future<void> _tellCoverBlocked({String? also}) {
+    final next = (_coverBlockedRun ?? Future<void>.value()).then(
+      (_) => _tellCoverBlockedNow(also: also),
+    );
+    _coverBlockedRun = next;
+    return next;
+  }
+
+  Future<void> _tellCoverBlockedNow({String? also}) async {
+    final xs = <String>{};
+    try {
+      for (final id in {...await live.blockedIds(), ?also}) {
+        final c = await live.getContact(id);
+        final row = c?['xpub'] as String?;
+        // a key that may still come (signal not open yet): the list waits
+        // and the engine keeps the last one, or stays shut before the first
+        if ((row == null || row.isEmpty) && !signalSession.ready) return;
+        final x = await _xPubFor(id, row);
+        if (x != null) xs.add(x.toLowerCase());
+      }
+    } catch (e) {
+      dlog('cover: blocked list not read (${e.runtimeType})');
+      return;
+    }
+    final j = jsonEncode(xs.toList()..sort());
+    if (j == _coverBlockedTold) return;
+    try {
+      engineCoverBlocked(j);
+      _coverBlockedTold = j;
+    } catch (e) {
+      dlog('cover: blocked not told (${e.runtimeType})');
+    }
+  }
+
+  @visibleForTesting
+  Future<void> tellCoverForTest() => _tellCover();
+
+  /// android's data saver as the net watch last said
+  bool get coverSaver => _coverSaver;
+
+  /// why the cover row reads as it does with its switch on, the same for
+  /// either switch. [offline]: no network at all
+  CoverWhy coverWhyNow({bool offline = false}) {
+    String? held;
+    try {
+      held = engineCoverHeld();
+    } catch (_) {}
+    return coverWhy(
+      private: _sendMode == 'private',
+      mode: _deliveryMode,
+      saver: _coverSaver,
+      forgetsLeft: _coverLeft,
+      asked: _coverAsked,
+      offline: offline,
+      held: held,
+    );
+  }
+
+  // before the first tell: an install that had a knock mode before 0.6.4
+  // has no stamp for what it registered, and the engine keeps one now
+  Future<void> _coverBoot() async {
+    // a computer in the tray is in use: only its quit stops cover
+    if (onDesktop) deskQuitting = _coverOff;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final had =
+          knockMode(_deliveryMode) ||
+          [
+            kHelperSyncedKey,
+            kHelperSlotsKey,
+            kHelperForgetKey,
+            kGoogleOnKey,
+            kGoogleEndpointsKey,
+          ].any(prefs.containsKey);
+      if (had) engineCoverOldKnocks();
+    } catch (e) {
+      dlog('cover: no stamp (${e.runtimeType})');
+    }
+  }
+
+  @visibleForTesting
+  Future<void> coverBootForTest() => _coverBoot();
 
   bool get helperRelaySaidNo => _relaySaidNo;
 
@@ -566,6 +876,8 @@ extension AppStateDelivery on AppState {
     if (more && _inFront) {
       _helperSoon(Duration(seconds: 60 + Random().nextInt(180)));
     }
+    // the last forget gone: cover may start
+    unawaited(_tellCover());
     return n;
   }
 
@@ -635,6 +947,21 @@ extension AppStateDelivery on AppState {
     if (front && knockMode(_deliveryMode)) {
       unawaited(_lookAtHelper().catchError((Object _) {}));
       unawaited(refreshHelperOffer());
+    }
+    // a computer's window back after a minute or more away: its relays are
+    // asked at once (a probe: a socket that answers stays), so what came
+    // meanwhile shows now and not at a mute socket's quiet timer
+    if (!front) {
+      _leftFrontAt = DateTime.now();
+    } else if (onDesktop) {
+      final left = _leftFrontAt;
+      if (left == null || DateTime.now().difference(left) >= kDeskKickAway) {
+        try {
+          engine.nostrKick();
+        } catch (e) {
+          dlog('front: kick (${e.runtimeType})');
+        }
+      }
     }
     if (front) {
       // what waits goes as the app comes back, not at its gap
@@ -896,7 +1223,12 @@ extension AppStateDelivery on AppState {
           walked: true,
         ).timeout(const Duration(seconds: 3), onTimeout: () {});
       }
-      for (var i = 0; i < 5 && _q.n > 0 && !everydayHeld; i++) {
+      // receipts on their way count too: one cut off by tor's sleep waits
+      // queued for the next check-in
+      bool going() =>
+          _q.n > 0 ||
+          _framesInflight.any((k) => k.startsWith('$kFrameReceipt '));
+      for (var i = 0; i < 5 && going() && !everydayHeld; i++) {
         await Future.delayed(const Duration(seconds: 1));
       }
       if (late) {

@@ -26,7 +26,7 @@ String connReportNow() {
   var tx = const <String, dynamic>{};
   try {
     bridge = engine.bridgeStatus();
-    tx = engine.transportState();
+    tx = appState.shownTor(engine.transportState());
   } catch (e) {
     dlog('conn check: ${e.runtimeType}');
   }
@@ -43,6 +43,7 @@ String connReportNow() {
     tx: tx,
     trail: connTrail,
     decoy: appState.inDecoyView,
+    quietSince: appState.quietSinceAt,
   );
 }
 

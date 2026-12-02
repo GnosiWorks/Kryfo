@@ -53,9 +53,10 @@ Fakes _reader({
   bool wifiOnly = false,
   bool wifi = true,
   MemoryTranslateStore? store,
+  TranslateCatalog catalog = dirCatalog,
 }) => fakeHub(
   app: app,
-  catalog: dirCatalog,
+  catalog: catalog,
   have: have,
   wifi: wifi,
   wifiWait: const Duration(milliseconds: 100),
@@ -140,6 +141,28 @@ void main() {
       expect(builtInCatalog.route('ru', 'de'), [('ru', 'en'), ('en', 'de')]);
       expect(builtInCatalog.languages, isNot(contains('zh_hant')));
     });
+
+    test(
+      'an app language is in the shipped catalog both ways or not at all',
+      () {
+        // not at all: its messages get the not-yet line
+        for (final l in ['my', 'am']) {
+          expect(builtInCatalog.packsOf(l), isEmpty, reason: l);
+        }
+        for (final l in ['ja', 'ko', 'bn', 'ur']) {
+          expect(builtInCatalog.packsOf(l).length, 2, reason: l);
+        }
+        for (final l in AppLocalizations.supportedLocales) {
+          final code = l.scriptCode == 'Hant' ? 'zh_hant' : l.languageCode;
+          if (code == 'en') continue;
+          expect(
+            builtInCatalog.packsOf(code).length,
+            anyOf(0, 2),
+            reason: code,
+          );
+        }
+      },
+    );
   });
 
   group('the languages page', () {
@@ -225,8 +248,30 @@ void main() {
         ),
         findsOneWidget,
       );
+      // tor not up yet: the row says so in place of the count
+      f.backend.statuses['de-en'] = FetchStatus(
+        'running',
+        done: _gz('de-en') ~/ 2,
+        total: _gz('de-en'),
+        route: 'tor',
+        wait: 'tor',
+      );
+      await _settle(t);
+      expect(find.text(l10n.translateWaitingTor), findsOneWidget);
+      // a minute with nothing: it says it keeps trying
+      f.backend.statuses['de-en'] = FetchStatus(
+        'running',
+        done: _gz('de-en') ~/ 2,
+        total: _gz('de-en'),
+        route: 'tor',
+        stalled: true,
+      );
+      await _settle(t);
+      expect(find.text(l10n.translateWaitingTor), findsNothing);
+      expect(find.text(l10n.translateStalled), findsOneWidget);
       f.backend.finish('de-en');
       await _settle(t);
+      expect(find.text(l10n.translateStalled), findsNothing);
       // one in, one to go: still coming
       expect(f.hub.langState('de').phase, DlPhase.running);
       f.backend.finish('en-de');
@@ -337,6 +382,39 @@ void main() {
       expect(find.byKey(const ValueKey('tr-offer')), findsNothing);
     });
 
+    testWidgets('through english: "Translated via English" under it', (
+      t,
+    ) async {
+      final f = _reader(have: {'ru-en', 'en-de'});
+      await open(t, f, _ru);
+      await t.tap(_rich(l10n.translateAction));
+      await t.pumpAndSettle();
+      expect(find.text('[de] [de] $_ru'), findsOneWidget);
+      expect(_rich(l10n.translateFrom(langName('ru'))), findsOneWidget);
+      expect(find.byKey(const ValueKey('tr-via')), findsOneWidget);
+      expect(find.text(l10n.translateViaEnglish), findsOneWidget);
+      // and a screen reader hears it with the words
+      expect(
+        find.bySemanticsLabel(RegExp(l10n.translateViaEnglish)),
+        findsWidgets,
+      );
+      // back to the original: the line goes with the translation
+      await t.tap(_rich(l10n.translateShowOriginal));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('tr-via')), findsNothing);
+    });
+
+    testWidgets('straight across: no via line', (t) async {
+      // russian into english for an english reader: one model
+      final f = _reader(app: 'en', have: {'ru-en'});
+      await open(t, f, _ru);
+      await t.tap(_rich(l10n.translateAction));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('tr-shown')), findsOneWidget);
+      expect(find.byKey(const ValueKey('tr-via')), findsNothing);
+      expect(find.text(l10n.translateViaEnglish), findsNothing);
+    });
+
     testWidgets('no route: nothing shown at all', (t) async {
       // turkish has no pack from english, so german cannot go into it
       final f = _reader(app: 'tr', lang: 'de');
@@ -344,11 +422,49 @@ void main() {
       expect(find.byKey(const ValueKey('tr-offer')), findsNothing);
       expect(find.byKey(const ValueKey('tr-idle')), findsNothing);
       expect(find.byIcon(Icons.translate_rounded), findsNothing);
-      // a language with no pack at all, the same
-      final g = _reader(lang: 'ja');
-      await open(t, g, 'これは日本語の文章です、また明日');
-      expect(find.byIcon(Icons.translate_rounded), findsNothing);
       expect(f.backend.started, isEmpty);
+    });
+
+    testWidgets('a language with no pack yet: a quiet line that says so', (
+      t,
+    ) async {
+      // burmese and amharic: no pack in the shipped catalog
+      const cat = builtInCatalog;
+      final r = _reader(lang: 'my', catalog: cat);
+      await open(t, r, 'မင်္ဂလာပါ၊ မနက်ဖြန် ဘူတာမှာ တွေ့ကြမယ်');
+      expect(_rich(l10n.translateLineNotYet(langName('my'))), findsOneWidget);
+      expect(find.byKey(const ValueKey('tr-offer')), findsNothing);
+      final g = _reader(lang: 'am', catalog: cat);
+      await open(t, g, 'ሰላም ነህ? ነገ እንገናኛለን በቤቱ ውስጥ');
+      expect(find.byKey(const ValueKey('tr-not-yet')), findsOneWidget);
+      expect(_rich(l10n.translateLineNotYet(langName('am'))), findsOneWidget);
+      expect(find.byKey(const ValueKey('tr-offer')), findsNothing);
+      // nothing to tap
+      await t.tap(find.byKey(const ValueKey('tr-not-yet')));
+      await t.pumpAndSettle();
+      expect(g.backend.started, isEmpty);
+      // a language the person reads: nothing
+      final h = _reader(lang: 'am', app: 'am', catalog: cat);
+      await open(t, h, 'ሰላም ነህ? ነገ እንገናኛለን በቤቱ ውስጥ');
+      expect(find.byKey(const ValueKey('tr-not-yet')), findsNothing);
+    });
+
+    testWidgets('japanese, korean, bengali, urdu: offered, no not-yet line', (
+      t,
+    ) async {
+      const said = {
+        'ja': 'こんにちは、明日駅で会いましょう',
+        'ko': '안녕하세요, 내일 역에서 만나요',
+        'bn': 'হ্যালো, কাল স্টেশনে দেখা হবে',
+        'ur': 'ہیلو، کل اسٹیشن پر ملتے ہیں',
+      };
+      for (final e in said.entries) {
+        expect(builtInCatalog.waysOf(e.key), LangWays.both, reason: e.key);
+        final r = _reader(lang: e.key, catalog: builtInCatalog);
+        await open(t, r, e.value);
+        expect(find.byKey(const ValueKey('tr-not-yet')), findsNothing);
+        expect(find.byKey(const ValueKey('tr-offer')), findsOneWidget);
+      }
     });
 
     testWidgets('wi-fi only: waits with a plain line, then goes by itself', (

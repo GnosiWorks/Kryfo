@@ -7,13 +7,18 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import 'package:path/path.dart' as p;
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../desktop/desktop_mode.dart' show onDesktop;
+import '../lock_guard.dart' show lockGuard;
 import '../file_kind.dart';
 import '../file_save.dart';
 import '../l10n/l10n.dart';
 import '../lock_state.dart';
 import '../main.dart' show session;
 import '../open_file.dart';
+import '../picture_apart.dart' show apartViewable, bytesSayApart, kApartExts;
 import '../picture_gate.dart' show arrivedHere, fileMayDecode;
 import '../screens/dev_about_sheet.dart' show devForwardTarget;
 import '../screens/forward_sheet.dart' show pickWordsChat;
@@ -22,18 +27,24 @@ import '../share_files.dart' show SharedCopy;
 import '../sound_player.dart';
 import '../theme.dart';
 import '../voice_format.dart' show isVoiceName;
+import 'apart_viewer.dart' show openApartFile;
 import 'doc_viewer.dart' show kDocViewExts, openDocFile;
+import 'confirm_sheet.dart' show showConfirmSheet;
 import 'file_badge.dart';
 import 'pdf_viewer.dart';
 import 'photo_viewer.dart';
 import 'sound_views.dart' show openSoundPlayer, soundsKept;
+import 'svg_view.dart' show openSvgFile;
+import 'table_viewer.dart' show kTableViewExts, openTableFile;
 import 'text_viewer.dart';
 import 'video_viewer.dart';
 
 export 'file_viewer_parts.dart' show fileHeroTag;
 
 /// kryfo's own viewers
-enum FileView { picture, video, text, pdf, audio, doc }
+// table: a csv or tsv. svg: drawn by kryfo's own reader. apart: a heic or
+// an avif drawn in the parse process
+enum FileView { picture, video, text, pdf, audio, doc, table, svg, apart }
 
 /// the pdf viewer draws with the phone's own renderer, which only android
 /// has. tests turn it on and off
@@ -61,12 +72,19 @@ FileFacts fileFactsOrName(String path, String? name) =>
 /// installer never opens
 FileView? fileViewOf(FileFacts facts) {
   if (facts.installer) return null;
+  // a computer has no decoder for a heic or an avif: never a broken photo,
+  // its card and the way out instead
+  if (onDesktop && kApartExts.contains(facts.ext)) return null;
   if (fileShapeOf(facts) == FileShape.picture) return FileView.picture;
   if (fileShapeOf(facts) == FileShape.video) return FileView.video;
   if (facts.kind == FileKind.pdf) return pdfViewHere ? FileView.pdf : null;
   if (facts.kind == FileKind.audio) {
     return audioViewHere(facts) ? FileView.audio : null;
   }
+  // a heic or an avif shown as a card: drawn apart when tapped
+  if (apartViewable(facts)) return FileView.apart;
+  if (facts.kind == FileKind.picture && facts.ext == 'svg') return FileView.svg;
+  if (kTableViewExts.contains(facts.ext)) return FileView.table;
   if (textViewable(facts.ext)) return FileView.text;
   // a word document: its words and tables in kryfo's own reader
   if (kDocViewExts.contains(facts.ext)) return FileView.doc;
@@ -80,7 +98,8 @@ FileView? fileViewAt(String path, FileFacts facts) {
   if (v == FileView.picture &&
       arrivedHere(path) &&
       !const {'jpg', 'jpeg', 'png', 'gif'}.contains(facts.ext)) {
-    return null;
+    // a heic of theirs: drawn apart, never by a decoder here
+    return apartViewable(facts) ? FileView.apart : null;
   }
   return v;
 }
@@ -88,7 +107,10 @@ FileView? fileViewAt(String path, FileFacts facts) {
 /// the same, told by the file's first bytes: what a tap opens
 Future<FileView?> fileViewFor(String path, FileFacts facts) async {
   final v = fileViewAt(path, facts);
-  if (v == FileView.picture && !await fileMayDecode(path)) return null;
+  if (v == FileView.picture && !await fileMayDecode(path)) {
+    // a heic under a photo's name: drawn apart, or not here at all
+    return await bytesSayApart(path) ? FileView.apart : null;
+  }
   return v;
 }
 
@@ -140,6 +162,36 @@ Future<bool> viewInKryfo(
         heroTag: heroTag,
         size: size,
       );
+    case FileView.table:
+      await openTableFile(
+        context,
+        path: path,
+        name: name,
+        facts: facts,
+        kept: kept,
+        from: from,
+        heroTag: heroTag,
+      );
+    case FileView.svg:
+      await openSvgFile(
+        context,
+        path: path,
+        name: name,
+        facts: facts,
+        kept: kept,
+        from: from,
+        heroTag: heroTag,
+      );
+    case FileView.apart:
+      await openApartFile(
+        context,
+        path: path,
+        name: name,
+        facts: facts,
+        kept: kept,
+        from: from,
+        heroTag: heroTag,
+      );
     case FileView.doc:
       await openDocFile(
         context,
@@ -166,13 +218,74 @@ Future<bool> viewInKryfo(
   return true;
 }
 
+/// where "Open with…" is offered. a phone: as it always was. a computer:
+/// only for a file of the everyday chats (their own media folder), never
+/// for a hidden chat's (its folder goes by number) and never while the
+/// decoy is open: those save, and nothing else
+bool openWithOffered(String? path) {
+  if (!onDesktop) return true;
+  if (path == null || lockState.inDecoy) return false;
+  return p.basename(p.dirname(path)) == 'media';
+}
+
+/// the way out for a file's viewer or menu, or null where it is not offered
+/// ([kept]: theirs in a chat that blocks, which goes to no other app)
+VoidCallback? openWithTap(
+  BuildContext context,
+  String path,
+  String? name, {
+  required bool kept,
+}) => kept || !openWithOffered(path)
+    ? null
+    : () => openFileOutside(context, path, name);
+
+/// the computer's one-time note before the first copy goes outside
+const kOpenOutsideNoteSeen = 'open_outside_note_seen';
+
+/// a test's own answer in place of the note's sheet
+@visibleForTesting
+Future<bool> Function()? outsideNoteForTest;
+
+// true once the person said yes to the note, now or before
+Future<bool> _outsideNoteOk(BuildContext context) async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool(kOpenOutsideNoteSeen) ?? false) return true;
+  if (!context.mounted) return false;
+  final ask = outsideNoteForTest;
+  final bool ok;
+  if (ask != null) {
+    ok = await ask();
+  } else {
+    ok = await showConfirmSheet(
+      context,
+      title: l10n.fileOpenWith,
+      line: l10n.fileCopyOutside,
+      yes: l10n.commonContinue,
+      keep: l10n.commonCancel,
+      rose: false,
+      shutOnLock: lockGuard,
+    );
+  }
+  if (ok) await prefs.setBool(kOpenOutsideNoteSeen, true);
+  return ok;
+}
+
 /// hands [path] to the app the person picks for its kind: never an app
-/// installer, which is saved instead; the share sheet when nothing opens it
+/// installer, which is saved instead; the share sheet when nothing opens it.
+/// a computer: a plain copy in Downloads/Kryfo opened by the default app,
+/// after a one-time note, and only where it is offered (openWithOffered)
 Future<void> openFileOutside(
   BuildContext context,
   String path,
   String? name,
 ) async {
+  if (onDesktop) {
+    if (!openWithOffered(path)) {
+      await saveReceivedFile(context, path, name);
+      return;
+    }
+    if (!await _outsideNoteOk(context) || !context.mounted) return;
+  }
   final opened = await lockState.hold(
     () => openWithAnotherApp(path, name: name),
   );

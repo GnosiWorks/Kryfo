@@ -13,10 +13,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead;
 import 'package:kryfo/widgets/shared_media.dart' show loadShared;
 import 'package:kryfo/album.dart' show AlbumTag;
 import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
+import 'package:kryfo/cover_traffic.dart' show coverDecoyOnNow, kCoverDecoyKey;
 import 'package:kryfo/devices/history_open.dart';
 import 'package:kryfo/drafts.dart'
     show
@@ -75,7 +77,7 @@ import 'pin_flow_fakes.dart'
         vaultPin,
         wipePin;
 
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _m = 'member-only-one';
 const _v = 'visible-plain-row';
 const _r = 'request-from-afar';
@@ -194,6 +196,17 @@ class _Seal implements VaultSeal {
 // ---- signal, the engine and android ----
 
 class _Io implements AppIo {
+  @override
+  Future<({HandleRead read, String? invite})> requestRegistry(
+    String hint,
+  ) async => (read: HandleRead.nobody, invite: null);
+
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async {}
   // nothing here types
   @override
   Future<String> typingSeal(String peer, String plain) =>
@@ -671,6 +684,13 @@ class _Db implements HaloDb {
   }
 
   @override
+  Future<({int at, int to})> fillFileIndex({int batch = 2000}) async =>
+      _hit('fillFileIndex', null, (at: 0, to: 0));
+  @override
+  Future<int?> sizeFileIndex({int after = 0, int limit = 100}) async =>
+      _hit('sizeFileIndex', null, null);
+
+  @override
   Future<List<Map<String, Object?>>> unsentOutbox({
     Set<String> skip = const {},
   }) async => _hit('unsentOutbox', null, [
@@ -811,6 +831,7 @@ class _Db implements HaloDb {
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async => _hit('markDelivered', msgUid, null);
 
   // ---- messages ----
@@ -1786,6 +1807,19 @@ void main() {
         expect(clears.map((c) => c.method), contains('clearOurClip'));
       },
     );
+
+    test('the decoy opening reads its cover switch, the everyday one '
+        'keeps nothing of it', () async {
+      final w = await _World.make();
+      await w.withDecoy();
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(HaloContainer.decoy.key(kCoverDecoyKey), false);
+      await w.app.sessionFor(PinResult.decoy);
+      await _settle();
+      expect(coverDecoyOnNow(HaloContainer.decoy), isFalse);
+      await w.everyday();
+      expect(coverDecoyOnNow(HaloContainer.decoy), isNull);
+    });
   });
 
   group('the lock', () {

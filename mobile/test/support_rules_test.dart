@@ -9,6 +9,7 @@ import 'package:flutter/material.dart' show Locale;
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/handle_lookup.dart' show HandleRead;
 import 'package:kryfo/widgets/in_app_banner.dart' show BannerNote;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/devchat/dev_chat.dart' show devModeOf;
@@ -43,7 +44,7 @@ import 'package:sqflite_sqlcipher/sqflite.dart'
 import 'mem_db.dart';
 
 const _me = 'marios-own-words';
-const _words = 'scare-raven-rare';
+const _words = 'brave-otter-mild';
 // people writing to him, and one of his own contacts
 const _s = 'slow-amber-fox';
 const _t = 'tall-quiet-pine';
@@ -274,6 +275,17 @@ class _Phone extends HaloDb {
 
 // signal and the engine as the receive side reaches them
 class _Io implements AppIo {
+  @override
+  Future<({HandleRead read, String? invite})> requestRegistry(
+    String hint,
+  ) async => (read: HandleRead.nobody, invite: null);
+
+  @override
+  Future<void> retitleRequest(
+    String payload,
+    String title,
+    String body,
+  ) async {}
   // nothing here types
   @override
   Future<String> typingSeal(String peer, String plain) =>
@@ -765,7 +777,113 @@ void main() {
       expect(w.bell.summaries, [startsWith('summary ring 1/1')]);
     });
 
-    test('five before he answers, and a plain stranger two', () async {
+    // as a decline leaves them: parked, the rows gone, the count kept
+    Future<void> declined(_World w, String id) async {
+      final d = await w.phone.open();
+      await d.delete('messages', where: 'peer_id = ?', whereArgs: [id]);
+      await d.update(
+        'contacts',
+        {'archived': 1},
+        where: 'halo_id = ?',
+        whereArgs: [id],
+      );
+    }
+
+    test('a plain stranger he turned away at two gets nothing in with the '
+        'marker', () async {
+      final w = await _World.make();
+      await w.stranger(_r);
+      for (var i = 0; i < 2; i++) {
+        await w.onion(_r, await w.frame('request $i', marked: false));
+      }
+      await declined(w, _r);
+      await w.onion(_r, await w.frame('support now'));
+      const text = 'support again';
+      await w.firstContact(
+        _r,
+        await w.frame(text, from: _r, pow: grindPow(text, powBits)),
+      );
+      expect(w.phone.msgs(_r), isEmpty);
+      expect(w.phone.filed, isNot(contains(_r)));
+      expect(
+        w.phone.mem.rows('held_onion').where((h) => h['peer_id'] == _r),
+        isEmpty,
+      );
+      expect(w.phone.row(_r)!['archived'], 1);
+    });
+
+    test(
+      'a support chat he declined is turned away as any request is',
+      () async {
+        final w = await _World.make();
+        await w.stranger(_s);
+        for (var i = 0; i < 3; i++) {
+          await w.onion(_s, await w.frame('support $i'));
+        }
+        expect(w.phone.msgs(_s), hasLength(3));
+        await declined(w, _s);
+        await w.phone.support.forget(_s);
+        const text = 'support 3';
+        await w.firstContact(
+          _s,
+          await w.frame(text, from: _s, pow: grindPow(text, powBits)),
+        );
+        expect(w.phone.msgs(_s), isEmpty);
+        expect(w.phone.filed, isNot(contains(_s)));
+        expect(
+          w.phone.mem.rows('held_onion').where((h) => h['peer_id'] == _s),
+          isEmpty,
+        );
+      },
+    );
+
+    test('a key he blocked gets nothing in with the marker', () async {
+      final w = await _World.make();
+      await w.phone.person(_r, accepted: 0, blocked: 1);
+      await w.onion(_r, await w.frame('support please'));
+      expect(w.phone.msgs(_r), isEmpty);
+      expect(w.phone.filed, isNot(contains(_r)));
+    });
+
+    test('on his phone a plain stranger turned away at two is dropped on '
+        'first contact too, not filed again', () async {
+      final w = await _World.make();
+      await w.stranger(_r);
+      for (var i = 0; i < 2; i++) {
+        await w.onion(_r, await w.frame('request $i', marked: false));
+      }
+      expect(w.phone.msgs(_r), hasLength(2));
+      // declined: parked, the rows gone, the two kept
+      final d = await w.phone.open();
+      await d.delete('messages', where: 'peer_id = ?', whereArgs: [_r]);
+      await d.update(
+        'contacts',
+        {'archived': 1, 'req_recv': 2},
+        where: 'halo_id = ?',
+        whereArgs: [_r],
+      );
+      const text = 'once more';
+      await w.firstContact(
+        _r,
+        await w.frame(
+          text,
+          marked: false,
+          from: _r,
+          pow: grindPow(text, powBits),
+        ),
+      );
+      expect(w.phone.msgs(_r), isEmpty);
+      expect(
+        w.phone.mem.rows('held_onion').where((h) => h['peer_id'] == _r),
+        isEmpty,
+      );
+      final row = w.phone.mem
+          .rows('contacts')
+          .singleWhere((r) => r['halo_id'] == _r);
+      expect(row['archived'], 1);
+    });
+
+    test('no limit before he answers, and a plain stranger two', () async {
       final w = await _World.make();
       await w.stranger(_s);
       await w.stranger(_r);
@@ -773,14 +891,34 @@ void main() {
         await w.onion(_s, await w.frame('support $i'));
         await w.onion(_r, await w.frame('request $i', marked: false));
       }
-      expect(w.phone.msgs(_s), hasLength(kSupportCap));
+      expect(w.phone.msgs(_s), hasLength(7));
       expect(w.phone.msgs(_r), hasLength(2));
-      // the rest wait, sealed, for the answer
+      // the stranger's rest wait, sealed, for an accept
       final held = [
         for (final h in w.phone.mem.rows('held_onion')) h['peer_id'],
       ];
-      expect(held.where((p) => p == _s), hasLength(2));
+      expect(held.where((p) => p == _s), isEmpty);
       expect(held.where((p) => p == _r), hasLength(5));
+    });
+
+    test('a new person\'s unanswered messages all come as openers, and all '
+        'of them land', () async {
+      // before he answers every message goes to his first-contact address
+      // (routeText), each with its own proof of work
+      final w = await _World.make();
+      for (var i = 0; i < 7; i++) {
+        final text = 'support $i';
+        await w.firstContact(
+          _s,
+          await w.frame(text, from: _s, pow: grindPow(text, powBits)),
+        );
+      }
+      expect(w.phone.filed, {_s});
+      expect(
+        [for (final m in w.phone.msgs(_s)) m['plaintext']],
+        [for (var i = 0; i < 7; i++) 'support $i'],
+      );
+      expect(w.app.pendingCount, 0);
     });
 
     test('a message brings a done chat back', () async {
@@ -1050,13 +1188,13 @@ void main() {
       expect(await w.app.answerSupport(_s), isFalse);
     });
 
-    test('what the cap held opens with it', () async {
+    test('nothing waits for his answer', () async {
       final w = await _World.make();
       await w.stranger(_s);
       for (var i = 0; i < 6; i++) {
         await w.onion(_s, await w.frame('m$i'));
       }
-      expect(w.phone.msgs(_s), hasLength(kSupportCap));
+      expect(w.phone.msgs(_s), hasLength(6));
       await w.app.answerSupport(_s);
       await _settle();
       expect(w.phone.msgs(_s), hasLength(6));

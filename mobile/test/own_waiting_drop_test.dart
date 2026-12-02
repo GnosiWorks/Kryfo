@@ -86,8 +86,10 @@ class _Told extends OwnSync {
     int ident,
     String kind,
     OwnChat? chat,
-    Map<String, Object?> a,
-  ) async => true;
+    Map<String, Object?> a, {
+    OwnPeer? only,
+    OwnPeer? except,
+  }) async => true;
 
   @override
   Future<bool> forward(

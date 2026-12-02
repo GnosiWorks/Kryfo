@@ -9,7 +9,9 @@ import 'back_on_top.dart';
 import 'desktop/title_bar.dart';
 import 'l10n/app_localizations.dart';
 import 'lock_layer.dart';
+import 'lock_state.dart' show lockState;
 import 'theme.dart';
+import 'widgets/side_band.dart';
 
 MaterialApp haloAppShell({
   required GlobalKey<NavigatorState> navigatorKey,
@@ -43,27 +45,52 @@ MaterialApp haloAppShell({
     // one place for the two accessibility settings everything else should
     // obey. up to 2x, the largest android offers; display type keeps its
     // own caps
-    builder: (ctx, child) {
-      final mq = MediaQuery.of(ctx);
-      windowTitleDark(!HaloColors.isLight);
-      // bar icons by theme, for screens without an app bar. read again on
-      // every theme switch, as the whole app rebuilds then
-      return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: haloOverlayStyle(underNav: mq.viewPadding.bottom > 0),
-        child: MediaQuery(
-          data: mq.copyWith(
-            textScaler: mq.textScaler.clamp(
-              minScaleFactor: 0.85,
-              maxScaleFactor: 2.0,
+    // on a computer the window's own bar sits over all of it, the lock too
+    builder: (_, child) => deskFramed(
+      watch: lockState,
+      plain: () => lockState.locked,
+      Builder(
+        builder: (ctx) {
+          final mq = MediaQuery.of(ctx);
+          windowTitleDark(!HaloColors.isLight);
+          // bar icons by theme, for screens without an app bar. read again on
+          // every theme switch, as the whole app rebuilds then
+          // a cutout or the buttons at a side (on its side, edge to edge):
+          // everything stays clear of them, with the page colour behind, or
+          // the black of a viewer in front. always in the tree, so a turn
+          // keeps every state
+          final side = EdgeInsets.only(
+            left: mq.padding.left,
+            right: mq.padding.right,
+          );
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: haloOverlayFor(ctx),
+            child: SideBandPaint(
+              page: HaloColors.surface,
+              side: side,
+              child: Padding(
+                padding: side,
+                child: MediaQuery(
+                  data: mq
+                      .removePadding(removeLeft: true, removeRight: true)
+                      .removeViewPadding(removeLeft: true, removeRight: true)
+                      .copyWith(
+                        textScaler: mq.textScaler.clamp(
+                          minScaleFactor: 0.85,
+                          maxScaleFactor: 2.0,
+                        ),
+                      ),
+                  // the lock sits here, above the navigator, so it covers
+                  // every screen, sheet, menu and toast. nothing may go
+                  // between this MediaQuery and the lock.
+                  child: lock(child ?? const SizedBox.shrink()),
+                ),
+              ),
             ),
-          ),
-          // the lock sits here, above the navigator, so it covers every
-          // screen, sheet, menu and toast. nothing may go between this
-          // MediaQuery and the lock.
-          child: lock(child ?? const SizedBox.shrink()),
-        ),
-      );
-    },
+          );
+        },
+      ),
+    ),
     // one scroll feel everywhere: ios-style rubber-band on every platform,
     // no stretch-glow
     scrollBehavior: const HaloScrollBehavior(),

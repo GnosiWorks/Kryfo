@@ -22,6 +22,7 @@ import '../profile_photo.dart' show photoAddOffered, photoBook;
 import '../widgets/face_view.dart';
 import '../widgets/photo_sheet.dart';
 import '../supporter.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/tier_mark.dart';
 import '../widgets/kryfo_avatar.dart';
 import 'settings_screen.dart';
@@ -30,14 +31,20 @@ import 'tip_screen.dart';
 import 'my_kryfo_screen.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/motion.dart' show haloRoute, kHouseCurve, kHouseTime;
+import '../widgets/chat_parts.dart' show GrowSwap;
+import 'handle_screen.dart' show HandleScreen;
 import '../widgets/copied_mark.dart';
 import '../widgets/halo_rows.dart';
+import '../widgets/key_ring.dart' show hoverWash;
 import '../widgets/press_scale.dart';
 import '../widgets/unfold.dart';
 import '../l10n/l10n.dart';
 import '../wide/wide_pane.dart';
 import '../wide/read_width.dart' show DeskPage;
 import '../widgets/entrance.dart';
+import '../share_offline/desk/desk_screens.dart' show openDeskShare;
+import '../share_offline/share_pick_screen.dart'
+    show openShareKryfo, shareReady, warmSharePack;
 
 class ProfileScreen extends StatefulWidget {
   final VoidCallback? onOpenSupport;
@@ -50,13 +57,14 @@ class _ProfileScreenState extends State<ProfileScreen>
     with TickerProviderStateMixin {
   SupporterTier _tier = SupporterTier.none;
   bool _showSelf = false;
+  // turned on here: the badge by my name draws itself once
+  bool _drawPill = false;
   bool _share = false;
   // bumped on each copy, so its row shows a tick for a moment
   int _idCopies = 0;
   int _onionCopies = 0;
 
   late final AnimationController _intro;
-  late final AnimationController _pulse;
   final _entrance = Entrance();
 
   @override
@@ -66,12 +74,9 @@ class _ProfileScreenState extends State<ProfileScreen>
       vsync: this,
       duration: const Duration(milliseconds: 700),
     );
-    // the badge glows a few times when it is shown, then rests
-    _pulse = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1800),
-    );
     _loadBadge();
+    // whether this phone has a file it may hand out offline
+    if (!onDesktop) warmSharePack();
     // a tip or a restore while this screen is up shows here at once
     badgeMoves.addListener(_loadBadge);
   }
@@ -88,7 +93,6 @@ class _ProfileScreenState extends State<ProfileScreen>
     badgeMoves.removeListener(_loadBadge);
     _entrance.dispose();
     _intro.dispose();
-    _pulse.dispose();
     super.dispose();
   }
 
@@ -102,14 +106,6 @@ class _ProfileScreenState extends State<ProfileScreen>
       _showSelf = self;
       _share = share;
     });
-    _glow();
-  }
-
-  void _glow() {
-    if (_tier == SupporterTier.none || !mounted) return;
-    if (MediaQuery.disableAnimationsOf(context)) return;
-    // three pulses out and back, ending where it started
-    _pulse.repeat(reverse: true, count: 6);
   }
 
   void _copy(String text, String what, {bool onion = false}) {
@@ -155,10 +151,12 @@ class _ProfileScreenState extends State<ProfileScreen>
           style: HaloType.serif(size: 18, italic: true, color: HaloColors.text),
         ),
         actions: [
-          IconButton(
-            tooltip: l10n.commonSettings,
-            icon: Icon(Icons.settings_outlined, color: HaloColors.text2),
-            onPressed: () => deskPush(context, haloRoute(SettingsScreen())),
+          // 6 in from the end: the round keeps about 8 px off the edge
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: kGearInset),
+            child: _GearButton(
+              onPressed: () => deskPush(context, haloRoute(SettingsScreen())),
+            ),
           ),
         ],
       ),
@@ -186,7 +184,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             id.isEmpty ? '...' : id,
                             style: HaloType.mono(
                               size: 16,
-                              color: HaloColors.amberText,
+                              color: HaloColors.warm,
                             ),
                           ),
                         ),
@@ -216,6 +214,23 @@ class _ProfileScreenState extends State<ProfileScreen>
                             ),
                           ),
                         ],
+                        // the @name: offered while there is none, the way to
+                        // it once held. not in the decoy or on a linked device
+                        if (!linkedRole && !appState.inDecoyView)
+                          ListenableBuilder(
+                            listenable: appState,
+                            builder: (context, _) => GrowSwap(
+                              alignment: Alignment.topCenter,
+                              child: _NameRow(
+                                key: ValueKey(appState.myHandle ?? ''),
+                                handle: appState.myHandle,
+                                onTap: () => deskPush(
+                                  context,
+                                  haloRoute(const HandleScreen()),
+                                ),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -238,7 +253,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                               padding: const EdgeInsets.all(14),
                               child: Row(
                                 children: [
-                                  _badgePill(_tier, glow: true),
+                                  _badgePill(_tier),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
@@ -260,8 +275,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                               toggled: _showSelf,
                               onTap: () {
                                 final v = !_showSelf;
-                                setState(() => _showSelf = v);
-                                if (v) _glow();
+                                setState(() {
+                                  _showSelf = v;
+                                  if (v) _drawPill = true;
+                                });
                                 saveShowBadgeSelf(v, session.container);
                               },
                             ),
@@ -285,28 +302,44 @@ class _ProfileScreenState extends State<ProfileScreen>
                 ),
 
                 // the code, the invite and adding are the phone's on a
-                // linked device
-                if (!linkedRole) ...[
+                // linked device. a linked computer keeps share kryfo
+                // offline: the app file holds nothing private
+                if (!linkedRole || onDesktop) ...[
                   _reveal(3, _Section(l10n.profileShareConnect)),
                   // the same rows as settings: one surface, a tile per row
                   _reveal(
                     3,
-                    HaloGroup(
-                      children: [
-                        HaloRow(
-                          icon: Icons.qr_code_2_outlined,
-                          label: l10n.profileMyKryfoCode,
-                          onTap: () => deskPush(
-                            context,
-                            haloRoute(const MyKryfoScreen()),
-                          ),
-                        ),
-                        HaloRow(
-                          icon: Icons.person_add_outlined,
-                          label: l10n.profileAddContact,
-                          onTap: () => showAddContact(context),
-                        ),
-                      ],
+                    ValueListenableBuilder<bool>(
+                      valueListenable: shareReady,
+                      builder: (context, ready, _) => HaloGroup(
+                        children: [
+                          if (!linkedRole) ...[
+                            HaloRow(
+                              icon: Icons.qr_code_2_outlined,
+                              label: l10n.profileMyKryfoCode,
+                              onTap: () => deskPush(
+                                context,
+                                haloRoute(const MyKryfoScreen()),
+                              ),
+                            ),
+                            HaloRow(
+                              icon: Icons.person_add_outlined,
+                              label: l10n.profileAddContact,
+                              onTap: () => showAddContact(context),
+                            ),
+                          ],
+                          // the decoy hands nothing out
+                          if ((ready || onDesktop) && !appState.inDecoyView)
+                            HaloRow(
+                              icon: Icons.wifi_rounded,
+                              label: l10n.shareOfflineRow,
+                              hint: l10n.shareOfflineRowHint,
+                              onTap: () => onDesktop
+                                  ? openDeskShare(context)
+                                  : openShareKryfo(context),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -494,7 +527,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               child: Text(
                 id,
                 textAlign: TextAlign.center,
-                style: HaloType.mono(size: 16, color: HaloColors.amberText),
+                style: HaloType.mono(size: 16, color: HaloColors.warm),
               ),
             ),
             // the pill pops in on the house curve and out again
@@ -503,8 +536,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                 duration: MediaQuery.disableAnimationsOf(context)
                     ? Duration.zero
                     : kHouseTime,
+                // off: it fades out quickly
+                reverseDuration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 150),
                 switchInCurve: kHouseCurve,
-                switchOutCurve: Curves.easeInCubic,
+                switchOutCurve: Curves.easeIn,
                 transitionBuilder: (c, a) => FadeTransition(
                   opacity: a,
                   child: ScaleTransition(scale: a, child: c),
@@ -513,7 +550,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     ? Padding(
                         key: const ValueKey('pill'),
                         padding: const EdgeInsetsDirectional.only(start: 8),
-                        child: _badgePill(_tier, glow: true),
+                        child: _badgePill(_tier, reveal: _drawPill),
                       )
                     : const SizedBox.shrink(key: ValueKey('none')),
               ),
@@ -524,48 +561,8 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  Widget _badgePill(SupporterTier t, {bool glow = false}) {
-    final pill = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: HaloColors.amberSoft,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: HaloColors.amber.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TierMark(tier: t, color: HaloColors.amberText, size: 10),
-          const SizedBox(width: 4),
-          Text(
-            tierLabel(t),
-            style: HaloType.mono(size: 10, color: HaloColors.amberText),
-          ),
-        ],
-      ),
-    );
-    if (!glow) return pill;
-    return AnimatedBuilder(
-      animation: _pulse,
-      builder: (_, child) {
-        final g = 0.25 + (_pulse.value * 0.45);
-        return Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: HaloColors.amber.withValues(alpha: g * 0.5),
-                blurRadius: 8 + (_pulse.value * 8),
-                spreadRadius: -2,
-              ),
-            ],
-          ),
-          child: child,
-        );
-      },
-      child: pill,
-    );
-  }
+  Widget _badgePill(SupporterTier t, {bool reveal = false}) =>
+      SupporterChip(tier: t, label: tierLabel(t), reveal: reveal);
 }
 
 // one copyable line: the whole row takes the tap, tints while pressed and
@@ -617,6 +614,71 @@ class _CopyRowState extends State<_CopyRow> {
           ),
         ),
       ),
+    );
+  }
+}
+
+// the @name in the identity card, under a hairline: amber words that offer
+// one, or the @name held and a way to its page
+class _NameRow extends StatelessWidget {
+  final String? handle;
+  final VoidCallback onTap;
+  const _NameRow({super.key, required this.handle, required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    final h = handle;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Container(height: 0.5, color: HaloColors.line),
+        ),
+        PressScale(
+          scale: 0.99,
+          onTap: onTap,
+          label: h == null ? l10n.nameOfferTitle : ltr('@$h'),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 12, 13),
+            child: Row(
+              children: [
+                Icon(
+                  h == null ? Icons.badge : Icons.alternate_email,
+                  size: 21,
+                  color: HaloColors.amber,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        h == null ? l10n.nameOfferTitle : ltr('@$h'),
+                        style: h == null
+                            ? HaloType.sans(
+                                size: 15,
+                                weight: FontWeight.w600,
+                                color: HaloColors.amberText,
+                              )
+                            : HaloType.mono(size: 14, color: HaloColors.text),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        h == null ? l10n.nameOfferLine : l10n.nameOfferYours,
+                        style: HaloType.sans(
+                          size: 12.5,
+                          color: HaloColors.text,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right, size: 20, color: HaloColors.text2),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -690,10 +752,11 @@ class _SupportCard extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: HaloType.sans(
-                  size: 14.5,
-                  weight: FontWeight.w600,
+                style: HaloType.serif(
+                  size: 16,
+                  weight: FontWeight.w500,
                   color: HaloColors.text,
+                  height: 1.25,
                 ),
               ),
             ),
@@ -716,6 +779,43 @@ class _Section extends StatelessWidget {
         label,
         style: HaloType.mono(size: 10, color: HaloColors.text),
       ),
+    );
+  }
+}
+
+/// the settings gear's round ground on a touch screen, and its glyph
+const kGearRound = 44.0;
+const kGearIcon = 28.0;
+
+/// how far the gear sits in from the bar's end
+const kGearInset = 6.0;
+
+/// the header's gear in the words' full colour on a soft round, like a
+/// header button. the box around it keeps the plain icon button's 48, so
+/// the bar keeps its height: a 44 round on a touch screen, 40 under a
+/// computer's compact density
+class _GearButton extends StatelessWidget {
+  final VoidCallback onPressed;
+  const _GearButton({required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    final d = Theme.of(context).visualDensity.baseSizeAdjustment.dx;
+    final ink = HaloColors.text;
+    return IconButton(
+      tooltip: l10n.commonSettings,
+      iconSize: kGearIcon,
+      padding: EdgeInsets.zero,
+      style: IconButton.styleFrom(
+        fixedSize: Size.square(kGearRound + d / 2),
+        backgroundColor: HaloColors.surface3,
+        foregroundColor: ink,
+        highlightColor: ink.withValues(alpha: 0.12),
+        hoverColor: hoverWash(),
+        focusColor: ink.withValues(alpha: 0.12),
+      ),
+      icon: Icon(Icons.settings_outlined, color: ink),
+      onPressed: onPressed,
     );
   }
 }

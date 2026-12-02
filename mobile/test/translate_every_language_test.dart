@@ -29,6 +29,7 @@ const said = {
   'en':
       'Hello, how are you? I will come to your house tomorrow evening after work.',
   'ar': 'مرحبا، كيف حالك؟ سأزورك غدا في المساء بعد العمل.',
+  'bn': 'হ্যালো, তুমি কেমন আছো? আমি কাল সন্ধ্যায় কাজের পরে তোমার বাড়িতে আসব।',
   'de':
       'Hallo, wie geht es dir? Ich komme morgen Abend nach der Arbeit zu dir nach Hause.',
   'es':
@@ -40,12 +41,15 @@ const said = {
   'id':
       'Halo, apa kabar? Besok malam saya akan datang ke rumah kamu setelah bekerja.',
   'it': 'Ciao, come stai? Domani sera verrò a casa tua dopo il lavoro.',
+  'ja': 'こんにちは、元気ですか？明日の夜、仕事の後であなたの家に行きます。',
+  'ko': '안녕하세요, 잘 지내세요? 내일 저녁에 일이 끝나고 당신 집에 갈게요.',
   'pl': 'Cześć, jak się masz? Jutro wieczorem przyjdę do ciebie po pracy.',
   'pt':
       'Olá, como você está? Amanhã à noite eu vou à sua casa depois do trabalho.',
   'ru': 'Привет, как у тебя дела? Я приду к тебе домой завтра вечером после работы.',
   'tr': 'Merhaba, nasılsın? Yarın akşam işten sonra senin evine geleceğim.',
   'uk': 'Привіт, як твої справи? Я прийду до тебе додому завтра ввечері після роботи.',
+  'ur': 'ہیلو، آپ کیسے ہیں؟ میں کل شام کام کے بعد آپ کے گھر آؤں گا۔',
   'vi':
       'Xin chào, bạn có khỏe không? Tối mai tôi sẽ đến nhà bạn sau khi làm việc.',
   'zh': '你好，你今天怎么样？我明天晚上下班以后去你家。',
@@ -57,7 +61,10 @@ const _hant = '你好，你今天怎麼樣？我明天晚上下班以後去你�
 bool _inScript(String lang, String s) {
   bool any(int lo, int hi) => s.runes.any((r) => r >= lo && r <= hi);
   return switch (lang) {
-    'ar' || 'fa' => any(0x0600, 0x06ff),
+    'ar' || 'fa' || 'ur' => any(0x0600, 0x06ff),
+    'bn' => any(0x0980, 0x09ff),
+    'ja' => any(0x3040, 0x30ff),
+    'ko' => any(0xac00, 0xd7af),
     'ru' || 'uk' => any(0x0400, 0x04ff),
     'hi' => any(0x0900, 0x097f),
     'zh' || 'zh_hant' => any(0x4e00, 0x9fff),

@@ -23,6 +23,7 @@ import 'main.dart'
         session,
         sessionQuiet,
         updateGetOnIsolate,
+        pcUpdateGetOnIsolate,
         AppStateRoute;
 import 'store.dart' show kPlayBuild;
 import 'widgets/motion.dart' show TorStatus;
@@ -142,25 +143,33 @@ String? verifiedVersion(String body, String sigText, String pubKeyB64) {
 String updatePageFor(String lang, {required bool desktop}) =>
     desktop ? '${downloadPageFor(lang)}#computer' : downloadPageFor(lang);
 
-String downloadPageFor(String lang) {
-  const folders = {
-    'de',
-    'fr',
-    'es',
-    'pt',
-    'it',
-    'ru',
-    'uk',
-    'tr',
-    'zh',
-    'vi',
-    'id',
-    'fa',
-    'ar',
-  };
-  if (lang == 'zh_Hant') return 'https://kryfo.app/zh-hant/download';
-  if (folders.contains(lang)) return 'https://kryfo.app/$lang/download';
-  return 'https://kryfo.app/download';
+String downloadPageFor(String lang) =>
+    _sitePageFor(lang, 'download', _downloadFolders);
+
+const _downloadFolders = {
+  'de',
+  'fr',
+  'es',
+  'pt',
+  'it',
+  'ru',
+  'uk',
+  'tr',
+  'zh',
+  'vi',
+  'id',
+  'fa',
+  'ar',
+};
+
+/// the threat page is in all 16 of the site's languages
+String threatPageFor(String lang) =>
+    _sitePageFor(lang, 'threat', const {..._downloadFolders, 'hi', 'pl'});
+
+String _sitePageFor(String lang, String page, Set<String> folders) {
+  if (lang == 'zh_Hant') return 'https://kryfo.app/zh-hant/$page';
+  if (folders.contains(lang)) return 'https://kryfo.app/$lang/$page';
+  return 'https://kryfo.app/$page';
 }
 
 const _platform = MethodChannel('halo/platform');
@@ -394,11 +403,16 @@ const _torLive = {
 };
 
 UpdateNotice _live() => UpdateNotice(
-  get: updateGetOnIsolate,
+  // a computer in balanced asks kryfo.app straight, as its other lanes do
+  get: onDesktop ? pcUpdateGetOnIsolate : updateGetOnIsolate,
   torUp: () =>
       !haloWiping &&
-      _torLive.contains(appState.torStatus) &&
-      !engine.torPaused(),
+      // balanced: once a relay answered on this route, so the net is there
+      ((onDesktop &&
+              appState.sendMode != 'private' &&
+              appState.online &&
+              appState.relayUpAt != null) ||
+          (_torLive.contains(appState.torStatus) && !engine.torPaused())),
   quiet: () => sessionQuiet,
   container: () => session.container,
   playBuild: kPlayBuild,

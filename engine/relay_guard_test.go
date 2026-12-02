@@ -285,10 +285,14 @@ func TestEventsAreRememberedOnceHandedOver(t *testing.T) {
 	}
 	cancel2()
 
+	// a runner can join the socket of the one before it while that one is
+	// still let go, so a new start shows as a window read again, not as a
+	// new socket
+	read := relay.windowsRead(rcv)
 	ctx3, cancel3 := context.WithCancel(context.Background())
 	defer cancel3()
 	go nostrSubscribeRunner(ctx3, tag, mainPair(peer.pub), rcv)
-	waitFor(t, "the relay was asked again", 10*time.Second, func() bool { return len(relay.snapshot()) >= 3 })
+	waitFor(t, "the relay was asked again", 10*time.Second, func() bool { return relay.windowsRead(rcv) > read })
 	time.Sleep(time.Second)
 	if n := inboxLen(); n != 0 {
 		t.Fatalf("%d events handed over twice", n)

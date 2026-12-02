@@ -28,6 +28,10 @@
 #                             goes to out/rc/, every file named -rc, its
 #                             version name <version>-rc. verify it with
 #                             HALO_BUILD_NAME=<version>-rc ./verify.sh
+#   ./release.sh --sums-key <stick>/kryfo-sums.key
+#                             sign the sum files with the sums key on its
+#                             offline stick (asks its passphrase). no key
+#                             is ever read from a default place
 set -e
 cd "$(dirname "$0")"
 
@@ -37,14 +41,16 @@ REF=HEAD
 SIGN=1
 MODE=
 RC=
+SUMSKEY=
 while [ $# -gt 0 ]; do
   case "$1" in
     --rc) RC=1; shift ;;
+    --sums-key) SUMSKEY="${2:-}"; shift 2 ;;
     --ref) REF="$2"; shift 2 ;;
     --unsigned) SIGN=; shift ;;
     --fetch) MODE=fetch; shift ;;
     --offline) MODE=offline; shift ;;
-    -h|--help) sed -n '2,27p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,31p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -363,10 +369,27 @@ if [ -n "$RC" ]; then
 else
   # SHA256SUMS now; run it again once the windows and linux files are in $OUT
   version=$(git -C "$REPO" show "$COMMIT:mobile/pubspec.yaml" | sed -n 's/^version: *\([^+ ]*\).*/\1/p')
+  # the sums key only from the stick path given, its passphrase only at
+  # the prompt: never a file in the tree or the home folder
+  unset KRYFO_SUMS_KEY_PASS
+  if [ -n "$SUMSKEY" ]; then
+    export KRYFO_SUMS_KEY="$SUMSKEY"
+  else
+    unset KRYFO_SUMS_KEY
+    echo "no --sums-key: SHA256SUMS goes out unsigned" >&2
+  fi
   ./sums.sh "$OUT" "$version"
 fi
 echo
 echo "these are the release. attach them, the shim's source tarball and"
-echo "SHA256SUMS to the github release."
+echo "SHA256SUMS (and SHA256SUMS.sig) to the github release."
+if [ -z "$RC" ]; then
+  echo "then put the windows installer and the linux tarball in $OUT and sign"
+  echo "all three sum files again (asks the sums key's passphrase):"
+  echo "  KRYFO_SUMS_KEY=<stick>/kryfo-sums.key ./sums.sh $OUT $version"
+  echo "then unplug the stick."
+  echo "the computers update only from SHA256SUMS-windows.sig and -linux.sig:"
+  echo "attach them with their sums."
+fi
 echo "to have someone else confirm them, or to check them later:"
 echo "  ${BUILD_NAME:+HALO_BUILD_NAME=$BUILD_NAME }./verify.sh --ref $REF $OUT/app-*-release*.apk"

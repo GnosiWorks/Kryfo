@@ -1,9 +1,110 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the app stays portrait. the camera reads which way up the phone is held
-// from the accelerometer instead, to turn its icons and its captures
-import 'package:flutter/services.dart';
+// a phone stays portrait; a tablet turns with the device and lays out wide
+// in landscape. the camera stays portrait and reads which way up the device
+// is held from the accelerometer instead, to turn its icons and captures
+import 'dart:async';
 
-const appOrientations = [DeviceOrientation.portraitUp];
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+/// a screen this many dp across its short side is a tablet's. the same line
+/// as Turn.kt, which turns a tablet's screen before dart runs
+const kTabletSide = 600.0;
+
+/// whether a screen may be a tablet's at all: the android app sets it in
+/// main. a plain flag, as onDesktop is: tests of the phone run at the test
+/// screen's 800x600 and stay phones
+bool tabletsTurn = false;
+
+/// a screen [size] dp big is a tablet's
+bool tabletSized(Size size) => tabletsTurn && size.shortestSide >= kTabletSide;
+
+const _phone = [DeviceOrientation.portraitUp];
+// all four: android's full user, which keeps to the rotation lock
+const _tablet = [
+  DeviceOrientation.portraitUp,
+  DeviceOrientation.landscapeLeft,
+  DeviceOrientation.portraitDown,
+  DeviceOrientation.landscapeRight,
+];
+
+/// the sides the app takes on a screen [size] dp big
+List<DeviceOrientation> orientationsFor(Size size) =>
+    tabletSized(size) ? _tablet : _phone;
+
+Size? _screen() {
+  final views = WidgetsBinding.instance.platformDispatcher.views;
+  if (views.isEmpty) return null;
+  final v = views.first;
+  if (v.physicalSize.isEmpty || v.devicePixelRatio <= 0) return null;
+  return v.physicalSize / v.devicePixelRatio;
+}
+
+/// the sides the app takes on the screen it is on, the phone's while the
+/// screen has no size yet
+List<DeviceOrientation> get appOrientations {
+  final s = _screen();
+  return s == null ? _phone : orientationsFor(s);
+}
+
+// cameras holding the screen upright: one may open over another, and each
+// lets go once
+int _holds = 0;
+
+/// whether something holds the screen upright now
+bool get orientationHeld => _holds > 0;
+
+/// the screen upright until [letGoUpright], whatever the device
+void holdUpright() {
+  _holds++;
+  unawaited(SystemChrome.setPreferredOrientations(_phone));
+}
+
+/// asked again on return while held: a screen made again starts from the
+/// app's own sides
+void reaskUpright() {
+  if (_holds > 0) {
+    unawaited(SystemChrome.setPreferredOrientations(_phone));
+  }
+}
+
+/// one hold less; the last gives the app's sides back
+void letGoUpright() {
+  if (_holds == 0) return;
+  _holds--;
+  if (_holds == 0) askAppOrientations(again: true);
+}
+
+List<DeviceOrientation>? _asked;
+
+/// asks android for the sides the app takes, once the screen has a size (a
+/// tablet asked too early would be held upright) and only when they changed,
+/// as a fold opening does. [again]: ask whatever was asked before
+void askAppOrientations({bool again = false}) {
+  if (orientationHeld) return;
+  final s = _screen();
+  if (s == null) return;
+  final o = orientationsFor(s);
+  if (!again && listEquals(o, _asked)) return;
+  _asked = o;
+  // not awaited: with no activity attached it never answers
+  unawaited(SystemChrome.setPreferredOrientations(o));
+}
+
+/// asks again whenever the screen's size changes
+class OrientationAsk with WidgetsBindingObserver {
+  const OrientationAsk();
+  @override
+  void didChangeMetrics() => askAppOrientations();
+
+  // a screen made again over the running engine starts from Turn.kt:
+  // dart's word stands
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) askAppOrientations(again: true);
+  }
+}
 
 const _tilt = EventChannel('kryfo/tilt');
 

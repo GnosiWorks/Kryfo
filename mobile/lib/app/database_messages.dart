@@ -106,6 +106,11 @@ mixin _MessageRows {
         whereArgs: [peerId],
       );
     }
+    // ours to them counts while they have not answered; a word of theirs,
+    // in a group too, ends it
+    if (direction == 'in' || groupId == null || groupId.isEmpty) {
+      await noteRequestRow(db, peerId, direction);
+    }
   }
 
   /// a file of this phone's own in the chat with [peerId], kept in the
@@ -159,6 +164,7 @@ mixin _MessageRows {
       });
     });
     if (id == null) return false;
+    await noteRequestRow(db, peerId, 'out');
     try {
       await indexSearchRow(db, id, {'plaintext': '', 'file_name': fileName});
     } catch (e) {
@@ -452,8 +458,9 @@ mixin _MessageRows {
       orderBy: _kNewestFirst,
       limit: 500,
     );
+    // the saved list shows no spoiler's words
     return [
-      for (final r in rows)
+      for (final r in await maskSpoilerRows(db, rows))
         if (!burnWaitsRow(r)) r,
     ];
   }
@@ -516,6 +523,18 @@ mixin _MessageRows {
       where: 'msg_uid = ? AND sticker IS NULL$only',
       whereArgs: args,
     );
+    // an edit carries plain words: the old formatting does not fit them
+    // (format_rows.dart makes the table on first use)
+    try {
+      // only the edited row's: another sender's twin of the uid keeps its own
+      await db.delete(
+        'msg_format',
+        where: from == null ? 'msg_uid = ?' : 'msg_uid = ? AND sender = ?',
+        whereArgs: [msgUid, ?from],
+      );
+    } catch (_) {
+      // a store without the table yet has nothing to drop
+    }
     // an opener that goes again goes as it reads now
     await db.update(
       'opener_again',
@@ -889,26 +908,27 @@ mixin _MessageRows {
     );
   }
 
-  // the newest 1:1 row per peer in the chat's order, for the home list,
+  // the newest 1:1 row per person in the chat's order, for the home list,
   // which refreshes after every send. the burn columns say a timed one
-  // still waits to be read (burnWaitsRow)
+  // still waits to be read (burnWaitsRow). one look per contact row on
+  // idx_messages_peer_written: home lists contacts only, and a distinct
+  // over every 1:1 message walked the whole table
   Future<Map<String, Map<String, Object?>>> lastMessages() async {
     final db = await open();
     final rows = await db.rawQuery('''
       SELECT m.peer_id, m.direction, m.plaintext, m.media_path, m.file_name,
              m.sent_at, m.written_at, m.sticker, m.burn_secs, m.burn_at,
-             m.burn_unseen
-      FROM messages m
-      WHERE m.id IN (
-        SELECT (
-          SELECT y.id FROM messages y
-          WHERE y.peer_id = p.peer_id AND y.group_id IS NULL
-          ORDER BY y.written_at DESC, y.id DESC LIMIT 1
-        )
-        FROM (SELECT DISTINCT peer_id FROM messages WHERE group_id IS NULL) p
+             m.burn_unseen, m.msg_uid, m.group_id
+      FROM contacts c
+      JOIN messages m ON m.id = (
+        SELECT y.id FROM messages y
+        WHERE y.peer_id = c.halo_id AND y.group_id IS NULL
+        ORDER BY y.written_at DESC, y.id DESC LIMIT 1
       )
     ''');
-    return {for (final r in rows) r['peer_id'] as String: r};
+    // the line on home shows no spoiler's words
+    final shown = await maskSpoilerRows(db, rows);
+    return {for (final r in shown) r['peer_id'] as String: r};
   }
 
   // the newest row per group, for its row on home: who wrote it and what.
@@ -918,7 +938,7 @@ mixin _MessageRows {
     final rows = await db.rawQuery('''
       SELECT m.group_id, m.peer_id, m.direction, m.plaintext, m.media_path,
              m.file_name, m.sent_at, m.written_at, m.sticker, m.burn_secs,
-             m.burn_at, m.burn_unseen, m.poll
+             m.burn_at, m.burn_unseen, m.poll, m.msg_uid
       FROM messages m
       WHERE m.id IN (
         SELECT (
@@ -930,62 +950,8 @@ mixin _MessageRows {
               WHERE group_id IS NOT NULL) g
       )
     ''');
-    return {for (final r in rows) r['group_id'] as String: r};
-  }
-
-  // what a 1:1 chat shared, newest first: its photos, files, voice notes and
-  // messages with a link, with only what the shared lists draw. three narrow
-  // queries rather than one pass over every message. a timed one not read
-  // yet is left out: it shows in the thread alone, where reading it starts
-  // its clock
-  Future<List<Map<String, Object?>>> mediaFor(String peerId) async {
-    final db = await open();
-    const cols = [
-      'id',
-      'media_path',
-      'file_path',
-      'file_name',
-      'secure',
-      'direction',
-      'sent_at',
-      'msg_uid',
-      'plaintext',
-      'preview',
-      'burn_secs',
-      'burn_at',
-      'burn_unseen',
-      'spoiler',
-    ];
-    const chat = 'peer_id = ? AND group_id IS NULL';
-    final parts = await Future.wait([
-      db.query(
-        'messages',
-        columns: cols,
-        where: '$chat AND media_path IS NOT NULL AND media_path != ?',
-        whereArgs: [peerId, ''],
-      ),
-      db.query(
-        'messages',
-        columns: cols,
-        where: '$chat AND file_name IS NOT NULL',
-        whereArgs: [peerId],
-      ),
-      db.query(
-        'messages',
-        columns: cols,
-        where: '$chat AND plaintext LIKE ?',
-        whereArgs: [peerId, '%://%'],
-      ),
-    ]);
-    final byId = <int, Map<String, Object?>>{
-      for (final part in parts)
-        for (final r in part) r['id'] as int: r,
-    };
-    final ids = byId.keys.toList()..sort((a, b) => b.compareTo(a));
-    return [
-      for (final id in ids)
-        if (!burnWaitsRow(byId[id]!)) byId[id]!,
-    ];
+    final shown = await maskSpoilerRows(db, rows);
+    return {for (final r in shown) r['group_id'] as String: r};
   }
 
   /// the files that came or went lately, any chat in this container, the

@@ -4,14 +4,17 @@
 import 'history_copy_screen.dart';
 import 'saved_screen.dart';
 import 'transport_screen.dart';
+import '../contact_name.dart' show shownName;
 import '../widgets/desk_menu.dart';
-import '../widgets/link_wait_strip.dart';
+import '../devices/link_check.dart' show LinkCheckStage, linkCheck;
+import '../widgets/link_check_pill.dart';
 import '../widgets/press_scale.dart';
 import '../widgets/entrance.dart';
 import '../widgets/ease_size.dart' show EaseSize;
 import '../widgets/stagger_in.dart';
 import 'requests_screen.dart';
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'donate_screen.dart';
@@ -30,6 +33,7 @@ import '../desktop/row_drop.dart' show RowDrop;
 import '../desktop/attach_tray.dart' show clipboardFiles;
 import '../desktop/clip_picture.dart' show clipboardPicture;
 import '../desktop/drag_in.dart' show draggedFiles;
+import '../desktop/title_bar.dart' show DeskSection;
 import '../lock_guard.dart' show lockGuard;
 import '../lock_state.dart';
 import '../store.dart';
@@ -37,13 +41,16 @@ import '../widgets/nav_bar.dart';
 import 'package:flutter/services.dart';
 import '../theme.dart';
 import '../invite_share.dart' show shareInvite;
-import '../desktop/desktop_mode.dart' show canShareOut, computerLock, onDesktop;
+import '../desktop/desktop_mode.dart'
+    show canShareOut, computerLock, desktopRun, onDesktop;
+import '../orientation.dart' show tabletSized;
 import '../wide/wide_home.dart';
 import '../wide/wide_pane.dart';
 import 'backup_screen.dart';
 import '../rooms.dart' show looksLikeRoomKey, roomTag;
 import '../widgets/room_countdown.dart';
 import '../widgets/room_join.dart';
+import '../widgets/group_face.dart';
 import '../widgets/kryfo_avatar.dart';
 import 'notes_screen.dart';
 import 'bridges_screen.dart';
@@ -57,6 +64,8 @@ import '../main.dart' hide live;
 import '../tor_valve.dart' show ValveStage;
 import '../link_view.dart' show LinkKind;
 import '../widgets/motion.dart';
+import '../widgets/supporter_mark.dart';
+import '../widgets/once_told.dart';
 import '../widgets/route_merged_card.dart';
 import '../widgets/halo_hero.dart';
 import '../widgets/shift_in_place.dart';
@@ -68,6 +77,8 @@ import '../widgets/swap.dart';
 import '../drafts.dart' show draftsRevision;
 import '../home_drafts.dart';
 import '../widgets/typing_mark.dart';
+import '../widgets/empty_fokia.dart';
+import '../widgets/hand_icons.dart';
 import '../widgets/card_action.dart';
 import '../widgets/message_menu.dart' show MenuSheetRow;
 import '../widgets/confirm_sheet.dart';
@@ -381,7 +392,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final tabs = Builder(
       builder: (context) => MediaQuery.removePadding(
         context: context,
-        removeBottom: true,
+        // the bar takes the bottom; beside a pane there is none
+        removeBottom: !WideList.within(context),
         child: Stack(
           children: [
             for (final t in HaloTab.values)
@@ -413,21 +425,28 @@ class _HomeScreenState extends State<HomeScreen> {
         onMeLongPress: kDebugMode ? widget.onOpenDev : null,
       ),
     );
+    // a tablet lays out as a computer's window does: list and chat side by
+    // side in landscape, the phone's page in portrait, and a turn keeps both
+    final wide = onDesktop || tabletSized(MediaQuery.sizeOf(context));
     return PopScope(
       canPop: _tab == HaloTab.chats,
       onPopInvokedWithResult: (done, _) {
-        if (!done) _pick(HaloTab.chats);
+        // a page in the tablet's pane goes back first (WideHome)
+        if (!done && (widePane?.depth.value ?? 0) == 0) _pick(HaloTab.chats);
       },
-      child: onDesktop
-          ? WideHome(
-              tab: _tab,
-              onPick: _pick,
-              onMeLongPress: kDebugMode ? widget.onOpenDev : null,
-              tabs: tabs,
-              bar: bar,
-              onSearch: () => deskPush(context, searchRoute(context)),
-              onAdd: widget.onAddContact,
-              onSettings: widget.onOpenSettingsDirect,
+      child: wide
+          ? DeskSection(
+              name: navTabLabel(_tab),
+              child: WideHome(
+                tab: _tab,
+                onPick: _pick,
+                onMeLongPress: kDebugMode ? widget.onOpenDev : null,
+                tabs: tabs,
+                bar: bar,
+                onSearch: () => deskPush(context, searchRoute(context)),
+                onAdd: widget.onAddContact,
+                onSettings: widget.onOpenSettingsDirect,
+              ),
             )
           : Scaffold(
               backgroundColor: HaloColors.surface,
@@ -571,7 +590,7 @@ class _ChatsTab extends StatelessWidget {
         homeBackgroundAsk(context);
       });
     }
-    return SafeArea(
+    final list = SafeArea(
       bottom: false,
       child: Column(
         children: [
@@ -586,7 +605,8 @@ class _ChatsTab extends StatelessWidget {
             ),
           ),
           const _OfflineStrip(),
-          const LinkHeldSwap(list: true, child: SizedBox.shrink()),
+          const LinkCheckListPill(),
+          if (kLinkedDevicesOn) const _LinkConfirmCard(),
           const _AutoStrip(),
           const _AutoOffer(),
           const _BridgeHint(),
@@ -601,6 +621,7 @@ class _ChatsTab extends StatelessWidget {
           const UpdateHint(),
           const _ShotsCard(),
           const _ComputerBackupCard(),
+          const _StartAskCard(),
           if (kLinkedDevicesOn) const _LinkNoticeCard(),
           if (kLinkedDevicesOn) const _HistoryCopyCard(),
           if (kLinkedDevicesOn) const _LinkedComingCard(),
@@ -679,12 +700,190 @@ class _ChatsTab extends StatelessWidget {
         ],
       ),
     );
+    // the backup tip floats over the list's foot: nothing under it moves
+    return Stack(
+      children: [
+        list,
+        const Positioned(left: 16, right: 16, bottom: 12, child: _BackupTip()),
+      ],
+    );
+  }
+}
+
+/// how long home waits after a fresh start before the backup tip, and how
+/// long it stays when left alone
+const kBackupTipWait = Duration(milliseconds: 1600);
+const kBackupTipStay = Duration(seconds: 12);
+
+// once, after a fresh start on a phone: a soft pill, make a backup now and
+// then. a tap opens the backup page, got it lets it go, and it goes by
+// itself after a while. told the moment it shows, so it never comes back.
+// it waits while a sheet, a page or the lock is over home
+class _BackupTip extends StatefulWidget {
+  const _BackupTip();
+
+  @override
+  State<_BackupTip> createState() => _BackupTipState();
+}
+
+class _BackupTipState extends State<_BackupTip>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _show;
+  bool _on = false;
+  Timer? _wait;
+  Timer? _stay;
+
+  @override
+  void initState() {
+    super.initState();
+    _show = AnimationController(
+      vsync: this,
+      duration: kHouseTime,
+      reverseDuration: const Duration(milliseconds: 160),
+    );
+    // the computer says it in its card; a linked one keeps no backup
+    if (onDesktop || linkedRole) return;
+    OnceTold.owed(kBackupTipTold).then((owed) {
+      if (owed && mounted) _wait = Timer(kBackupTipWait, _try);
+    });
+  }
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    _stay?.cancel();
+    _show.dispose();
+    super.dispose();
+  }
+
+  void _try() {
+    if (!mounted) return;
+    final route = ModalRoute.of(context);
+    final front =
+        (route == null || route.isCurrent) &&
+        TickerMode.valuesOf(context).enabled &&
+        !lockGuard.isLocked();
+    if (!front) {
+      _wait = Timer(const Duration(seconds: 1), _try);
+      return;
+    }
+    final still = motionStill(context);
+    _show.duration = still ? const Duration(milliseconds: 120) : kHouseTime;
+    setState(() => _on = true);
+    _show.forward(from: 0);
+    OnceTold.tell(kBackupTipTold);
+    _stay = Timer(kBackupTipStay, _bye);
+  }
+
+  void _bye() {
+    _stay?.cancel();
+    if (!_on || _show.status == AnimationStatus.reverse) return;
+    _show.reverse().whenComplete(() {
+      if (mounted) setState(() => _on = false);
+    });
+  }
+
+  void _open() {
+    HapticFeedback.selectionClick();
+    _bye();
+    deskPush(context, haloRoute(const BackupScreen()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_on) return const SizedBox.shrink();
+    final words = HaloType.sans(size: 12.5, color: HaloColors.text);
+    final still = motionStill(context);
+    final pill = Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        key: const ValueKey('backup-tip'),
+        constraints: const BoxConstraints(maxWidth: 440),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
+        decoration: BoxDecoration(
+          color: HaloColors.surface2,
+          border: Border.all(color: HaloColors.line2, width: 1),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Semantics(
+                button: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _open,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Text(
+                      l10n.backupTipPill,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: words,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 4),
+            Semantics(
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  _bye();
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  child: Text(
+                    l10n.homeMergedGotIt,
+                    style: HaloType.sans(
+                      size: 12.5,
+                      weight: FontWeight.w600,
+                      color: HaloColors.amberText,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    // in as the composer's first-time tip comes in: it rises 8 and fades,
+    // and only fades with reduced motion
+    return Center(
+      heightFactor: 1,
+      child: AnimatedBuilder(
+        animation: _show,
+        builder: (_, child) {
+          final going = _show.status == AnimationStatus.reverse;
+          final t = going || still
+              ? _show.value
+              : kHouseCurve.transform(_show.value);
+          final dy = still || going ? 0.0 : 8 * (1 - t);
+          return Opacity(
+            opacity: t.clamp(0.0, 1.0),
+            child: Transform.translate(offset: Offset(0, dy), child: child),
+          );
+        },
+        child: pill,
+      ),
+    );
   }
 }
 
 class ContactPreview {
   final String haloId;
   final String? nickname;
+  // their @name, from the registry's answer when they were added by it
+  final String? handle;
   final String? preview;
   final DateTime? when;
   final String avatarSeed;
@@ -704,6 +903,7 @@ class ContactPreview {
   ContactPreview({
     required this.haloId,
     this.nickname,
+    this.handle,
     this.preview,
     this.when,
     required this.avatarSeed,
@@ -808,7 +1008,7 @@ class _AddScanButton extends StatelessWidget {
               width: 1.4,
             ),
           ),
-          child: Icon(Icons.add, size: 20, color: HaloColors.amber),
+          child: HandIcon(Hand.add, size: 20, color: HaloColors.amber),
         ),
       ),
     );
@@ -833,19 +1033,12 @@ class _GearButton extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: HaloColors.line2, width: 1.4),
           ),
-          child: Icon(
-            Icons.settings_outlined,
-            size: 19,
-            color: HaloColors.text2,
-          ),
+          child: HandIcon(Hand.settings, size: 19, color: HaloColors.text2),
         ),
       ),
     );
   }
 }
-
-/// the text size from which home's id line sits under the header buttons
-const kIdUnderScale = 1.3;
 
 class _HomeHead extends StatelessWidget {
   final DateTime now;
@@ -860,13 +1053,12 @@ class _HomeHead extends StatelessWidget {
     required this.onSettings,
     required this.onSearch,
   });
-  // the three words and their label. the list beside a chat is narrower
-  // than a phone: there they take a line of their own under the buttons,
-  // at the phone's size
+  // the three words and their label, on a line of their own under the
+  // date and the buttons
   List<Widget> _name() => [
     const SizedBox(height: 8),
-    // one line, shrunk to fit: at large text the column beside the buttons
-    // is narrow and the label would break inside its words
+    // one line, shrunk to fit: at large text in a long language the label
+    // would break inside its words
     FittedBox(
       fit: BoxFit.scaleDown,
       alignment: AlignmentDirectional.centerStart,
@@ -874,7 +1066,7 @@ class _HomeHead extends StatelessWidget {
         l10n.homeYourKryfo,
         maxLines: 1,
         softWrap: false,
-        style: HaloType.mono(size: 9.5, color: HaloColors.text, letter: 0.14),
+        style: HaloType.mono(size: 12, color: HaloColors.text, letter: 0.1),
       ),
     ),
     const SizedBox(height: 3),
@@ -887,7 +1079,7 @@ class _HomeHead extends StatelessWidget {
         softWrap: false,
         style: HaloType.mono(
           size: 20,
-          color: HaloColors.amberText,
+          color: HaloColors.warm,
           weight: FontWeight.w700,
           letter: 0.02,
         ),
@@ -897,73 +1089,99 @@ class _HomeHead extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // at large text the column beside the buttons is too narrow for the
-    // id: it goes under them, as on a computer
-    final under =
-        onDesktop || MediaQuery.textScalerOf(context).scale(1) >= kIdUnderScale;
-    final row = Row(
+    final date = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // one line each, shrunk to fit rather than broken: a long
-              // weekday or month ("Donnerstag", "24. September") beside the
-              // buttons would split in the middle of the word
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  l10n.homeDateWeekday(weekday(now)),
-                  maxLines: 1,
-                  style: HaloType.serif(size: 26, weight: FontWeight.w400),
-                  // display type, capped: at 200% it goes one word per line
-                  // and pushes the whole list off screen
-                  textScaler: TextScaler.linear(
-                    MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
-                  ),
-                ),
-              ),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  dayMonthLong(now),
-                  maxLines: 1,
-                  style: HaloType.serif(
-                    size: 26,
-                    weight: FontWeight.w300,
-                    color: HaloColors.amberText,
-                    italic: true,
-                  ),
-                  textScaler: TextScaler.linear(
-                    MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
-                  ),
-                ),
-              ),
-              if (!under) ..._name(),
-            ],
+        // one line each, shrunk to fit rather than broken: a long
+        // weekday or month ("Donnerstag", "24. September") beside the
+        // buttons would split in the middle of the word
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.homeDateWeekday(weekday(now)),
+            maxLines: 1,
+            style: HaloType.serif(size: 26, weight: FontWeight.w400),
+            // display type, capped: at 200% it goes one word per line
+            // and pushes the whole list off screen
+            textScaler: TextScaler.linear(
+              MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
+            ),
           ),
         ),
-        // the rooms meet edge to edge: their margins make the gaps
-        // between the rounds
-        SearchDoor(onTap: onSearch),
-        _GearButton(onTap: onSettings),
-        // people are added on the phone a device is linked to
-        if (!linkedRole) _AddScanButton(onTap: onAdd),
-        const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
-        TorHalo(label: true),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            dayMonthLong(now),
+            maxLines: 1,
+            style: HaloType.serif(
+              size: 26,
+              weight: FontWeight.w300,
+              color: HaloColors.text,
+              italic: true,
+            ),
+            textScaler: TextScaler.linear(
+              MediaQuery.of(context).textScaler.scale(1).clamp(1.0, 1.15),
+            ),
+          ),
+        ),
       ],
     );
+    // the rooms meet edge to edge: their margins make the gaps between the
+    // rounds
+    final buttons = [
+      SearchDoor(onTap: onSearch),
+      _GearButton(onTap: onSettings),
+      // a linked device adds people through its phone, once the phone said
+      // it does that; before, they are added on the phone alone
+      ListenableBuilder(
+        listenable: phoneAdds,
+        builder: (_, _) =>
+            addsHere ? _AddScanButton(onTap: onAdd) : const SizedBox.shrink(),
+      ),
+    ];
+    // a computer: date, buttons and tor in one row. a phone: tor's state
+    // over the buttons, so the date beside them gets its full size
+    final Widget row = onDesktop
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: date),
+              ...buttons,
+              const SizedBox(width: 12 - (kDoorBox - kDoorRound) / 2),
+              TorHalo(label: true),
+            ],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: date),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  // in line with the last round's edge, not its room's
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: (kDoorBox - kDoorRound) / 2,
+                    ),
+                    child: TorHalo(label: true),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(mainAxisSize: MainAxisSize.min, children: buttons),
+                ],
+              ),
+            ],
+          );
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
-      child: !under
-          ? row
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [row, ..._name()],
-            ),
+      // the words on their own line under it, full size: beside the
+      // buttons they shrank to a few points
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [row, ..._name()],
+      ),
     );
   }
 }
@@ -984,6 +1202,9 @@ class _HomeCard extends StatelessWidget {
   final List<Widget> actions;
   // how far something under way is, 0 to 1: a bar under the line
   final double? progress;
+  // under way with no measure yet: a bar that moves, still under reduced
+  // motion
+  final bool busy;
   const _HomeCard({
     required this.show,
     required this.id,
@@ -994,6 +1215,7 @@ class _HomeCard extends StatelessWidget {
     this.lineColor,
     this.wash = false,
     this.progress,
+    this.busy = false,
   });
 
   @override
@@ -1053,7 +1275,20 @@ class _HomeCard extends StatelessWidget {
                   // the bar grows in and moves on smoothly, at once under
                   // reduced motion
                   EaseSize(
-                    child: progress == null
+                    child: progress == null && busy
+                        ? Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(2),
+                              child: LinearProgressIndicator(
+                                value: motionStill(context) ? 0 : null,
+                                minHeight: 3,
+                                color: tint,
+                                backgroundColor: tint.withValues(alpha: 0.18),
+                              ),
+                            ),
+                          )
+                        : progress == null
                         ? const SizedBox(width: double.infinity)
                         : Padding(
                             padding: const EdgeInsets.only(top: 10),
@@ -1094,6 +1329,38 @@ class _HomeCard extends StatelessWidget {
 
 // a device was linked to the account: said on every own device, and it
 // stays until the person opens the devices page. never in the decoy
+// a linked computer its phone has not confirmed yet, past the check's
+// first seconds: what to do on the phone, and a retry. what is written
+// waits meanwhile
+class _LinkConfirmCard extends StatelessWidget {
+  const _LinkConfirmCard();
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<LinkCheckStage?>(
+    valueListenable: linkCheck,
+    builder: (context, stage, _) => _HomeCard(
+      show: stage == LinkCheckStage.retrying && linkedRole,
+      id: 'link-confirm',
+      tint: HaloColors.amber,
+      wash: true,
+      title: l10n.linkConfirmTitle,
+      line: l10n.linkConfirmLine,
+      lineColor: HaloColors.text,
+      actions: [
+        CardAction(
+          label: l10n.commonTryAgain,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            linkCheckRetry();
+          },
+          fill: HaloColors.amber,
+          ink: HaloColors.onAmber,
+        ),
+      ],
+    ),
+  );
+}
+
 class _LinkNoticeCard extends StatelessWidget {
   const _LinkNoticeCard();
 
@@ -1133,6 +1400,27 @@ class _LinkNoticeCard extends StatelessWidget {
               fill: HaloColors.amber,
               ink: HaloColors.onAmber,
             ),
+            // one device just linked, on the phone that links: removed
+            // from here as from its row
+            if (all.length == 1 && all.single.why == null && !linkedRole)
+              CardAction(
+                label: l10n.devicesRemove,
+                onTap: () async {
+                  HapticFeedback.selectionClick();
+                  final src = await ownDevicesSource();
+                  if (!context.mounted) return;
+                  await Navigator.of(context).push(
+                    haloRoute(
+                      LinkedDevicesScreen(
+                        source: src,
+                        copyPage: historyCopyPage,
+                        removeFirst: all.single.uid,
+                      ),
+                    ),
+                  );
+                },
+                ink: HaloColors.text,
+              ),
           ],
         );
       },
@@ -1239,6 +1527,9 @@ class _HistoryCopyCard extends StatelessWidget {
                   s.step != HistoryCopyStep.making
               ? s.share
               : null,
+          // nothing counted yet: the bar moves while the phone makes it or
+          // is waited for
+          busy: s != null && !over,
           actions: [
             CardAction(
               label: l10n.historyCopySee,
@@ -1704,6 +1995,49 @@ class _ComputerBackupCard extends StatelessWidget {
   }
 }
 
+// an update on a computer: the start with it is asked once, never turned
+// on by itself. a new install has it on from its first open
+class _StartAskCard extends StatelessWidget {
+  const _StartAskCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final run = desktopRun;
+    if (!onDesktop || run == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: Listenable.merge([run, lockState]),
+      builder: (context, _) => _HomeCard(
+        show: run.startAskDue && !lockState.inDecoy && !lockState.inVault,
+        id: 'start-ask',
+        tint: HaloColors.amber,
+        title: Platform.isWindows
+            ? l10n.desktopStartRowWindows
+            : l10n.desktopStartRow,
+        line: l10n.desktopStartHint,
+        actions: [
+          CardAction(
+            label: l10n.gifAskTurnOn,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              unawaited(run.answerStartAsk(true));
+            },
+            fill: HaloColors.amber,
+            ink: HaloColors.onAmber,
+          ),
+          CardAction(
+            label: l10n.homeNotNow,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              unawaited(run.answerStartAsk(false));
+            },
+            ink: HaloColors.text,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _RelayDownHint extends StatelessWidget {
   const _RelayDownHint();
 
@@ -2120,32 +2454,7 @@ class _EmptyState extends StatefulWidget {
   State<_EmptyState> createState() => _EmptyStateState();
 }
 
-class _EmptyStateState extends State<_EmptyState>
-    with SingleTickerProviderStateMixin {
-  // the ring pulses twice as the page arrives, then stops: nothing
-  // on an empty home keeps moving while it waits
-  late final AnimationController _ring = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2600),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_ring.isAnimating || _ring.isCompleted) return;
-    if (motionStill(context)) {
-      _ring.value = 1;
-    } else {
-      _ring.forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _ring.dispose();
-    super.dispose();
-  }
-
+class _EmptyStateState extends State<_EmptyState> {
   bool _sharing = false;
 
   // no share sheet on a desktop: the add page has the link to copy
@@ -2160,68 +2469,9 @@ class _EmptyStateState extends State<_EmptyState>
     }
   }
 
-  Widget _mark() {
-    const core = 56.0, room = 92.0;
-    return SizedBox.square(
-      dimension: room,
-      child: AnimatedBuilder(
-        animation: _ring,
-        builder: (_, _) {
-          final t = _ring.value;
-          // the face pops on the house spring over the first 300 ms
-          final pop = kHouseCurve.transform((t * 2600 / 300).clamp(0.0, 1.0));
-          return Stack(
-            alignment: Alignment.center,
-            children: [
-              for (var k = 0; k < 2; k++)
-                () {
-                  final p = (t * 2 - k).clamp(0.0, 1.0);
-                  final e = Curves.easeOut.transform(p);
-                  final d = core + (room - core) * e;
-                  return Container(
-                    width: d,
-                    height: d,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: HaloColors.amber.withValues(
-                        alpha: p <= 0 || p >= 1 ? 0 : 0.12 * (1 - p),
-                      ),
-                    ),
-                  );
-                }(),
-              Transform.scale(
-                scale: 0.85 + 0.15 * pop,
-                child: Container(
-                  width: core,
-                  height: core,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: HaloColors.amberSoft,
-                    border: Border.all(
-                      color: HaloColors.amber.withValues(alpha: 0.3),
-                      width: 0.5,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: HaloColors.amber.withValues(alpha: 0.16),
-                        blurRadius: 26,
-                        spreadRadius: 2,
-                      ),
-                    ],
-                  ),
-                  child: Icon(
-                    Icons.person_add_alt_1_outlined,
-                    color: HaloColors.amber,
-                    size: 26,
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
+  // fokia in the onion hood, still: nothing on an empty home moves while
+  // it waits
+  Widget _mark() => const EmptyFokia(23, box: 92);
 
   @override
   Widget build(BuildContext context) {
@@ -2612,7 +2862,8 @@ class _GroupsHead extends StatelessWidget {
               icon: Icons.add_rounded,
               label: l10n.homeNew,
               color: HaloColors.amber,
-              onTap: linkedRole ? onPhone : onNewGroup,
+              // a linked device's phone makes groups for it, once it said so
+              onTap: () => groupsHere ? onNewGroup() : onPhone(),
             ),
           ],
         ),
@@ -2847,43 +3098,49 @@ class _GroupRow extends StatelessWidget {
                   // an ended group's tile goes quiet, as a closed room's link
                   HaloHero(
                     tag: 'group-${g.groupId}',
-                    child: AnimatedContainer(
-                      duration: motionStill(context)
-                          ? Duration.zero
-                          : const Duration(milliseconds: 260),
-                      curve: Curves.easeOutCubic,
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: g.ended
-                            ? HaloColors.surface2
-                            : g.isRoom
-                            ? HaloColors.violet.withValues(alpha: 0.14)
-                            : HaloColors.amberSoft,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
+                    child: GroupFace(
+                      groupId: g.groupId,
+                      size: 36,
+                      radius: 10,
+                      on: !g.ended && !g.isRoom,
+                      child: AnimatedContainer(
+                        duration: motionStill(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 260),
+                        curve: Curves.easeOutCubic,
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
                           color: g.ended
-                              ? HaloColors.line2
-                              : (g.isRoom
-                                        ? HaloColors.violet
-                                        : HaloColors.amber)
-                                    .withValues(alpha: 0.35),
-                          width: 0.6,
-                        ),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        g.name.isEmpty
-                            ? '·'
-                            : g.name.characters.first.toUpperCase(),
-                        style: HaloType.serif(
-                          size: 18,
-                          italic: true,
-                          color: g.ended
-                              ? HaloColors.text2
+                              ? HaloColors.surface2
                               : g.isRoom
-                              ? HaloColors.violetText
-                              : HaloColors.amberText,
+                              ? HaloColors.violet.withValues(alpha: 0.14)
+                              : HaloColors.amberSoft,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: g.ended
+                                ? HaloColors.line2
+                                : (g.isRoom
+                                          ? HaloColors.violet
+                                          : HaloColors.amber)
+                                      .withValues(alpha: 0.35),
+                            width: 0.6,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          g.name.isEmpty
+                              ? '·'
+                              : g.name.characters.first.toUpperCase(),
+                          style: HaloType.serif(
+                            size: 18,
+                            italic: true,
+                            color: g.ended
+                                ? HaloColors.text2
+                                : g.isRoom
+                                ? HaloColors.violetText
+                                : HaloColors.amberText,
+                          ),
                         ),
                       ),
                     ),
@@ -3080,21 +3337,6 @@ class MentionBadge extends StatelessWidget {
       child: on ? badge : const SizedBox.shrink(key: ValueKey('no-at')),
     );
   }
-}
-
-Widget _supporterPill() {
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-    decoration: BoxDecoration(
-      color: HaloColors.amber.withValues(alpha: 0.18),
-      borderRadius: BorderRadius.circular(6),
-      border: Border.all(color: HaloColors.amber.withValues(alpha: 0.4)),
-    ),
-    child: Text(
-      l10n.homeSupporter,
-      style: HaloType.mono(size: 8, color: HaloColors.amberText),
-    ),
-  );
 }
 
 Widget _verifiedTick({required bool onAmber}) {
@@ -3296,7 +3538,7 @@ Future<void> _confirmDelete(BuildContext context, ContactPreview c) async {
     title: l10n.homeDeleteThisChat,
     line: ownChatEndsHere
         ? l10n.linkedDeleteHereOnly
-        : l10n.homeEveryMessageWithGoesShown(c.nickname ?? c.haloId),
+        : l10n.homeEveryMessageWithGoesShown(shownName(c.haloId, c.nickname)),
     yes: l10n.commonDelete,
   );
   if (!ok) return;
@@ -3598,26 +3840,30 @@ class _Row extends StatelessWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
+                                // words that turn into a checked @name
+                                // rise in over the old ones
                                 Flexible(
-                                  child: Text(
-                                    c.nickname ?? c.haloId,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: HaloType.sans(
-                                      size: 14,
-                                      weight: c.unread > 0
-                                          ? FontWeight.w600
-                                          : FontWeight.w500,
-                                      color: c.blocked
-                                          ? HaloColors.text3
-                                          : HaloColors.text,
+                                  child: RiseSwap(
+                                    child: Text(
+                                      shownName(c.haloId, c.nickname),
+                                      key: ValueKey(
+                                        shownName(c.haloId, c.nickname),
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: HaloType.sans(
+                                        size: 14,
+                                        weight: c.unread > 0
+                                            ? FontWeight.w600
+                                            : FontWeight.w500,
+                                        color: c.blocked
+                                            ? HaloColors.text3
+                                            : HaloColors.text,
+                                      ),
                                     ),
                                   ),
                                 ),
-                                if (c.supporterBadge != null) ...[
-                                  const SizedBox(width: 6),
-                                  _supporterPill(),
-                                ],
+                                BadgeBesideName(on: c.supporterBadge != null),
                                 HiddenMark(on: c.hidden),
                               ],
                             ),
@@ -3685,6 +3931,9 @@ class _Row extends StatelessWidget {
                                   : appState.typing.board.of(
                                       appState.typingKey(c.haloId),
                                     ),
+                              recording: appState.typing.board.recordingOf(
+                                appState.typingKey(c.haloId),
+                              ),
                               style: typingStyle(size: 12),
                               // a draft takes the last message's place
                               child: ValueListenableBuilder(
@@ -3850,11 +4099,17 @@ class _QuickTiles extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: _QuickTile(
-                icon: Icons.edit_note_rounded,
-                title: l10n.homeNoteToSelf,
-                line: l10n.homeOnlyOnThisPhoneShown,
-                onTap: onNotes,
+              // synced with my other devices, or kept here alone
+              child: ListenableBuilder(
+                listenable: Listenable.merge([notesSynced, lockState]),
+                builder: (context, _) => _QuickTile(
+                  icon: Icons.edit_note_rounded,
+                  title: l10n.homeNoteToSelf,
+                  line: notesSynced.value && !lockState.inDecoy && !sessionQuiet
+                      ? l10n.notesSyncedWithDevices
+                      : l10n.homeOnlyOnThisPhoneShown,
+                  onTap: onNotes,
+                ),
               ),
             ),
             const SizedBox(width: 10),

@@ -95,6 +95,11 @@ Future<({int ident, String cipher})> signalSeal(
   // opens is what a held contact's sends wait on
   bool unheld = false,
 }) async {
+  // my @name rides only on a request of mine. a frame without it never
+  // wakes the app state here
+  if (plaintext.contains('"$kHandleHintWire"')) {
+    plaintext = await appState.handleHintOnWire(peerId, plaintext);
+  }
   if (isDevId(peerId)) {
     if (onlySettled) throw NotSettled(peerId);
     return (
@@ -107,6 +112,8 @@ Future<({int ident, String cipher})> signalSeal(
   if (linkedDevicesOn && linkedRole && await appState.inboxChatHere(peerId)) {
     await appState._ownAnswerSeal(peerId, plaintext, onlySettled: onlySettled);
   }
+  // the words as they came, for the phone to pass on (its own go on there)
+  final asCame = plaintext;
   plaintext = await appState.shotsOnWire(peerId, plaintext);
   // a v4 first contact's frames carry the pair's seed until they answer
   plaintext = await appState.v4OpenerFields(peerId, plaintext);
@@ -128,19 +135,24 @@ Future<({int ident, String cipher})> signalSeal(
   // device key, and a contact would read it as someone else. its copies go
   // to every device of theirs and mine, from here, or nothing goes
   if (linkedDevicesOn && linkedRole) {
-    if (onlySettled || !await _deviceSealHere(ident, ss, peerId, framed)) {
+    final went = onlySettled
+        ? false
+        : await _deviceSealHere(ident, ss, peerId, framed);
+    if (went == false) {
+      // none of theirs reached: the phone passes the words on, if it does
+      await appState._ownPassOnSeal(peerId, asCame, onlySettled: onlySettled);
       throw DeviceCannotReach(peerId);
     }
+    if (went == null) throw const DeviceQueued();
     throw const DeviceSent();
   }
   // linked devices: a copy to every device, the phone's back here. a typing
   // frame is the phone's alone
   if (linkedDevicesOn && !onlySettled) {
-    final phone = await _deviceSeal(ident, ss, peerId, framed, (
-      measure: (f) => ss.sealSize(peerId, f),
-      seal: seal,
-    ));
-    if (phone != null) return (ident: ident, cipher: phone);
+    return (
+      ident: ident,
+      cipher: await _phoneSeal(ident, ss, peerId, framed, seal),
+    );
   }
   return (ident: ident, cipher: await seal(framed, null));
 }

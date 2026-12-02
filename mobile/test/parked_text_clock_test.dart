@@ -21,9 +21,11 @@ import 'package:kryfo/main.dart'
 import 'package:kryfo/screens/chat_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/stickers/sticker_pack.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dev_chat_fakes.dart';
+import 'hand_find.dart';
 import 'mem_db.dart';
 import 'say_hi_fakes.dart';
 import 'sticker_test_util.dart';
@@ -96,7 +98,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'kept for later');
     await t.pump();
     await t.pump(const Duration(seconds: 1));
-    await t.tap(find.byIcon(Icons.arrow_upward));
+    await t.tap(findHand(Hand.send));
     await settle(t, 12);
     expect(find.textContaining('kept for later'), findsWidgets);
     // the bubble's own clock: nothing else on this chat draws one

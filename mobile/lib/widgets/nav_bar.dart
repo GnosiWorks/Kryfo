@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../theme.dart';
 import 'press_scale.dart';
-import 'stroke_icon.dart';
+import 'hand_icons.dart';
 import '../l10n/l10n.dart';
 import '../main.dart' show linkedRole;
 
@@ -27,18 +27,14 @@ Map<HaloTab, String> get _labels => {
 };
 
 const _icons = {
-  HaloTab.chats:
-      'M4.5 6.8A2.8 2.8 0 0 1 7.3 4h9.4a2.8 2.8 0 0 1 2.8 2.8v6.4a2.8 2.8 0 0 1-2.8 2.8H11l-4.3 3.4V16a2.8 2.8 0 0 1-2.2-2.8z',
-  HaloTab.tools:
-      'M14.8 6.2a4.2 4.2 0 0 0-5.6 5.3L4 16.7 7.3 20l5.2-5.2a4.2 4.2 0 0 0 5.3-5.6l-2.5 2.5-2.7-.6-.6-2.7z',
-  HaloTab.support:
-      'M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z',
-  HaloTab.me:
-      'M15.6 8.5a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0zM5 19.5c1.3-3.4 4-4.9 7-4.9s5.7 1.5 7 4.9',
+  HaloTab.chats: Hand.chats,
+  HaloTab.tools: Hand.tools,
+  HaloTab.support: Hand.support,
+  HaloTab.me: Hand.me,
 };
 
 // a tab's glyph, for a drawing of the bar elsewhere
-String navTabIcon(HaloTab t) => _icons[t]!;
+HandGlyph navTabIcon(HaloTab t) => _icons[t]!;
 
 // a tab's word, for the desktop rail's tooltips
 String navTabLabel(HaloTab t) => _labels[t]!;
@@ -154,9 +150,9 @@ class _NavTabState extends State<NavTab> with SingleTickerProviderStateMixin {
             animation: _c,
             builder: (_, _) {
               final v = _c.value.clamp(0.0, 1.0);
-              // in: the pill pops with a hop. out: it shrinks and fades
+              // in: the pill grows with a hop, no overshoot. out: it shrinks and fades
               final pill = on
-                  ? 0.4 + 0.6 * Curves.easeOutBack.transform(v)
+                  ? 0.4 + 0.6 * Curves.easeOutCubic.transform(v)
                   : 0.8 + 0.2 * v;
               final hop = !on || v <= 0 || v >= 0.8
                   ? 0.0
@@ -190,8 +186,8 @@ class _NavTabState extends State<NavTab> with SingleTickerProviderStateMixin {
                           ),
                         Transform.translate(
                           offset: Offset(0, hop),
-                          child: StrokeIcon(
-                            [_icons[widget.tab]!],
+                          child: HandIcon(
+                            _icons[widget.tab]!,
                             size: 21,
                             color: ink,
                           ),

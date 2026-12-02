@@ -121,7 +121,7 @@ void main() {
     expect(find.byType(LanguageRow).hitTestable(), findsOneWidget);
     expect(find.byTooltip(l10n.commonBack).hitTestable(), findsNothing);
     await toName(t);
-    expect(find.text('02 / 06'), findsOneWidget);
+    expect(find.text('02 / 05'), findsOneWidget);
     expect(find.byType(LanguageRow).hitTestable(), findsNothing);
     await t.tap(find.byTooltip(l10n.commonBack));
     await t.pump();
@@ -169,7 +169,7 @@ void main() {
     await t.pump();
     expect(pages(t).page, 1);
     expect(shown(t, l10n.onboardingYourKryfoId), 1);
-    expect(find.text('02 / 06'), findsOneWidget);
+    expect(find.text('02 / 05'), findsOneWidget);
     expect(t.hasRunningAnimations, isFalse);
     await t.tap(find.text(l10n.onboardingTryAnother));
     await t.pump();
@@ -187,7 +187,7 @@ void main() {
     addTearDown(() => playBuildForTest = null);
     final sem = t.ensureSemantics();
     await t.pumpWidget(onboarding(still: true));
-    pages(t).jumpToPage(4);
+    pages(t).jumpToPage(3);
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     Matcher radio(bool on) => isSemantics(
@@ -252,7 +252,6 @@ void main() {
         final buttons = [
           l10n.onboardingBegin,
           l10n.onboardingUseThisName,
-          l10n.onboardingNameSkip,
           l10n.onboardingContinue,
           l10n.onboardingContinue,
           l10n.onboardingInviteSomeone,
@@ -338,6 +337,27 @@ void main() {
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
     }
+  });
+
+  testWidgets('every step clears the bars at every edge size', (t) async {
+    quiet(t);
+    final sem = t.ensureSemantics();
+    for (final s in edgeSizes) {
+      barsEdge(t, s);
+      await t.pumpWidget(onboarding(still: true));
+      await t.pump(const Duration(seconds: 6));
+      final pos = pages(t).position;
+      final count = (pos.maxScrollExtent / pos.viewportDimension).round() + 1;
+      for (var i = 0; i < count; i++) {
+        pages(t).jumpToPage(i);
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+        expectClearOfBars(t, reason: 'step $i, ${s.name}');
+      }
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+    }
+    sem.dispose();
   });
 }
 

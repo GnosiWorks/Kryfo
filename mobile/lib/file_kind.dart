@@ -9,6 +9,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show ValueNotifier;
 
+import 'doc_clean/doc_clean.dart' show DocKind, docKindOfFile;
 import 'file_drop.dart' show kFreeFileBytes;
 import 'file_name.dart';
 import 'image_strip.dart' show PictureKind, pictureHead, pictureKind;
@@ -556,6 +557,10 @@ const _shownPictures = {
   'heif',
 };
 
+/// a name a chat draws as a picture, by the name alone: a row or a
+/// notification says what it is, not what it was saved under
+bool nameSaysPicture(String? name) => _shownPictures.contains(_nameExt(name));
+
 /// how a file is drawn in a chat. by the bytes once they are read, which
 /// starts here; by the name until then. an app installer is always a card
 FileShape fileShapeNow(String? path, String? name) {
@@ -588,6 +593,36 @@ Future<Uint8List?> _head(String path) async {
   }
 }
 
+/// [name] with the extension the picture's bytes call for. a received
+/// picture is kept as in_x.jpg whatever it is, and a gif saved under .jpg
+/// shows as one still frame in a gallery
+Future<String> pictureNameByBytes(String path, String name) async {
+  const plain = {'jpg', 'jpeg', 'png', 'gif'};
+  final ext = _nameExt(name);
+  if (!plain.contains(ext)) return name;
+  final head = await _head(path);
+  if (head == null) return name;
+  final want = switch (pictureKind(head)) {
+    PictureKind.jpeg => 'jpg',
+    PictureKind.png => 'png',
+    PictureKind.gif => 'gif',
+    _ => null,
+  };
+  if (want == null || ext == want || (ext == 'jpeg' && want == 'jpg')) {
+    return name;
+  }
+  return '${name.substring(0, name.lastIndexOf('.'))}.$want';
+}
+
+/// what a gallery is told a picture with [ext] is
+String pictureMimeOf(String ext) => switch (ext) {
+  'png' => 'image/png',
+  'gif' => 'image/gif',
+  'webp' => 'image/webp',
+  'heic' || 'heif' => 'image/heif',
+  _ => 'image/jpeg',
+};
+
 /// an iso media file with a video's brand, told by its bytes: the video
 /// cleaner walks it whatever it is called
 Future<bool> bytesSayIsoVideo(String path) async {
@@ -597,16 +632,33 @@ Future<bool> bytesSayIsoVideo(String path) async {
   return f.iso && f.kind == FileKind.video;
 }
 
-/// whether the send lane cleans this file: a picture told by its bytes, or
-/// a video the cleaner walks. anything else goes exactly as it is
-Future<bool> sendLaneCleans(String path, String name) async {
+/// an iso media file with a sound brand (m4a), told by its bytes
+Future<bool> bytesSayIsoAudio(String path) async {
+  final head = await _head(path);
+  if (head == null) return false;
+  final f = factsOf(null, head);
+  return f.iso && f.kind == FileKind.audio;
+}
+
+/// whether the send lane cleans this file: a picture told by its bytes, a
+/// video the cleaner walks, or with [docs] a document or a song the
+/// document cleaner takes (doc_clean/). anything else goes exactly as it is
+Future<bool> sendLaneCleans(
+  String path,
+  String name, {
+  bool docs = true,
+}) async {
   final head = await _head(path);
   if (head == null) return false;
   if (_rawPicture(head) != null) return false;
   if (videoNameNeedsStrip(name)) return true;
   if (pictureKind(head) != PictureKind.other) return true;
   final f = factsOf(null, head);
-  return f.iso && f.kind == FileKind.video;
+  if (f.iso && f.kind == FileKind.video) return true;
+  if (!docs) return false;
+  if (f.iso && f.kind == FileKind.audio) return true;
+  final kind = await runIsolated(() => docKindOfFile(path, name));
+  return kind != null && kind != DocKind.uncleanable;
 }
 
 /// an installer by its name, or by its bytes once they have been read

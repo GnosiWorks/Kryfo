@@ -309,6 +309,7 @@ extension AppStateVaultDevices on AppState {
             _devVaultByKey(v, ident, identity, blocked: false),
         blockedChat: (ident, identity) =>
             _devVaultByKey(v, ident, identity, blocked: true),
+        apart: (ident, identity) => _devApartOf(v, ident, identity),
         phone: _devPhoneSend,
         sign: (ident, body) async {
           final ss = await signalOfIdent(ident);
@@ -657,7 +658,7 @@ extension AppStateVaultDevices on AppState {
       final o = owed[card.ident];
       if (!card.lists || o == null) continue;
       // past the relays' keep only the vault's open queues it
-      if (now - o.at > kRemovePushGapMost.inMilliseconds) continue;
+      if (now - o.at > kRelayKept.inMilliseconds) continue;
       final version = o.version;
       if ((_hiddenRemovalsSent[e.key] ?? 0) >= version) continue;
       try {

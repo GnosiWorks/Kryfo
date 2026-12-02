@@ -14,6 +14,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
 import 'package:kryfo/file_kind.dart';
 import 'package:kryfo/file_peek.dart';
@@ -35,6 +36,27 @@ import 'package:kryfo/widgets/text_viewer.dart';
 import 'package:kryfo/widgets/video_bubble.dart' show openReceivedFile;
 import 'package:kryfo/screens/chat_screen.dart' show pdfPeerKnown;
 import 'package:kryfo/screens/home_screen.dart' show ContactPreview;
+
+/// a renderer whose process goes down under a page or a search
+class _DiesOnPage extends FakePdf {
+  bool dies = false;
+
+  @override
+  Future<({int w, int h, Uint8List rgba})?> render(
+    int id,
+    int page,
+    int width,
+  ) {
+    if (dies) throw const PdfDied();
+    return super.render(id, page, width);
+  }
+
+  @override
+  Future<List<int>> find(int id, String words) {
+    if (dies) throw const PdfDied();
+    return super.find(id, words);
+  }
+}
 
 class FakePdf implements PdfBackend {
   int opens = 0;
@@ -470,6 +492,122 @@ void main() {
       expect(await t.runAsync(() => pdfStruck(g.path)), isFalse);
     });
 
+    testWidgets('a pdf the renderer\'s process died on is marked at once', (
+      t,
+    ) async {
+      final fake = FakePdf()..error = 'died';
+      pdfBackendForTest = fake;
+      final f = made('in_k.pdf', '%PDF-1.7\n');
+      final why = await t.runAsync(() async {
+        try {
+          await PdfDoc.open(f.path);
+          return null;
+        } on PdfOpenFailed catch (e) {
+          return e.why;
+        }
+      });
+      expect(why, PdfTrouble.struck);
+      // no restart of the app in between: the mark stayed down
+      expect(await t.runAsync(() => pdfStruck(f.path)), isTrue);
+      fake.error = null;
+      final before = fake.paths.length;
+      final again = await t.runAsync(() async {
+        try {
+          await PdfDoc.open(f.path);
+          return null;
+        } on PdfOpenFailed catch (e) {
+          return e.why;
+        }
+      });
+      expect(again, PdfTrouble.struck);
+      expect(fake.paths.length, before, reason: 'never handed over again');
+      // asked for by hand, it gets one more try
+      await t.runAsync(() => pdfUnstrike(f.path));
+      final d = await t.runAsync(() => PdfDoc.open(f.path));
+      expect(d, isNotNull);
+      await t.runAsync(() => d!.close());
+      expect(await t.runAsync(() => pdfStruck(f.path)), isFalse);
+    });
+
+    testWidgets('a page that takes the renderer down marks its own file only', (
+      t,
+    ) async {
+      final fake = _DiesOnPage();
+      pdfBackendForTest = fake;
+      final bad = made('in_l.pdf', '%PDF-1.7\n');
+      final good = made('in_m.pdf', '%PDF-1.7\n');
+      final a = await t.runAsync(() => PdfDoc.open(bad.path));
+      final b = await t.runAsync(() => PdfDoc.open(good.path));
+      fake.dies = true;
+      expect(await t.runAsync(() => a!.page(0, 100)), isNull);
+      expect(await t.runAsync(() => a!.find('words')), isEmpty);
+      fake.dies = false;
+      final page = await t.runAsync(() => b!.page(0, 100));
+      expect(page, isNotNull);
+      page!.dispose();
+      await t.runAsync(() => a!.close());
+      await t.runAsync(() => b!.close());
+      expect(await t.runAsync(() => pdfStruck(bad.path)), isTrue);
+      expect(await t.runAsync(() => pdfStruck(good.path)), isFalse);
+    });
+
+    testWidgets('the phone\'s answers: died marks the file, the lock shuts', (
+      t,
+    ) async {
+      pdfBackendForTest = null;
+      final calls = <String>[];
+      var dead = false;
+      const channel = MethodChannel('kryfo/pdf');
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+        call,
+      ) async {
+        calls.add(call.method);
+        switch (call.method) {
+          case 'open':
+            return {
+              'id': 7,
+              'pages': 2,
+              'sizes': [612, 792, 612, 792],
+              'find': true,
+            };
+          case 'render':
+          case 'find':
+            return dead ? {'error': 'died'} : null;
+        }
+        return null;
+      });
+      addTearDown(
+        () => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          channel,
+          null,
+        ),
+      );
+      // whatever an earlier test left open goes first
+      closeAllPdfs();
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      final f = made('in_n.pdf', '%PDF-1.7\n');
+      final d = await t.runAsync(() => PdfDoc.open(f.path));
+      // an answer with no page and no word of a death marks nothing
+      expect(await t.runAsync(() => d!.page(0, 100)), isNull);
+      expect(await t.runAsync(() => d!.find('words')), isEmpty);
+      await t.runAsync(() => d!.close());
+      expect(await t.runAsync(() => pdfStruck(f.path)), isFalse);
+      final e = await t.runAsync(() => PdfDoc.open(f.path));
+      dead = true;
+      expect(await t.runAsync(() => e!.find('words')), isEmpty);
+      expect(pdfDocsOpen, 1);
+      calls.clear();
+      closeAllPdfs();
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      expect(calls, ['close', 'shut']);
+      expect(pdfDocsOpen, 0);
+      expect(await t.runAsync(() => pdfStruck(f.path)), isTrue);
+    });
+
     testWidgets('large text cuts nothing in a narrow bubble', (t) async {
       t.view.physicalSize = const Size(360, 700);
       t.view.devicePixelRatio = 1;
@@ -524,7 +662,12 @@ void main() {
         ),
       );
       fileSheetPickForTest = () => FileSheetPick.open;
-      final f = made('in_m.pdf', '%PDF-1.7\n');
+      SharedPreferences.setMockInitialValues({});
+      outsideNoteForTest = () async => true;
+      addTearDown(() => outsideNoteForTest = null);
+      // an everyday chat's file, in its own media folder
+      Directory('${tmp.path}/media').createSync(recursive: true);
+      final f = made('media/in_m.pdf', '%PDF-1.7\n');
       expect(fileViewOf(const FileFacts(FileKind.pdf, 'pdf')), isNull);
       await t.pumpWidget(
         host(FileCard(path: f.path, name: 'Lease.pdf', isOut: false)),
@@ -583,7 +726,10 @@ void main() {
       () {
         FileView? v(String n) => fileViewOf(FileFacts(kindOfName(n), extOf(n)));
         expect(v('a.py'), FileView.text);
-        expect(v('a.csv'), FileView.text);
+        // a csv or tsv opens as a table
+        expect(v('a.csv'), FileView.table);
+        expect(v('a.tsv'), FileView.table);
+        expect(v('a.svg'), FileView.svg);
         expect(v('a.jpg'), FileView.picture);
         expect(v('a.mp4'), FileView.video);
         // a word document opens in kryfo's own reader
@@ -1112,13 +1258,81 @@ void main() {
     ]) {
       expect(pub, isNot(contains(lib)), reason: lib);
     }
-    final kt = File(
-      'android/app/src/main/kotlin/app/kryfo/PdfPages.kt',
+    const dir = 'android/app/src/main/kotlin/app/kryfo';
+    final there = File('$dir/ParseService.kt').readAsStringSync();
+    expect(there, contains('android.graphics.pdf.PdfRenderer'));
+    final here = File('$dir/PdfPages.kt').readAsStringSync();
+    for (final kt in [there, here]) {
+      // pages go back as pixels, never as files
+      expect(kt, isNot(contains('FileOutputStream')));
+      expect(kt, isNot(contains('createTempFile')));
+    }
+  });
+
+  test('no pdf is parsed in the app\'s own process', () {
+    const dir = 'android/app/src/main/kotlin/app/kryfo';
+    // every source set the app is built from, not only main
+    final kotlin = Directory('android/app/src')
+        .listSync()
+        .whereType<Directory>()
+        .where((d) => !d.uri.pathSegments.any((s) => s.startsWith('test')))
+        .map((d) => Directory('${d.path}/kotlin'))
+        .where((d) => d.existsSync())
+        .toList();
+    expect(kotlin.map((d) => d.path), contains('android/app/src/play/kotlin'));
+    // the renderer and its bitmaps are named in the parse process alone
+    final uses = RegExp(r'android\.graphics\.pdf|PdfRenderer|BitmapFactory');
+    for (final f
+        in kotlin
+            .expand((d) => d.listSync(recursive: true))
+            .whereType<File>()) {
+      final name = f.uri.pathSegments.last;
+      if (name == 'ParseService.kt' || !name.endsWith('.kt')) continue;
+      final code = f
+          .readAsLinesSync()
+          .where((l) => !l.trimLeft().startsWith('//'))
+          .join('\n');
+      if (name == 'MainActivity.kt' || name == 'ToolsBridge.kt') {
+        // the person's own pictures, on a tap: not a received file
+        expect(code, isNot(contains('PdfRenderer')), reason: name);
+        continue;
+      }
+      expect(uses.hasMatch(code), isFalse, reason: name);
+    }
+    // an isolated process of its own, bound by the app alone
+    final manifest = File(
+      'android/app/src/main/AndroidManifest.xml',
     ).readAsStringSync();
-    expect(kt, contains('android.graphics.pdf.PdfRenderer'));
-    // pages go back as pixels, never as files
-    expect(kt, isNot(contains('FileOutputStream')));
-    expect(kt, isNot(contains('createTempFile')));
+    final service = RegExp(
+      r'<service\s+android:name="\.ParseService"[^>]*/>',
+    ).firstMatch(manifest)![0]!;
+    expect(service, contains('android:isolatedProcess="true"'));
+    expect(service, contains('android:process=":parse"'));
+    expect(service, contains('android:exported="false"'));
+    // flutter, the engine and the keys never start there
+    for (final app in [
+      '$dir/HaloApplication.kt',
+      'android/app/src/play/kotlin/app/kryfo/PlayApplication.kt',
+    ]) {
+      final code = File(app).readAsStringSync();
+      final guard = code.indexOf('ParseService.inOwnProcess()');
+      expect(guard, greaterThan(0), reason: app);
+      for (final later in ['FlutterEngine(', 'GooglePush.']) {
+        final at = code.indexOf(later);
+        if (at >= 0) expect(guard, lessThan(at), reason: '$app $later');
+      }
+    }
+    // no way back into the app's process when the parse process fails
+    final here = File('$dir/PdfPages.kt').readAsStringSync();
+    expect(here, contains('"died"'));
+    // every answer is held against the app's own limits
+    for (final check in [
+      'ParseWire.opened(',
+      'ParseWire.drawn(',
+      'ParseWire.found(',
+    ]) {
+      expect(here, contains(check));
+    }
   });
 
   // the image class is used, so the import is kept honest

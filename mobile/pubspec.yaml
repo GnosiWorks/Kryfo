@@ -3,7 +3,7 @@ description: "Kryfo: private messages over Tor. No phone number."
 publish_to: 'none'
 
 # name+code. split apks get code*10 plus 1, 2 or 3 by abi (build.gradle.kts)
-version: 0.6.3+33
+version: 0.6.4+34
 
 environment:
   sdk: ^3.11.5
@@ -97,6 +97,8 @@ flutter:
     - assets/geo/places.bin.gz
     - assets/stickers/fokia.kst
     - assets/stickers/fokiaremix.kst
+    - assets/stickers/fokiaemote.kst
+    - assets/stickers/fokiawalk.kst
     - assets/opencc/STCharacters.txt.gz
     - assets/opencc/STPhrases.txt.gz
     - assets/opencc/TWVariants.txt.gz
@@ -127,9 +129,10 @@ flutter:
         - asset: assets/fonts/JetBrainsMono-Italic.ttf
           style: italic
     # fallbacks, cut down by assets/fonts/noto-subset.sh to the scripts our
-    # three fonts lack: cyrillic behind fraunces and instrument sans, arabic,
-    # persian and hindi's devanagari behind all three. chinese is left to the
-    # phone's font.
+    # three fonts lack: cyrillic behind fraunces and instrument sans, arabic
+    # (persian, urdu), devanagari, bengali, burmese and ethiopic behind all
+    # three, japanese and korean only in those languages. chinese is left to
+    # the phone's font.
     - family: Noto Serif Cyrillic
       fonts:
         - asset: assets/fonts/NotoSerif-Cyrillic.ttf
@@ -151,6 +154,21 @@ flutter:
     - family: Noto Sans Devanagari
       fonts:
         - asset: assets/fonts/NotoSansDevanagari-Kryfo.ttf
+    - family: Noto Sans Bengali
+      fonts:
+        - asset: assets/fonts/NotoSansBengali-Kryfo.ttf
+    - family: Noto Sans Myanmar
+      fonts:
+        - asset: assets/fonts/NotoSansMyanmar-Kryfo.ttf
+    - family: Noto Sans Ethiopic
+      fonts:
+        - asset: assets/fonts/NotoSansEthiopic-Kryfo.ttf
+    - family: Noto Sans JP
+      fonts:
+        - asset: assets/fonts/NotoSansJP-Kryfo.ttf
+    - family: Noto Sans KR
+      fonts:
+        - asset: assets/fonts/NotoSansKR-Kryfo.ttf
 
 flutter_launcher_icons:
   android: "launcher_icon"

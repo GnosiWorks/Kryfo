@@ -29,6 +29,7 @@ import 'main.dart'
         holdRestoredOutbox,
         live,
         photosUnsentInCopy,
+        namesUnsentInCopy,
         session,
         sessionQuiet,
         engine,
@@ -37,6 +38,7 @@ import 'main.dart'
         AppStateSession,
         AppStateIdentity;
 import 'router.dart' show scrubHidden;
+import 'handle_repoint.dart' show kHandleRestoreCheckKey, kInviteResetOwedKey;
 import 'heal.dart' show kRestoreAfterPref, kRestoreCutPref, olderContacts;
 import 'devchat/dev_gate.dart' show isDevId;
 import 'signal_session.dart' show kRestoredFromPref, kSessionsRestoredPref;
@@ -48,6 +50,13 @@ import 'engine_strings.dart';
 import 'dart:typed_data';
 import 'backup_stream.dart';
 import 'dart:math';
+import 'restore_key.dart'
+    show
+        holdRestoredKey,
+        kRestoreHeldPref,
+        letRestoredKeyGo,
+        restoreHeld,
+        settleRestoredKey;
 import 'restore_undo.dart' show pruneTaken;
 import 'l10n/l10n.dart';
 import 'desktop/desktop_mode.dart'
@@ -62,6 +71,7 @@ import 'desktop/desktop_mode.dart'
         rawFiles,
         runIsolated;
 import 'native_libs.dart';
+import 'onion_seal.dart' show everydayOnionKey;
 
 const _kDbPassphrase = 'halo.db.passphrase';
 const _secureStorage = secureStore;
@@ -74,6 +84,8 @@ const _kPeek = 'restore_peek.db';
 const _kPeekHidden = 'restore_peek_v.db';
 const _kRestoreStage = 'restore_stage';
 const _kRestoreHidden = 'restore_hidden';
+// a v1 file's database, written whole before it moves in
+const _kRestoreV1 = 'restore_v1.db';
 
 // what a backup or a restore cut short leaves behind: the folders it staged
 // in and the copies a look inside made. swept once a start, and every backup
@@ -97,6 +109,13 @@ Future<void> _sweepPickedCopy(String path, DateTime began) async {
 }
 
 Future<void> _sweepLeftovers() async {
+  // a restore cut short finishes from what it staged before anything goes
+  try {
+    await finishHeldRestores();
+  } catch (e) {
+    dlog('backup: leftovers kept for a restore to finish (${e.runtimeType})');
+    return;
+  }
   final began = DateTime.now();
   try {
     final support = (await getApplicationSupportDirectory()).path;
@@ -113,6 +132,7 @@ Future<void> _sweepLeftovers() async {
       File(p.join(support, _kPeekHidden)),
       Directory(p.join(docs, _kRestoreStage)),
       Directory(p.join(docs, _kRestoreHidden)),
+      File(p.join(docs, _kRestoreV1)),
     ]) {
       try {
         if (!await e.exists()) continue;
@@ -320,12 +340,21 @@ Future<BackupSummary> inspectBackup(String blob, String passphrase) async {
 
 // it lands on the session it began in, [own] when the screen began before
 // this: the other one may be unlocked by the time the file is open
-Future<void> restoreBackupBlob(String blob, String passphrase, {HaloDb? own}) =>
-    _oneRestore(() async {
-      _restoredSettings = false;
-      final db = own ?? session.primary;
-      return landV1Payload(await _openPayload(blob, passphrase), own: db);
-    });
+// [keep] is what the same identity keeps (keepIfDropped)
+Future<void> restoreBackupBlob(
+  String blob,
+  String passphrase, {
+  HaloDb? own,
+  Map<String, String> keep = const {},
+}) => _oneRestore(() async {
+  _restoredSettings = false;
+  final db = own ?? session.primary;
+  return landV1Payload(
+    await _openPayload(blob, passphrase),
+    own: db,
+    keep: keep,
+  );
+});
 
 // one restore at a time: a second, begun in the other session while the
 // first still lands, would land over it. one that landed, or was cut short,
@@ -387,10 +416,20 @@ class RestoreHere {
     String path,
     String passphrase, {
     void Function(int done, int total)? onProgress,
-  }) => restoreBackupFile(path, passphrase, onProgress: onProgress, own: _own);
+    Map<String, String> keep = const {},
+  }) => restoreBackupFile(
+    path,
+    passphrase,
+    onProgress: onProgress,
+    own: _own,
+    keep: keep,
+  );
 
-  Future<void> blob(String blob, String passphrase) =>
-      restoreBackupBlob(blob, passphrase, own: _own);
+  Future<void> blob(
+    String blob,
+    String passphrase, {
+    Map<String, String> keep = const {},
+  }) => restoreBackupBlob(blob, passphrase, own: _own, keep: keep);
 }
 
 /// the end of a v1 restore, once the text file is open. [own] is the
@@ -400,6 +439,7 @@ Future<void> landV1Payload(
   Map<String, dynamic> payload, {
   HaloDb? own,
   LockState? lock,
+  Map<String, String> keep = const {},
 }) async {
   final db = own ?? session.primary;
   final docsDir = await getApplicationDocumentsDirectory();
@@ -412,51 +452,244 @@ Future<void> landV1Payload(
   final dbPassphrase = payload['dbPassphrase'] as String;
   final dbBytes = base64Decode(payload['db'] as String);
   final onionKeyB64 = payload['onionKey'] as String?;
-  final onionBytes = onionKeyB64 == null ? null : base64Decode(onionKeyB64);
+  // read before anything moves: a start finishing the restore writes it
+  if (onionKeyB64 != null) base64Decode(onionKeyB64);
   final edPriv = payload['edPriv'] as String;
   final xPriv = payload['xPriv'] as String;
 
+  // written whole beside the database first, then moved in with one rename:
+  // a start after a cut finds one file or the other, never half of one
+  final dbPath = p.join(docsDir.path, 'halo.db');
+  final staged = p.join(docsDir.path, _kRestoreV1);
+  // a v1 file carries no catch-up: the relays are read again whole
+  final tail = <String, Object?>{
+    'ts': payload['ts'],
+    'onion': onionKeyB64,
+    'prefs': payload['prefs'],
+    'secure': payload['secure'],
+    'onboardingDone': payload['onboardingDone'],
+    'kept': keep,
+  };
+  try {
+    await File(staged).writeAsBytes(dbBytes, flush: true);
+    await holdRestoredKey(
+      HaloContainer.everyday,
+      staged,
+      dbPassphrase,
+      tail: tail,
+    );
+  } catch (e) {
+    throw _classify(e);
+  }
+  await _cut('held');
   await _landing(() async {
-    // db passphrase first: it must be in secure storage before the db opens
-    await _secureStorage.write(key: _kDbPassphrase, value: dbPassphrase);
-
     // nothing is kept in the database being replaced from here on
     await db.retire();
-    final dbPath = p.join(docsDir.path, 'halo.db');
-    await File(dbPath).writeAsBytes(dbBytes, flush: true);
-    // hidden chats of the account just replaced go with it
-    await landHidden(
-      docsDir.path,
-      null,
-      const {},
-      clearEntry: () => (lock ?? lockState).clearVault(of: HaloContainer.vault),
+    await _cut('retired');
+    await File(staged).rename(dbPath);
+    await _cut('moved halo.db');
+    await _secureStorage.write(key: _kDbPassphrase, value: dbPassphrase);
+    await _cut('key');
+    await _landTail(
+      tail,
+      docs: docsDir.path,
+      // hidden chats of the account just replaced go with it
+      hidden: () => landHidden(
+        docsDir.path,
+        null,
+        const {},
+        clearEntry: () =>
+            (lock ?? lockState).clearVault(of: HaloContainer.vault),
+      ),
+      relays: _holdRelays,
     );
-
-    if (onionBytes != null) {
-      await File(
-        p.join(docsDir.path, 'onion.key'),
-      ).writeAsBytes(onionBytes, flush: true);
-    }
-
-    await restorePrefs(payload['prefs']);
-    // a v1 file carries no catch-up: the relays are read again whole
-    await _holdRelays();
-    await _clearShade();
-    await landCatchUpAnchors(engineDir(docsDir.path), null);
-    await _livesHereNow(payload['ts']);
-
-    // a v1 backup carries none of these; what is here is the old identity's
-    await _applyIdentitySecure(payload['secure']);
-
-    if (onboardingAfterRestore(payload['onboardingDone']) case final done?) {
-      await secureStore.write(key: 'onboarding_done', value: done);
-    }
-
     // restoring the identity in the engine also rehydrates myId
     engine.restoreIdentity(edPriv, xPriv);
+    _coverAfterRestore();
     identityReplaced();
+    await letRestoredKeyGo(HaloContainer.everyday);
   });
   dlog('backup: restored identity');
+}
+
+/// where a test stops the phone: after the named step of a restore, or of
+/// a start finishing one
+@visibleForTesting
+Future<void> Function(String step)? restoreCutForTest;
+
+Future<void> _cut(String step) async => restoreCutForTest?.call(step);
+
+// what a restore does once its database is in place under its key: as the
+// restore runs it, and as a start finishes one cut short. [hidden] is what
+// becomes of the hidden chats here; [relays] lets go of the relays first
+Future<void> _landTail(
+  Map<String, Object?> tail, {
+  required String docs,
+  required Future<void> Function() hidden,
+  Future<void> Function()? relays,
+}) async {
+  await hidden();
+  await _cut('hidden');
+  final onion = tail['onion'];
+  if (onion is String) {
+    await File(
+      p.join(docs, 'onion.key'),
+    ).writeAsBytes(base64Decode(onion), flush: true);
+    await _cut('onion');
+  }
+  await restorePrefs(tail['prefs']);
+  await _cut('prefs');
+  await relays?.call();
+  try {
+    await _clearShade();
+  } catch (e) {
+    dlog('backup: shade not cleared (${e.runtimeType})');
+  }
+  await _cut('shade');
+  await landCatchUpAnchors(
+    engineDir(docs),
+    tail['catchUp'],
+    book: tail['book'],
+  );
+  await _cut('anchors');
+  // in place before the restart reads them. a v1 file carries none
+  _restoredSettings = await landCarriedSettings(
+    tail['settings'],
+    HaloContainer.everyday,
+    phone: true,
+  );
+  await _cut('settings');
+  await _livesHereNow(tail['ts']);
+  await _cut('sessions');
+  // what the file carries of these; what is here is the old identity's
+  await _applyIdentitySecure(tail['secure']);
+  // the same identity from a file made before they were carried
+  final kept = tail['kept'];
+  if (kept is Map) {
+    await keepIfDropped({
+      for (final e in kept.entries)
+        if (e.key is String &&
+            e.value is String &&
+            e.key != kKeptCountForSameIdentity)
+          e.key as String: e.value as String,
+    });
+  }
+  // a file older than a reset: nothing of the old link comes back. on this
+  // phone the counter says so; with a handle the registry is asked first
+  final secure = tail['secure'];
+  String? text(Object? v) => v is String ? v : null;
+  final past = counterAfterRestore(
+    before: kept is Map ? text(kept[kKeptCountForSameIdentity]) : null,
+    file: secure is Map ? text(secure['fc_counter']) : null,
+  );
+  const st = secureStore;
+  if (past != null) {
+    await st.write(key: 'fc_counter', value: '$past');
+    await st.write(key: kInviteResetOwedKey, value: '1');
+  }
+  final made = tail['ts'];
+  await st.write(
+    key: kHandleRestoreCheckKey,
+    value: made is int && made > 0 ? '$made' : '1',
+  );
+  await _cut('secure');
+  if (onboardingAfterRestore(tail['onboardingDone']) case final done?) {
+    await secureStore.write(key: 'onboarding_done', value: done);
+  }
+  await _cut('onboarding');
+}
+
+Future<void>? _heldRun;
+
+/// at a start, before the lock reads its table, the leftovers are swept or
+/// a database opens: a restore cut short once its file was in place is
+/// finished as it would have been, and one cut before goes. throws when a
+/// step would not go: the start stops, and a retry runs it again
+Future<void> finishHeldRestores({LockState? lock}) async {
+  _heldAsked = true;
+  final run = _heldRun ??= _finishHeld(lock ?? lockState);
+  try {
+    await run;
+  } catch (_) {
+    if (identical(_heldRun, run)) _heldRun = null;
+    rethrow;
+  }
+}
+
+/// a database about to open waits for that finish, or tries it again after
+/// one that failed, once the start has asked for it (main does, first)
+Future<void> heldRestoresBeforeOpen() async {
+  if (_heldAsked) await finishHeldRestores();
+}
+
+var _heldAsked = false;
+
+/// a new process, for a test's restart
+@visibleForTesting
+void forgetHeldRestoresForTest() => _heldRun = null;
+
+Future<void> _finishHeld(LockState lock) async {
+  if (!await restoreHeld()) return;
+  final docs = (await getApplicationDocumentsDirectory()).path;
+  final everyday = await settleRestoredKey(HaloContainer.everyday);
+  if (everyday != null) {
+    dlog('backup: finishing a restore cut short');
+    await _landStagedRest(
+      docs,
+      Directory(p.join(docs, _kRestoreStage)),
+      start: true,
+    );
+    await _cut('finish files');
+    await _landTail(
+      everyday,
+      docs: docs,
+      // the account replaced takes its hidden chats with it. the file's
+      // own had their key only in memory: they go too
+      hidden: () async {
+        await lock.clearVaultStored(HaloContainer.vault);
+        await HaloContainer.vault.wipeFiles();
+        await _dropKept(Directory(p.join(docs, _kRestoreHidden)));
+      },
+    );
+    await letRestoredKeyGo(HaloContainer.everyday);
+  }
+  final decoy = await settleRestoredKey(HaloContainer.decoy);
+  if (decoy != null) {
+    dlog('backup: finishing a restore cut short');
+    final from = p.join(
+      (await getApplicationSupportDirectory()).path,
+      _kRestoreQuiet,
+    );
+    await _decoyRest(from, docs, start: true);
+    await _cut('decoy finish files');
+    await lock.clearVaultStored(HaloContainer.decoyVault);
+    await HaloContainer.decoyVault.wipeFiles();
+    await _dropKept(Directory(p.join(docs, _kRestoreHidden)));
+    await landCarriedSettings(
+      decoy['settings'],
+      HaloContainer.decoy,
+      phone: false,
+    );
+    await letRestoredKeyGo(HaloContainer.decoy);
+    await _dropKept(Directory(from));
+  }
+  // no record left: the next start reads none
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(kRestoreHeldPref);
+  } catch (e) {
+    dlog('backup: restore mark stayed (${e.runtimeType})');
+  }
+}
+
+// the old install's knock registrations are not known here: the engine
+// holds cover back for their month
+void _coverAfterRestore() {
+  try {
+    engine.coverRestored();
+  } catch (e) {
+    dlog('backup: cover not told (${e.runtimeType})');
+  }
 }
 
 /// told once a restore put another identity in the engine: what the app
@@ -829,13 +1062,29 @@ const kIdentitySecureKeys = [
 /// not carry it: the handle, which the key still proves, and the face picked
 const kKeptForSameIdentity = ['my_handle', 'my_avatar'];
 
+/// the same identity's first-contact counter before a restore, read with
+/// those keys: it moves only at a reset, so a higher one than the file's
+/// says a reset came after the file ([counterAfterRestore])
+const kKeptCountForSameIdentity = 'fc_counter';
+
+/// the counter a restore lands with when this phone's, [before] it, is past
+/// the file's: one past the phone's, so neither the file's address nor one
+/// a reset since used comes back, and the link is reset at the next start.
+/// null when the file is not older than a reset here
+int? counterAfterRestore({required String? before, required String? file}) {
+  final b = int.tryParse(before ?? '');
+  if (b == null) return null;
+  final f = int.tryParse(file ?? '') ?? 0;
+  return b > f ? b + 1 : null;
+}
+
 /// those keys as they are before a restore. a decoy restore never touches
 /// the everyday ones, so it keeps nothing
 Future<Map<String, String>> readKeptForSameIdentity() async {
   if (sessionQuiet) return const {};
   const st = secureStore;
   final out = <String, String>{};
-  for (final k in kKeptForSameIdentity) {
+  for (final k in [...kKeptForSameIdentity, kKeptCountForSameIdentity]) {
     final v = await st.read(key: k);
     if (v != null && v.isNotEmpty) out[k] = v;
   }
@@ -846,6 +1095,8 @@ Future<Map<String, String>> readKeptForSameIdentity() async {
 Future<void> keepIfDropped(Map<String, String> before) async {
   const st = secureStore;
   for (final e in before.entries) {
+    // the counter is read, never put back: counterAfterRestore
+    if (e.key == kKeptCountForSameIdentity) continue;
     final now = await st.read(key: e.key);
     if (now == null || now.isEmpty) await st.write(key: e.key, value: e.value);
   }
@@ -932,7 +1183,7 @@ class BackupSide {
 
   // every copy of a container's database that leaves the phone: what waits
   // to be read counts from [at] in it (settleWaitingBurns), no contact is
-  // taken to hold our photo (photosUnsentInCopy), and what of ours waits
+  // taken to hold our photo or @name (photosUnsentInCopy, namesUnsentInCopy), and what of ours waits
   // to go goes from a restore only on a tap (holdRestoredOutbox)
   Future<void> settleBurns(String copy, String key, int at) async {
     final db = await openDatabase(copy, password: key, singleInstance: false);
@@ -940,6 +1191,7 @@ class BackupSide {
       await db.transaction((t) async {
         await settleWaitingBurns(t, at);
         await photosUnsentInCopy(t);
+        await namesUnsentInCopy(t);
         await holdRestoredOutbox(t);
         await pruneTaken(t, nowMs: at);
       });
@@ -1140,7 +1392,14 @@ Future<BackupDraft> draftBackup(
 
   await add('halo.db', dbCopy);
   if (files.isEmpty) throw BackupError('db file not found');
-  await add('onion.key', p.join(docs, 'onion.key'));
+  // on a phone the key is sealed: a copy in the stage, shredded with it
+  final onion = await everydayOnionKey(docs);
+  if (onion != null) {
+    final at = p.join(stage, 'onion.key');
+    await File(at).writeAsBytes(onion, flush: true);
+    onion.fillRange(0, onion.length, 0);
+    await add('onion.key', at);
+  }
   files.addAll(folders);
   final manifest = <String, dynamic>{
     'v': hidden ? kBackupVersionHidden : kBackupVersion,
@@ -1547,21 +1806,13 @@ Future<Map<String, dynamic>> unpackBackup(
   }
 }
 
-/// what unpackBackup left in the stage under [root], moved into place
-Future<void> landStagedBackup(
-  String root,
-  Map<String, dynamic> m, {
-  String? hidden,
-}) async {
+/// what unpackBackup left in the stage under [root], moved into place. a
+/// failure leaves the stage: once its database is in, the next start
+/// finishes from it (finishHeldRestores); before that, the start sweeps it
+Future<void> landStagedBackup(String root, Map<String, dynamic> m) async {
   final stage = Directory(p.join(root, _kRestoreStage));
-  try {
-    await _landStaged(root, stage, m);
-  } catch (_) {
-    await _dropKept(hidden == null ? null : Directory(hidden));
-    rethrow;
-  } finally {
-    await _dropStage(stage);
-  }
+  await _landStaged(root, stage, m);
+  await _dropStage(stage);
 }
 
 Future<void> _landStaged(
@@ -1580,15 +1831,45 @@ Future<void> _landStaged(
     final f = File(p.join(root, side));
     if (await f.exists()) await f.delete();
   }
-  final files = [
-    for (final f in m['files'] as List)
-      BackupFileEntry.fromJson(f as Map<String, dynamic>),
-  ];
-  for (final f in files) {
-    if (hiddenPart(f.name) != null || !restorableName(f.name)) continue;
-    final dest = File(p.join(root, f.name));
-    await dest.parent.create(recursive: true);
-    await _moveIn(File(p.join(stage.path, f.name)), dest.path);
+  await _cut('shredded');
+  // the database first: once it is in, a start finishes the rest
+  final db = File(p.join(stage.path, 'halo.db'));
+  if (await db.exists()) {
+    await _moveIn(db, p.join(root, 'halo.db'));
+    await _cut('moved halo.db');
+  }
+  await _landStagedRest(root, stage);
+}
+
+// what the stage still holds besides the database, moved into place, by
+// name. a start finishing a restore cut short runs it from where it stopped,
+// and there one file that will not go is left: the account opens without it
+// rather than never
+Future<void> _landStagedRest(
+  String root,
+  Directory stage, {
+  bool start = false,
+}) async {
+  if (!await stage.exists()) return;
+  final names = <String>[];
+  await for (final e in stage.list(recursive: true, followLinks: false)) {
+    if (e is! File) continue;
+    final name = p.split(p.relative(e.path, from: stage.path)).join('/');
+    if (name == 'halo.db') continue;
+    if (hiddenPart(name) != null || !restorableName(name)) continue;
+    names.add(name);
+  }
+  names.sort();
+  for (final name in names) {
+    try {
+      final dest = File(p.join(root, name));
+      await dest.parent.create(recursive: true);
+      await _moveIn(File(p.join(stage.path, name)), dest.path);
+    } catch (e) {
+      if (!start) rethrow;
+      dlog('backup: a restored file stayed out (${e.runtimeType})');
+    }
+    await _cut('moved $name');
   }
 }
 
@@ -1720,8 +2001,8 @@ Future<void> landHidden(
 
 // a restore in a decoy session lands on the decoy's names. its onion key
 // stays out: nothing reads one for the decoy, which keeps its own in its
-// database. no engine call: the engine carries the everyday identity. [own] is the decoy's database, whichever
-// session is open by now
+// database. no engine call: the engine carries the everyday identity.
+// [own] is the decoy's database, whichever session is open by now
 Future<void> _landInDecoy(
   HaloDb own,
   String from,
@@ -1729,11 +2010,23 @@ Future<void> _landInDecoy(
   Map<String, dynamic> manifest,
 ) async {
   final c = HaloContainer.decoy;
+  final key = manifest['dbPassphrase'] as String;
+  final staged = p.join(from, 'halo.db');
+  if (await File(staged).exists()) {
+    await holdRestoredKey(
+      c,
+      staged,
+      key,
+      tail: {'settings': manifest['settings']},
+    );
+    await _cut('decoy held');
+  }
   await own.close();
   final dbPath = await c.dbPath();
   // one that will not go stops the restore: a log of the old database left
-  // beside the restored one would be played over it on the next open
-  for (final f in [dbPath, '$dbPath-wal', '$dbPath-shm', '$dbPath-journal']) {
+  // beside the restored one would be played over it on the next open. the
+  // database itself is replaced in one rename, so a start never finds none
+  for (final f in ['$dbPath-wal', '$dbPath-shm', '$dbPath-journal']) {
     try {
       await File(f).delete();
     } on PathNotFoundException {
@@ -1743,38 +2036,57 @@ Future<void> _landInDecoy(
   for (final name in c.folderNames) {
     await shredTree(p.join(docs, name));
   }
-  for (final f in manifest['files'] as List) {
-    final name = (f as Map<String, dynamic>)['name'] as String;
-    // hidden chats landed in the decoy's vault already
-    if (hiddenPart(name) != null || !restorableName(name)) continue;
-    if (name == 'onion.key') continue;
-    final src = File(p.join(from, name));
-    final String dest;
-    if (name == 'halo.db') {
-      dest = dbPath;
-    } else {
-      final slash = name.indexOf('/');
-      dest = p.join(
-        docs,
-        '${name.substring(0, slash)}${c.folderSuffix}',
-        name.substring(slash + 1),
-      );
-    }
-    await File(dest).parent.create(recursive: true);
-    await _moveIn(src, dest);
+  await _cut('decoy shredded');
+  if (await File(staged).exists()) {
+    await _moveIn(File(staged), dbPath);
+    await _cut('decoy moved halo.db');
   }
-  await _secureStorage.write(
-    key: c.keyName!,
-    value: manifest['dbPassphrase'] as String,
-  );
+  await _decoyRest(from, docs);
+  await _secureStorage.write(key: c.keyName!, value: key);
+  await _cut('decoy key');
   // the decoy's own settings. the phone's stay as the everyday side has them
   await landCarriedSettings(manifest['settings'], c, phone: false);
+  await _cut('decoy settings');
+  await letRestoredKeyGo(c);
   try {
     await shredTree(from);
   } catch (_) {
     // the next start sweeps what is left
   }
   dlog('backup: restored into the decoy');
+}
+
+// the files waiting in [from] besides the database, on the decoy's names.
+// its onion key stays out, and hidden chats landed in its vault already
+Future<void> _decoyRest(String from, String docs, {bool start = false}) async {
+  final dir = Directory(from);
+  if (!await dir.exists()) return;
+  final c = HaloContainer.decoy;
+  final names = <String>[];
+  await for (final e in dir.list(recursive: true, followLinks: false)) {
+    if (e is! File) continue;
+    final name = p.split(p.relative(e.path, from: from)).join('/');
+    if (name == 'halo.db' || name == 'onion.key') continue;
+    if (hiddenPart(name) != null || !restorableName(name)) continue;
+    names.add(name);
+  }
+  names.sort();
+  for (final name in names) {
+    final slash = name.indexOf('/');
+    final dest = p.join(
+      docs,
+      '${name.substring(0, slash)}${c.folderSuffix}',
+      name.substring(slash + 1),
+    );
+    try {
+      await File(dest).parent.create(recursive: true);
+      await _moveIn(File(p.join(from, name)), dest);
+    } catch (e) {
+      if (!start) rethrow;
+      dlog('backup: a restored file stayed out (${e.runtimeType})');
+    }
+    await _cut('decoy moved $name');
+  }
 }
 
 /// the end of a restore in a decoy session, as restoreBackupFile runs it
@@ -1918,7 +2230,10 @@ Future<void> restoreBackupFile(
   void Function(int done, int total)? onProgress,
   HaloDb? own,
   @visibleForTesting LockState? lock,
-}) => _oneRestore(() => _restoreFile(path, passphrase, onProgress, own, lock));
+  Map<String, String> keep = const {},
+}) => _oneRestore(
+  () => _restoreFile(path, passphrase, onProgress, own, lock, keep),
+);
 
 Future<void> _restoreFile(
   String path,
@@ -1926,6 +2241,7 @@ Future<void> _restoreFile(
   void Function(int done, int total)? onProgress,
   HaloDb? own,
   LockState? lock,
+  Map<String, String> keep,
 ) async {
   _restoredSettings = false;
   if (!await isBackupV2(path)) {
@@ -1973,50 +2289,67 @@ Future<void> _restoreFile(
     await sub.cancel();
     port.close();
   }
-  await _landing(() async {
-    if (!quiet) {
-      // nothing is kept in the database being replaced from here on: a
-      // message stored there would be acknowledged and gone at the restart
-      await db.retire();
-      await landStagedBackup(root, manifest, hidden: hidden);
+  final tail = <String, Object?>{
+    'ts': manifest['ts'],
+    'prefs': manifest['prefs'],
+    'settings': manifest['settings'],
+    'catchUp': manifest['catchUp'],
+    'book': manifest['book'],
+    'secure': manifest['secure'],
+    'onboardingDone': manifest['onboardingDone'],
+    'kept': keep,
+  };
+  if (!quiet) {
+    try {
+      await holdRestoredKey(
+        HaloContainer.everyday,
+        p.join(root, _kRestoreStage, 'halo.db'),
+        manifest['dbPassphrase'] as String,
+        tail: tail,
+      );
+    } catch (e) {
+      throw _classify(e);
     }
-    // the vault entry of the identity the restore began in
-    await landHidden(
-      docs.path,
-      hidden,
-      manifest,
-      clearEntry: () => pins.clearVault(of: into),
-      into: into,
-    );
-    if (quiet) return _landInDecoy(db, root, docs.path, manifest);
+    await _cut('held');
+  }
+  // the vault entry of the identity the restore began in
+  Future<void> hiddenHere() => landHidden(
+    docs.path,
+    hidden,
+    manifest,
+    clearEntry: () => pins.clearVault(of: into),
+    into: into,
+  );
+  await _landing(() async {
+    if (quiet) {
+      await hiddenHere();
+      return _landInDecoy(db, root, docs.path, manifest);
+    }
+    // nothing is kept in the database being replaced from here on: a
+    // message stored there would be acknowledged and gone at the restart
+    await db.retire();
+    await _cut('retired');
+    await landStagedBackup(root, manifest);
+    await _cut('files');
+    // its key at once. the held one covers a cut until the last step
     await _secureStorage.write(
       key: _kDbPassphrase,
       value: manifest['dbPassphrase'] as String,
     );
-    await restorePrefs(manifest['prefs']);
-    await _holdRelays();
-    await _clearShade();
-    await landCatchUpAnchors(
-      engineDir(docs.path),
-      manifest['catchUp'],
-      book: manifest['book'],
+    await _cut('key');
+    await _landTail(
+      tail,
+      docs: docs.path,
+      hidden: hiddenHere,
+      relays: _holdRelays,
     );
-    // in place before the restart reads them
-    _restoredSettings = await landCarriedSettings(
-      manifest['settings'],
-      HaloContainer.everyday,
-      phone: true,
-    );
-    await _livesHereNow(manifest['ts']);
-    await _applyIdentitySecure(manifest['secure']);
-    if (onboardingAfterRestore(manifest['onboardingDone']) case final done?) {
-      await secureStore.write(key: 'onboarding_done', value: done);
-    }
     engine.restoreIdentity(
       manifest['edPriv'] as String,
       manifest['xPriv'] as String,
     );
+    _coverAfterRestore();
     identityReplaced();
+    await letRestoredKeyGo(HaloContainer.everyday);
   });
   if (quiet) return;
   dlog('backup: restored identity from a v2 file');
@@ -2058,6 +2391,7 @@ void _landInMemory(EngineMemory mem, Object? carried, Object? book) {
   for (final name in mem.names()) {
     if (name.startsWith('nostr_last_') ||
         name.startsWith('nostr_seen_') ||
+        name.startsWith('nostr_walk_') ||
         name.startsWith('nostr_topup') ||
         name.startsWith('nostr_batch_') ||
         name.startsWith(kBatchBookName)) {
@@ -2131,6 +2465,7 @@ Future<void> landCatchUpAnchors(
       // the queue of wraps for our relays belongs to the phone it was made on
       if (name.startsWith('nostr_last_') ||
           name.startsWith('nostr_seen_') ||
+          name.startsWith('nostr_walk_') ||
           name.startsWith('nostr_topup') ||
           name.startsWith('nostr_batch_') ||
           name.startsWith(kBatchBookName)) {

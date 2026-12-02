@@ -9,11 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart' show lockState;
-import 'package:kryfo/main.dart' show AppIo;
+import 'package:kryfo/main.dart' show AppIo, deskCatchUp;
 import 'package:kryfo/notifications.dart' show setHideNotifContent;
 import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/in_app_banner.dart';
 import 'package:kryfo/widgets/kryfo_avatar.dart';
+import 'package:kryfo/wipe.dart' show haloWiping;
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _nav = GlobalKey<NavigatorState>();
@@ -68,6 +69,17 @@ void main() {
     expect(find.byType(KryfoAvatar), findsOneWidget);
   });
 
+  // review R5: nothing pops up while a wipe runs
+  testWidgets('a wipe under way shows nothing', (t) async {
+    await app(t);
+    await setHideNotifContent(false);
+    haloWiping = true;
+    addTearDown(() => haloWiping = false);
+    expect(await const AppIo().banner(_lena, hidden: false), isFalse);
+    await t.pumpAndSettle();
+    expect(find.text('Lena'), findsNothing);
+  });
+
   testWidgets('a request follows its pop-ups switch', (t) async {
     await app(t);
     await setHideNotifContent(false);
@@ -83,6 +95,15 @@ void main() {
       await const AppIo().banner(_lena, hidden: false, request: true),
       isTrue,
     );
+  });
+
+  testWidgets('a computer catching up at its start shows none', (t) async {
+    await app(t);
+    deskCatchUp.begin();
+    addTearDown(() => deskCatchUp.end());
+    expect(await const AppIo().banner(_lena, hidden: false), isFalse);
+    await t.pumpAndSettle();
+    expect(find.text('Lena'), findsNothing);
   });
 
   testWidgets('in the background nothing shows', (t) async {

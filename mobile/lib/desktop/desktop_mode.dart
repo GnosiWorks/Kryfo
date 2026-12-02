@@ -3,9 +3,11 @@
 // reaches this file and the seal (sealed_*.dart, phone_seal.dart) and
 // nothing else of lib/desktop
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,6 +17,16 @@ import '../container.dart' show HaloContainer;
 /// anything runs). a plain flag, not Platform: the tests run on linux too
 /// and test the phone's behaviour there
 bool onDesktop = false;
+
+/// what stops as the computer's app quits, before the process goes: the
+/// tray keeps it running, so only a quit ends what runs while it is in use
+void Function()? deskQuitting;
+
+void runDeskQuitting() {
+  try {
+    deskQuitting?.call();
+  } catch (_) {}
+}
 
 /// what a computer's wipe for a link hands its next run, in the
 /// environment: that run opens onboarding's link at once
@@ -53,6 +65,44 @@ bool takeDeskLinkAtStart() {
 /// this app keeps its window out of screenshots, and so may say it blocks
 /// them: a chat's 'ss', a group's 'gs'. a computer cannot yet
 bool get shotsHonouredHere => !onDesktop;
+
+/// the app-wide block of screenshots and assistants: phones, and windows,
+/// which keeps the window out of captures and Recall. linux has none
+bool get blockAiHere => !onDesktop || blockAiWindows;
+
+/// windows, whose window can be kept out of captures
+bool get blockAiWindows => blockAiWindowsForTest ?? Platform.isWindows;
+@visibleForTesting
+bool? blockAiWindowsForTest;
+
+/// windows 11's first build, where Recall can be
+const kRecallBuild = 22000;
+
+/// the switch before the person ever touched it: on for windows 11, off on
+/// windows 10, linux and phones
+bool blockAiByDefault({required bool windows, required int build}) =>
+    windows && build >= kRecallBuild;
+
+/// the default here: the runner says the windows build. one that will not
+/// say is taken for off
+Future<bool> blockAiDefaultHere() async {
+  if (!onDesktop || !blockAiWindows) return false;
+  return blockAiByDefault(windows: true, build: await deskWindowsBuild());
+}
+
+/// the windows build as the kernel has it, from the runner: 0 when it will
+/// not say. a stand-in in tests
+@visibleForTesting
+Future<int> Function() deskWindowsBuild = () async {
+  try {
+    return await const MethodChannel(
+          'kryfo/desktop',
+        ).invokeMethod<int>('osBuild') ??
+        0;
+  } catch (_) {
+    return 0;
+  }
+};
 
 /// a share sheet to hand things to other apps. linux has none: share_plus
 /// there turns text into a mailto link for the mail client, which writes it
@@ -210,25 +260,37 @@ const kComputerDecoyNote = 'computer_lock';
 /// writes the decoy's note into the open decoy's database, set by the app
 Future<void> Function(String note)? keepComputerDecoyNote;
 
-/// a computer's notifications make their sound. on unless turned off on
-/// the notifications page; each post reads it as it goes
-final deskSound = ValueNotifier<bool>(true);
+/// what a computer's notifications sound like: kryfo's own knock played
+/// by the app with the toast silent, the system's toast sound, or none
+enum DeskSound { kryfo, system, off }
 
-const _deskSoundKey = 'desk_sound';
+/// read by each post as it goes
+final deskSound = ValueNotifier<DeskSound>(DeskSound.kryfo);
+
+const _deskSoundKey = 'desk_sound_kind';
+// the switch before there were three: off stays off
+const _oldDeskSoundKey = 'desk_sound';
 
 /// the sound as it was left, read once the vault is open
 Future<void> readDeskSound() async {
   try {
     final p = await SharedPreferences.getInstance();
-    deskSound.value = p.getBool(_deskSoundKey) ?? true;
+    final name = p.getString(_deskSoundKey);
+    deskSound.value = DeskSound.values.firstWhere(
+      (s) => s.name == name,
+      orElse: () => p.getBool(_oldDeskSoundKey) == false
+          ? DeskSound.off
+          : DeskSound.kryfo,
+    );
   } catch (_) {}
 }
 
-Future<void> setDeskSound(bool on) async {
-  deskSound.value = on;
+Future<void> setDeskSound(DeskSound s) async {
+  deskSound.value = s;
   try {
     final p = await SharedPreferences.getInstance();
-    await p.setBool(_deskSoundKey, on);
+    await p.setString(_deskSoundKey, s.name);
+    await p.remove(_oldDeskSoundKey);
   } catch (_) {}
 }
 
@@ -267,6 +329,12 @@ abstract class DesktopRunView implements Listenable {
   bool get startRefused;
 
   Future<StartAnswer> setStart(bool on);
+
+  /// an update with the start off: asked once, never switched on by itself
+  bool get startAskDue;
+
+  /// the answer to that question; on turns the start on
+  Future<void> answerStartAsk(bool on);
 
   /// what the computer says now, as the page opens
   Future<void> refresh();

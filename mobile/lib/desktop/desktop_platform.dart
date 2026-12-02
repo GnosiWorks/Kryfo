@@ -8,14 +8,17 @@ import 'dart:io';
 import 'dart:io' as io show exit;
 
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 
 import '../l10n/l10n.dart';
 
 import 'desktop_channels.dart';
+import 'desktop_clock.dart';
 import 'desktop_db.dart';
-import 'desktop_mode.dart' show kLinkNextEnv;
+import 'desktop_mode.dart' show blockAiWindows, kLinkNextEnv;
+import 'desktop_open.dart';
 import 'desktop_posix.dart' show execSelf, setEnvHere;
 import 'desktop_save.dart';
 import 'desktop_trace.dart' show trace;
@@ -37,6 +40,8 @@ const androidChannels = [
   'kryfo/video',
   // the pdf viewer is android's renderer; a computer opens pdfs outside
   'kryfo/pdf',
+  // a video is made smaller by android's codecs; a computer sends it whole
+  'kryfo/shrink',
   'kryfo/transfers',
   // android's back swipe; a computer has none
   'kryfo/back',
@@ -55,6 +60,7 @@ const platformAnswered = {
   'photoPickerReady',
   'setSecure',
   'setRecentsHidden',
+  'setBlockAi',
   'appIconSet',
   'openNotificationSettings',
   'openWifiSettings',
@@ -88,6 +94,10 @@ const platformNotHere = {
   'squareJpeg',
   // no share sheet, no android video reader
   'shareFile', 'videoInfo',
+  // no gallery app: the sheet offers its row on a phone only
+  'openGallery',
+  // a computer's screen sleeps as it is set to (screen_awake.dart)
+  'keepScreenOn',
 };
 
 /// the same for halo/tools: nothing is shared into a desktop app. a pick
@@ -171,8 +181,13 @@ class DesktopHost {
     this.exit = _exit,
     this.relaunch = _relaunch,
     this.relaunchLink = _relaunchLink,
+    this.relaunchAt = _relaunchAt,
     this.destroyKeys,
+    this.systemUptime = systemUptimeMs,
   });
+
+  /// the system's time since boot, null when it does not say
+  final int? Function() systemUptime;
 
   final String dataDir;
   final void Function(int) exit;
@@ -180,6 +195,9 @@ class DesktopHost {
 
   /// a new run after a wipe for a link: it opens onboarding's link at once
   final Future<void> Function() relaunchLink;
+
+  /// a new run of the program at a path: an update's new folder
+  final Future<void> Function(String exe) relaunchAt;
 
   /// the vault overwritten before the folder goes
   void Function()? destroyKeys;
@@ -221,6 +239,13 @@ class DesktopHost {
     );
   }
 
+  // the program at [exe] as this run's next: the same process on linux
+  static Future<void> _relaunchAt(String exe) async {
+    trace('reopen after update');
+    if (!Platform.isWindows) execSelf(exe);
+    await Process.start(exe, const [], mode: ProcessStartMode.detached);
+  }
+
   // the same, with the link asked of the new run
   static Future<void> _relaunchLink() async {
     if (!Platform.isWindows) {
@@ -235,14 +260,30 @@ class DesktopHost {
     );
   }
 
-  /// time since boot, suspend included, as android's elapsedRealtime
+  /// time since boot, suspend included, as android's elapsedRealtime. a
+  /// system that does not say gets this process's time, which still moves:
+  /// a clock stuck at zero held the pin pad for good
   int uptimeMs() {
-    try {
-      final s = File('/proc/uptime').readAsStringSync().split(' ').first;
-      return (double.parse(s) * 1000).round();
-    } catch (_) {
-      return 0;
-    }
+    final t = systemUptime();
+    _systemSaid = t != null && t > 0;
+    return _systemSaid! ? t! : _since.elapsedMilliseconds;
+  }
+
+  // which clock the last uptime read came from: a check reads the uptime
+  // then the label, and both must name the same clock
+  bool? _systemSaid;
+
+  /// no boot count here: -1 on the system's uptime, -2 on this process's,
+  /// so a hold timed on one clock starts again when read on the other. it
+  /// names the clock of the uptime read before it
+  int bootCount() {
+    final said = _systemSaid ?? _systemSays;
+    return said ? -1 : -2;
+  }
+
+  bool get _systemSays {
+    final t = systemUptime();
+    return t != null && t > 0;
   }
 
   int processUptimeMs() => _since.elapsedMilliseconds;
@@ -295,14 +336,30 @@ class DesktopHost {
   }
 }
 
+/// the runner's display affinity on windows: true when the window took
+/// it. a stand-in in tests
+@visibleForTesting
+Future<bool> Function(bool on) deskExcludeCapture = (on) async {
+  try {
+    return await const MethodChannel(
+          'kryfo/desktop',
+        ).invokeMethod<bool>('excludeCapture', on) ??
+        false;
+  } catch (_) {
+    return false;
+  }
+};
+
 Map<String, DesktopAnswer> desktopAnswers(
   DesktopHost host,
   DesktopDb db, {
   DesktopSave? save,
   PickOpen? open,
+  DesktopOpen? opener,
 }) {
   final pickOpen = open ?? _openDialog;
   final saver = save ?? deskSaver;
+  final outside = opener ?? deskOpener;
   String arg(MethodCall c, String k) => '${(c.arguments as Map?)?[k] ?? ''}';
   Object? platform(MethodCall c) => switch (c.method) {
     'askNotifications' => null,
@@ -321,8 +378,7 @@ Map<String, DesktopAnswer> desktopAnswers(
     'openWifiSettings' ||
     'openAutostartSettings' => false,
     'uptimeMs' => host.uptimeMs(),
-    // no boot counter: unknown, as on a phone that does not say
-    'bootCount' => -1,
+    'bootCount' => host.bootCount(),
     'bootedAtMs' => DateTime.now().millisecondsSinceEpoch - host.uptimeMs(),
     'processUptimeMs' => host.processUptimeMs(),
     'lastExit' => null,
@@ -334,6 +390,14 @@ Map<String, DesktopAnswer> desktopAnswers(
       case 'reopen':
         host.beforeExit?.call();
         await host.relaunch();
+        host.exit(0);
+        return null;
+      // the update: windows' installer waits for this process to end; on
+      // linux the new folder's program takes its place
+      case 'updateQuit':
+        final exe = (c.arguments as Map?)?['exe'];
+        host.beforeExit?.call();
+        if (exe is String && exe.isNotEmpty) await host.relaunchAt(exe);
         host.exit(0);
         return null;
       case 'wipe':
@@ -351,9 +415,17 @@ Map<String, DesktopAnswer> desktopAnswers(
         final b = (c.arguments as Map?)?['bytes'];
         if (b is! List<int>) return false;
         return await saver.saveBytes(b, arg(c, 'name')) == 'saved';
-      // nothing outside opens a file kryfo holds: it goes to a save
+      // a plain copy in Downloads/Kryfo, opened by the default app; a kind
+      // that runs goes to a save instead (desktop_open.dart). the app asks
+      // only after its one-time note, and never from a hidden chat or the
+      // decoy (file_actions.dart openWithOffered)
       case 'openFile':
-        return 'refused';
+        return await outside.open(arg(c, 'path'), arg(c, 'name'));
+      // windows keeps the window out of captures and Recall; linux has no
+      // such block
+      case 'setBlockAi':
+        if (!blockAiWindows) return false;
+        return deskExcludeCapture((c.arguments as Map?)?['on'] == true);
     }
     return platform(c);
   }

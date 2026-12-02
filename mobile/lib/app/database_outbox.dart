@@ -107,6 +107,24 @@ mixin _OutboxRows {
     });
   }
 
+  /// a clear for both of [peerId]'s chat (clear_chat.dart), made at [at]:
+  /// every copy of it says that time
+  Future<void> queueClear(
+    String id,
+    String peerId,
+    String theirs,
+    int at,
+  ) async {
+    final db = await open();
+    await db.insert('frames_out', {
+      'msg_uid': id,
+      'kind': kFrameClear,
+      'peer_id': peerId,
+      'body': theirs,
+      'at': at,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
   /// [peer] restored a backup: our unsends and last edits to them since
   /// [since] go again, each with the time it was made, so what we undid
   /// after their backup is undone there again. one already queued keeps
@@ -166,8 +184,8 @@ mixin _OutboxRows {
 
   // the oldest rows that can go now: none of the [waiting] peers', whose
   // seals wait on their card, and none still waiting out its gap. a
-  // receipt or a reaction a week old, or a reaction past its tries, has
-  // no one left to reach, and goes. a take-back stays
+  // receipt or a reaction a week old, or one past its tries, has no one
+  // left to reach, and goes. a take-back stays
   Future<List<Map<String, Object?>>> unsentFrames({
     Iterable<String> waiting = const [],
     int? now,
@@ -182,7 +200,7 @@ mixin _OutboxRows {
         whereArgs: [kind, old],
       );
     }
-    for (final kind in const [kFrameReaction, kFrameShots]) {
+    for (final kind in const [kFrameReceipt, kFrameReaction, kFrameShots]) {
       await db.delete(
         'frames_out',
         where: 'kind = ? AND tries > ?',
@@ -445,10 +463,12 @@ mixin _OutboxRows {
   // a receipt from [from]: it ticks only a message of ours that went to
   // them, or one in a group they are a member of
   // [before]: only a row written before then
+  // [oneToOne]: only a row of ours in our 1:1 chat with them, never a group's
   Future<void> markDelivered(
     String msgUid, {
     required String from,
     int? before,
+    bool oneToOne = false,
   }) async {
     final db = await open();
     final rows = await db.query(
@@ -462,6 +482,7 @@ mixin _OutboxRows {
         continue;
       }
       final g = r['group_id'] as String?;
+      if (oneToOne && g != null && g.isNotEmpty) continue;
       final ok = g == null || g.isEmpty
           ? r['peer_id'] == from
           : (await getGroupMembers(g)).contains(from);

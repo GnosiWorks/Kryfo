@@ -69,14 +69,19 @@ Future<NoteReady> readyNoteFile(String src, String picked) async {
   } catch (_) {
     return _say(l10n.chatCouldNotReadThat);
   }
-  if (size == 0) return _say(l10n.chatCouldNotReadThat);
+  if (size == 0) return _say(l10n.chatFileEmpty);
   if (!fileFits(size, kNoteFileMost)) {
     return _say(fileTooBigLine(size, kNoteFileMost));
   }
   final raw = (await readFileFactsFresh(src, name))?.raw ?? false;
   final uid = newMsgUid();
   final dest = File('${(await _folder()).path}/f_$uid${typeLeaf(name)}');
-  final done = await copyForSend(src, dest.path, name: name, raw: raw);
+  var done = await copyForSend(src, dest.path, name: name, raw: raw);
+  // a document, a song or a picture that cannot be cleaned stays in notes
+  // as it is: they stay on this phone, and a send from them asks again
+  if (done.asks) {
+    done = await copyForSend(src, dest.path, name: name, asItIs: true);
+  }
   final at = done.path;
   if (at == null) {
     return _say(
@@ -194,6 +199,12 @@ Future<void> deleteNote(String uid) async {
     if (await notesApp.ownNotesShared()) await notesApp.takeDropBackOf(uid);
   }
   await session.deleteMessage(uid);
+}
+
+/// a note's words changed here and on my devices
+Future<void> editNote(String uid, String text) async {
+  await session.editMessage(uid, text);
+  if (ownSync != null) await notesApp.ownNoteEdited(uid, text);
 }
 
 /// every note gone here, and on my devices when this is my phone: nothing

@@ -4,6 +4,7 @@
 // another app both pick here, and both land in a composer, never sent
 import 'package:flutter/material.dart';
 
+import '../contact_name.dart';
 import '../devchat/dev_chat.dart' show DevRow;
 import '../devchat/dev_key.dart' show isDevChat;
 import '../l10n/l10n.dart';
@@ -100,7 +101,7 @@ Future<String?> pickWordsChat(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    c.nickname ?? c.haloId,
+                                    contactName(c.haloId, c.nickname).main,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: HaloType.sans(
@@ -108,6 +109,19 @@ Future<String?> pickWordsChat(
                                       weight: FontWeight.w500,
                                     ),
                                   ),
+                                  // the @name or the words under a name you
+                                  // gave, as every picker has them
+                                  if (contactName(c.haloId, c.nickname).under
+                                      case final w?)
+                                    Text(
+                                      w,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: HaloType.mono(
+                                        size: 10,
+                                        color: HaloColors.text,
+                                      ),
+                                    ),
                                   KeyHeldMark(on: held.contains(c.haloId)),
                                 ],
                               ),
@@ -131,7 +145,7 @@ Future<String?> pickWordsChat(
   if (id == null || !context.mounted) return null;
   if (held.contains(id)) {
     final c = targets.where((c) => c.haloId == id).firstOrNull;
-    final name = c?.nickname ?? id;
+    final name = contactName(id, c?.nickname).main;
     if (!await showKeyHeldSheet(context, id, name)) return null;
   }
   return id;

@@ -156,13 +156,18 @@ func decoyLaneNew() {
 		c.CloseIdleConnections()
 	}
 	delete(cachedNostrClients, "tor:"+old)
+	cachedNostrGen++
 	cachedNostrClientMu.Unlock()
 }
 
+// the decoy asks the registry as the everyday side does: over tor on
+// private, straight on fast
 func decoyClient(ctx context.Context) (*http.Client, error) {
-	return servicesClientOf(ctx, func() (*http.Client, error) {
-		return servicesTorClientAs(decoyLane())
-	})
+	return registryClientOf(func(ctx context.Context) (*http.Client, error) {
+		return servicesClientOf(ctx, func() (*http.Client, error) {
+			return servicesTorClientAs(decoyLane())
+		})
+	})(ctx)
 }
 
 //export HaloDecoyLaneNew

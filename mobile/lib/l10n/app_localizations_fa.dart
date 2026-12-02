@@ -33,6 +33,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get atmosphereWaves => 'موج‌ها';
 
   @override
+  String get atmosphereDoodle => 'طرح‌ها';
+
+  @override
   String get atmosphereRain => 'باران';
 
   @override
@@ -415,6 +418,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get appSomeoneYouHaveNot => 'کسی که اضافه‌اش نکرده‌اید به شما پیام داده است';
+
+  @override
+  String appRequestFrom(String name) {
+    return '$name به شما پیام داده است';
+  }
 
   @override
   String get appSettingUpYourKeys => 'آماده‌سازی کلیدهای شما';
@@ -991,6 +999,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get backupPassphraseMustBeAt => 'عبارت عبور باید دست‌کم ۱۲ کاراکتر باشد';
 
   @override
+  String backupPassphraseAtLeast(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'دست‌کم $countString کاراکتر';
+  }
+
+  @override
   String get backupPassphrasesDonTMatch => 'عبارت‌های عبور یکی نیستند';
 
   @override
@@ -1104,6 +1120,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get backupNoSpaceDesk => 'فضای خالی این رایانه برای ساختن نسخه‌ی پشتیبان کافی نیست. کمی فضا آزاد کنید و دوباره امتحان کنید.';
+
+  @override
+  String get commonPhoneFull => 'حافظه‌ی گوشی پر است. کمی فضا آزاد کنید و دوباره امتحان کنید.';
+
+  @override
+  String get commonPhoneFullDesk => 'فضای این رایانه پر شده است. کمی فضا آزاد کنید و دوباره امتحان کنید.';
 
   @override
   String get backupHiddenNotIn => 'گفت‌وگوهای پنهان در آن نیستند.';
@@ -1313,10 +1335,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatUnsendMessage => 'پس گرفتن پیام';
 
   @override
-  String get chatItDisappearsWithNo => 'از هر دو گوشی پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
-
-  @override
-  String get chatItDisappearsWithNoDesk => 'از هر دو دستگاه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
+  String get chatItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
   String chatThisChatHasPins(int count) {
@@ -1413,6 +1432,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatCouldNotReadThat => 'آن فایل خوانده نشد';
 
   @override
+  String get chatFileEmpty => 'آن فایل خالی است';
+
+  @override
   String get chatCouldNotCleanThat => 'تمیز کردن آن ویدیو ممکن نشد';
 
   @override
@@ -1467,9 +1489,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatWallpaper => 'تصویر زمینه';
 
   @override
-  String get chatClearConversation => 'خالی کردن گفت‌وگو';
-
-  @override
   String get chatNoteOnThisContact => 'یادداشت درباره‌ی این مخاطب';
 
   @override
@@ -1497,9 +1516,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatNoteSaved => 'یادداشت ذخیره شد';
 
   @override
-  String get chatClearThisConversation => 'این گفت‌وگو خالی شود؟';
-
-  @override
   String get chatEveryMessageHereIs => 'همه‌ی پیام‌های این‌جا از این گوشی حذف می‌شوند. این کار فقط نسخه‌ی شما را خالی می‌کند و به دستگاه او دست نمی‌زند.';
 
   @override
@@ -1507,6 +1523,23 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chatClear => 'خالی کردن';
+
+  @override
+  String get chatClearChatTitle => 'خالی کردن گفت‌وگو';
+
+  @override
+  String chatClearAlsoFor(String name) {
+    return 'برای $name هم خالی شود';
+  }
+
+  @override
+  String get chatClearOnlyYou => 'فقط برای شما خالی شود؟';
+
+  @override
+  String get chatClearForBoth => 'برای هر دو نفر خالی شود؟';
+
+  @override
+  String get chatClearNeedsLatest => 'طرف مقابل باید آخرین نسخهٔ Kryfo را داشته باشد';
 
   @override
   String get chatBlockThisContact => 'این مخاطب مسدود شود؟';
@@ -1573,13 +1606,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatMessageRequest => 'درخواست پیام';
 
   @override
-  String get chatTheyNeedToAccept => 'او باید بپذیرد تا بتوانید به گفت‌وگو ادامه دهید.';
+  String get chatSeesInRequests => 'آن را در درخواست‌هایش می‌بیند و می‌تواند بپذیرد.';
 
   @override
   String get chatWaitingForThemTo => 'در انتظار اینکه درخواستتان را بپذیرد';
 
   @override
   String get chatWaitsToSend => 'در انتظار ارسال';
+
+  @override
+  String get chatSendsWhenAccepted => 'وقتی بپذیرد فرستاده می‌شود';
 
   @override
   String get chatTheyMayNotKnow => 'شاید نداند که پذیرفته‌اید';
@@ -1658,7 +1694,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatSayHi => 'سلام کنید.';
 
   @override
+  String get chatTheirWordsComing => 'پیام‌هایش در راه است…';
+
+  @override
   String get chatJustTheTwoOf => 'فقط شما دو نفر، با رمزگذاری سرتاسری.';
+
+  @override
+  String get chatSealLine => 'رمزگذاری سرتاسری';
 
   @override
   String get chatSayHiSoThey => 'سلام کنید تا شما را ببیند';
@@ -1697,9 +1739,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chatOpenTheCamera => 'باز کردن دوربین';
-
-  @override
-  String get chatAttachAPhoto => 'پیوست عکس';
 
   @override
   String get chatMessage => 'پیام';
@@ -2140,10 +2179,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get donateWeCanTVerify => 'نمی‌توانیم این زنجیره را بدون پرسیدن درباره‌ی شما از یک سرویس بیرونی تأیید کنیم، پس این کار را نمی‌کنیم. اگر خواستید بفرستید. با این کار نشان باز نمی‌شود.';
 
   @override
-  String get donateBitcoinBadgesNeedOnion => 'نشان‌های bitcoin حالت onion لازم دارند';
+  String get donateBitcoinBadgesNeedOnion => 'نشان‌های bitcoin حالت خصوصی لازم دارند';
 
   @override
-  String get donateSwitchToOnion => 'رفتن به onion';
+  String get donateSwitchToOnion => 'رفتن به خصوصی';
 
   @override
   String get donatePayWithBitcoin => 'پرداخت با bitcoin  ←';
@@ -2201,7 +2240,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get donateUseTheAddressInstead => 'به‌جایش از نشانی استفاده کنید';
 
   @override
-  String get donateThePaymentServiceIs => 'سرویس پرداخت یک onion است و فقط حالت onion به آن می‌رسد. چیزی فرستاده نشد.';
+  String get donateThePaymentServiceIs => 'سرویس پرداخت یک onion است و فقط حالت خصوصی به آن می‌رسد. چیزی فرستاده نشد.';
 
   @override
   String get donateTorWasSlowTo => 'Tor برای رسیدن به سرویس پرداخت کند بود. می‌توانید به نشانی پایین کمک مالی کنید، فقط نشانتان خودکار باز نمی‌شود. برای نشان، بعداً دوباره امتحان کنید.';
@@ -2439,10 +2478,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatUnsendMessage => 'پس گرفتن پیام';
 
   @override
-  String get groupChatItDisappearsWithNo => 'از گوشی همه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
-
-  @override
-  String get groupChatItDisappearsWithNoDesk => 'از دستگاه همه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
+  String get groupChatItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
   String get groupChatUnsend => 'پس گرفتن';
@@ -2537,19 +2573,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupChatReplyingToYou => 'پاسخ به شما';
 
   @override
-  String get groupChatTimedMessages => 'پیام‌های زمان‌دار';
-
-  @override
   String get groupChatOpenTheCamera => 'باز کردن دوربین';
 
   @override
-  String get groupChatAttachAPhoto => 'پیوست عکس';
-
-  @override
   String get groupChatMessage => 'پیام';
-
-  @override
-  String get groupChatSupporter => 'هوادار';
 
   @override
   String get groupChatEdited => 'ویرایش‌شده';
@@ -2662,7 +2689,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get commonRemove => 'حذف';
 
   @override
-  String get groupInfoClearThisConversation => 'این گفت‌وگو خالی شود؟';
+  String get groupInfoClearChat => 'گفت‌وگو خالی شود؟';
 
   @override
   String get groupInfoEveryMessageHereIs => 'همه‌ی پیام‌های این‌جا از این گوشی حذف می‌شوند. این کار فقط نسخه‌ی شما را خالی می‌کند، بقیه‌ی اعضا نسخه‌ی خودشان را نگه می‌دارند.';
@@ -2674,7 +2701,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupInfoClear => 'خالی کردن';
 
   @override
-  String get groupInfoConversationCleared => 'گفت‌وگو خالی شد';
+  String get groupInfoChatCleared => 'گفت‌وگو خالی شد';
 
   @override
   String get groupInfoLeaveRoom => 'ترک اتاق؟';
@@ -2756,9 +2783,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupInfoSharedMedia => 'رسانه‌های مشترک';
 
   @override
-  String get groupInfoClearConversation => 'خالی کردن گفت‌وگو';
-
-  @override
   String get groupInfoLeaveRoom2 => 'ترک اتاق';
 
   @override
@@ -2776,9 +2800,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String handleYouAre(Object h) {
     return 'شما ⁦@$h⁩ هستید';
   }
-
-  @override
-  String get handleHandleDeletedThePage => 'نام کاربری حذف شد · صفحه دیگر وجود ندارد';
 
   @override
   String get handlePublicHandle => 'نام کاربری عمومی';
@@ -2805,21 +2826,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get handleLinkCopied => 'پیوند کپی شد';
 
   @override
-  String get handleDeleteThisHandle => 'حذف این نام کاربری';
+  String get handleDeleteThisHandle => 'برداشتن ‎@name من';
 
   @override
   String handleDeleteTitle(Object handle) {
-    return '⁦@$handle⁩ حذف شود؟';
+    return '⁦@$handle⁩ برداشته شود؟';
   }
 
   @override
-  String get handleDeleteLine => 'صفحه‌ی عمومی شما حذف می‌شود و هر کسی می‌تواند این نام را بگیرد. گفت‌وگوهایی که دارید همان‌طور می‌مانند.';
+  String get handleDeleteLine => 'Kryfo دیگر آن را نمی‌فرستد. مخاطبانتان وقتی گوشی‌شان بررسی کند، نامی را که به شما داده‌اند یا سه واژه‌ی شما را می‌بینند.';
 
   @override
-  String get handleDeleteYes => 'حذف نام کاربری';
+  String get handleDeleteYes => 'برداشتن ‎@name من';
 
   @override
-  String get handleDeleting => 'در حال حذف…';
+  String get handleDeleting => 'در حال برداشتن…';
 
   @override
   String get handleChecking => 'در حال بررسی…';
@@ -2831,7 +2852,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get handleAlreadyTaken => 'قبلاً گرفته شده';
 
   @override
-  String get handleNameRule => '۳ تا ۲۰ نویسه: حروف کوچک لاتین، رقم یا _';
+  String get handleNameRule => '۵ تا ۲۰ نویسه: حروف کوچک لاتین، رقم یا _';
 
   @override
   String get handleWhatAHandleDoes => 'نام کاربری چه می‌کند';
@@ -2986,7 +3007,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeNoKryfosYet => 'هنوز هیچ مخاطبی نیست.';
+  String get homeNoKryfosYet => 'گفت‌وگوهای شما اینجا نمایش داده می‌شوند';
 
   @override
   String get homeScanTheirCodeSend => 'کد او را اسکن کنید، برایش پیوند بفرستید، یا نام کاربری‌ای را که به شما داده وارد کنید.';
@@ -3044,9 +3065,6 @@ class AppLocalizationsFa extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeSupporter => 'هوادار';
 
   @override
   String get homeUnmute => 'باصدا کردن';
@@ -3220,6 +3238,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String keyVerificationCompareAll(Object peerName) {
     return 'هر ۱۲ گروه را با ⁨$peerName⁩ مقایسه کنید، حضوری یا در تماسی که به آن اعتماد دارید. اگر همه‌ی گروه‌ها یکی باشند، کسی در میان نیست و پیام‌های شما فقط برای شما دو نفر است.';
   }
+
+  @override
+  String get keyVerificationOtherChannel => 'مقایسه‌ی نوشتاری هم ممکن است: آن را از راهی جز Kryfo بفرستید، مثلاً ایمیل یا پیام‌رسانی دیگر.';
 
   @override
   String get keyVerificationVerified => 'تأییدشده';
@@ -3543,13 +3564,43 @@ class AppLocalizationsFa extends AppLocalizations {
   String get myKryfoIfThisLinkEnds => 'اگر این پیوند جایی رفت که نمی‌خواستید، در تنظیمات بازنشانی‌اش کنید. آن وقت هر کس آن را دارد به پیوندی تازه نیاز دارد.';
 
   @override
+  String get myKryfoWayQr => 'نمایش کد QR';
+
+  @override
+  String get myKryfoWayQrLine => 'بهترین راه وقتی کنار هم هستید';
+
+  @override
+  String get myKryfoWayCode => 'خواندن یک کد';
+
+  @override
+  String get myKryfoWayCodeLine => 'هشت رقم، ده دقیقه';
+
+  @override
+  String get myKryfoWayLink => 'ارسال پیوند';
+
+  @override
+  String get myKryfoWayLinkLine => 'در هر پیام‌رسانی';
+
+  @override
+  String get myKryfoWayIntro => 'معرفی از طرف یک دوست';
+
+  @override
+  String get myKryfoWayIntroLine => 'دوستی که هر دو می‌شناسید';
+
+  @override
+  String get myKryfoWayName => 'تایپ نام کاربری او';
+
+  @override
+  String get myKryfoWayNameLine => 'اگر یکی ثبت کرده باشد، کار می‌کند';
+
+  @override
+  String get myKryfoMakeACode => 'ساختن کد';
+
+  @override
   String get myKryfoAlreadyShareAFriend => 'دوست مشترکی در Kryfo دارید؟ او می‌تواند از گفت‌وگوی خودش شما دو نفر را به هم معرفی کند، و دیگر درخواست لازم نیست.';
 
   @override
   String get myKryfoHandleCopied => 'نام کاربری کپی شد';
-
-  @override
-  String get myKryfoTheyReHereWith => 'کنار من است';
 
   @override
   String get myKryfoPointYourPhonesAt => 'گوشی‌هایتان را رو به هم بگیرید. هیچ چیز از سروری عبور نمی‌کند.';
@@ -3562,12 +3613,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get myKryfoTheyReadYouA => 'او یک کد برایتان می‌خواند';
-
-  @override
-  String get myKryfoTheyReSomewhereElse => 'جای دیگری است';
-
-  @override
-  String get myKryfoSendThemALink => 'برایش پیوند بفرستید. مستقیم در صفحه‌ی افزودن باز می‌شود.';
 
   @override
   String get myKryfoYourLinkAppearsOnce => 'پیوند شما وقتی وصل شوید نمایش داده می‌شود';
@@ -3589,12 +3634,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get myKryfoContactFile => 'فایل مخاطب';
-
-  @override
-  String get myKryfoIKnowTheirHandle => 'نام کاربری‌اش را می‌دانم';
-
-  @override
-  String get myKryfoTypeTheNameThey => 'نام کاربری‌ای را که به شما داده تایپ کنید. اگر یکی ثبت کرده باشد، کار می‌کند.';
 
   @override
   String get myKryfoTheLookupAsksFor => 'جست‌وجو فقط همان یک نام را می‌فرستد و هیچ چیزی درباره‌ی شما نمی‌فرستد. اولین پیام شما همچنان به‌صورت درخواست به دستش می‌رسد.';
@@ -3956,9 +3995,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get pairCodeUnreached => 'به رله‌ها دسترسی نشد. کمی بعد دوباره امتحان کنید.';
-
-  @override
-  String get fastRoomsWaitForTor => 'اتاق‌ها، کدهای جفت‌سازی و نخستین تماس‌ها همیشه از Tor می‌گذرند، حتی روی حالت سریع. به محض وصل شدن Tor کار می‌کنند.';
 
   @override
   String get pairCodeFailed => 'انجام نشد. دوباره امتحان کنید.';
@@ -4376,6 +4412,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get requestsAccepted => 'پذیرفته شد';
+
+  @override
+  String get requestsDeclinedNotKept => 'رد شد. پیام‌های تازه‌شان نگه داشته نمی‌شود.';
 
   @override
   String requestsBlock(Object id) {
@@ -4909,6 +4948,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsAppLock => 'قفل برنامه';
 
   @override
+  String get settingsCoverTraffic => 'ترافیک پوششی سبک';
+
+  @override
+  String get settingsCoverTrafficLine => 'هنگام استفاده از Kryfo پیام‌های پرکنندهٔ کوچک به صندوق ورودی خودتان می‌فرستد.';
+
+  @override
   String get settingsBlockedByAndroid => 'مسدود از سوی اندروید';
 
   @override
@@ -4964,16 +5009,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get typingNow => 'در حال نوشتن';
 
   @override
+  String get recordingVoiceNow => 'در حال ضبط پیام صوتی';
+
+  @override
+  String get recordingVoiceShort => 'در حال ضبط';
+
+  @override
   String get settingsTypingIndicator => 'نشانگر نوشتن';
 
   @override
-  String get settingsTypingIndicatorHint => 'هر دو می‌بینید کِی دیگری در حال نوشتن است. این نشانه مستقیم از راه Tor به او می‌رسد و هرگز از رله نمی‌گذرد.';
+  String get settingsTypingIndicatorHint => 'هر دو می‌بینید کِی دیگری در حال نوشتن یا ضبط پیام صوتی است. این نشانه مستقیم از راه Tor به او می‌رسد و هرگز از رله نمی‌گذرد.';
 
   @override
-  String get settingsTypingOnionOnly => 'در مسیر Onion در دسترس است';
+  String get settingsTypingOnionOnly => 'در خصوصی در دسترس است';
 
   @override
   String get settingsTypingBridgesOff => 'تا وقتی از پل‌ها استفاده می‌شود خاموش است: کسی که اتصالت را زیر نظر دارد می‌تواند نشانه‌های نوشتن را با هم تطبیق دهد. با خاموش شدن پل‌ها خودش برمی‌گردد.';
+
+  @override
+  String get contactTypingPhoneOnly => 'نوشتن فقط روی گوشی‌تان نشان داده می‌شود.';
 
   @override
   String get settingsLightTheme => 'پوسته‌ی روشن';
@@ -6567,6 +6621,57 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsOff => 'خاموش';
 
   @override
+  String get settingsPaused => 'متوقف';
+
+  @override
+  String get settingsCoverFast => 'متوقف در حالت سریع';
+
+  @override
+  String get settingsCoverAlwaysOn => 'نیاز به همیشه روشن';
+
+  @override
+  String get settingsCoverSaver => 'متوقف با صرفه‌جویی داده';
+
+  @override
+  String get settingsCoverPush => 'مدتی پس از پوش متوقف';
+
+  @override
+  String get settingsCoverOffline => 'متوقف در حالت آفلاین';
+
+  @override
+  String get settingsCoverStarting => 'در حال شروع…';
+
+  @override
+  String get settingsCoverStartingLine => 'در انتظار آماده شدن سرورهای ما';
+
+  @override
+  String get coverInfoLabel => 'دربارهٔ ترافیک پوششی سبک';
+
+  @override
+  String get coverInfoBody => 'هنگام استفاده از Kryfo پیام‌های پرکنندهٔ کوچک به صندوق ورودی خودتان می‌فرستد تا پیام‌های واقعی شما سخت‌تر تشخیص داده شوند.';
+
+  @override
+  String get coverInfoRunsWhen => 'وقتی اجرا می‌شود که:';
+
+  @override
+  String get coverInfoPrivate => 'حالت خصوصی روشن باشد';
+
+  @override
+  String get coverInfoSaverOff => 'صرفه‌جویی داده خاموش باشد';
+
+  @override
+  String get coverInfoOpen => 'Kryfo باز باشد (یا در سینی سیستم روی رایانه)';
+
+  @override
+  String get coverInfoGotIt => 'متوجه شدم';
+
+  @override
+  String get coverInfoMet => 'بله';
+
+  @override
+  String get coverInfoNotMet => 'فعلاً نه';
+
+  @override
   String get settingsNotifications => 'اعلان‌ها';
 
   @override
@@ -6709,6 +6814,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get bridgesThroughABridge => 'از راه یک پل';
 
   @override
+  String get bridgesAskingForAFreshBridge => 'در حال درخواست یک پل تازه از پروژه‌ی Tor';
+
+  @override
   String get bridgesBuiltIn => 'داخلی';
 
   @override
@@ -6790,6 +6898,18 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get bridgesSwitchToAutomatic => 'رفتن به حالت خودکار';
+
+  @override
+  String get bridgesClockWrong => 'تاریخ یا ساعت گوشی درست به نظر نمی‌رسد';
+
+  @override
+  String get bridgesClockWrongDesk => 'تاریخ یا ساعت رایانه درست به نظر نمی‌رسد';
+
+  @override
+  String get bridgesClockWrongFix => 'آن را در تنظیمات گوشی درست کنید.';
+
+  @override
+  String get bridgesClockWrongFixDesk => 'آن را در تنظیمات رایانه درست کنید.';
 
   @override
   String get torBootSplashTorIsBlockedHere => 'Tor این‌جا مسدود یا زیر نظر است';
@@ -7097,7 +7217,40 @@ class AppLocalizationsFa extends AppLocalizations {
   String get languageNamePl => 'لهستانی';
 
   @override
+  String get languageNameJa => 'ژاپنی';
+
+  @override
+  String get languageNameKo => 'کره‌ای';
+
+  @override
+  String get languageNameBn => 'بنگالی';
+
+  @override
+  String get languageNameMy => 'برمه‌ای';
+
+  @override
+  String get languageNameUr => 'اردو';
+
+  @override
+  String get languageNameAm => 'امهری';
+
+  @override
   String get languageLaterLine => 'هر وقت خواستید می‌توانید این را در تنظیمات تغییر دهید.';
+
+  @override
+  String get plusAdd => 'افزودن به گفت‌وگو';
+
+  @override
+  String get plusPhotos => 'عکس و ویدیو';
+
+  @override
+  String get plusFile => 'فایل';
+
+  @override
+  String get plusIntroduce => 'معرفی یک نفر';
+
+  @override
+  String get plusSendFile => 'ارسال فایل';
 
   @override
   String get pollAttach => 'نظرسنجی';
@@ -7266,9 +7419,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get handleShowInSearch => 'نمایش من در جست‌وجو';
-
-  @override
-  String get handleShowInSearchLine => 'هر کسی می‌تواند این نام کاربری را پیدا کند و به شما پیام بدهد.';
 
   @override
   String handleShownAs(Object name) {
@@ -7554,10 +7704,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultDigits => 'PIN خود را هم شش رقمی یا بیشتر کنید، چون هر کسی که نگاه می‌کند می‌تواند نقطه‌ها را بشمارد.';
 
   @override
-  String get flowVaultReplace => 'این کار جای هر گفت‌وگوی پنهانی را که این گوشی از قبل دارد می‌گیرد.';
+  String get flowVaultReplace => 'قبلاً راه‌اندازی کرده‌اید؟ Kryfo را با PIN گفت‌وگوهای پنهان باز کنید و در منوی هر گفت‌وگو «پنهان کردن گفت‌وگو» را بزنید. این کار جای هر گفت‌وگوی پنهانی را که این گوشی از قبل دارد می‌گیرد.';
 
   @override
-  String get flowVaultReplaceDesk => 'این کار جای هر گفت‌وگوی پنهانی را که این رایانه از قبل دارد می‌گیرد.';
+  String get flowVaultReplaceDesk => 'قبلاً راه‌اندازی کرده‌اید؟ Kryfo را با PIN گفت‌وگوهای پنهان باز کنید و در منوی هر گفت‌وگو «پنهان کردن گفت‌وگو» را بزنید. این کار جای هر گفت‌وگوی پنهانی را که این رایانه از قبل دارد می‌گیرد.';
 
   @override
   String get flowVaultChoose => 'یک PIN گفت‌وگوهای پنهان انتخاب کنید';
@@ -7605,6 +7755,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultBackupTitle => 'نسخه‌ی پشتیبان همین حالا گرفته شود؟';
 
   @override
+  String get flowBackupFirst => 'اول نسخه‌ی پشتیبان گرفته شود؟';
+
+  @override
   String get flowVaultBackupLine => 'نسخه‌ی پشتیبانی که حالا گرفته شود، گفت‌وگوهای پنهان شما را هم با عبارت عبور خودش در بر دارد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، تنها راه بازگشت به آن‌هاست.';
 
   @override
@@ -7617,7 +7770,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultDone => 'گفت‌وگوهای پنهان راه‌اندازی شد';
 
   @override
-  String get flowVaultDoneLine => 'برای دیدنشان، PIN گفت‌وگوهای پنهان را در صفحه‌ی قفل وارد کنید. با رفتن به برنامه‌ای دیگر، دوباره دور از چشم می‌شوند.';
+  String get flowVaultDoneLine => 'برای دیدنشان، PIN گفت‌وگوهای پنهان را در صفحه‌ی قفل وارد کنید. با رفتن به برنامه‌ای دیگر، دوباره دور از چشم می‌شوند. برای پنهان کردن گفت‌وگوی دیگری در آینده، Kryfo را با همان PIN باز کنید و در منوی آن «پنهان کردن گفت‌وگو» را بزنید.';
 
   @override
   String get flowVaultChanged => 'PIN گفت‌وگوهای پنهان تغییر کرد';
@@ -7626,10 +7779,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flowVaultChangedLine => 'گفت‌وگوهای پنهان شما حالا با PIN تازه باز می‌شوند. PIN قبلی دیگر چیزی را باز نمی‌کند.';
 
   @override
-  String get howVault => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما و اثر انگشتتان بدون آن‌ها. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این گوشی دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
+  String get howVault => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما و اثر انگشتتان بدون آن‌ها. برای پنهان کردن گفت‌وگوهای بیشتر، Kryfo را با آن باز کنید و «پنهان کردن گفت‌وگو» را بزنید. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این گوشی دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
 
   @override
-  String get howVaultDesk => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما بدون آن‌ها. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این رایانه دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
+  String get howVaultDesk => 'PIN گفت‌وگوهای پنهان، Kryfo را همراه گفت‌وگوهای پنهان شما باز می‌کند؛ PIN شما بدون آن‌ها. برای پنهان کردن گفت‌وگوهای بیشتر، Kryfo را با آن باز کنید و «پنهان کردن گفت‌وگو» را بزنید. راه‌اندازی دوباره‌ی گفت‌وگوهای پنهان جای آن‌هایی را که این رایانه دارد می‌گیرد. اگر PIN گفت‌وگوهای پنهان را فراموش کنید، برای همیشه از دست می‌روند.';
 
   @override
   String get chatHide => 'پنهان کردن گفت‌وگو';
@@ -8175,12 +8328,14 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get shareSendFile => 'این فایل فرستاده شود؟';
+
+  @override
   String shareSendFiles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'این $count فایل فرستاده شوند؟',
-      one: 'این فایل فرستاده شود؟',
     );
     return '$_temp0';
   }
@@ -8246,10 +8401,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get chatShotsWhenTheyUpdateDesk => 'در Kryfo برای اندروید در دسترس است';
 
   @override
-  String get chatShotsBothPhones => 'Kryfo اسکرین‌شات و ضبط صفحه‌ی این گفت‌وگو را در هر دو گوشی مسدود می‌کند، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم. جلوی برنامه‌هایی که اجازه‌ی خواندن صفحه را دارند، یا گوشی و برنامه‌ای را که برای دور زدنش تغییر داده شده نمی‌گیرد.';
+  String get chatShotsBothPhones => 'Kryfo اسکرین‌شات و ضبط صفحه‌ی این گفت‌وگو را در هر دو گوشی مسدود می‌کند، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم.';
 
   @override
-  String get chatShotsBlocksBoth => 'جلوی اسکرین‌شات و ضبط صفحه را در هر دو گوشی می‌گیرد، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم. جلوی برنامه‌هایی که اجازه‌ی خواندن صفحه را دارند، یا گوشی و برنامه‌ای را که برای دور زدنش تغییر داده شده نمی‌گیرد.';
+  String get chatShotsBlocksBoth => 'جلوی اسکرین‌شات و ضبط صفحه را در هر دو گوشی می‌گیرد، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم.';
 
   @override
   String get chatShotsBlockedHere => 'Kryfo در این گفت‌وگو جلوی اسکرین‌شات را می‌گیرد';
@@ -8303,7 +8458,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get roomShotsBlocked => 'Kryfo اسکرین‌شات و ضبط صفحه‌ی این اتاق را در همه‌ی گوشی‌های آن مسدود می‌کند، و کپی، بازارسال یا ذخیره‌ی پیام‌های دیگران را هم. جلوی برنامه‌هایی که اجازه‌ی خواندن صفحه را دارند، یا گوشی و برنامه‌ای را که برای دور زدنش تغییر داده شده نمی‌گیرد.';
+  String get roomShotsBlocked => 'Kryfo اسکرین‌شات و ضبط صفحه‌ی این اتاق را در همه‌ی گوشی‌های آن مسدود می‌کند، و کپی، بازارسال یا ذخیره‌ی پیام‌های دیگران را هم.';
 
   @override
   String get roomShotsBlockedDesk => 'کپی، بازارسال و ذخیره‌ی پیام‌های یکدیگر در این اتاق خاموش است. Kryfo برای اندروید جلوی اسکرین‌شات و ضبط صفحه را هم می‌گیرد.';
@@ -8426,10 +8581,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get fileGoesAsItIs => 'این فایل همان‌طور که هست فرستاده می‌شود. Kryfo فقط فایل‌های JPEG، PNG، WebP، HEIC، AVIF، GIF، MP4 و MOV را تمیز می‌کند.';
+  String get fileGoesAsItIs => 'این فایل همان‌طور که هست فرستاده می‌شود. Kryfo عکس‌ها، ویدیوها، فایل‌های PDF، Office و OpenDocument و صدا را تمیز می‌کند.';
 
   @override
-  String get fileSomeGoAsTheyAre => 'عکس‌ها و ویدیوها پاک‌سازی می‌شوند. فایل‌های دیگر همان‌طور که هستند فرستاده می‌شوند.';
+  String get fileSomeGoAsTheyAre => 'عکس‌ها، ویدیوها، سندها و صداها پاک‌سازی می‌شوند. فایل‌های دیگر همان‌طور که هستند فرستاده می‌شوند.';
 
   @override
   String get voiceStoppedAtLimit => 'پیام‌های صوتی در ۳۰ دقیقه متوقف می‌شوند. گوش کنید و بعد بفرستید.';
@@ -8438,7 +8593,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gettingMessagesHelperBody => 'سرورش آدرس IP شما و زمان رسیدن پیام‌ها را می‌بیند.\nهرگز محتوایشان را نه. فوری و سبک.';
 
   @override
-  String get gettingMessagesHelperUseOnion => 'رفتن به Onion';
+  String get gettingMessagesHelperUseOnion => 'رفتن به خصوصی';
 
   @override
   String get gettingMessagesHelperSetUp => 'راه‌اندازی';
@@ -8447,7 +8602,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gettingMessagesHelperNote => 'بیداری‌های جعلی هم قاطی می‌شوند و این کار را برای سرور برنامه‌ی کمکی سخت‌تر می‌کند که بفهمد پیام‌های واقعی کِی می‌رسند. سرور کمکی شخصی‌تان نشانی‌اش را به رله‌ی ما می‌گوید. گفتگوهای پنهان، اتاق‌های بعد از چند تای اول، و گاهی یک مخاطب معمولی، حدوداً یک ماه از هر پنج ماه، منتظر سرکشی‌ای می‌مانند که Kryfo همچنان هر ۱۵ دقیقه انجام می‌دهد.';
 
   @override
-  String get gettingMessagesHelperOnionOnly => 'به مسیر خصوصی نیاز دارد';
+  String get gettingMessagesHelperOnionOnly => 'به خصوصی نیاز دارد';
 
   @override
   String get gettingMessagesHelperChecking => 'در حال بررسی…';
@@ -8618,9 +8773,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get translateFailed => 'ترجمه نشد';
 
   @override
+  String translateNotAvailable(String language) {
+    return 'ترجمه برای $language هنوز در دسترس نیست';
+  }
+
+  @override
   String translateFrom(Object language) {
     return 'ترجمه از $language';
   }
+
+  @override
+  String get translateViaEnglish => 'ترجمه از طریق انگلیسی';
 
   @override
   String get translateLangZh => 'چینی';
@@ -8643,6 +8806,16 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String translatePackLineDesk(Object language, Object size) {
     return 'پیام‌ها روی همین رایانه ترجمه می‌شوند و هرگز از آن بیرون نمی‌روند. برای این کار بستهٔ زبان $language لازم است، حدود $size، که یک بار از راه Tor دانلود می‌شود.';
+  }
+
+  @override
+  String translatePackLineFast(Object language, Object size) {
+    return 'پیام‌ها روی همین گوشی ترجمه می‌شوند و هرگز از آن بیرون نمی‌روند. برای این کار بستهٔ زبان $language لازم است، حدود $size، که یک بار از سرور ما دانلود می‌شود.';
+  }
+
+  @override
+  String translatePackLineFastDesk(Object language, Object size) {
+    return 'پیام‌ها روی همین رایانه ترجمه می‌شوند و هرگز از آن بیرون نمی‌روند. برای این کار بستهٔ زبان $language لازم است، حدود $size، که یک بار از سرور ما دانلود می‌شود.';
   }
 
   @override
@@ -8687,7 +8860,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get translateNeedsWifiDesk => '«فقط با Wi-Fi» روشن است و این رایانه به Wi-Fi وصل نیست.';
 
   @override
-  String get translateFailNoTor => 'Tor هنوز وصل نشده است. بسته‌ها فقط از راه Tor دانلود می‌شوند، پس از وصل شدن دوباره امتحان کنید.';
+  String get translateFailNoTor => 'Tor هنوز وصل نشده است. پس از وصل شدن دوباره امتحان کنید.';
 
   @override
   String get translateFailNetwork => 'دانلود متوقف شد. دوباره امتحان کنید تا از همان جا ادامه پیدا کند.';
@@ -8730,13 +8903,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get translateDownloading => 'در حال دانلود از راه Tor';
 
   @override
+  String get translateDownloadingFast => 'در حال دانلود...';
+
+  @override
   String get translateLanguagesSection => 'زبان‌ها';
 
   @override
   String get translateMyLanguages => 'زبان‌هایی که می‌خوانم';
 
   @override
-  String get translateMyLanguagesHint => 'برای پیام‌هایی به این زبان‌ها ترجمه پیشنهاد نمی‌شود. زبان برنامه همیشه یکی از آن‌هاست.';
+  String get translateMyLanguagesHint => 'برای پیام‌هایی به این زبان‌ها ترجمه پیشنهاد نمی‌شود.';
 
   @override
   String get translateInto => 'ترجمه به';
@@ -8764,6 +8940,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get translatePrivacyNoteDesk => 'ترجمه روی همین رایانه انجام می‌شود. هیچ پیامی برای ترجمه به جایی فرستاده نمی‌شود. دانلود یک بسته به میزبان می‌گوید کدام بسته است. دانلود از راه Tor انجام می‌شود، پس میزبان نمی‌فهمد چه کسی آن را خواسته است.';
+
+  @override
+  String get translatePrivacyNoteFast => 'ترجمه روی همین گوشی انجام می‌شود. هیچ پیامی برای ترجمه به جایی فرستاده نمی‌شود. دانلود یک بسته به میزبان می‌گوید کدام بسته است. در حالت سریع، مستقیم از سرور ما می‌آید. ما می‌بینیم کدام بسته است و هیچ سابقه‌ای نگه نمی‌داریم.';
+
+  @override
+  String get translatePrivacyNoteFastDesk => 'ترجمه روی همین رایانه انجام می‌شود. هیچ پیامی برای ترجمه به جایی فرستاده نمی‌شود. دانلود یک بسته به میزبان می‌گوید کدام بسته است. در حالت سریع، مستقیم از سرور ما می‌آید. ما می‌بینیم کدام بسته است و هیچ سابقه‌ای نگه نمی‌داریم.';
 
   @override
   String get translateAutoInChat => 'ترجمهٔ خودکار';
@@ -9029,9 +9211,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get lockStateUnlockPlain => 'باز کردن قفل';
 
   @override
-  String get iconSheetOthers => 'برنامه‌های گوشی‌تان همچنان می‌توانند ببینند Kryfo نصب است، و پنجره‌ها و درخواست‌های خود Android ممکن است نامش را نشان دهند.';
-
-  @override
   String get iconSheetSaves => 'تا وقتی یک نماد ساده روشن است، عکس‌ها، ویدیوها و فایل‌های تازه با نام‌های معمولی در پوشه‌های همیشگی گوشی‌تان ذخیره می‌شوند. آنچه از قبل ذخیره شده سر جایش می‌ماند.';
 
   @override
@@ -9236,10 +9415,15 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String fileOverUntilUpdate(String max) {
+    return 'در این گفتگو تا وقتی همه Kryfo را به‌روز نکرده‌اند، فایل‌ها حداکثر می‌توانند ⁨$max⁩ باشند. این یکی بزرگ‌تر است.';
+  }
+
+  @override
   String get fileDayLimit => 'امروز فایل‌های بزرگ زیادی فرستاده‌ای. فردا دوباره امتحان کن.';
 
   @override
-  String get groupShotsBlocksAll => 'جلوی اسکرین‌شات و ضبط صفحه را در همه‌ی گوشی‌های این گروه می‌گیرد، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم. جلوی برنامه‌هایی که اجازه‌ی خواندن صفحه را دارند، یا گوشی و برنامه‌ای را که برای دور زدنش تغییر داده شده نمی‌گیرد.';
+  String get groupShotsBlocksAll => 'جلوی اسکرین‌شات و ضبط صفحه را در همه‌ی گوشی‌های این گروه می‌گیرد، و کپی، بازارسال یا ذخیره‌ی پیام‌های یکدیگر را هم.';
 
   @override
   String get groupShotsBlocksAllDesk => 'کپی، بازارسال و ذخیره‌ی پیام‌های یکدیگر را اینجا خاموش می‌کند. Kryfo برای اندروید جلوی اسکرین‌شات و ضبط صفحه را هم می‌گیرد.';
@@ -9386,6 +9570,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get devicesNotUsedYet => 'هنوز استفاده نشده';
 
   @override
+  String get devicesUnlinksToday => 'اگر بازش نکنید امروز جدا می‌شود';
+
+  @override
+  String get devicesUnlinksTomorrow => 'اگر بازش نکنید فردا جدا می‌شود';
+
+  @override
   String devicesUnlinksSoon(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
@@ -9394,8 +9584,6 @@ class AppLocalizationsFa extends AppLocalizations {
       days,
       locale: localeName,
       other: 'اگر بازش نکنید ⁨$daysString⁩ روز دیگر جدا می‌شود',
-      one: 'اگر بازش نکنید فردا جدا می‌شود',
-      zero: 'اگر بازش نکنید امروز جدا می‌شود',
     );
     return '$_temp0';
   }
@@ -9439,7 +9627,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get devicesRemoveLine => 'وقتی برنامه‌ی مخاطبانتان این تغییر را بگیرد، دیگر پیام تازه نمی‌گیرد و نمی‌تواند به نام شما بفرستد. دفعه‌ی بعد که آنلاین شود گفت‌وگوهایتان را از روی خودش پاک می‌کند. دستگاهی که کسی در آن دست برده ممکن است آنچه را از قبل دارد نگه دارد.';
+  String get devicesRemoveLine => 'وقتی برنامه‌ی مخاطبانتان این تغییر را بگیرد، دیگر پیام تازه نمی‌گیرد و نمی‌تواند به نام شما بفرستد. دفعه‌ی بعد که آنلاین شود گفت‌وگوهایتان را از روی خودش پاک می‌کند.';
 
   @override
   String get devicesRemove => 'حذف';
@@ -9710,9 +9898,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get desktopRunSection => 'روی این رایانه';
 
   @override
-  String get desktopTrayRow => 'اجرا در سینی سیستم';
-
-  @override
   String get desktopTrayHint => 'پیام‌ها با پنجره‌ی بسته هم می‌رسند.';
 
   @override
@@ -9913,33 +10098,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get seenIpWhy => 'در خصوصی همه‌چیز از راه Tor خارج می‌شود و سرورهای ما یک گره خروجی می‌بینند، نه شما را. در سریع اتصال مستقیم به دو سرور ما می‌رود: تا وقتی وصل هستید آدرس IP شما را می‌بینند و هیچ سابقه‌ای از آن نگه نمی‌دارند. تا وقتی اولی از کار افتاده، سریع از رله‌های عمومی هم استفاده می‌کند، فقط از راه Tor.';
 
   @override
-  String get chatAlbumItDisappearsWithNo => 'این آلبوم از هر دو گوشی پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
+  String get chatAlbumItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
-  String get chatAlbumItDisappearsWithNoDesk => 'این آلبوم از هر دو دستگاه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
+  String get groupChatAlbumItDisappearsWithNo => 'برای همه حذف می‌شود.';
 
   @override
-  String get groupChatAlbumItDisappearsWithNo => 'این آلبوم از گوشی همه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
-
-  @override
-  String get groupChatAlbumItDisappearsWithNoDesk => 'این آلبوم از دستگاه همه پاک خواهد شد، مگر اینکه قبلاً ذخیره شده باشد. این کار برگشت ندارد.';
-
-  @override
-  String get homeInviteSomeone => 'دعوت از یک نفر';
-
-  @override
-  String get onboardingNameHeadline => 'یک *نام عمومی*، اگر بخواهید.';
-
-  @override
-  String get onboardingNameLine => 'با یک @نام عمومی دیگران می‌توانند شما را پیدا کنند.\nرد کردنش شما را خصوصی‌تر نگه می‌دارد.\nبعداً هم می‌توانید یکی اضافه کنید.';
-
-  @override
-  String get onboardingNameSkip => 'فعلاً رد شوید ←';
-
-  @override
-  String onboardingNameClaim(Object handle) {
-    return 'گرفتن ⁦@$handle⁩ ←';
-  }
+  String get homeInviteSomeone => 'دعوت از یک دوست به Kryfo';
 
   @override
   String get onboardingInviteHeadline => 'حالا *یک نفر را دعوت کنید*.';
@@ -10021,6 +10186,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String photoOf(Object name) {
     return 'عکس $name';
   }
+
+  @override
+  String get groupPhotoTitle => 'عکس گروه';
+
+  @override
+  String get groupPhotoLine => 'همه اعضای گروه آن را می‌بینند، با رمزگذاری سرتاسری.';
 
   @override
   String get historyChatStaysShots => 'این گفت‌وگو روی گوشی شما می‌ماند، چون اسکرین‌شات در آن مسدود است.';
@@ -10315,6 +10486,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String transferWaitsWifiAt(String detail) {
+    return 'در انتظار Wi-Fi · ⁨$detail⁩';
+  }
+
+  @override
   String get transferTapToDownload => 'برای گرفتنش بزنید';
 
   @override
@@ -10431,10 +10607,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get desktopPassStaysWindows => 'Kryfo نتوانست کلیدش را با حساب Windows شما نگه دارد، پس عبارت عبور می‌ماند.';
 
   @override
-  String get desktopBackupCardTitle => 'یک نسخه‌ی پشتیبان Kryfo نگه دارید';
+  String get desktopBackupCardTitle => 'هر از گاهی یک پشتیبان';
 
   @override
-  String get desktopBackupCardLine => 'حساب Windows شما روی این رایانه کلید Kryfo را نگه می‌دارد. اگر روزی رایانه یا حساب بازنشانی شود، نسخه‌ی پشتیبان Kryfo همه چیز را برمی‌گرداند.';
+  String get desktopBackupCardLine => 'اگر اتفاقی بیفتد، نسخه‌ی پشتیبان همه چیز را برمی‌گرداند.';
 
   @override
   String get desktopBackupHint => 'اگر روزی این رایانه بازنشانی شود، همه چیز را برمی‌گرداند.';
@@ -10594,12 +10770,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get voiceNotNow => 'فعلاً نه';
 
   @override
-  String get linkCheckTitle => 'در حال بررسی اینکه این رایانه هنوز پیوند خورده است';
-
-  @override
-  String get linkCheckLine => 'Kryfo اول تازه‌ترین فهرست دستگاه‌های گوشی‌تان را می‌خواند. گفتگوهایتان بلافاصله بعد از آن باز می‌شوند.';
-
-  @override
   String get linkCheckWaitLine => 'ارسال منتظر می‌ماند تا پیوند این رایانه تأیید شود.';
 
   @override
@@ -10699,7 +10869,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get notificationsSoundAndVibrationDesk => 'صدا';
 
   @override
-  String get notificationsPlaySound => 'پخش صدا';
+  String get notificationsDeskSound => 'صدای اعلان';
+
+  @override
+  String get notificationsDeskSoundKryfo => 'صداهای Kryfo';
+
+  @override
+  String get notificationsDeskSoundSystem => 'صدای سیستم';
 
   @override
   String get notificationsPlaySoundHint => 'با هر اعلان روی این رایانه';
@@ -10735,6 +10911,36 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get linkedDoOnPhone => 'این کار را روی گوشی‌تان انجام دهید.';
+
+  @override
+  String get linkedAskSent => 'به گوشی‌تان فرستاده شد. وقتی گوشی اضافه‌شان کند، اینجا نشان داده می‌شوند.';
+
+  @override
+  String linkedAskAdded(String name) {
+    return '⁨$name⁩ اکنون در مخاطبان شماست.';
+  }
+
+  @override
+  String get linkedGroupAskSent => 'به گوشی‌تان فرستاده شد. وقتی گوشی گروه را بسازد، اینجا نشان داده می‌شود.';
+
+  @override
+  String get linkedChangeAskSent => 'به گوشی‌تان فرستاده شد. وقتی گوشی تغییر را انجام دهد، اینجا نشان داده می‌شود.';
+
+  @override
+  String linkedGroupMade(String name) {
+    return '$name حالا در گروه‌های شماست.';
+  }
+
+  @override
+  String get linkedRemoveOnPhone => 'افراد را از روی گوشی‌تان حذف کنید.';
+
+  @override
+  String get groupMadeFromComputer => 'از رایانهٔ شما ساخته شد.';
+
+  @override
+  String groupMadeFromNamed(String name) {
+    return 'از $name ساخته شد.';
+  }
 
   @override
   String get tipsTitle => 'حمایت از Kryfo';
@@ -10849,9 +11055,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get notesDropToKeep => 'برای نگه داشتن اینجا رها کنید';
-
-  @override
-  String get notesOnAllDevices => 'روی همه‌ی دستگاه‌هایتان';
 
   @override
   String get notesKeepAnything => 'نوشته‌ها، عکس‌ها و فایل‌ها را اینجا نگه دارید. روی همه‌ی دستگاه‌هایتان دیده می‌شوند.';
@@ -10991,6 +11194,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String translateLineNotYet(Object language) {
+    return 'ترجمهٔ پیام از $language هنوز در دسترس نیست';
+  }
+
+  @override
   String get translateWaitsWifi => 'در انتظار Wi-Fi. همین که این گوشی به Wi-Fi وصل شود، دانلود خودش شروع می‌شود.';
 
   @override
@@ -11000,6 +11208,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get translateWaitsWifiShort => 'در انتظار Wi-Fi';
 
   @override
+  String get translateWaitingTor => 'در انتظار Tor';
+
+  @override
+  String get translateStalled => 'یک دقیقه است که چیزی نرسیده. همچنان در حال تلاش.';
+
+  @override
   String translatePackLineTwo(Object language, Object other, Object size) {
     return 'پیام‌ها روی همین گوشی ترجمه می‌شوند و هرگز از آن بیرون نمی‌روند. برای این کار بسته‌های زبان $language و $other لازم است، روی هم حدود $size، که یک بار از راه Tor دانلود می‌شوند.';
   }
@@ -11007,6 +11221,16 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String translatePackLineTwoDesk(Object language, Object other, Object size) {
     return 'پیام‌ها روی همین رایانه ترجمه می‌شوند و هرگز از آن بیرون نمی‌روند. برای این کار بسته‌های زبان $language و $other لازم است، روی هم حدود $size، که یک بار از راه Tor دانلود می‌شوند.';
+  }
+
+  @override
+  String translatePackLineTwoFast(Object language, Object other, Object size) {
+    return 'پیام‌ها روی همین گوشی ترجمه می‌شوند و هرگز از آن بیرون نمی‌روند. برای این کار بسته‌های زبان $language و $other لازم است، روی هم حدود $size، که یک بار از سرور ما دانلود می‌شوند.';
+  }
+
+  @override
+  String translatePackLineTwoFastDesk(Object language, Object other, Object size) {
+    return 'پیام‌ها روی همین رایانه ترجمه می‌شوند و هرگز از آن بیرون نمی‌روند. برای این کار بسته‌های زبان $language و $other لازم است، روی هم حدود $size، که یک بار از سرور ما دانلود می‌شوند.';
   }
 
   @override
@@ -11073,6 +11297,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String devicesManyDeletesLine(String name, String count) {
+    return '$name خواست در یک ساعت بیش از $count پیام شما را پاک کند. اگر شما نبودید، آن را بردارید.';
+  }
+
+  @override
   String get fileViewInKryfo => 'دیدن در Kryfo';
 
   @override
@@ -11134,6 +11363,72 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fileSearchHint => 'یافتن واژه‌ها در این PDF';
+
+  @override
+  String get fileCopyOutside => 'یک نسخه بیرون از Kryfo ذخیره می‌شود.';
+
+  @override
+  String fileSheets(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n برگه',
+      one: '$n برگه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fileSlides(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n اسلاید',
+      one: '$n اسلاید',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileFindHint => 'جستجو در این فایل';
+
+  @override
+  String fileTableRows(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ردیف',
+      one: '$n ردیف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fileShowTable => 'نمایش به‌صورت جدول';
+
+  @override
+  String get fileShowText => 'نمایش به‌صورت متن';
+
+  @override
+  String fileTableRow(String n) {
+    return 'ردیف $n';
+  }
+
+  @override
+  String fileTableShowsRows(String n) {
+    return 'اینجا $n ردیف اول نمایش داده می‌شود. برنامه دیگری می‌تواند همه را باز کند.';
+  }
+
+  @override
+  String fileTableShowsColumns(String n) {
+    return 'اینجا $n ستون اول نمایش داده می‌شود. برنامه دیگری می‌تواند همه را باز کند.';
+  }
+
+  @override
+  String get filePictureNotHere => 'Kryfo نمی‌تواند این تصویر را اینجا نمایش دهد. می‌توانید آن را ذخیره کنید یا با برنامه دیگری باز کنید.';
+
+  @override
+  String get fileSvgSimple => 'به شکلی ساده نمایش داده می‌شود. برنامه دیگری همه جزئیات را نشان می‌دهد.';
 
   @override
   String get fileZoomIn => 'بزرگ‌نمایی';
@@ -11382,12 +11677,20 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String trayMost(String size) {
-    return 'تا $size برای هر فایل';
+  String get trayTimeSoonDirect => 'کمتر از یک دقیقه';
+
+  @override
+  String trayTimeMinutesDirect(String n) {
+    return 'حدود $n دقیقه';
   }
 
   @override
-  String get trayTooBig => 'برای ارسال خیلی بزرگ است';
+  String get torNeedsTrying => 'به اتصال Tor نیاز دارد، در حال تلاش…';
+
+  @override
+  String trayMost(String size) {
+    return 'تا $size برای هر فایل';
+  }
 
   @override
   String get trayRenameHint => 'برای تغییر نام نگه دار';
@@ -11648,4 +11951,1416 @@ class AppLocalizationsFa extends AppLocalizations {
   String gifFavTileA11y(String number) {
     return 'GIF برگزیده $number';
   }
+
+  @override
+  String get groupPhotoRowHint => 'همه اعضای گروه آن را می‌بینند';
+
+  @override
+  String get groupPhotoYouChanged => 'عکس گروه را عوض کردید';
+
+  @override
+  String groupPhotoTheyChanged(String name) {
+    return '⁨$name⁩ عکس گروه را عوض کرد';
+  }
+
+  @override
+  String get groupPhotoYouRemoved => 'عکس گروه را برداشتید';
+
+  @override
+  String groupPhotoTheyRemoved(String name) {
+    return '⁨$name⁩ عکس گروه را برداشت';
+  }
+
+  @override
+  String get docTraceNames => 'نام نویسندگان';
+
+  @override
+  String get docTraceDates => 'تاریخ‌ها';
+
+  @override
+  String get docTraceApp => 'نام برنامه و دستگاه';
+
+  @override
+  String get docTraceHistory => 'تاریخچهٔ ویرایش';
+
+  @override
+  String get docTracePaths => 'مسیر پوشه‌ها';
+
+  @override
+  String get docTracePreview => 'تصویر پیش‌نمایش';
+
+  @override
+  String get docTraceTags => 'اطلاعات آهنگ';
+
+  @override
+  String get docTracePhotoDetails => 'اطلاعات عکس‌ها';
+
+  @override
+  String get docTraceOther => 'جزئیات پنهان دیگر';
+
+  @override
+  String get docListSep => '، ';
+
+  @override
+  String docCleanedLine(String list) {
+    return 'پیش از فرستادن تمیز شد: $list';
+  }
+
+  @override
+  String get docSendAsItIsTitle => 'همان‌طور که هست فرستاده شود؟';
+
+  @override
+  String get docCantCleanLine => 'Kryfo نمی‌تواند این فایل را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanLocked => 'با رمز محافظت شده است، پس Kryfo نمی‌تواند آن را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanSigned => 'امضا شده است و تمیز کردنش امضا را می‌شکند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docCantCleanPhoto => 'Kryfo نمی‌تواند این عکس را تمیز کند. همان‌طور که هست فرستاده می‌شود.';
+
+  @override
+  String get docSendAsItIs => 'همان‌طور که هست بفرست';
+
+  @override
+  String get deskBarMinimize => 'کوچک کردن';
+
+  @override
+  String get deskBarMaximize => 'بزرگ کردن';
+
+  @override
+  String get deskBarRestore => 'بازگردانی اندازه';
+
+  @override
+  String get appearanceSystemBar => 'استفاده از نوار عنوان سیستم';
+
+  @override
+  String get appearanceSystemBarHint => 'از اجرای بعدی Kryfo اعمال می‌شود';
+
+  @override
+  String get reactHeart => 'قلب';
+
+  @override
+  String get reactThumbsUp => 'لایک';
+
+  @override
+  String get reactLaughing => 'خنده';
+
+  @override
+  String get reactSurprised => 'تعجب';
+
+  @override
+  String get reactSad => 'غم';
+
+  @override
+  String get reactFire => 'آتش';
+
+  @override
+  String get reactFokia => 'Fokia';
+
+  @override
+  String reactYours(String name) {
+    return '$name، واکنش شما';
+  }
+
+  @override
+  String get reactHoldHint => 'پخش جلوه بزرگ';
+
+  @override
+  String reactChipYours(String name, String count) {
+    return '$name، $count، شامل واکنش شما. برای برداشتن بزنید';
+  }
+
+  @override
+  String reactChipTheirs(String name, String count) {
+    return '$name، $count. برای افزودن واکنش خود بزنید';
+  }
+
+  @override
+  String get fmtBarLabel => 'قالب‌بندی';
+
+  @override
+  String get fmtBold => 'پررنگ';
+
+  @override
+  String get fmtItalic => 'کج';
+
+  @override
+  String get fmtUnderline => 'زیرخط';
+
+  @override
+  String get fmtStrike => 'خط‌خورده';
+
+  @override
+  String get fmtCode => 'کد';
+
+  @override
+  String get fmtSpoiler => 'اسپویلر';
+
+  @override
+  String get fmtLink => 'پیوند';
+
+  @override
+  String get fmtQuote => 'نقل‌قول';
+
+  @override
+  String get fmtList => 'فهرست';
+
+  @override
+  String get fmtLinkHint => 'پیوندی را بچسبانید یا بنویسید';
+
+  @override
+  String get fmtLinkAdd => 'افزودن پیوند';
+
+  @override
+  String get fmtLinkCancel => 'کلمات را همین‌طور نگه دارید';
+
+  @override
+  String get fmtLinkSheetTitle => 'این پیوند باز شود؟';
+
+  @override
+  String fmtLinkSheetLine(String words) {
+    return 'متن می‌گوید «$words». مقصد واقعی آن این است:';
+  }
+
+  @override
+  String get fmtLinkOpen => 'باز کردن';
+
+  @override
+  String get fmtLinkCopy => 'کپی نشانی';
+
+  @override
+  String get fmtLinkCopied => 'نشانی کپی شد';
+
+  @override
+  String get fmtSpoilerHidden => 'کلمات پنهان، برای نمایش بزنید';
+
+  @override
+  String get fmtCodeLabel => 'کد';
+
+  @override
+  String get fmtCopy => 'کپی';
+
+  @override
+  String get fmtCopied => 'کپی شد';
+
+  @override
+  String get fmtCopyCode => 'کپی کد';
+
+  @override
+  String get reactHoldPill => 'برای جلوه بزرگ، ❤️ 🔥 😂 یا Fokia را نگه دارید';
+
+  @override
+  String get fmtTipLead => 'متن را برای قالب‌بندی انتخاب کنید، یا بنویسید';
+
+  @override
+  String get fmtTipSamples => '**پررنگ** _کج_ ||پنهان||';
+
+  @override
+  String get backupTipPill => 'هر از گاهی یک نسخه‌ی پشتیبان بگیرید، برای وقتی که اتفاقی بیفتد';
+
+  @override
+  String get linkCheckPillChecking => 'در حال بررسی پیوند…';
+
+  @override
+  String get linkCheckPillRetrying => 'بررسی نشد، تلاش دوباره';
+
+  @override
+  String get sendSheetOpenInGallery => 'باز کردن در گالری';
+
+  @override
+  String get pickNotOnPhone => 'هیچ عکسی نرسید. اگر فقط در فضای ابری است، اول آن را در Google Photos باز کنید.';
+
+  @override
+  String get settingsBlockAi => 'جلوگیری از هوش مصنوعی و اسکرین‌شات';
+
+  @override
+  String get settingsBlockAiLine => 'جلوی اسکرین‌شات را می‌گیرد و نمی‌گذارد Gemini و دستیارهای دیگر Kryfo را بخوانند.';
+
+  @override
+  String get settingsBlockAiLineDesk => 'جلوی اسکرین‌شات و ضبط صفحه از پنجره‌ی Kryfo را می‌گیرد و آن را از Windows Recall دور نگه می‌دارد.';
+
+  @override
+  String get shareOfflineRow => 'هم‌رسانی Kryfo بدون اینترنت';
+
+  @override
+  String get shareOfflineRowHint => 'اینترنت لازم نیست';
+
+  @override
+  String get shareNoKryfoYet => 'هنوز Kryfo ندارند؟';
+
+  @override
+  String get shareGiveOffline => 'بدون اینترنت به آن‌ها بدهید، از گوشی به گوشی';
+
+  @override
+  String get sharePickTitle => 'هم‌رسانی Kryfo';
+
+  @override
+  String get sharePickHead => 'اینترنت نیست؟\n*دست به دست کنید.*';
+
+  @override
+  String get sharePickLine => 'Kryfo را به کسی که کنارتان است بدهید. بدون فروشگاه برنامه، بدون اینترنت، بدون واسطه.';
+
+  @override
+  String get shareHow => 'روش';
+
+  @override
+  String get sharePhoneToPhone => 'از گوشی به گوشی';
+
+  @override
+  String get shareBest => 'بهترین';
+
+  @override
+  String get sharePhoneHint => 'گوشی شما یک Wi-Fi کوچک می‌سازد. آن‌ها اسکن می‌کنند و دانلود می‌کنند.';
+
+  @override
+  String get sharePhoneHintOwn => 'هات‌اسپات خود را روشن کنید. آن‌ها اسکن می‌کنند و دانلود می‌کنند.';
+
+  @override
+  String get shareSendFileHint => 'Quick Share، بلوتوث یا هر برنامه‌ای';
+
+  @override
+  String get shareUsb => 'ذخیره روی فلش USB یا کارت SD';
+
+  @override
+  String get shareUsbHint => 'برای کسی که بعدا می‌بینید';
+
+  @override
+  String get shareYourWords => '۴ واژه‌ی Kryfo شما';
+
+  @override
+  String get shareTheirsShowSame => 'Kryfo آن‌ها پس از نصب همین ۴ واژه را نشان می‌دهد.';
+
+  @override
+  String sharePickFoot(String version, String size) {
+    return 'Kryfo ⁨$version⁩ · ⁨$size⁩ · برای گوشی‌های Android. آیفون فقط از App Store نصب می‌کند.';
+  }
+
+  @override
+  String shareMb(int mb) {
+    final intl.NumberFormat mbNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String mbString = mbNumberFormat.format(mb);
+
+    return '⁨$mbString⁩ مگابایت';
+  }
+
+  @override
+  String get shareStepOneTheirs => 'گام ۱ از ۲ · گوشی آن‌ها';
+
+  @override
+  String get shareMakingWifi => 'در حال ساختن یک Wi-Fi کوچک';
+
+  @override
+  String get shareMakingWifiLine => 'فقط برای این گوشی و گوشی آن‌ها. چند ثانیه.';
+
+  @override
+  String get shareScanToJoin => 'برای پیوستن به Wi-Fi من اسکن کنید';
+
+  @override
+  String get shareQrJoinLabel => 'کد QR برای پیوستن به Wi-Fi';
+
+  @override
+  String get shareNetwork => 'شبکه';
+
+  @override
+  String get sharePassword => 'گذرواژه';
+
+  @override
+  String get shareOnlyTheseTwo => 'فقط برای این گوشی و گوشی آن‌ها. به اینترنت وصل نیست.';
+
+  @override
+  String get shareLeftWifi => 'گوشی شما برای این کار از Wi-Fi خودش جدا شد. تا وقتی هم‌رسانی را متوقف کنید، Kryfo از داده‌ی همراه استفاده می‌کند.';
+
+  @override
+  String get shareTheyreConnected => 'وصل شدند';
+
+  @override
+  String get shareStepOneHotspot => 'گام ۱ از ۲ · هات‌اسپات شما';
+
+  @override
+  String get shareTurnOnHotspot => 'هات‌اسپات را روشن کنید';
+
+  @override
+  String get shareOwnLine => 'در این نسخه‌ی Android، Kryfo نمی‌تواند خودش Wi-Fi بسازد. فقط یک کلید در تنظیمات است.';
+
+  @override
+  String get shareOpenHotspotSettings => 'باز کردن تنظیمات هات‌اسپات';
+
+  @override
+  String get shareOwnStep2 => 'هات‌اسپات Wi-Fi را روشن کنید';
+
+  @override
+  String get shareOwnStep3 => 'به Kryfo برگردید';
+
+  @override
+  String get shareHotspotOn => 'هات‌اسپات شما روشن است';
+
+  @override
+  String get shareWaitingHotspot => 'در انتظار هات‌اسپات شما';
+
+  @override
+  String get shareOwnJoinLine => 'آن‌ها از تنظیمات Wi-Fi خود، با نام و گذرواژه‌ای که تنظیمات شما نشان می‌دهد، وصل می‌شوند. اگر داده‌ی همراه شما روشن باشد، تا وقتی وصل‌اند می‌توانند از آن استفاده کنند.';
+
+  @override
+  String get shareStepTwo => 'گام ۲ از ۲ · دوربین آن‌ها';
+
+  @override
+  String get shareScanToDownload => 'برای دانلود اسکن کنید';
+
+  @override
+  String get shareQrPageLabel => 'کد QR برای دانلود Kryfo';
+
+  @override
+  String shareOrOpen(String link) {
+    return 'یا باز کنید: ⁨$link⁩';
+  }
+
+  @override
+  String get shareWhileOpen => 'این کد تا وقتی این صفحه باز است کار می‌کند.';
+
+  @override
+  String shareDownloadsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'دانلود انجام شد',
+      one: 'دانلود انجام شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareDownloading(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'در حال دانلود · ⁨$doneString⁩ از ⁨$totalString⁩ مگابایت';
+  }
+
+  @override
+  String get shareReadyNext => 'آماده برای نفر بعدی';
+
+  @override
+  String get shareWaitingThem => 'در انتظار آن‌ها';
+
+  @override
+  String get shareTheirsWillShow => 'Kryfo آن‌ها نشان می‌دهد';
+
+  @override
+  String get shareCheckTogether => 'با هم بررسی کنید';
+
+  @override
+  String get shareKeepOpen => 'تا کارشان تمام شود این صفحه را باز نگه دارید.';
+
+  @override
+  String get shareStop => 'توقف هم‌رسانی';
+
+  @override
+  String get shareCheckTitle => 'بررسی ۴ واژه';
+
+  @override
+  String get shareSameWords => 'همان *۴ واژه؟*';
+
+  @override
+  String get shareSameOk => '۴ واژه کمک می‌کنند جابه‌جایی را تشخیص دهید. برای اطمینان از اصل بودنش، آن را با Wi-Fi خودتان یا با کابل هم‌رسانی کنید.';
+
+  @override
+  String get shareSameBad => 'واژه‌های دیگر: بگویید از آن استفاده نکنند و پاکش کنند.';
+
+  @override
+  String get shareBackToSharing => 'بازگشت به هم‌رسانی';
+
+  @override
+  String get shareDoneHead => 'Kryfo *دست به دست شد*';
+
+  @override
+  String shareDoneLine(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '⁨$countString⁩ نفر آن را از شما گرفتند.',
+      one: '⁨$countString⁩ نفر آن را از شما گرفت.',
+    );
+    return '$_temp0 از آن‌ها بخواهید پیش از استفاده ۴ واژه را بررسی کنند.';
+  }
+
+  @override
+  String get shareDoneOwn => 'هم‌رسانی خاموش است. هات‌اسپات شما هنوز روشن است، وقتی کارتان تمام شد خاموشش کنید.';
+
+  @override
+  String get shareNothingKept => 'هیچ چیزی درباره‌ی اینکه چه کسی دانلود کرد نگه داشته نمی‌شود.';
+
+  @override
+  String get shareWifiOffKept => 'Wi-Fi کوچک دوباره خاموش است. هیچ چیزی درباره‌ی اینکه چه کسی دانلود کرد نگه داشته نمی‌شود.';
+
+  @override
+  String shareCheckVersionLine(String version) {
+    return 'روی دستگاه آن‌ها هم باید Kryfo $version نوشته شده باشد. نسخه‌ی قدیمی‌تر؟ از آن‌ها بخواهید پاکش کنند.';
+  }
+
+  @override
+  String shareRxVersionLine(String version) {
+    return 'این نسخه Kryfo $version است. صفحه‌ی دوستتان هم باید همین نسخه را نشان دهد.';
+  }
+
+  @override
+  String sharePageVersion(String version) {
+    return 'این Kryfo $version است. بار اول که باز شود همین نسخه را نشان می‌دهد.';
+  }
+
+  @override
+  String get sharePageAfter => 'بعد از نصب، فایل دانلودشده را پاک کنید و این Wi-Fi را فراموش کنید.';
+
+  @override
+  String get shareDeskOwnUnchecked => 'هنوز با نسخه‌ی رسمی منتشرشده مقایسه نشده. Kryfo وقتی Tor وصل شد بررسی‌اش می‌کند.';
+
+  @override
+  String get shareDeskOwnOther => 'با نسخه‌ی رسمی منتشرشده جور نیست، پس Kryfo آن را نمی‌دهد.';
+
+  @override
+  String get shareDeskOwnCheckHead => 'Kryfo فقط نصب‌کننده‌هایی را می‌دهد که بررسی کرده است';
+
+  @override
+  String get shareWifiOffKryfoKept => 'Wi-Fi کوچک دوباره خاموش است. Kryfo هیچ چیزی درباره‌ی اینکه چه کسی دانلود کرد نگه نمی‌دارد.';
+
+  @override
+  String get shareShowMyQr => 'QR من را نشان بده تا من را اضافه کنند';
+
+  @override
+  String get shareStopped => 'هم‌رسانی متوقف شد';
+
+  @override
+  String get shareStoppedZero => 'این بار کسی دانلود نکرد. Wi-Fi کوچک دوباره خاموش است.';
+
+  @override
+  String get shareStoppedZeroOwn => 'این بار کسی دانلود نکرد. هات‌اسپات شما هنوز روشن است، هر وقت خواستید در تنظیمات خاموشش کنید.';
+
+  @override
+  String get shareStoppedLeft => 'صفحه‌ی هم‌رسانی بسته شد، پس Kryfo هم‌رسانی را متوقف کرد. دانلودی که در جریان بود ۲ دقیقه فرصت داشت تمام شود.';
+
+  @override
+  String get shareStoppedLock => 'Kryfo قفل شد، پس هم‌رسانی متوقف شد. دانلودی که در جریان بود ۲ دقیقه فرصت داشت تمام شود.';
+
+  @override
+  String get shareStoppedGuess => 'کسی پیوندهای اشتباه زیادی امتحان کرد، پس Kryfo برای امنیت متوقف شد. برای کد تازه دوباره شروع کنید.';
+
+  @override
+  String get shareStartAgain => 'دوباره شروع کنید';
+
+  @override
+  String get shareFailedHead => 'گوشی شما Wi-Fi را راه نینداخت';
+
+  @override
+  String get shareFailedLine => 'این وقتی پیش می‌آید که هات‌اسپات یا هم‌رسانی Wi-Fi دیگری از قبل روشن باشد. خاموشش کنید و دوباره امتحان کنید.';
+
+  @override
+  String get shareFileInstead => 'به جایش فایل برنامه را بفرستید';
+
+  @override
+  String shareSignedSize(String size) {
+    return '⁨$size⁩ · امضاشده توسط Kryfo';
+  }
+
+  @override
+  String get shareFileLine => 'Quick Share و بلوتوث بدون اینترنت کار می‌کنند. پس از نصب، با هم ۴ واژه را بررسی کنید.';
+
+  @override
+  String get shareChooseApp => 'انتخاب برنامه';
+
+  @override
+  String get shareUsbLine => 'فلش را وصل کنید یا کارت را بگذارید، سپس آن را انتخاب کنید. Kryfo فایل برنامه و یادداشتی کوتاه با ۴ واژه را ذخیره می‌کند.';
+
+  @override
+  String get shareUsbNoteHint => '۴ واژه و روش بررسی آن‌ها';
+
+  @override
+  String get shareChooseWhere => 'انتخاب جا';
+
+  @override
+  String get shareUsbPlace => 'فلش یا کارت';
+
+  @override
+  String get shareSaveToUsb => 'ذخیره روی USB';
+
+  @override
+  String shareCopyingTo(String place) {
+    return 'در حال کپی Kryfo روی ⁨$place⁩';
+  }
+
+  @override
+  String get shareKeepPlugged => 'تا تمام شود وصل نگهش دارید.';
+
+  @override
+  String shareSavedTo(String place) {
+    return 'ذخیره شد روی *⁨$place⁩*';
+  }
+
+  @override
+  String get shareSavedLater => 'برای کسی که بعدا آن را می‌گیرد: برنامه را نصب کنید، سپس بررسی کنید که ۴ واژه‌اش با یادداشت یکی باشد.';
+
+  @override
+  String shareNoSpace(String place) {
+    return 'جای کافی روی ⁨$place⁩ نیست';
+  }
+
+  @override
+  String shareNoSpaceLine(String need, String free) {
+    return 'Kryfo آنجا ⁨$need⁩ لازم دارد. ⁨$free⁩ آزاد است.';
+  }
+
+  @override
+  String get shareSaveFailed => 'Kryfo نتوانست آنجا ذخیره کند';
+
+  @override
+  String get shareSaveFailedLine => 'شاید فلش یا کارت جدا شده. دوباره امتحان کنید یا جای دیگری انتخاب کنید.';
+
+  @override
+  String get shareChooseAnother => 'انتخاب جای دیگر';
+
+  @override
+  String shareNoteTitle(String version) {
+    return 'Kryfo ⁨$version⁩ برای Android';
+  }
+
+  @override
+  String shareNoteHow(String file) {
+    return '⁨$file⁩ را نصب کنید، سپس بازش کنید. Kryfo بار اول ۴ واژه نشان می‌دهد. باید این‌ها باشند:';
+  }
+
+  @override
+  String get shareNoteSame => 'هر نسخه از F-Droid، GitHub و kryfo.app همین واژه‌ها را نشان می‌دهد. واژه‌های دیگر؟ استفاده نکنید. پاکش کنید.';
+
+  @override
+  String shareWordsSaid(String words) {
+    return '۴ واژه: ⁨$words⁩';
+  }
+
+  @override
+  String get sharePageFriend => 'کسی Kryfo را با شما هم‌رسانی می‌کند. اینترنت لازم نیست.';
+
+  @override
+  String sharePageDownload(String size) {
+    return 'دانلود Kryfo · ⁨$size⁩';
+  }
+
+  @override
+  String get sharePageForAndroid => 'برای گوشی‌های Android';
+
+  @override
+  String get sharePageForAndroidNewer => 'برای گوشی‌های Android. این فایل برای گوشی‌های جدیدتر است. اگر گوشی قدیمی‌تری گفت «برنامه نصب نشد»، بعدا Kryfo را از kryfo.app یا F-Droid بگیرید.';
+
+  @override
+  String get sharePageThen => 'بعد';
+
+  @override
+  String get sharePageStep1 => 'اگر مرورگر پرسید، «نگه داشتن» را بزنید';
+
+  @override
+  String get sharePageStep2 => 'فایل را باز کنید و نصب از این مرورگر را مجاز کنید';
+
+  @override
+  String get sharePageStep3 => 'Kryfo را باز کنید و ۴ واژه را با کسی که هم‌رسانی می‌کند بررسی کنید';
+
+  @override
+  String get sharePageWordsLabel => 'Kryfo کسی که هم‌رسانی می‌کند این ۴ واژه را نشان می‌دهد';
+
+  @override
+  String get sharePageWordsLine => 'Kryfo بار اول که بازش کنید آن‌ها را نشان می‌دهد. واژه‌های دیگر؟ استفاده نکنید. پاکش کنید.';
+
+  @override
+  String sharePageVerifier(String start, String end) {
+    return 'AppVerifier دارید؟ اثر انگشت با ⁨$start⁩ شروع و با ⁨$end⁩ تمام می‌شود.';
+  }
+
+  @override
+  String get sharePageIosA => 'این صفحه Kryfo را برای گوشی‌های Android دارد.';
+
+  @override
+  String get sharePageIosB => 'آیفون فقط از App Store برنامه نصب می‌کند.';
+
+  @override
+  String get shareRxIsReal => 'این Kryfo واقعی است؟';
+
+  @override
+  String get shareRxCompare => 'این *۴ واژه* را مقایسه کنید';
+
+  @override
+  String get shareRxLine => 'کسی که هم‌رسانی کرد همین ۴ واژه را می‌بیند. این واژه‌ها کمک می‌کنند جابه‌جایی را تشخیص دهید. برای اطمینان از اصل بودنش، آن را با Wi-Fi خود دوستتان یا با کابل بگیرید.';
+
+  @override
+  String get shareRxSigned => 'همین واژه‌ها روی هر نسخه‌ی Android از F-Droid، GitHub و kryfo.app';
+
+  @override
+  String get shareRxDifferent => 'واژه‌های دیگر؟ استفاده نکنید. پاکش کنید و دوباره Kryfo را بگیرید.';
+
+  @override
+  String get shareRxTheyDont => 'یکی نیستند';
+
+  @override
+  String get shareRxTheyMatch => 'یکی هستند';
+
+  @override
+  String get shareRxWelcome => 'به *Kryfo* خوش آمدید';
+
+  @override
+  String get shareRxWelcomeLine => 'واژه‌ها یکی‌اند. بیایید راه‌اندازی‌اش کنیم.';
+
+  @override
+  String get shareRxSetUp => 'راه‌اندازی Kryfo';
+
+  @override
+  String get shareGiveOfflinePc => 'از این رایانه، بدون اینترنت به آن‌ها بدهید';
+
+  @override
+  String get shareKryfoWindows => 'Kryfo برای Windows';
+
+  @override
+  String get shareKryfoLinux => 'Kryfo برای Linux';
+
+  @override
+  String get shareKryfoAndroid => 'Kryfo برای گوشی‌های Android';
+
+  @override
+  String get shareDeskPickLine => 'Kryfo را مستقیم از این رایانه به آدم‌های نزدیکتان بدهید. بدون فروشگاه برنامه، بدون واسطه.';
+
+  @override
+  String get shareDeskSmallWifi => 'ساختن یک Wi-Fi کوچک';
+
+  @override
+  String get shareDeskSmallHintWin => 'فقط برای این رایانه و آن‌ها، امن‌ترین راه در جاهای عمومی. اگر Windows نتواند بسازد، تنظیمات هات‌اسپات آن را باز می‌کنیم.';
+
+  @override
+  String get shareDeskSmallHintLinux => 'فقط برای این رایانه و آن‌ها، امن‌ترین راه در جاهای عمومی.';
+
+  @override
+  String get shareDeskLan => 'روی این Wi-Fi یا شبکه';
+
+  @override
+  String get shareDeskLanHint => 'برای رایانه‌های دیگر. پیوند را باز می‌کنند، بعد دانلود می‌کنند.';
+
+  @override
+  String get shareDeskLanPhones => 'گوشی‌های Android آن را از یک Wi-Fi کوچک یا فلش USB می‌گیرند، پس هیچ‌کس در این شبکه نمی‌تواند فایل را عوض کند.';
+
+  @override
+  String get shareDeskLanPhonesUsb => 'گوشی‌های Android آن را از فلش USB می‌گیرند، پس هیچ‌کس در این شبکه نمی‌تواند فایل را عوض کند.';
+
+  @override
+  String get sharePageAndroidLan => 'این رایانه Kryfo برای Android را فقط روی Wi-Fi خودش یا فلش USB می‌دهد، پس هیچ‌کس در یک شبکه‌ی مشترک نمی‌تواند فایل را عوض کند. یکی از این دو را از دوستتان بخواهید.';
+
+  @override
+  String get shareDeskReplaceHead => 'فایل‌های هم‌نام جایگزین شوند؟';
+
+  @override
+  String get shareDeskReplaceLine => 'در این پوشه از قبل فایل‌هایی با این نام‌ها هست. نسخه‌های Kryfo جای آن‌ها را می‌گیرند.';
+
+  @override
+  String get shareDeskReplace => 'جایگزین کردن';
+
+  @override
+  String get shareDeskUsb => 'ذخیره روی فلش USB یا در پوشه';
+
+  @override
+  String get shareDeskWhat => 'آنچه این رایانه هم‌رسانی می‌کند';
+
+  @override
+  String get shareDeskReady => 'آماده';
+
+  @override
+  String get shareDeskNoCopy => 'هنوز نسخه‌ای از نصب‌کننده روی این رایانه نیست';
+
+  @override
+  String get shareDeskAndroidRow => 'گوشی‌های Android';
+
+  @override
+  String get shareDeskAndroidGet => 'هنوز روی این رایانه نیست. یک بار از طریق Tor بگیریدش.';
+
+  @override
+  String get shareDeskMakingLine => 'فقط برای این رایانه و گوشی آن‌ها. چند ثانیه.';
+
+  @override
+  String get shareDeskOnlyTwo => 'فقط برای این رایانه و گوشی آن‌ها. به اینترنت وصل نیست.';
+
+  @override
+  String get shareDeskOnlineLine => 'فقط برای این رایانه و گوشی آن‌ها. تا وقتی وصل‌اند، می‌توانند از اینترنت این رایانه استفاده کنند.';
+
+  @override
+  String get shareDeskLeftWifi => 'این رایانه برای این کار از Wi-Fi خودش جدا شد. وقتی هم‌رسانی را تمام کنید دوباره وصل می‌شود.';
+
+  @override
+  String get shareDeskStepWin => 'گام ۱ از ۲ · هات‌اسپات Windows';
+
+  @override
+  String get shareDeskTurnOnWin => 'هات‌اسپات همراه را در Windows روشن کنید';
+
+  @override
+  String get shareDeskWinLine => 'Wi-Fi این رایانه نمی‌تواند برای Kryfo شبکه بسازد. Windows می‌تواند، با یک کلید.';
+
+  @override
+  String get shareDeskWinStep2 => 'هات‌اسپات همراه را روشن کنید';
+
+  @override
+  String get shareDeskWinOn => 'هات‌اسپات همراه روشن است';
+
+  @override
+  String get shareDeskWinWaiting => 'در انتظار هات‌اسپات همراه';
+
+  @override
+  String get shareDeskWinJoin => 'آن‌ها با نام و رمزی که Windows آنجا نشان می‌دهد وصل می‌شوند. اگر این رایانه آنلاین باشد، تا وقتی وصل‌اند می‌توانند از اینترنتش استفاده کنند.';
+
+  @override
+  String get shareDeskOnWifi => 'روی این Wi-Fi';
+
+  @override
+  String get shareDeskFirewall => 'Windows می‌پرسد آیا Kryfo به این شبکه دسترسی داشته باشد. شبکه‌های خصوصی را انتخاب کنید.';
+
+  @override
+  String get shareDeskOnlyNetwork => 'فقط روی این شبکه. از اینترنت در دسترس نیست.';
+
+  @override
+  String get shareDeskOnlySmall => 'فقط روی این Wi-Fi کوچک.';
+
+  @override
+  String get shareDeskNewLink => 'هر بار که این را باز کنید، پیوند تازه است.';
+
+  @override
+  String get shareDeskPublicHint => 'در کافه یا Wi-Fi عمومی دیگر، به‌جایش یک Wi-Fi کوچک بسازید یا از فلش USB استفاده کنید.';
+
+  @override
+  String get shareDeskPublicHintUsb => 'در کافه یا Wi-Fi عمومی دیگر، به‌جایش از فلش USB استفاده کنید.';
+
+  @override
+  String get shareDeskCanGet => 'آنچه می‌توانند بگیرند · ۴ واژه را بررسی کنید';
+
+  @override
+  String shareDeskStartsWith(String command, String hex) {
+    return '⁨$command⁩ با ⁨$hex⁩ شروع می‌شود';
+  }
+
+  @override
+  String get shareDeskSameAndroid => 'همین واژه‌ها روی هر نسخه‌ی Android از F-Droid، GitHub و kryfo.app';
+
+  @override
+  String shareDeskPhonesSee(String name) {
+    return 'گوشی‌هایی که پیوند را باز کنند می‌بینند «این رایانه فقط $name دارد».';
+  }
+
+  @override
+  String get shareDeskKeepOpen => 'تا کارشان تمام شود این پنجره را باز نگه دارید.';
+
+  @override
+  String get shareDeskBlockedHead => 'دستگاه دیگر به این رایانه نمی‌رسد';
+
+  @override
+  String get shareDeskBlockedWin => 'مطمئن شوید هر دو روی یک Wi-Fi هستید. اگر Windows درباره‌ی Kryfo پرسید، روی شبکه‌های خصوصی اجازه دهید.';
+
+  @override
+  String get shareDeskBlockedLinux => 'شاید دیواره‌ی آتش این رایانه Kryfo را مسدود کرده است. اجازه دهید، یا از فلش USB استفاده کنید.';
+
+  @override
+  String get shareDeskUseUsb => 'به‌جایش از فلش USB استفاده کنید';
+
+  @override
+  String get shareDeskUseUsbShort => 'استفاده از فلش USB';
+
+  @override
+  String get shareDeskPublicHead => 'با این شبکه نمی‌شود هم‌رسانی کرد';
+
+  @override
+  String get shareDeskPublicLine => 'اینجا این رایانه از اینترنت در دسترس است، پس Kryfo رویش صفحه باز نمی‌کند. به‌جایش یک Wi-Fi کوچک بسازید یا از فلش USB استفاده کنید.';
+
+  @override
+  String get shareDeskPublicLineUsb => 'اینجا این رایانه از اینترنت در دسترس است، پس Kryfo رویش صفحه باز نمی‌کند. به‌جایش از فلش USB استفاده کنید.';
+
+  @override
+  String get shareDeskOfflineHead => 'این رایانه روی هیچ شبکه‌ای نیست';
+
+  @override
+  String get shareDeskOfflineLine => 'به یک Wi-Fi وصل شوید، یک Wi-Fi کوچک بسازید یا از فلش USB استفاده کنید.';
+
+  @override
+  String get shareDeskOfflineLineUsb => 'به یک Wi-Fi یا شبکه وصل شوید، یا از فلش USB استفاده کنید.';
+
+  @override
+  String get shareDeskFailedHead => 'این رایانه Wi-Fi را راه نینداخت';
+
+  @override
+  String get shareDeskFailedLine => 'شاید Wi-Fi آن مشغول یا خاموش است. دوباره امتحان کنید، یا روی همین Wi-Fi هم‌رسانی کنید.';
+
+  @override
+  String get shareDeskNoPageHead => 'Kryfo نتوانست صفحه‌اش را باز کند';
+
+  @override
+  String get shareDeskNoPageLine => 'دوباره امتحان کنید. اگر تکرار شد، از فلش USB استفاده کنید.';
+
+  @override
+  String get shareDeskPageOff => 'صفحه خاموش است و درگاهش بسته شد.';
+
+  @override
+  String get shareDeskWinOffLine => 'صفحه‌ی Kryfo خاموش است. وقتی کارتان تمام شد، هات‌اسپات همراه را در تنظیمات Windows خاموش کنید.';
+
+  @override
+  String get shareDeskStoppedZero => 'این بار کسی دانلود نکرد. صفحه خاموش است و درگاهش بسته شد.';
+
+  @override
+  String get shareDeskUsbLine => 'انتخاب کنید چه چیزی ذخیره شود، بعد فلش یا پوشه را. یک یادداشت کوتاه با ۴ واژه همراهش می‌رود.';
+
+  @override
+  String get shareDeskNoteHint => '۴ واژه و فرمان‌های هش';
+
+  @override
+  String get shareDeskTotal => 'مجموع';
+
+  @override
+  String get shareDeskChooseFolder => 'انتخاب پوشه';
+
+  @override
+  String get shareDeskOpenFolder => 'باز کردن پوشه';
+
+  @override
+  String get shareDeskSavedLater => 'هر کس بعدا آن را می‌گیرد: پیش از اجرا، ۴ واژه یا هش فایل را با یادداشت مقایسه کند.';
+
+  @override
+  String get shareDeskSpaceFewer => 'تیک یک فایل را بردارید یا جای دیگری انتخاب کنید.';
+
+  @override
+  String get shareDeskSpaceOther => 'جای دیگری انتخاب کنید.';
+
+  @override
+  String get shareDeskPickFewer => 'انتخاب فایل‌های کمتر';
+
+  @override
+  String shareDeskNoteTitle(String version) {
+    return 'Kryfo ⁨$version⁩، بدون اینترنت دست‌به‌دست شده';
+  }
+
+  @override
+  String get shareDeskNoteCheck => 'پیش از اجرا یا نصب، فایل را بررسی کنید. هش SHA-256 فایل رایانه با همان نویسه‌های زیر شروع می‌شود. فایل Android وقتی Kryfo نخستین بار باز شود ۴ واژه‌اش را نشان می‌دهد.';
+
+  @override
+  String get shareDeskNoCopyHead => 'این رایانه هنوز نسخه‌ای از نصب‌کننده‌اش ندارد';
+
+  @override
+  String get shareDeskNoCopyWin => 'وقتی Kryfo با فایل نصب نصب شود، یک نسخه نگه می‌دارد. نصب‌های zip و قدیمی‌تر ندارند.';
+
+  @override
+  String get shareDeskNoCopyLinux => 'وقتی install.sh همان tar.gz را بگیرد که Kryfo از آن آمده، یک نسخه نگه می‌دارد.';
+
+  @override
+  String get shareDeskStillAndroid => 'باز هم می‌تواند Kryfo برای گوشی‌های Android را بدهد.';
+
+  @override
+  String get shareDeskGetAndroidLine => 'وقتی آن را از طریق Tor بگیرید، می‌تواند Kryfo برای گوشی‌های Android را بدهد.';
+
+  @override
+  String get shareDeskGetAndroid => 'گرفتن نسخه‌ی Android';
+
+  @override
+  String get shareDeskOtherTitle => 'گرفتن نسخه‌های دیگر';
+
+  @override
+  String get shareDeskOtherHead => 'آن‌ها را *از طریق Tor* بگیرید';
+
+  @override
+  String get shareDeskOtherHeadRunning => 'در حال گرفتن *از طریق Tor*';
+
+  @override
+  String get shareDeskOtherLine => 'از صفحه‌ی انتشار Kryfo. هر فایل پیش از نگه‌داشتن با جمع‌های کنترلی و کلید امضای Kryfo بررسی می‌شود.';
+
+  @override
+  String get shareDeskOtherKeep => 'در این میان می‌توانید از Kryfo استفاده کنید.';
+
+  @override
+  String get shareDeskOtherTor => 'فقط فایل‌های همین نسخه‌ی Kryfo. هیچ‌چیز خودبه‌خود شروع نمی‌شود.';
+
+  @override
+  String shareDeskAlready(String size) {
+    return 'همین حالا روی این رایانه · ⁨$size⁩';
+  }
+
+  @override
+  String get shareDeskAndroidMost => 'Android · بیشتر گوشی‌ها';
+
+  @override
+  String get shareDeskAndroidOlder => 'Android · گوشی‌های قدیمی‌تر';
+
+  @override
+  String get shareDeskMostHint => 'فایل کوچک‌تر، برای بیشتر گوشی‌ها';
+
+  @override
+  String get shareDeskChecked => 'بررسی شد';
+
+  @override
+  String get shareDeskNext => 'بعدی';
+
+  @override
+  String get shareDeskNotKept => 'نگه داشته نشد';
+
+  @override
+  String get shareDeskConnecting => 'در حال وصل شدن از طریق Tor';
+
+  @override
+  String shareDeskOf(int done, String total) {
+    return '⁨$done⁩ از ⁨$total⁩';
+  }
+
+  @override
+  String get shareDeskFetchSig => 'امضای Kryfo را ندارد، پس حذف شد';
+
+  @override
+  String get shareDeskFetchHash => 'با جمع‌های کنترلی Kryfo نخواند، پس حذف شد';
+
+  @override
+  String get shareDeskFetchSpace => 'جای کافی روی این رایانه نیست';
+
+  @override
+  String get shareDeskFetchNet => 'اتصال قطع شد. دوباره امتحان کنید تا از همان جا ادامه دهد.';
+
+  @override
+  String get shareDeskStoppedGetting => 'متوقف شد. دوباره امتحان کنید تا از همان جا ادامه دهد.';
+
+  @override
+  String get shareDeskGetThem => 'گرفتن';
+
+  @override
+  String get shareDeskStopGetting => 'توقف گرفتن';
+
+  @override
+  String sharePageDownloadNamed(String name, String size) {
+    return 'دانلود $name · ⁨$size⁩';
+  }
+
+  @override
+  String get sharePageAlsoHere => 'اینجا هم هست:';
+
+  @override
+  String get sharePageBeforeRun => 'پیش از اجرا';
+
+  @override
+  String get sharePageCheckPs => 'فایل را در PowerShell بررسی کنید:';
+
+  @override
+  String get sharePageCheckTerm => 'فایل را در ترمینال بررسی کنید:';
+
+  @override
+  String sharePageHashStarts(String hex) {
+    return 'هش با ⁨$hex⁩ شروع می‌شود. صفحه‌ی دوستتان هم همین را نشان می‌دهد، با این ۴ واژه:';
+  }
+
+  @override
+  String get sharePageSmartScreen => 'شاید Windows بگوید از رایانه‌تان محافظت کرده است. «اطلاعات بیشتر» و بعد «در هر صورت اجرا شود» را انتخاب کنید.';
+
+  @override
+  String get sharePageDiffStart => 'شروعش فرق دارد؟ اجرایش نکنید. حذفش کنید.';
+
+  @override
+  String sharePageOnlyComputer(String name) {
+    return 'این رایانه فقط $name دارد.';
+  }
+
+  @override
+  String get sharePageAskAndroid => 'از دوستتان بخواهید اول نسخه‌ی Android را بگیرد، یا فایل برنامه را از راه دیگری برایتان بفرستد.';
+
+  @override
+  String get shareRxBadHead => 'از این نسخه استفاده نکنید';
+
+  @override
+  String get shareRxBadLine => 'همین حالا پاکش کنید. سپس Kryfo را از kryfo.app، F-Droid یا کسی که به او اعتماد دارید بگیرید.';
+
+  @override
+  String get shareRxDelete => 'حذف این برنامه';
+
+  @override
+  String get shareRxCompareAgain => 'مقایسه‌ی دوباره';
+
+  @override
+  String get shareRxRedHead => 'این نسخه را Kryfo امضا نکرده است';
+
+  @override
+  String get shareRxRedLine => '۴ واژه‌اش مال Kryfo نیست. استفاده نکنید. پاکش کنید و دوباره Kryfo را بگیرید.';
+
+  @override
+  String shareRxRedCard(String words) {
+    return 'واژه‌های Kryfo این‌هاست: ⁨$words⁩، روی هر نسخه از F-Droid، GitHub و kryfo.app.';
+  }
+
+  @override
+  String get shareAppFile => 'فرستادن فایل برنامه';
+
+  @override
+  String get shareWordsAskLine => 'از آن‌ها بخواهید ۴ واژه‌ای را که Kryfo شان نشان می‌دهد بخوانند. این‌ها مال شماست.';
+
+  @override
+  String mediaSetPhotosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n عکس ذخیره شد',
+      one: '$n عکس ذخیره شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetVideosSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ویدیو ذخیره شد',
+      one: '$n ویدیو ذخیره شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetItemsSaved(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n عکس و ویدیو ذخیره شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSetSavedSome(String saved, String total) {
+    return '$saved از $total ذخیره شد. بقیه را در نمایشگر باز کنید تا ذخیره شوند.';
+  }
+
+  @override
+  String photoQualityAbout(String size) {
+    return 'حدود $size';
+  }
+
+  @override
+  String get voiceHowTitle => 'چطور کار می‌کند';
+
+  @override
+  String get voiceHowWhat => 'پیام‌های صوتی به متنی تبدیل می‌شوند که درست زیر هرکدام می‌خوانید.';
+
+  @override
+  String get voiceHowHere => 'همه‌چیز روی همین گوشی انجام می‌شود، حتی بدون اینترنت. چیزی از آنچه می‌شنوید جایی فرستاده نمی‌شود.';
+
+  @override
+  String get voiceHowHereDesk => 'همه‌چیز روی همین رایانه انجام می‌شود، حتی بدون اینترنت. چیزی از آنچه می‌شنوید جایی فرستاده نمی‌شود.';
+
+  @override
+  String voiceHowSize(String size) {
+    return 'مدل گفتار، Whisper، حدود $size است. همین باعث می‌شود بدون اینترنت زبان‌های زیادی را بفهمد. یک بار دانلود می‌شود، فقط با Wi-Fi مگر اینکه تغییرش دهید.';
+  }
+
+  @override
+  String voiceHowDelete(String model) {
+    return 'برای حذفش، روی سطل زباله کنار «$model» بزنید. متن‌هایی که قبلاً ساخته شده‌اند می‌مانند.';
+  }
+
+  @override
+  String deskCatchUpOne(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n پیام تازه',
+      one: '$n پیام تازه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deskCatchUpMany(int count, String m, String c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$m پیام تازه در $c گفتگو',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopCloseRow => 'وقتی پنجره را می‌بندم';
+
+  @override
+  String get desktopCloseKeep => 'در حال اجرا بماند';
+
+  @override
+  String get desktopCloseQuit => 'بستن Kryfo';
+
+  @override
+  String get desktopCloseKeepLine => 'Kryfo در سینی سیستم می‌ماند و پیام‌ها همچنان می‌رسند.';
+
+  @override
+  String get desktopCloseQuitLine => 'Kryfo بسته می‌شود. وقتی دوباره بازش کنید پیام‌ها می‌رسند.';
+
+  @override
+  String get desktopStartRowWindows => 'اجرای Kryfo همراه با Windows';
+
+  @override
+  String get shareInChat => 'فرستادن در گفت‌وگوی Kryfo';
+
+  @override
+  String get shareInChatHint => 'به مخاطبی که آخرین نسخهٔ Kryfo را دارد و می‌تواند آن را دست به دست کند';
+
+  @override
+  String get shareChatLimit => 'فایل‌ها تا ۵۰ مگابایت هستند. فقط فایل خود برنامهٔ Kryfo می‌تواند بزرگ‌تر باشد.';
+
+  @override
+  String shareChatAppTitle(String version) {
+    return 'Kryfo ⁨$version⁩ برای Android';
+  }
+
+  @override
+  String get shareChatAppPlain => 'Kryfo برای Android';
+
+  @override
+  String get shareChatNeedsLatest => 'آخرین نسخهٔ Kryfo لازم است';
+
+  @override
+  String shareChatNeedsLatestLine(String name) {
+    return '⁨$name⁩ برای گرفتن این، آخرین نسخهٔ Kryfo را لازم دارد. پس از به‌روزرسانی دوباره امتحان کنید.';
+  }
+
+  @override
+  String get shareChatUnknown => 'Kryfo نسخهٔ آن‌ها را وقتی برایتان پیام بفرستند می‌بیند';
+
+  @override
+  String shareChatUnknownLine(String name) {
+    return 'Kryfo وقتی ⁨$name⁩ برایتان پیام بفرستد، نسخه‌اش را می‌بیند. سپس دوباره امتحان کنید.';
+  }
+
+  @override
+  String get shareChatCantTake => 'Kryfo آن‌ها نمی‌تواند فایل برنامه بگیرد';
+
+  @override
+  String get shareChatOnPhone => 'آن را روی گوشی‌تان باز کنید';
+
+  @override
+  String get shareChatNotSent => 'Kryfo نتوانست امضای این نسخه را تأیید کند، پس همین‌جا می‌ماند.';
+
+  @override
+  String shareChatSending(int done, int total) {
+    return 'در حال فرستادن · ⁨$done⁩ از ⁨$total⁩ مگابایت';
+  }
+
+  @override
+  String shareChatDownload(String size) {
+    return 'دانلود · ⁨$size⁩';
+  }
+
+  @override
+  String shareChatProgress(int done, int total) {
+    return '⁨$done⁩ از ⁨$total⁩ مگابایت';
+  }
+
+  @override
+  String shareChatNoSpace(String need, String free) {
+    return 'جای کافی نیست. ⁨$need⁩ لازم است و ⁨$free⁩ آزاد است.';
+  }
+
+  @override
+  String shareChatWords(String words) {
+    return '۴ واژهٔ آن: ⁨$words⁩';
+  }
+
+  @override
+  String get shareChatSave => 'ذخیره';
+
+  @override
+  String get shareChatPass => 'دست به دست کنید';
+
+  @override
+  String get shareChatInstallLine => 'فایل‌های ذخیره‌شده از برنامهٔ Files نصب می‌شوند.';
+
+  @override
+  String get shareChatRefused => 'این فایل را Kryfo امضا نکرده بود، پس Kryfo آن را پاک کرد.';
+
+  @override
+  String get linkConfirmTitle => 'روی گوشی‌تان تأیید کنید';
+
+  @override
+  String get linkConfirmLine => 'Kryfo را روی گوشی‌تان باز کنید. وقتی تأیید کند که این رایانه هنوز پیوند دارد، پیام‌هایتان از اینجا فرستاده می‌شوند.';
+
+  @override
+  String get devicesLinkOwnWarning => 'فقط رایانه‌ای را پیوند دهید که مال خودتان است و جلوی شماست. هر کسی را پیوند دهید می‌تواند همه‌ی پیام‌هایتان را بخواند و بفرستد.';
+
+  @override
+  String get devicesNewComputerNotice => 'رایانه‌ی تازه پیوند خورد';
+
+  @override
+  String get devicesNewComputerShade => 'می‌تواند پیام‌هایتان را بخواند و بفرستد. اگر مال شما نیست، Kryfo را باز کنید و حذفش کنید.';
+
+  @override
+  String get notesSyncedWithDevices => 'همگام با دستگاه‌هایتان';
+
+  @override
+  String pcUpdateReadyTitle(String version) {
+    return 'Kryfo $version آماده است';
+  }
+
+  @override
+  String get pcUpdateReadyLine => 'دانلود و بررسی شد. Kryfo برای به‌روزرسانی دوباره راه‌اندازی می‌شود.';
+
+  @override
+  String get pcUpdateNow => 'به‌روزرسانی';
+
+  @override
+  String get pcUpdateLater => 'بعداً';
+
+  @override
+  String get pcUpdateRefused => 'این دانلود با نسخه‌ی امضاشده جور نبود، پس چیزی نصب نشد. Kryfo را از صفحه‌ی دانلود بگیرید.';
+
+  @override
+  String get pcUpdateNoFolder => 'Kryfo اینجا نمی‌تواند پوشه‌ی خودش را به‌روز کند. نسخه‌ی جدید در صفحه‌ی دانلود است.';
+
+  @override
+  String get pcUpdateCouldNotStart => 'به‌روزرسانی شروع نشد. چند لحظه بعد دوباره امتحان کنید.';
+
+  @override
+  String get findNameRow => 'جستجو با ‎@name';
+
+  @override
+  String get findNameRowLine => 'کسی را با نام عمومی‌اش پیدا کنید';
+
+  @override
+  String get findNameHint => 'name';
+
+  @override
+  String get findNameShort => 'دست‌کم ۳ حرف یا رقم بنویسید';
+
+  @override
+  String get settingsCantStop => 'آنچه Kryfo نمی‌تواند جلویش را بگیرد';
+
+  @override
+  String get cantStopLede => 'هر قابلیت Kryfo همان کاری را می‌کند که می‌گوید. اینجا آمده که هر کدام کجا تمام می‌شود.';
+
+  @override
+  String get cantStopShotsHead => 'جلوگیری از اسکرین‌شات در گفت‌وگوها، گروه‌ها و اتاق‌ها';
+
+  @override
+  String get cantStopShotsA11y => 'برنامه‌هایی که به آن‌ها اجازه‌ی خواندن صفحه داده‌اید (برنامه‌های دسترس‌پذیری) همچنان می‌توانند گفت‌وگو را بخوانند.';
+
+  @override
+  String get cantStopShotsMod => 'گوشی روت‌شده یا دست‌کاری‌شده، یا نسخه‌ای از Kryfo که طوری تغییر داده شده که جلوگیری را نادیده بگیرد.';
+
+  @override
+  String get cantStopShotsDesk => 'روی رایانه‌های لینوکس نمی‌شود جلوی اسکرین‌شات را گرفت. روی ویندوز، «جلوگیری از هوش مصنوعی و اسکرین‌شات» این کار را می‌کند.';
+
+  @override
+  String get cantStopAiHead => 'جلوگیری از هوش مصنوعی و اسکرین‌شات';
+
+  @override
+  String get cantStopAiA11y => 'در اندروید ۸ تا ۱۳، برنامه‌هایی که به آن‌ها دسترسی به صفحه داده‌اید (دسترس‌پذیری) همچنان می‌توانند Kryfo را بخوانند. از اندروید ۱۴، فقط ابزارهای واقعی دسترس‌پذیری مثل TalkBack می‌توانند.';
+
+  @override
+  String get cantStopAiGemini => 'خودکارسازی صفحه‌ی جدیدتر Gemini (اندروید ۱۶، برخی گوشی‌های Pixel و Galaxy) فقط در برنامه‌هایی کار می‌کند که شما انتخاب می‌کنید، و Kryfo یکی از آن‌ها نیست. هنوز نتوانسته‌ایم آن را آزمایش کنیم.';
+
+  @override
+  String get cantStopAiKeyboard => 'برنامه‌ی صفحه‌کلید شما آنچه را تایپ می‌کنید می‌بیند، در Kryfo هم مثل هر برنامه‌ی دیگری. از صفحه‌کلیدی استفاده کنید که به آن اعتماد دارید.';
+
+  @override
+  String get cantStopAiDesk => 'روی ویندوز، Recall و ضبط صفحه مسدود می‌شوند. لینوکس نمی‌تواند جلوی آن‌ها را بگیرد.';
+
+  @override
+  String get cantStopIconHead => 'پنهان کردن آیکون برنامه';
+
+  @override
+  String get cantStopIconApps => 'برنامه‌های دیگر گوشی‌تان همچنان می‌توانند ببینند که Kryfo نصب است.';
+
+  @override
+  String get cantStopIconAndroid => 'پنجره‌ها و درخواست‌های خود اندروید ممکن است نامش را نشان دهند.';
+
+  @override
+  String get cantStopDeviceHead => 'حذف یک دستگاه پیوندشده';
+
+  @override
+  String get cantStopDeviceKept => 'دستگاهی که کسی در آن دست برده ممکن است پیام‌هایی را که از قبل دارد نگه دارد.';
+
+  @override
+  String get cantStopCleanHead => 'پاک‌سازی عکس‌ها و ویدیوها';
+
+  @override
+  String get cantStopCleanMarks => 'واترمارک‌های نامرئی و اثر انگشت خود حسگر دوربین در تصویر می‌مانند.';
+
+  @override
+  String get cantStopCleanShown => 'آنچه تصویر نشان می‌دهد (چهره‌ها، مکان‌ها، بازتاب‌ها) هم می‌ماند.';
+
+  @override
+  String get cantStopPassHead => 'عبارت عبور روی رایانه';
+
+  @override
+  String get cantStopPassGuess => 'کسی که پوشه‌ی Kryfo را کپی کند می‌تواند روی رایانه‌ی خودش عبارت‌های عبور را امتحان کند. چهار کلمه‌ی تصادفی یا بیشتر دوام می‌آورد؛ عبارت عبور کوتاه نه.';
+
+  @override
+  String get cantStopOnSite => 'خواندن در kryfo.app';
+
+  @override
+  String get trayVideoDeskLine => 'از رایانه، ویدیوها با کیفیت کامل می‌روند.';
+
+  @override
+  String get fileNeedsTor => 'فایل‌های بزرگ از طریق Tor می‌روند. وقتی Tor وصل شد، برای ارسال روی آن بزنید.';
+
+  @override
+  String get shareKryfoOlder => 'Kryfo برای گوشی‌های قدیمی‌تر';
+
+  @override
+  String get sharePickFirst => 'اولی را انتخاب کنید. اگر نصب نشد، دیگری را امتحان کنید.';
+
+  @override
+  String shareNameSize(String name, String size) {
+    return '$name · ⁨$size⁩';
+  }
+
+  @override
+  String shareGetFirst(String size) {
+    return 'اول آن را بگیرید · ⁨$size⁩';
+  }
+
+  @override
+  String get shareOlderHint => 'برای گوشی‌هایی که اولی روی آن‌ها نصب نمی‌شود';
+
+  @override
+  String get shareFetchSpacePhone => 'فضای کافی روی این گوشی نیست';
+
+  @override
+  String shareGetFirstAbout(String size) {
+    return 'اول آن را بگیرید · حدود ⁨$size⁩';
+  }
+
+  @override
+  String get nameOfferTitle => 'گرفتن ‎@name';
+
+  @override
+  String get nameOfferLine => 'تا دیگران با نام اضافه‌تان کنند';
+
+  @override
+  String get nameOfferYours => '‎@name شما';
+
+  @override
+  String handleRemoveLock(Object handle) {
+    return 'تا ۳۰ روز هیچ‌کس نمی‌تواند ⁦@$handle⁩ را ثبت کند.';
+  }
+
+  @override
+  String handleRemoved(Object handle) {
+    return '⁦@$handle⁩ برداشته شد';
+  }
+
+  @override
+  String get handleListOff => 'خاموش: دیگران هنوز می‌توانند با تایپ دقیق ‎@name شما اضافه‌تان کنند.';
+
+  @override
+  String get handleListOn => 'روشن: وقتی کسی بخشی از آن را در جستجو تایپ کند، ‎@name شما نشان داده می‌شود.';
+
+  @override
+  String get handleTakeBack => 'به‌تازگی آن را رها کرده‌اید. فقط شما می‌توانید آن را پس بگیرید.';
+
+  @override
+  String get contactWhoTheyAre => 'او کیست';
+
+  @override
+  String get contactWordsAreTheirs => 'سه واژه‌ی او. شماره‌ی امنیتی ثابت می‌کند که خودش است.';
 }

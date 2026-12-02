@@ -20,7 +20,7 @@ extension AppStateContacts on AppState {
       return;
     }
     final h = card.haloId;
-    if (h == myId || h == senderHaloId) return;
+    if (ownWords(h) || h == senderHaloId) return;
     if (!wireIdShaped(h, room: false)) {
       dlog('intro: not an id, dropped');
       return;
@@ -127,8 +127,9 @@ extension AppStateContacts on AppState {
         dlog('delete: tags not read (${e.runtimeType})');
       }
     }
-    // linked devices: their devices get nothing more (read before the row)
-    await _devForget(haloId);
+    // linked devices: their devices get nothing more but my removals
+    // (read before the row)
+    await _devForget(haloId, gone: true);
     await session.deleteConversation(haloId);
     // what it showed in the shade goes with it
     if (!sessionQuiet) {
@@ -191,6 +192,8 @@ extension AppStateContacts on AppState {
     }..remove('');
     if ((row['accepted'] as num?)?.toInt() == 1) {
       await deleteConversation(id);
+      // its session goes below: nothing of theirs is kept for a removal
+      await _devForget(id);
     } else {
       // linked devices: a request's lists go with it (read before the row)
       await _devForget(id);
@@ -547,9 +550,13 @@ extension AppStateContacts on AppState {
   // session that showed it: a decoy shows nothing, and the same words there
   // may name someone the everyday app has in the shade
   Future<void> block(String haloId) async {
+    // never a cover target from here on, before anything else
+    await _tellCoverBlocked(also: haloId);
     // a linked device's block stays its own (devices_own_app)
     await _ownBlockHere(haloId);
     await session.setBlocked(haloId, true);
+    // and from the list itself, past any tell that read it before
+    unawaited(_tellCoverBlocked());
     await dropHellos(await hellosKeysOf(haloId));
     // what was typed for them stays, under the blocked bar, for an unblock
     await _recardBlock(haloId);
@@ -808,6 +815,7 @@ extension AppStateContacts on AppState {
     await _recardBlock(haloId);
     if (!sessionQuiet) await subscribePeer(haloId);
     await refreshContacts();
+    unawaited(_tellCoverBlocked());
     unawaited(photoSweep());
   }
 

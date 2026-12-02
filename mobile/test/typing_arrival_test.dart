@@ -38,7 +38,7 @@ import 'arrival_fakes.dart';
 
 const _f = 'plain-friend-here'; // a contact who added this phone back
 const _na = 'new-friend-here'; // added, not added back yet
-const _s = 'guitar-present-kid'; // a request
+const _s = 'violin-current-cat'; // a request
 const _b = 'blocked-one-here'; // blocked
 const _o = 'old-phone-here'; // a contact on a version without typing
 const _h = 'hidden-friend-here'; // a chat the vault holds
@@ -125,6 +125,32 @@ class _World {
     await app.receiveOnion([c]);
     return c;
   }
+
+  // a voice note's frame from [who]: [on] records, else it stopped
+  Future<void> recordingFrom(
+    String who, {
+    bool on = true,
+    int? at,
+    String? group,
+  }) async {
+    final c = 'r${_next++}';
+    var w = wrapRecording(
+      writtenAt: at ?? DateTime.now().millisecondsSinceEpoch,
+      on: on,
+    );
+    if (group != null) {
+      w = w.replaceFirst('{', '{"g":"$group",');
+    }
+    io.opens[c] = (who, w.replaceFirst('}', ',"cp":["ty","vr"]}'));
+    await app.receiveOnion([c]);
+  }
+
+  bool recording(String who, [HaloContainer c = HaloContainer.everyday]) =>
+      app.typing.board.recording(key(who, c));
+
+  // [who]'s phone shows a voice note being recorded too
+  void readsRecording(String who, [ArrivalRows? rows]) =>
+      (rows ?? live).people[who]!['caps'] = '$kCapTyping,$kCapRecording';
 
   Future<void> textFrom(String who, String uid, {int? at}) async {
     final c = 'c${_next++}';
@@ -570,6 +596,207 @@ void main() {
       claimChat(_h);
       await w.type(_h);
       expect(w.typingSends, ['typing o-$_h']);
+    });
+  });
+
+  group('a voice note being recorded', () {
+    test('it shows as recording, a stop or their note ends it, and a stop '
+        'written before the frame that shows changes nothing', () async {
+      final w = await _World.make();
+      await w.recordingFrom(_f, at: 100);
+      expect(w.showing(_f), isTrue);
+      expect(w.recording(_f), isTrue);
+      expect(w.leftBehind, isEmpty);
+      await w.recordingFrom(_f, on: false, at: 90);
+      expect(w.recording(_f), isTrue);
+      await w.recordingFrom(_f, on: false, at: 110);
+      expect(w.showing(_f), isFalse);
+      expect(w.recording(_f), isFalse);
+      await w.recordingFrom(_f, at: 120);
+      await w.textFrom(_f, 'u1', at: 130);
+      expect(w.showing(_f), isFalse);
+      // a frame written before their note never shows after it
+      await w.recordingFrom(_f, at: 125);
+      expect(w.showing(_f), isFalse);
+    });
+
+    test('typing after it shows typing again', () async {
+      final w = await _World.make();
+      await w.recordingFrom(_f, at: 100);
+      await w.typingFrom(_f, at: 110);
+      expect(w.showing(_f), isTrue);
+      expect(w.recording(_f), isFalse);
+    });
+
+    test('it shows under the same rules as typing: nothing from a request, '
+        'someone blocked or not added back, in a group, with my switch off, '
+        'off the onion route, behind the lock or in the decoy', () async {
+      final w = await _World.make();
+      for (final who in [_s, _b, _na]) {
+        await w.recordingFrom(who);
+        expect(w.showing(who), isFalse, reason: who);
+      }
+      await w.recordingFrom(_f, group: 'g1');
+      expect(w.showing(_f), isFalse);
+      w.app.typing.on = false;
+      await w.recordingFrom(_f);
+      expect(w.showing(_f), isFalse);
+      w.app.typing.on = true;
+      w.app.sendModeForTest = 'fast';
+      await w.recordingFrom(_f);
+      expect(w.showing(_f), isFalse);
+      w.app.sendModeForTest = 'private';
+      w.inDecoy();
+      await w.recordingFrom(_f);
+      expect(w.showing(_f), isFalse);
+      expect(w.showing(_f, HaloContainer.decoy), isFalse);
+      w.everyday();
+      lockState.openForTest(enabled: true);
+      lockState.lock();
+      await w.recordingFrom(_f);
+      expect(w.showing(_f), isFalse);
+      expect(w.leftBehind, isEmpty);
+    });
+
+    test('a hidden chat shows it only while its vault is open, under the '
+        'vault\'s key', () async {
+      final w = await _World.make(hidden: true);
+      await w.recordingFrom(_h);
+      expect(w.showing(_h, HaloContainer.vault), isFalse);
+      await w.vaultOpen();
+      await w.recordingFrom(_h);
+      expect(w.recording(_h, HaloContainer.vault), isTrue);
+      expect(w.showing(_h), isFalse);
+    });
+
+    test('the start goes at once, a beat each five seconds, and the stop '
+        'once it ends', () async {
+      final w = await _World.make();
+      w.readsRecording(_f);
+      claimChat(_f);
+      // typing a moment before does not hold the start back
+      await w.type(_f);
+      await w.app.recordingNow(_f, on: true);
+      expect(w.typingSends, ['typing o-$_f', 'typing o-$_f']);
+      expect(
+        w.io.typingSeals.last,
+        startsWith('$_f halo/1:{"ty":1,"vr":1,"w":'),
+      );
+      // the recorder ticks each second: the pace keeps it to the gap
+      await w.app.recordingBeat(_f);
+      await w.app.recordingBeat(_f);
+      expect(w.typingSends, hasLength(2));
+      await w.app.recordingNow(_f, on: false);
+      expect(w.typingSends, hasLength(3));
+      expect(
+        w.io.typingSeals.last,
+        startsWith('$_f halo/1:{"ty":1,"vr":0,"w":'),
+      );
+      // one stop for one start
+      await w.app.recordingNow(_f, on: false);
+      expect(w.typingSends, hasLength(3));
+      expect(w.live.rowWrites, isEmpty);
+    });
+
+    test('a phone that does not say vr gets nothing new: no start, no '
+        'beat, no stop, and its typing stays as it was', () async {
+      final w = await _World.make();
+      claimChat(_f);
+      await w.app.recordingNow(_f, on: true);
+      w.app.typing.pacer.reset();
+      await w.app.recordingBeat(_f);
+      await w.app.recordingNow(_f, on: false);
+      expect(w.io.sent, isEmpty);
+      await w.type(_f);
+      expect(w.io.typingSeals.single, startsWith('$_f halo/1:{"ty":1,"w":'));
+    });
+
+    test(
+      'nothing goes from the decoy, behind the lock, with the switch '
+      'off, off the onion route, to a group or a chat not on screen',
+      () async {
+        final w = await _World.make();
+        w.readsRecording(_f);
+        Future<void> tryAll(String who) async {
+          w.app.typing.pacer.reset();
+          await w.app.recordingNow(who, on: true);
+          await w.app.recordingBeat(who);
+          await w.app.recordingNow(who, on: false);
+        }
+
+        await tryAll(_f);
+        claimChat(_f);
+        w.inDecoy();
+        await tryAll(_f);
+        w.everyday();
+        w.app.typing.on = false;
+        await tryAll(_f);
+        w.app.typing.on = true;
+        w.app.sendModeForTest = 'balanced';
+        await tryAll(_f);
+        w.app.sendModeForTest = 'private';
+        claimChat('group:g1');
+        await tryAll('group:g1');
+        releaseChat('group:g1');
+        lockState.openForTest(enabled: true);
+        lockState.lock();
+        await tryAll(_f);
+        expect(w.io.sent, isEmpty);
+        expect(w.io.typingSeals, isEmpty);
+      },
+    );
+
+    test('a hidden chat sends while its vault is open', () async {
+      final w = await _World.make(hidden: true);
+      w.readsRecording(_h, w.vault);
+      await w.vaultOpen();
+      claimChat(_h);
+      await w.app.recordingNow(_h, on: true);
+      expect(w.typingSends, ['typing o-$_h']);
+    });
+
+    test('record and cancel over and over keeps typing\'s pace: one start '
+        'and its stop, then nothing until the gap', () async {
+      final w = await _World.make();
+      w.readsRecording(_f);
+      claimChat(_f);
+      for (var i = 0; i < 10; i++) {
+        await w.app.recordingNow(_f, on: true);
+        await w.app.recordingBeat(_f);
+        await w.app.recordingNow(_f, on: false);
+      }
+      expect(w.typingSends, hasLength(2));
+    });
+
+    test('the stop goes after the chat closed, and a note stopped while its '
+        'start was sealed sends nothing', () async {
+      final w = await _World.make();
+      w.readsRecording(_f);
+      claimChat(_f);
+      await w.app.recordingNow(_f, on: true);
+      releaseChat(_f);
+      await w.app.recordingNow(_f, on: false);
+      expect(w.typingSends, hasLength(2));
+      expect(w.io.typingSeals.last, contains('"vr":0'));
+      w.app.typing.pacer.reset();
+      w.app.typing.recLast.clear();
+      claimChat(_f);
+      w.io.onTypingSeal = () => w.app.recordingNow(_f, on: false);
+      await w.app.recordingNow(_f, on: true);
+      w.io.onTypingSeal = null;
+      expect(w.typingSends, hasLength(2));
+    });
+
+    test('a start that failed sends no stop', () async {
+      final w = await _World.make();
+      w.readsRecording(_f);
+      claimChat(_f);
+      w.io.typingAnswer = 'error: timeout';
+      await w.app.recordingNow(_f, on: true);
+      w.io.typingAnswer = 'ok';
+      w.app.typing.pacer.reset();
+      await w.app.recordingNow(_f, on: false);
+      expect(w.typingSends, hasLength(1));
     });
   });
 

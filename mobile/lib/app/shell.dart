@@ -10,6 +10,14 @@ class RootShell extends StatefulWidget {
 }
 
 class _RootShellState extends State<RootShell> {
+  // under a pushed page it waits for a still moment (covered_rebuild.dart)
+  late final _later = CoveredRebuild(
+    covered: () => mounted && Navigator.maybeOf(context)?.canPop() == true,
+    rebuild: () {
+      if (mounted) setState(() {});
+    },
+  );
+
   @override
   void initState() {
     super.initState();
@@ -22,10 +30,11 @@ class _RootShellState extends State<RootShell> {
     );
   }
 
-  void _onChange() => setState(() {});
+  void _onChange() => _later.changed();
 
   @override
   void dispose() {
+    _later.dispose();
     appState.removeListener(_onChange);
     super.dispose();
   }
@@ -49,10 +58,13 @@ class _RootShellState extends State<RootShell> {
         ),
       );
     }
-    // our names for the people who wrote last in a group
+    // our names for the people who wrote last in a group, else their @name
     final nicks = <String, String>{
       for (final c in appState.contacts)
-        if (c.nickname?.isNotEmpty ?? false) c.haloId: c.nickname!,
+        if (c.nickname?.isNotEmpty ?? false)
+          c.haloId: c.nickname!
+        else if (c.handle != null)
+          c.haloId: '@${c.handle}',
     };
     return HomeScreen(
       key: ValueKey(appState.sessionRev),
@@ -112,12 +124,14 @@ class _RootShellState extends State<RootShell> {
 }
 
 Future<void> showAddContact(BuildContext context) async {
-  // a linked device adds no one: its contacts come from its phone
-  if (linkedRole) {
+  // a linked device adds no one itself: it asks its phone, once the phone
+  // said it adds for it. until then its contacts come from the phone alone
+  if (!addsHere) {
     showHaloToast(context, l10n.linkedAddOnPhone);
     return;
   }
   final ctrl = TextEditingController();
+  if (!onDesktop) warmSharePack();
   final action = await showHaloSheet<String>(
     context,
     builder: (sheetCtx) => _AddSheet(ctrl: ctrl, done: sheetCtx),
@@ -125,6 +139,21 @@ Future<void> showAddContact(BuildContext context) async {
   if (action == null || !context.mounted) return;
   if (action == 'mine') {
     await deskPush(context, haloRoute(const MyKryfoScreen()));
+    return;
+  }
+  if (action == 'share') {
+    await (onDesktop ? openDeskShare(context) : openShareKryfo(context));
+    return;
+  }
+  if (action == 'find') {
+    final line = await showHaloSheet<String>(
+      context,
+      builder: (_) => const FindNameSheet(),
+    );
+    if (line == null || !context.mounted) return;
+    await appState.refreshContacts();
+    if (!context.mounted) return;
+    showHaloToast(context, line);
     return;
   }
 
@@ -235,8 +264,8 @@ class _AddSheetState extends State<_AddSheet>
               l10n.appScanTheirCodeOrShown,
               style: HaloType.sans(size: 12.5, color: HaloColors.text),
             ),
-            // on fast a first contact still goes through tor, and waits for
-            // it: said here, before anyone is added
+            // on fast an add goes straight, but a room link pasted here
+            // goes through tor and waits for it: said before anyone joins
             ListenableBuilder(
               listenable: appState,
               builder: (_, _) => EaseSize(
@@ -290,6 +319,14 @@ class _AddSheetState extends State<_AddSheet>
                 ),
               ),
             ],
+            // find by @name: its own row, the one exact lookup of a name
+            _ShareRow(
+              key: const ValueKey('findNameRow'),
+              icon: Icons.alternate_email_rounded,
+              title: l10n.findNameRow,
+              hint: l10n.findNameRowLine,
+              onTap: () => Navigator.pop(sheetCtx, 'find'),
+            ),
             const SizedBox(height: 14),
             AnimatedBuilder(
               animation: _shake,
@@ -372,84 +409,167 @@ class _AddSheetState extends State<_AddSheet>
                 ),
               ),
             ),
-            const SizedBox(height: 18),
             // the page with every way in: your own code, a link to send,
-            // handles, introductions
-            _Pressable(
-              onTap: () => Navigator.pop(sheetCtx, 'mine'),
-              // the door most people need, so it gets the amber edge and glow
-              // the jump button uses
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 15,
-                ),
-                decoration: BoxDecoration(
-                  color: HaloColors.surface2,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: HaloColors.amber.withValues(alpha: 0.5),
-                    width: 1,
+            // handles, introductions. a linked device has no code of its
+            // own to show: they are its phone's
+            if (!linkedRole) const SizedBox(height: 18),
+            if (!linkedRole)
+              _Pressable(
+                onTap: () => Navigator.pop(sheetCtx, 'mine'),
+                // the door most people need, so it gets the amber edge and glow
+                // the jump button uses
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 15,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: HaloColors.amber.withValues(alpha: 0.16),
-                      blurRadius: 16,
-                      spreadRadius: -2,
+                  decoration: BoxDecoration(
+                    color: HaloColors.surface2,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: HaloColors.amber.withValues(alpha: 0.5),
+                      width: 1,
                     ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 38,
-                      height: 38,
-                      decoration: BoxDecoration(
-                        color: HaloColors.amberSoft,
-                        borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: HaloColors.amber.withValues(alpha: 0.16),
+                        blurRadius: 16,
+                        spreadRadius: -2,
                       ),
-                      alignment: Alignment.center,
-                      child: Icon(
-                        Icons.qr_code_2,
-                        size: 20,
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: HaloColors.amberSoft,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          Icons.qr_code_2,
+                          size: 20,
+                          color: HaloColors.amber,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.appEveryWayToAdd,
+                              style: HaloType.sans(
+                                size: 14.5,
+                                weight: FontWeight.w600,
+                                color: HaloColors.text,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              l10n.appShowYourCodeSend,
+                              style: HaloType.sans(
+                                size: 11.5,
+                                color: HaloColors.text,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right,
+                        size: 18,
                         color: HaloColors.amber,
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.appEveryWayToAdd,
-                            style: HaloType.sans(
-                              size: 14.5,
-                              weight: FontWeight.w600,
-                              color: HaloColors.text,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            l10n.appShowYourCodeSend,
-                            style: HaloType.sans(
-                              size: 11.5,
-                              color: HaloColors.text,
-                            ),
-                          ),
-                        ],
+                    ],
+                  ),
+                ),
+              ),
+            // they have no kryfo yet: give it to them, phone to phone. a
+            // plain edge, so the amber door above stays the main one
+            if (!linkedRole && !appState.inDecoyView)
+              ValueListenableBuilder<bool>(
+                valueListenable: shareReady,
+                builder: (context, ready, _) => ready || onDesktop
+                    ? _ShareRow(
+                        hint: onDesktop
+                            ? l10n.shareGiveOfflinePc
+                            : l10n.shareGiveOffline,
+                        onTap: () => Navigator.pop(sheetCtx, 'share'),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            const SizedBox(height: 4),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShareRow extends StatelessWidget {
+  final VoidCallback onTap;
+  final String hint;
+  final String? title;
+  final IconData icon;
+  const _ShareRow({
+    super.key,
+    required this.onTap,
+    required this.hint,
+    this.title,
+    this.icon = Icons.wifi_rounded,
+  });
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: _Pressable(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          decoration: BoxDecoration(
+            color: HaloColors.surface2,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: HaloColors.line, width: 0.5),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: HaloColors.amberSoft,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                alignment: Alignment.center,
+                child: Icon(icon, size: 20, color: HaloColors.amber),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title ?? l10n.shareNoKryfoYet,
+                      style: HaloType.sans(
+                        size: 14.5,
+                        weight: FontWeight.w600,
+                        color: HaloColors.text,
                       ),
                     ),
-                    Icon(
-                      Icons.chevron_right,
-                      size: 18,
-                      color: HaloColors.amber,
+                    const SizedBox(height: 2),
+                    Text(
+                      hint,
+                      style: HaloType.sans(size: 11.5, color: HaloColors.text),
                     ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 4),
-          ],
+              Icon(Icons.chevron_right, size: 18, color: HaloColors.text3),
+            ],
+          ),
         ),
       ),
     );

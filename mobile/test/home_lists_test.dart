@@ -31,6 +31,9 @@ import 'package:kryfo/main.dart'
         useDatabasesForTest,
         useEngineForTest,
         linkedRoleForTest,
+        phoneGroupsForTest,
+        notifMediaLine,
+        phoneAddsForTest,
         AppStateRoute,
         AppStateBridges,
         AppStateDelivery,
@@ -48,6 +51,7 @@ import 'package:kryfo/theme.dart';
 import 'package:kryfo/widgets/breathing_ring.dart';
 import 'package:kryfo/widgets/count_badge.dart';
 import 'package:kryfo/widgets/message_menu.dart' show MenuSheet;
+import 'package:kryfo/widgets/supporter_mark.dart';
 import 'package:kryfo/widgets/page_head.dart' show HeadLine;
 import 'package:kryfo/widgets/room_countdown.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -111,6 +115,20 @@ class _Db implements HaloDb {
     ];
   }
 
+  final edits = <(String, String)>[];
+  @override
+  Future<void> editMessage(
+    String msgUid,
+    String newText, {
+    String? from,
+  }) async {
+    edits.add((msgUid, newText));
+    notes = [
+      for (final n in notes)
+        if (n['msg_uid'] == msgUid) {...n, 'plaintext': newText} else n,
+    ];
+  }
+
   @override
   Future<void> deleteMessage(String msgUid, {String? from}) async {
     deleted.add(msgUid);
@@ -136,6 +154,8 @@ class _Db implements HaloDb {
 // the transport, as relay mode reads it: every relay failing, or not
 class _Engine implements HaloEngine {
   bool relayDown = false;
+  @override
+  List? relayRows() => transportState()['relays'] as List?;
   @override
   Map<String, dynamic> transportState() => {
     'relays': [
@@ -516,7 +536,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     expect(find.text('wren-oak-lamp'), findsOneWidget);
     expect(find.text('slow-kite-moss'), findsOneWidget);
-    expect(find.text(l10n.homeSupporter), findsOneWidget);
+    expect(find.byType(SupporterMark), findsOneWidget);
     await drain(t);
   });
 
@@ -593,6 +613,41 @@ void main() {
     await drain(t);
   });
 
+  testWidgets('a linked computer shows the add button only once its phone '
+      'said it adds for it, and then its header is a phone\'s', (t) async {
+    phone(t);
+    final add = find.bySemanticsLabel(l10n.homeAddAContact);
+    final gear = find.bySemanticsLabel(l10n.commonSettings);
+    await t.pumpWidget(framed(_home(contacts: [_chat('wren-oak-lamp')])));
+    await t.pump(const Duration(seconds: 1));
+    expect(add, findsOneWidget);
+    // where a phone has its buttons
+    final phoneGear = t.getTopLeft(gear);
+    final phoneAdd = t.getTopLeft(add);
+    linkedRoleForTest = true;
+    phoneAddsForTest = false;
+    addTearDown(() {
+      linkedRoleForTest = false;
+      phoneAddsForTest = false;
+    });
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(framed(_home(contacts: [_chat('wren-oak-lamp')])));
+    await t.pump(const Duration(seconds: 1));
+    expect(add, findsNothing);
+    // its phone's word comes while home is open: the button comes with it,
+    // and the header is laid out as a phone's, nothing new in it
+    phoneAddsForTest = true;
+    await t.pump();
+    expect(add, findsOneWidget);
+    expect(t.getTopLeft(add), phoneAdd);
+    expect(t.getTopLeft(gear), phoneGear);
+    phoneAddsForTest = false;
+    await t.pump();
+    expect(add, findsNothing);
+    await t.pump(const Duration(seconds: 5));
+    await drain(t);
+  });
+
   testWidgets('a linked computer keeps the groups row with room and + new, '
       'and a tap says groups are made on the phone', (t) async {
     phone(t);
@@ -625,6 +680,18 @@ void main() {
     await t.pump();
     expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
     expect(asked, isEmpty);
+    await t.pump(const Duration(seconds: 5));
+    // a phone that makes groups for it: + New opens the new group, the
+    // room stays the phone's
+    phoneGroupsForTest = true;
+    addTearDown(() => phoneGroupsForTest = false);
+    await t.tap(find.text(l10n.homeNew));
+    await t.pump();
+    expect(asked, ['group']);
+    await t.tap(find.text(l10n.homeRoom));
+    await t.pump();
+    expect(find.text(l10n.linkedGroupOnPhone), findsOneWidget);
+    expect(asked, ['group']);
     await t.pump(const Duration(seconds: 5));
     await drain(t);
   });
@@ -810,6 +877,26 @@ void main() {
       final copied = _asked.where((c) => c.method == 'copySensitive');
       expect(copied.single.arguments, {'text': 'buy lemons'});
       expect(find.text(l10n.commonCopied), findsOneWidget);
+      await drain(t);
+    });
+
+    testWidgets('words can be edited; the note shows the new ones', (t) async {
+      phone(t);
+      db.notes = [note('buy lemons', uid: 'n1')];
+      await t.pumpWidget(framed(const NotesScreen()));
+      await t.pump(const Duration(seconds: 1));
+      await t.longPress(find.text('buy lemons'));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(find.text(l10n.commonEdit));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.pump(const Duration(seconds: 1));
+      await t.enterText(find.byType(TextField).last, 'buy limes');
+      await t.tap(find.text(l10n.confirmSheetSave));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.pump(const Duration(seconds: 1));
+      expect(db.edits, [('n1', 'buy limes')]);
+      expect(find.text('buy limes'), findsOneWidget);
+      expect(find.text('buy lemons'), findsNothing);
       await drain(t);
     });
 
@@ -1049,6 +1136,42 @@ void main() {
       expect(g['g4']!.lastFrom, isNull);
       expect(g['g3']!.lastOut, isTrue);
       expect(g['g3']!.lastBody, 'the secret');
+    });
+
+    test('a row says a video or a photo, never its file name; a document '
+        'keeps its name', () async {
+      final names = {
+        'v': 'video_20261119_101500.mp4',
+        'p': 'photo_3d66aa9e.jpg',
+        'h': 'IMG_0042.HEIC',
+        'd': 'Lease-draft.docx',
+      };
+      db.groups = [
+        for (final g in names.keys)
+          {'group_id': g, 'name': g, 'is_admin': 1, 'created_at': 1},
+      ];
+      db.groupLasts = {
+        for (final MapEntry(:key, :value) in names.entries)
+          key: {
+            'group_id': key,
+            'peer_id': 'wren-oak-lamp',
+            'direction': 'in',
+            'plaintext': '',
+            'media_path': '/m/$key',
+            'file_name': value,
+            'sent_at': 1000,
+          },
+      };
+      await appState.refreshGroups();
+      final g = {for (final x in appState.groups) x.groupId: x};
+      expect(g['v']!.lastBody, l10n.chatVideo);
+      expect(g['p']!.lastBody, l10n.appPhoto);
+      expect(g['h']!.lastBody, l10n.appPhoto);
+      expect(g['d']!.lastBody, 'Lease-draft.docx');
+      // the notification says the same
+      expect(notifMediaLine(names['v'], '/m/v'), l10n.chatVideo);
+      expect(notifMediaLine(names['p'], '/m/p'), l10n.appPhoto);
+      expect(notifMediaLine(names['d'], '/m/d'), 'Lease-draft.docx');
     });
 
     testWidgets('a group row says who wrote last, when, and an @ for a '

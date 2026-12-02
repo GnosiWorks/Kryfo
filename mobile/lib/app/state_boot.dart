@@ -42,10 +42,19 @@ extension AppStateBoot on AppState {
       dlog('boot failed: $e\n$st');
       bootError = e.toString();
       bootStuck = e is KeyStoreStuck;
+      bootFull = outOfSpace(e);
       _booting = false;
       // both deep link handlers wait on this
       if (!_signalReady.isCompleted) _signalReady.complete();
       notifyListeners();
+      // the window started covered: the person's choice goes if it can be
+      // read, a store that will not say keeps it covered. after the error
+      // is up, so a stuck store never holds the retry back
+      unawaited(
+        loadScreenSecure().catchError((Object e) {
+          dlog('block ai: not settled after a failed boot (${e.runtimeType})');
+        }),
+      );
     }
   }
 
@@ -54,6 +63,7 @@ extension AppStateBoot on AppState {
   Future<void> retryBoot() async {
     bootError = null;
     bootStuck = false;
+    bootFull = false;
     notifyListeners();
     await boot();
   }
@@ -185,6 +195,23 @@ extension AppStateBoot on AppState {
     );
   }
 
+  // caught up: the link confirmed, the start's new messages in, and two
+  // relay polls after that, which bring the phone's reads with them
+  Future<void> _deskCaughtUp() async {
+    await Future<void>.delayed(const Duration(seconds: 5));
+    // a second at a time, never past the catch up's own limit
+    for (var i = 0; i < kCatchUpMost.inSeconds; i++) {
+      if (!linkSendsHeld &&
+          _startCaught &&
+          (_everUsable || _sendMode != 'private')) {
+        break;
+      }
+      await Future<void>.delayed(const Duration(seconds: 1));
+    }
+    await _relayDrained();
+    await Future<void>.delayed(const Duration(seconds: 3));
+  }
+
   Future<void> _boot() async {
     dlog('launch boot');
     final bsw = Stopwatch()..start();
@@ -207,6 +234,12 @@ extension AppStateBoot on AppState {
     await readDecoyMark();
     // a linked computer: held, and its gate up, before the home paints
     await _linkHoldAtStart();
+    // a computer: what came while it was off rings once, as a count, after
+    // it has caught up
+    if (onDesktop) {
+      deskCatchUp.begin();
+      unawaited(deskCatchUp.run(_deskCaughtUp));
+    }
     // the hidden chats' list, before anything can arrive: without it an
     // arrival for one would land in the everyday container
     await _router.load();
@@ -221,6 +254,8 @@ extension AppStateBoot on AppState {
       await live.saveIdentity(myId, _mainKeys!.ed, _mainKeys!.x);
     }
     myXPub = engine.myXPubkey();
+    // before the chats are read, listened on or sent to
+    await tidyOwnWords();
     dlog('boot identity +${bsw.elapsedMilliseconds}ms');
     desk_trace.trace('boot identity +${bsw.elapsedMilliseconds}ms');
     bootPhase = l10n.appOpeningYourChats;
@@ -280,6 +315,8 @@ extension AppStateBoot on AppState {
     // moved away: home can show what was here, and that is all. no tor,
     // no relays, no outbox. see movedAway.
     if (_movedAway) {
+      // the window started covered: the person's own choice still goes
+      await loadScreenSecure();
       bootPhase = '';
       if (!_signalReady.isCompleted) _signalReady.complete();
       _booting = false;
@@ -305,8 +342,14 @@ extension AppStateBoot on AppState {
     unawaited(_loadFileWaits());
     await _loadBridges();
     // drop week-old partial transfers nobody ever completed.
-    unawaited(live.sweepMediaChunks());
+    unawaited(() async {
+      await live.sweepMediaChunks();
+      // a computer's half sent ones the sweep took hear so
+      if (linkedDevicesOn) await _ownMediaLost();
+    }());
     _deliveryMode = await loadDeliveryMode();
+    _coverSwitch = await loadCoverOn();
+    unawaited(_coverBoot().then((_) => _tellCover()));
     // drafts an older version wrote down for a restart, into their rows
     await restoreKeptDrafts(live).catchError((Object e) {
       dlog('drafts: not restored (${e.runtimeType})');
@@ -457,7 +500,9 @@ extension AppStateBoot on AppState {
     // every session on tor regardless of what the person chose.
     await loadSendMode();
     await loadMyHandle();
+    namesLoaded();
     await loadMyAvatar();
+    await dropOldDisplayName(secureStore);
     // 'normal' was the old name for private. migrating here rather than on
     // the modes screen means the rest of the app never sees it.
     if (_sendMode == 'normal') await setSendMode('private');
@@ -486,6 +531,7 @@ extension AppStateBoot on AppState {
     unawaited(notifPlugin.cancel(id: 0x7ffffffe).catchError((_) {}));
 
     unawaited(_fillSearch());
+    unawaited(_fillFiles());
     if (kDebugMode) unawaited(maybeRunSearchBench());
     // periodic sweep: delete messages whose burn_at has passed. a sweep
     // that keeps failing means burned messages are staying, which the
@@ -630,11 +676,15 @@ extension AppStateBoot on AppState {
         xPrivBytes: xpb,
       );
       _zeroBytes(xpb); // priv bytes consumed by bootstrap, wipe from ram
+      // a blocked list held back for a key signal had: told now
+      unawaited(_tellCoverBlocked());
       // cleared only once every identity was done: a failure runs it all
       // again on the next start
       if (after != null && await afterRestore(database) && marked && held) {
         await prefs.remove(kRestoreAfterPref);
       }
+      // a file older than a reset here: its link goes before it is heard on
+      await resetOwedAfterRestore();
       // linked devices, before any message opens (switch off: nothing)
       await bootDevices();
       // a linked computer whose role the boot's first read missed

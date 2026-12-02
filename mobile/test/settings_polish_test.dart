@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/backup.dart' show BackupError;
 import 'package:kryfo/container.dart';
 import 'package:kryfo/delivery_mode.dart' show deliveryModeName;
+import 'package:kryfo/desktop/desktop_mode.dart' show onDesktop;
+import 'package:kryfo/desktop/title_bar.dart' show deskSection;
 import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/main.dart'
@@ -105,6 +107,8 @@ class _OutboxDb extends DevTestDb {
 // the transport page's engine, quiet
 class _TransportEngine implements HaloEngine {
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {
     'relays': [
       {'url': 'wss://relay.example', 'fails': 0},
@@ -159,10 +163,10 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const MyKryfoScreen()));
       await rest(t);
-      await t.tap(find.text(l10n.myKryfoTheyReSomewhereElse));
+      await t.tap(find.text(l10n.myKryfoWayLink));
       await rest(t);
       expect(find.text(l10n.myKryfoTheLinkCarriesYour), findsOneWidget);
-      await t.tap(find.text(l10n.myKryfoTheyReSomewhereElse));
+      await t.tap(find.text(l10n.myKryfoWayLink));
       await t.pump();
       await t.pump(const Duration(milliseconds: 80));
       // still drawn, on its way out
@@ -177,10 +181,10 @@ void main() {
       phone(t);
       await t.pumpWidget(framed(const MyKryfoScreen(), still: true));
       await rest(t);
-      await t.tap(find.text(l10n.myKryfoTheyReSomewhereElse));
+      await t.tap(find.text(l10n.myKryfoWayLink));
       await t.pump();
       expect(find.text(l10n.myKryfoTheLinkCarriesYour), findsOneWidget);
-      await t.tap(find.text(l10n.myKryfoTheyReSomewhereElse));
+      await t.tap(find.text(l10n.myKryfoWayLink));
       await t.pump();
       expect(find.text(l10n.myKryfoTheLinkCarriesYour), findsNothing);
       expect(find.byType(Unfold), findsWidgets);
@@ -193,7 +197,7 @@ void main() {
       await t.pumpWidget(framed(const MyKryfoScreen()));
       await rest(t);
       expect(find.text(l10n.pairCodeBothNeed06), findsNothing);
-      await t.tap(find.text(l10n.myKryfoTheyReHereWith));
+      await t.tap(find.text(l10n.myKryfoWayQr));
       await rest(t);
       expect(find.text(l10n.pairCodeBothNeed06), findsOneWidget);
       await drain(t);
@@ -205,7 +209,7 @@ void main() {
       addTearDown(() => HaloColors.setLight(false));
       await t.pumpWidget(framed(const MyKryfoScreen()));
       await rest(t);
-      await t.tap(find.text(l10n.myKryfoTheyReHereWith));
+      await t.tap(find.text(l10n.myKryfoWayQr));
       await rest(t);
       // a scanner reads dark modules on a light card, whatever the theme
       final paper = find.byWidgetPredicate(
@@ -226,12 +230,73 @@ void main() {
         framed(const MyKryfoScreen(), locale: const Locale('ar')),
       );
       await rest(t);
-      await t.tap(find.text(l10n.myKryfoIKnowTheirHandle));
+      await t.tap(find.text(l10n.myKryfoWayName));
       await rest(t);
       final at = t.getCenter(find.text('@')).dx;
       final field = t.getCenter(find.byType(TextField).last).dx;
       expect(at, lessThan(field));
       expect(find.text(l10n.handleHintName), findsOneWidget);
+      await drain(t);
+    });
+
+    testWidgets('every way has its own row and hint, in order, with no scan '
+        'row among them', (t) async {
+      phone(t);
+      // tall enough that the list builds every row
+      t.view.physicalSize = const Size(1080, 7200);
+      t.view.devicePixelRatio = 3;
+      await t.pumpWidget(framed(const MyKryfoScreen()));
+      await rest(t);
+      final rows = [
+        (l10n.myKryfoWayQr, l10n.myKryfoWayQrLine),
+        (l10n.myKryfoWayCode, l10n.myKryfoWayCodeLine),
+        (l10n.myKryfoWayLink, l10n.myKryfoWayLinkLine),
+        (l10n.myKryfoWayIntro, l10n.myKryfoWayIntroLine),
+        (l10n.myKryfoWayName, l10n.myKryfoWayNameLine),
+      ];
+      var last = 0.0;
+      for (final (title, hint) in rows) {
+        expect(find.text(title), findsOneWidget);
+        expect(find.text(hint), findsOneWidget);
+        final at = t.getCenter(find.text(title)).dy;
+        expect(at, greaterThan(last), reason: title);
+        expect(t.getCenter(find.text(hint)).dy, greaterThan(at));
+        last = at;
+      }
+      // the code's tile says what it is
+      expect(find.text('123'), findsOneWidget);
+      // the link's note and the public handle close the page
+      final note = t.getCenter(find.text(l10n.myKryfoIfThisLinkEnds)).dy;
+      expect(note, greaterThan(last));
+      expect(
+        t.getCenter(find.text(l10n.myKryfoAPublicHandle)).dy,
+        greaterThan(note),
+      );
+      // scanning has its big button on the sheet before this page
+      expect(find.text(l10n.myKryfoScanTheirsInstead), findsNothing);
+      await drain(t);
+    });
+
+    testWidgets('an introduction and a code each unfold in their own row, one '
+        'at a time', (t) async {
+      phone(t);
+      t.view.physicalSize = const Size(1080, 7200);
+      t.view.devicePixelRatio = 3;
+      await t.pumpWidget(framed(const MyKryfoScreen()));
+      await rest(t);
+      expect(find.text(l10n.myKryfoAlreadyShareAFriend), findsNothing);
+      await t.tap(find.text(l10n.myKryfoWayIntro));
+      await rest(t);
+      expect(find.text(l10n.myKryfoAlreadyShareAFriend), findsOneWidget);
+
+      await t.tap(find.text(l10n.myKryfoWayCode));
+      await rest(t);
+      expect(find.text(l10n.myKryfoAlreadyShareAFriend), findsNothing);
+      // nothing before it to be an "or" to
+      expect(find.text(l10n.myKryfoMakeACode), findsOneWidget);
+      expect(find.text(l10n.pairCodePanelOrMakeACode), findsNothing);
+      expect(find.text(l10n.myKryfoTheyReadYouA), findsOneWidget);
+      expect(find.text(l10n.pairCodeBothNeed06), findsOneWidget);
       await drain(t);
     });
   });
@@ -311,6 +376,36 @@ void main() {
       expect(find.text('Screenshots'), findsNothing);
       await devClose(t);
     });
+
+    testWidgets('a computer\'s bar says Settings in the language just set', (
+      t,
+    ) async {
+      SharedPreferences.setMockInitialValues({
+        'battery_opt_prompt_seen': true,
+        'miui_autostart_prompt_seen': true,
+      });
+      await devWorld();
+      onDesktop = true;
+      const en = Locale('en');
+      setL10nLocale(en);
+      addTearDown(() {
+        onDesktop = false;
+        setL10nLocale(en);
+      });
+      t.view.physicalSize = const Size(1000, 6000);
+      t.view.devicePixelRatio = 2;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(devApp(const SettingsScreen(), locale: en));
+      await t.pump(const Duration(seconds: 1));
+      expect(deskSection.value, 'Settings');
+      const de = Locale('de');
+      setL10nLocale(de);
+      await t.pumpWidget(devApp(const SettingsScreen(), locale: de));
+      await t.pump(const Duration(seconds: 1));
+      expect(deskSection.value, lookupAppLocalizations(de).commonSettings);
+      expect(deskSection.value, isNot('Settings'));
+      await devClose(t);
+    });
   });
 
   group('gif search row', () {
@@ -381,7 +476,7 @@ void main() {
             install: () async => const InstallInfo(version: '0.5.0'),
             pause: () async {},
           );
-          t.view.physicalSize = const Size(1000, 6000);
+          t.view.physicalSize = const Size(1000, 7000);
           t.view.devicePixelRatio = 2;
           addTearDown(t.view.reset);
           await t.pumpWidget(devApp(const SettingsScreen()));

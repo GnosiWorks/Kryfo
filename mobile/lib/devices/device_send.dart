@@ -27,6 +27,11 @@ import 'device_state.dart';
 import 'own_device_store.dart' show ownPhoneFresh;
 import 'own_sync.dart' show kOwnFrameMost, ownChatName, ownHash;
 
+/// how long a linked device's send waits for a relay to take a copy before
+/// it shows the message waiting: a relay that answers is quicker, one that
+/// does not would hold every next message behind it
+const kDeviceSettleMost = Duration(seconds: 3);
+
 /// how long a copy waits for its device before it is let go
 const kDeviceCopyKept = Duration(days: 7);
 
@@ -61,14 +66,28 @@ const kPushPerPass = 8;
 const kPushGapLeast = Duration(minutes: 20);
 const kPushGapMost = Duration(minutes: 70);
 
+/// how long the relays keep a wrap
+const kRelayKept = Duration(days: 14);
+
 /// a list not answered after it went goes again this long after; a
 /// removal again after as long as it has waited so far, at most
-/// [kRemovePushGapMost], until their phone says it holds it
+/// [kRemovePushGapMost], until their phone says it holds it. a day under
+/// [kRelayKept], so the last copy is still on the relays when the next goes
 const kPushAgain = Duration(days: 1);
-const kRemovePushGapMost = Duration(days: 14);
+const kRemovePushGapMost = Duration(days: 13);
 
-/// a removal no phone answered is let go this long after it was due
+/// a removal no phone answered goes no more this long after it was due. it
+/// stays owed ([kRemoveKept]) and goes again once their phone is heard from
 const kRemovePushKept = Duration(days: 60);
+
+/// a removal past [kRemovePushKept]: sent no more, kept until their phone
+/// says it holds the list or is heard from again ([DeviceSend.heard])
+const kRemoveKept = 'kept';
+
+/// the dev_marks kind for a contact I deleted who could hold a computer of
+/// mine: my removals still reach their phone, my list alone. its key is the
+/// ids of my computers they may hold, comma separated, and its time 0
+const kGoneReader = 'gone_reader';
 
 /// a removal from my list owed to the hidden chats' contacts, kept on the
 /// everyday side with no names (my identity, the version, when) in the
@@ -77,7 +96,7 @@ const kRemovePushKept = Duration(days: 60);
 /// there until each phone says it holds the list, and marks it queued in
 /// the vault alone. while the vault is shut it goes to each hidden
 /// contact's phone at every start and pump until it went, for
-/// [kRemovePushGapMost] (devices_vault_app.dart)
+/// [kRelayKept] (devices_vault_app.dart)
 const kHiddenRemovalMeta = 'hidden_removal_owed:';
 
 /// a [kHiddenRemovalMeta] value: the version and when it was owed. it goes
@@ -159,6 +178,9 @@ typedef DevSlot = ({
 /// it had no copy), the size every copy took, the copies owed to devices
 typedef DevBurst = ({String? phone, int size, int copies});
 
+/// how a message's copies to a contact's devices stand (DeviceSend.copiesOf)
+enum DevCopies { none, owed, relayed }
+
 class DeviceSend {
   DeviceSend({
     required this.state,
@@ -171,6 +193,8 @@ class DeviceSend {
     this.hiddenRemovals = false,
     this.changed,
     this.door,
+    this.relayed,
+    this.lapsed,
     int Function()? clock,
     Random? random,
     Duration Function()? jitter,
@@ -212,6 +236,14 @@ class DeviceSend {
   /// know, and one naming another identity of mine throws, so that copy
   /// goes nowhere. my own devices' frames are mine
   final Future<String> Function(String peer, String frame)? door;
+
+  /// a relay took a copy of my message [uid] to one of a contact's
+  /// devices: the message went
+  final void Function(int ident, String uid)? relayed;
+
+  /// my message [uid]'s copies to a contact's devices were let go and no
+  /// relay ever took one: it did not go
+  final void Function(int ident, String uid)? lapsed;
 
   /// listens on a device pair, [arg] as the engine names it
   /// ("x/their/my.seed"): a pair given a seed here is heard on from then on
@@ -278,6 +310,9 @@ class DeviceSend {
     // holds a session with this one now, so a copy that would only wait
     // is never counted as gone
     bool mustReach = false,
+    // returns once each copy's first hand-off to the relay is over, or
+    // after this long, whichever comes first
+    Duration? settle,
   }) async {
     if (!linkedDevicesOn || !frame.startsWith(kEnvelopePrefix)) return null;
     final body = _bodyOf(frame);
@@ -365,6 +400,32 @@ class DeviceSend {
     if (phoneFrame != null && ask.isNotEmpty) {
       phoneFrame = _withAsk(phoneFrame, ask);
     }
+    // the copy to their phone names the devices of theirs this burst
+    // reached ('dm'): their phone passes the rest on. an older one reads
+    // past it
+    if (c.devices && frameFor == null && ownCopyFits(body)) {
+      final reached = [
+        for (final r in ready)
+          if (!r.$1.own && r.$1.device != 1) r.$1.device,
+      ]..sort();
+      if (phoneFrame != null) {
+        phoneFrame = _withReached(phoneFrame, reached);
+      } else {
+        final i = ready.indexWhere((r) => !r.$1.own && r.$1.device == 1);
+        if (i >= 0) {
+          final (s, cp) = ready[i];
+          ready[i] = (
+            s,
+            (
+              peer: cp.peer,
+              device: cp.device,
+              pin: cp.pin,
+              plain: _withReached(cp.plain, reached),
+            ),
+          );
+        }
+      }
+    }
     if (mustReach && !ready.any((r) => !r.$1.own)) {
       return (phone: null, size: 0, copies: 0);
     }
@@ -442,11 +503,48 @@ class DeviceSend {
         );
       }
     });
-    for (final r in rows) {
-      if (r['state'] == 'go') unawaited(_go(d, r));
+    final goes = [
+      for (final r in rows)
+        if (r['state'] == 'go') _go(d, r),
+    ];
+    if (settle != null) {
+      try {
+        await Future.wait(goes).timeout(settle);
+      } on TimeoutException {
+        // the rest go on; what is owed says so
+      }
+    } else {
+      for (final g in goes) {
+        unawaited(g);
+      }
     }
     return (phone: phoneCipher, size: size, copies: rows.length);
   }
+
+  /// how my message in [frame] stands with [identity]'s devices: relayed
+  /// once a relay took a copy, owed while copies wait, none when none is
+  /// kept here (or [frame] is no message)
+  Future<DevCopies> copiesOf(int ident, String identity, String frame) async {
+    final u = _bodyOf(frame)?['u'];
+    if (u is! String || u.isEmpty) return DevCopies.none;
+    final rows = await (await db()).query(
+      'dev_out',
+      columns: ['state'],
+      where: 'uid = ? AND ident = ? AND peer = ? AND own = 0',
+      whereArgs: [u, ident, identity],
+    );
+    if (rows.any((r) => r['state'] == 'sent')) return DevCopies.relayed;
+    return rows.isEmpty ? DevCopies.none : DevCopies.owed;
+  }
+
+  /// whether a copy of my message [uid] waits for a relay here
+  Future<bool> owes(String uid) async => (await (await db()).query(
+    'dev_out',
+    columns: ['state'],
+    where: "uid = ? AND own = 0 AND state != 'sent'",
+    whereArgs: [uid],
+    limit: 1,
+  )).isNotEmpty;
 
   /// whether a device of [c]'s holds a session with this one now: what a
   /// burst with mustReach counts as reached. a peek: no silent device's
@@ -648,13 +746,33 @@ class DeviceSend {
     final k = _keyArgs(r).join('/');
     if (!_inflight.add(k)) return;
     try {
-      await _goOnce(d, r);
+      if (await _goOnce(d, r)) _told(r, relayed);
     } finally {
       _inflight.remove(k);
     }
   }
 
-  Future<void> _goOnce(Database d, Map<String, Object?> r) async {
+  // a message's copy to a contact: a starter's ('s:') and a frame's with
+  // no uid ('h:') are no message
+  static bool _isMessage(Map<String, Object?> r) {
+    final u = r['uid'] as String? ?? '';
+    return r['own'] != 1 &&
+        u.isNotEmpty &&
+        !u.startsWith('s:') &&
+        !u.startsWith('h:');
+  }
+
+  void _told(Map<String, Object?> r, void Function(int ident, String uid)? to) {
+    if (to == null || !_isMessage(r)) return;
+    try {
+      to(r['ident'] as int, r['uid'] as String);
+    } catch (_) {
+      // a word to the app, never the copy's business
+    }
+  }
+
+  // true when the relay took it
+  Future<bool> _goOnce(Database d, Map<String, Object?> r) async {
     final ident = r['ident'] as int;
     final device = r['device'] as int;
     final identity = r['peer'] as String;
@@ -667,7 +785,7 @@ class DeviceSend {
       limit: 1,
     );
     final seed = seeds.isEmpty ? null : seeds.first['seed'];
-    if (seed is! List<int> || seed.length != 32) return;
+    if (seed is! List<int> || seed.length != 32) return false;
     final arg = _arg(r, myDevice, Uint8List.fromList(seed));
     final w = r['wire'] as String;
     // the first copy on a pair goes to its opener address, and so does
@@ -683,7 +801,7 @@ class DeviceSend {
     // a copy sealed for a key the pair no longer runs on is owed to no one
     if (rec.isNotEmpty && rec.first['key'] != r['pin']) {
       await d.delete('dev_out', where: _slotWhere, whereArgs: _keyArgs(r));
-      return;
+      return false;
     }
     var opener = r['opener'] == 1;
     if (!opener &&
@@ -728,7 +846,7 @@ class DeviceSend {
         where: _slotWhere,
         whereArgs: _keyArgs(r),
       );
-      return;
+      return false;
     }
     // a device that never answered on this session counts from the hand
     // off, not from the seal
@@ -749,7 +867,7 @@ class DeviceSend {
     }
     if (r['receipt'] != 1) {
       await d.delete('dev_out', where: _slotWhere, whereArgs: _keyArgs(r));
-      return;
+      return true;
     }
     final sent = (r['sent_at'] as int? ?? 0);
     final round = sent == 0 ? 0 : (r['tries'] as int? ?? 0);
@@ -768,6 +886,7 @@ class DeviceSend {
       where: _slotWhere,
       whereArgs: _keyArgs(r),
     );
+    return true;
   }
 
   // a state op to my own device goes again until its receipt, and so does
@@ -804,10 +923,37 @@ class DeviceSend {
   Future<void> pump() {
     if (!linkedDevicesOn) return Future.value();
     final run = _pumping;
-    if (run != null) return run;
-    final next = _pump().whenComplete(() => _pumping = null);
+    if (run != null) {
+      // a row queued while it runs goes in a pass right after, not at the
+      // next tick
+      _pumpAgain = true;
+      return run;
+    }
+    final next = () async {
+      do {
+        _pumpAgain = false;
+        await _pump();
+      } while (_pumpAgain);
+    }().whenComplete(() => _pumping = null);
     _pumping = next;
     return next;
+  }
+
+  bool _pumpAgain = false;
+
+  /// the route came back (tor up, a relay answering, a new network, the
+  /// app in front): copies the relay failed go now, not when their gap
+  /// runs out. their tries stay, so a route that flaps keeps its gap
+  Future<void> routeBack() async {
+    if (!linkedDevicesOn) return;
+    final now = _clock();
+    await (await db()).update(
+      'dev_out',
+      {'next_at': now},
+      where: "state = 'go' AND next_at > ?",
+      whereArgs: [now],
+    );
+    await pump();
   }
 
   Future<void> _pump() async {
@@ -819,16 +965,40 @@ class DeviceSend {
     // stays until the device answers or is removed, so a laptop that is
     // used and never online with the phone still loses the hidden chat.
     // my list after a removal is kept the same way (keep)
+    final cut = now - kDeviceCopyKept.inMilliseconds;
+    // a message whose copies all go now and none of which a relay took
+    // did not go: the app is told once they are gone
+    final lapsing = await d.query(
+      'dev_out',
+      columns: ['uid', 'ident', 'own', 'state'],
+      where: 'at < ? AND keep = 0 AND own = 0',
+      whereArgs: [cut],
+    );
     await d.delete(
       'dev_out',
       where:
           "(at < ? AND keep = 0 AND NOT (own = 1 AND uid LIKE 'os:%')) OR "
           "(own = 1 AND uid LIKE 'os:%' AND at < ? AND keep = 0)",
-      whereArgs: [
-        now - kDeviceCopyKept.inMilliseconds,
-        now - kOwnOpKept.inMilliseconds,
-      ],
+      whereArgs: [cut, now - kOwnOpKept.inMilliseconds],
     );
+    final relayedOnce = {
+      for (final r in lapsing)
+        if (r['state'] == 'sent') '${r['ident']}/${r['uid']}',
+    };
+    final told = <String>{};
+    for (final r in lapsing) {
+      final k = '${r['ident']}/${r['uid']}';
+      if (relayedOnce.contains(k) || !_isMessage(r) || !told.add(k)) continue;
+      // a copy of it kept still (made later) speaks for it
+      final left = await d.query(
+        'dev_out',
+        columns: ['uid'],
+        where: 'uid = ? AND ident = ? AND own = 0',
+        whereArgs: [r['uid'], r['ident']],
+        limit: 1,
+      );
+      if (left.isEmpty) _told(r, lapsed);
+    }
     if (!noOwn) await _farewells(now);
     final due = await d.query(
       'dev_out',
@@ -1122,15 +1292,38 @@ class DeviceSend {
     }
   }
 
-  /// [last] to the relay now: true when it took it
-  Future<bool> handLast(int ident, DevLast last) async {
+  /// [last] to the relay now, on [via] when given: true when it took it
+  Future<bool> handLast(int ident, DevLast last, {DeviceWire? via}) async {
+    final w = via ?? wire;
     try {
       final r = last.opener
-          ? await wire.sendOpener(ident, last.arg, last.wire)
-          : await wire.send(ident, last.arg, last.wire);
+          ? await w.sendOpener(ident, last.arg, last.wire)
+          : await w.send(ident, last.arg, last.wire);
       return r == 'ok';
     } on Object {
       return false;
+    }
+  }
+
+  /// [last] handed again every [gap] until a relay took it, [most] at
+  /// most or until [stop] completes: true when it went
+  Future<bool> handLastUntil(
+    int ident,
+    DevLast last, {
+    Duration gap = const Duration(seconds: 3),
+    Duration most = const Duration(seconds: 60),
+    Future<void>? stop,
+    DeviceWire? via,
+  }) async {
+    final from = Stopwatch()..start();
+    var stopped = false;
+    unawaited(stop?.then((_) => stopped = true));
+    while (true) {
+      if (await handLast(ident, last, via: via)) return true;
+      final left = most - from.elapsed;
+      if (stopped || left <= Duration.zero) return false;
+      await Future.any([Future<void>.delayed(gap < left ? gap : left), ?stop]);
+      if (stopped) return false;
     }
   }
 
@@ -1327,16 +1520,60 @@ class DeviceSend {
   /// [identity], a contact of my [ident], is gone (deleted, "not them"):
   /// nothing more is owed or pushed to any device of theirs, and their
   /// device pairs go. the phone's pair (device 1 to 1) is the chat's, not
-  /// this file's
-  Future<void> forget(int ident, String identity) async {
+  /// this file's. [gone]: a delete, read before their row changes. one who
+  /// read my lists and could hold a computer of mine is marked
+  /// ([kGoneReader]), and a removal owed to them stays: the computer that
+  /// went must not go on writing to them as me
+  Future<void> forget(int ident, String identity, {bool gone = false}) async {
     final d = await db();
+    var mark = false;
+    var computers = const <int>[];
+    if (gone && linkedDevicesOn) {
+      final c = await d.query(
+        'contacts',
+        columns: ['caps'],
+        where: 'ident = ? AND ikey = ? AND accepted = 1',
+        whereArgs: [ident, identity],
+        limit: 1,
+      );
+      final reads =
+          c.isNotEmpty &&
+          (c.first['caps'] as String? ?? '').split(',').contains(kCapDevices);
+      if (reads) {
+        computers = await _computers(d, ident) ?? const [];
+        final owed = await d.query(
+          'dev_pushes',
+          columns: ['kind'],
+          where: "ident = ? AND peer = ? AND kind = 'remove'",
+          whereArgs: [ident, identity],
+          limit: 1,
+        );
+        mark = computers.isNotEmpty || owed.isNotEmpty;
+      }
+    }
     await d.transaction((t) async {
       for (final table in const ['dev_out', 'dev_pushes', 'dev_openers']) {
         await t.delete(
           table,
-          where: 'ident = ? AND peer = ?',
+          where: mark && table == 'dev_pushes'
+              ? "ident = ? AND peer = ? AND kind != 'remove'"
+              : 'ident = ? AND peer = ?',
           whereArgs: [ident, identity],
         );
+      }
+      if (mark) {
+        await t.delete(
+          'dev_marks',
+          where: 'ident = ? AND peer = ? AND kind = ?',
+          whereArgs: [ident, identity, kGoneReader],
+        );
+        await t.insert('dev_marks', {
+          'ident': ident,
+          'peer': identity,
+          'kind': kGoneReader,
+          'key': computers.join(','),
+          'at': 0,
+        });
       }
       await t.delete(
         'dev_held_openers',
@@ -1385,7 +1622,7 @@ class DeviceSend {
   ) async {
     if (!linkedDevicesOn) return;
     final d = await db();
-    final now = _clock();
+    final now0 = _clock();
     final spread = <({int ident, String peer, int version, String devs})>[];
     final rows = <Map<String, Object?>>[];
     for (final ch in changes) {
@@ -1396,7 +1633,7 @@ class DeviceSend {
             'peer': peer,
             'version': ch.version,
             'kind': 'remove',
-            'due_at': now,
+            'due_at': now0,
             'devs': '',
           });
         }
@@ -1410,8 +1647,34 @@ class DeviceSend {
         }
       }
     }
+    // a contact I deleted gets a removal of a computer they could hold, and
+    // may hold what my list shows them with it
+    final marks = <({int ident, String peer, String key})>[];
+    for (final ch in changes) {
+      if (!ch.removed) continue;
+      final gone = await _goneReaders(d, ch.ident);
+      if (gone.isEmpty) continue;
+      final mine = await _computers(d, ch.ident);
+      if (mine == null) continue;
+      for (final g in gone) {
+        if (!g.held.any((c) => !mine.contains(c))) continue;
+        rows.add({
+          'ident': ch.ident,
+          'peer': g.peer,
+          'version': ch.version,
+          'kind': 'remove',
+          'due_at': now0,
+          'devs': '',
+        });
+        marks.add((
+          ident: ch.ident,
+          peer: g.peer,
+          key: _idsKey({...g.held, ...mine}),
+        ));
+      }
+    }
     _shuffle(spread);
-    var at = now;
+    var at = now0;
     for (var i = 0; i < spread.length; i++) {
       if (i % kPushPerPass == 0) at += _gap(i == 0);
       final s = spread[i];
@@ -1433,6 +1696,9 @@ class DeviceSend {
           conflictAlgorithm: ConflictAlgorithm.replace,
         );
       }
+      for (final mk in marks) {
+        await _putMark(t, mk.ident, mk.peer, mk.key);
+      }
       if (!hiddenRemovals) return;
       for (final ch in changes) {
         if (!ch.removed) continue;
@@ -1449,7 +1715,7 @@ class DeviceSend {
         if (ch.version <= v) continue;
         await t.insert('signal_meta', {
           'k': k,
-          'v': '${ch.version}:$now',
+          'v': '${ch.version}:$now0',
         }, conflictAlgorithm: ConflictAlgorithm.replace);
       }
     });
@@ -1484,9 +1750,9 @@ class DeviceSend {
     }
   }
 
-  // the identity keys of [ident]'s contacts whose phones read lists. only
-  // current ones: a contact I deleted gets no list, a removal neither, as
-  // it would show them I am still here
+  // the identity keys of [ident]'s contacts whose phones read lists, a
+  // blocked one too. a contact I deleted gets no list here; a removal
+  // reaches them through their mark ([kGoneReader])
   Future<List<String>> _readers(DatabaseExecutor d, int ident) async => [
     for (final r in await d.query(
       'contacts',
@@ -1507,6 +1773,83 @@ class DeviceSend {
         whereArgs: [ident, identity],
         limit: 1,
       )).isNotEmpty;
+
+  // the ids of my computers on [ident]'s list now, null when it does not read
+  Future<List<int>?> _computers(DatabaseExecutor d, int ident) async {
+    try {
+      final own = await state.call(d, 'current', {'ident': ident});
+      return [
+        for (final e in (own['devices'] as List? ?? const []))
+          if (e is Map && e['phone'] != true && e['id'] is int) e['id'] as int,
+      ];
+    } on DevRefused {
+      return null;
+    }
+  }
+
+  static String _idsKey(Set<int> ids) => (ids.toList()..sort()).join(',');
+
+  static Set<int> _idsOf(Object? key) => {
+    for (final s in '${key ?? ''}'.split(','))
+      if (int.tryParse(s) != null) int.parse(s),
+  };
+
+  static Future<void> _putMark(
+    DatabaseExecutor t,
+    int ident,
+    String peer,
+    String key,
+  ) async {
+    await t.delete(
+      'dev_marks',
+      where: 'ident = ? AND peer = ? AND kind = ?',
+      whereArgs: [ident, peer, kGoneReader],
+    );
+    await t.insert('dev_marks', {
+      'ident': ident,
+      'peer': peer,
+      'kind': kGoneReader,
+      'key': key,
+      'at': 0,
+    });
+  }
+
+  // the contacts of my [ident] I deleted who could hold a computer of mine,
+  // with the ones they may hold: their row still here and not a contact now
+  Future<List<({String peer, Set<int> held})>> _goneReaders(
+    DatabaseExecutor d,
+    int ident,
+  ) async => [
+    for (final r in await d.rawQuery(
+      'SELECT m.peer, m.key FROM dev_marks m WHERE m.ident = ? AND m.kind = ? '
+      'AND EXISTS (SELECT 1 FROM contacts c WHERE c.ident = m.ident AND '
+      'c.ikey = m.peer AND c.accepted = 0)',
+      [ident, kGoneReader],
+    ))
+      (peer: r['peer'] as String, held: _idsOf(r['key'])),
+  ];
+
+  static Future<bool> _goneReader(
+    DatabaseExecutor d,
+    int ident,
+    String identity,
+  ) async => (await d.query(
+    'dev_marks',
+    columns: ['at'],
+    where: 'ident = ? AND peer = ? AND kind = ?',
+    whereArgs: [ident, identity, kGoneReader],
+    limit: 1,
+  )).isNotEmpty;
+
+  // sql: the push row's peer is a contact now and not blocked
+  static const _openContact =
+      'EXISTS (SELECT 1 FROM contacts c WHERE c.ident = dev_pushes.ident AND '
+      'c.ikey = dev_pushes.peer AND c.accepted = 1 AND c.blocked = 0)';
+
+  // sql: the push row's peer is a contact now, blocked or not
+  static const _isContact =
+      'EXISTS (SELECT 1 FROM contacts c WHERE c.ident = dev_pushes.ident AND '
+      'c.ikey = dev_pushes.peer AND c.accepted = 1)';
 
   /// [identity], a contact of my [ident], showed [kCapDevices] for the
   /// first time: my list goes to them once, with a bundle of each of my
@@ -1637,15 +1980,32 @@ class DeviceSend {
   /// a message from [identity] opened at [at]: every addition that went to
   /// them before it was taken, as far as I can know. a removal waits for
   /// their phone to say it holds the list ([listTaken]): a message they
-  /// wrote before it reached them says nothing of it
+  /// wrote before it reached them says nothing of it. a removal that went
+  /// no more ([kRemoveKept]) goes again now: their phone is back, and no
+  /// copy of it is left on the relays
   Future<void> heard(int ident, String identity, int at) async {
     final d = await db();
     await d.delete(
       'dev_pushes',
       where:
-          "ident = ? AND peer = ? AND kind != 'remove' AND sent_at > 0 AND "
+          "ident = ? AND peer = ? AND kind = 'add' AND sent_at > 0 AND "
           'sent_at <= ?',
       whereArgs: [ident, identity, at],
+    );
+    if (!linkedDevicesOn) return;
+    await d.update(
+      'dev_pushes',
+      {
+        'kind': 'remove',
+        'due_at': _clock(),
+        'sent_at': 0,
+        'next_at': 0,
+        'tries': 0,
+      },
+      // not one deleted (theirs went at its window) or blocked now
+      where: 'ident = ? AND peer = ? AND kind = ? AND $_openContact',
+      whereArgs: [ident, identity, kRemoveKept],
+      conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
 
@@ -1658,6 +2018,38 @@ class DeviceSend {
       where: 'ident = ? AND peer = ? AND version <= ? AND sent_at > 0',
       whereArgs: [ident, identity, version],
     );
+    // one I deleted holds my list as it is: they may hold its computers
+    // alone, and with none nothing of them is kept
+    if (!await _goneReader(d, ident, identity)) return;
+    final Map<String, dynamic> own;
+    try {
+      own = await state.call(d, 'current', {'ident': ident});
+    } on DevRefused {
+      return;
+    }
+    if (_listVersion(own['list']) > version) return;
+    final now = [
+      for (final e in (own['devices'] as List? ?? const []))
+        if (e is Map && e['phone'] != true && e['id'] is int) e['id'] as int,
+    ];
+    final left = await d.query(
+      'dev_pushes',
+      columns: ['kind'],
+      where: 'ident = ? AND peer = ?',
+      whereArgs: [ident, identity],
+      limit: 1,
+    );
+    await d.transaction((t) async {
+      if (now.isEmpty && left.isEmpty) {
+        await t.delete(
+          'dev_marks',
+          where: 'ident = ? AND peer = ? AND kind = ?',
+          whereArgs: [ident, identity, kGoneReader],
+        );
+      } else {
+        await _putMark(t, ident, identity, _idsKey({...now}));
+      }
+    });
   }
 
   /// the pushes due now, one burst per contact: the list I hold now (the
@@ -1674,24 +2066,56 @@ class DeviceSend {
     contact,
     required DevPhone Function(DevMe me, DevContact c) phone,
     required Future<bool> Function(DevMe me, DevContact c, String cipher) send,
+    // one I deleted or blocked, with a session held with their phone
+    Future<({DevMe me, DevContact c})?> Function(int ident, String identity)?
+    apart,
   }) async {
     if (!linkedDevicesOn) return;
     final d = await db();
     final now = _clock();
-    // a removal no phone answered is let go at last: its contact may be
-    // gone for good
-    await d.delete(
-      'dev_pushes',
-      where: "kind = 'remove' AND sent_at > 0 AND due_at < ?",
-      whereArgs: [now - kRemovePushKept.inMilliseconds],
-    );
+    // a removal no phone answered goes no more: its contact may be gone
+    // for good. it is kept, the newest a contact, and goes again when their
+    // phone is heard from
+    await d.transaction((t) async {
+      // one I deleted: theirs goes at its window, nothing kept, and a kept
+      // one of theirs goes too. a blocked one's is kept as anyone's: their
+      // row stays, and it goes again once they are unblocked and heard
+      await t.delete(
+        'dev_pushes',
+        where:
+            "((kind = 'remove' AND due_at < ?) OR kind = ?) "
+            'AND NOT $_isContact',
+        whereArgs: [now - kRemovePushKept.inMilliseconds, kRemoveKept],
+      );
+      // a mark of no computer they could hold, with nothing left to send
+      await t.rawDelete(
+        "DELETE FROM dev_marks WHERE kind = ? AND key = '' AND NOT EXISTS "
+        '(SELECT 1 FROM dev_pushes p WHERE p.ident = dev_marks.ident AND '
+        'p.peer = dev_marks.peer)',
+        [kGoneReader],
+      );
+      await t.update(
+        'dev_pushes',
+        {'kind': kRemoveKept},
+        where: "kind = 'remove' AND sent_at > 0 AND due_at < ?",
+        whereArgs: [now - kRemovePushKept.inMilliseconds],
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await t.rawDelete(
+        'DELETE FROM dev_pushes WHERE kind = ? AND EXISTS (SELECT 1 FROM '
+        'dev_pushes n WHERE n.ident = dev_pushes.ident AND n.peer = '
+        "dev_pushes.peer AND n.kind IN (?, 'remove') AND n.version > "
+        'dev_pushes.version)',
+        [kRemoveKept, kRemoveKept],
+      );
+    });
     final due = [
       for (final r in await d.query(
         'dev_pushes',
         where:
-            'next_at <= ? AND ((sent_at = 0 AND due_at <= ?) OR '
+            'kind != ? AND next_at <= ? AND ((sent_at = 0 AND due_at <= ?) OR '
             '(sent_at > 0 AND sent_at <= ?))',
-        whereArgs: [now, now, now - kPushAgain.inMilliseconds],
+        whereArgs: [kRemoveKept, now, now, now - kPushAgain.inMilliseconds],
         orderBy: 'due_at',
       ))
         if (_againDue(r, now)) r,
@@ -1725,9 +2149,11 @@ class DeviceSend {
       final ident = rs.first['ident'] as int;
       final identity = rs.first['peer'] as String;
       _urgent.remove('$ident/$identity');
-      // one not a contact now gets nothing: a removal owed to one deleted
-      // since goes, a list waits for a request to be accepted
-      if (!await _current(d, ident, identity)) {
+      // one not a contact now gets nothing, unless I deleted them while
+      // they could hold a computer of mine ([kGoneReader]): a removal
+      // owed to any other goes, a list waits for a request to be accepted
+      final current = await _current(d, ident, identity);
+      if (!current && !await _goneReader(d, ident, identity)) {
         await d.delete(
           'dev_pushes',
           where: "ident = ? AND peer = ? AND kind = 'remove'",
@@ -1735,8 +2161,18 @@ class DeviceSend {
         );
         continue;
       }
-      final who = await contact(ident, identity);
-      if (who == null) continue;
+      final who = current ? await contact(ident, identity) : null;
+      // deleted or blocked: a removal alone, to their phone alone
+      if (who == null) {
+        final rm = [
+          for (final r in rs)
+            if (r['kind'] == 'remove') r,
+        ];
+        if (rm.isNotEmpty && apart != null) {
+          await _pushApart(d, ident, identity, rm, now, apart, phone, send);
+        }
+        continue;
+      }
       final Map<String, dynamic> own;
       try {
         own = await state.call(d, 'current', {'ident': ident});
@@ -1865,6 +2301,46 @@ class DeviceSend {
         'next_at': 0,
       });
     }
+  }
+
+  // my list as it is now to the phone of [identity], deleted or blocked,
+  // the frame a contact's phone gets and nothing with it: no ask, no
+  // bundle, no copy to a device of theirs. their phone passes it on to
+  // their own devices
+  Future<void> _pushApart(
+    Database d,
+    int ident,
+    String identity,
+    List<Map<String, Object?>> rm,
+    int now,
+    Future<({DevMe me, DevContact c})?> Function(int ident, String identity)
+    apart,
+    DevPhone Function(DevMe me, DevContact c) phone,
+    Future<bool> Function(DevMe me, DevContact c, String cipher) send,
+  ) async {
+    final who = await apart(ident, identity);
+    if (who == null || who.me.device != 1) return;
+    try {
+      final own = await state.call(d, 'current', {'ident': ident});
+      final list = own['list'] as String;
+      final frame =
+          '$kEnvelopePrefix${jsonEncode({'u': 'dl:${_listVersion(list)}', 'dl': list})}';
+      final p = phone(who.me, who.c);
+      final cipher = await p.seal(frame, await p.measure(frame) ?? 0);
+      if (!await send(who.me, who.c, cipher)) {
+        await _pushFailed(d, rm, now);
+        return;
+      }
+    } on Object {
+      await _pushFailed(d, rm, now);
+      return;
+    }
+    await _pushRows(d, rm, {
+      'sent_at': now,
+      'bundles': '',
+      'tries': 0,
+      'next_at': 0,
+    });
   }
 
   // a fresh bundle of this phone for each device of [identity]'s list not
@@ -2203,6 +2679,42 @@ String _withSeed(String frame, Uint8List seed) =>
 String _withAsk(String frame, List<int> devices) =>
     _with(frame, (b) => b['dq'] = devices);
 
+String _withReached(String frame, List<int> devices) =>
+    _with(frame, (b) => b[kReachedWord] = devices);
+
+/// the word on a contact's copy to my phone naming the devices of mine
+/// their burst reached
+const kReachedWord = 'dm';
+
+/// the devices of mine [frame]'s burst reached, when its sender says;
+/// null from an older Kryfo
+List<int>? devicesReachedOf(String frame) {
+  final dm = _bodyOf(frame)?[kReachedWord];
+  if (dm is! List || dm.length > 128) return null;
+  return [
+    for (final x in dm)
+      if (x is int) x,
+  ];
+}
+
+/// [frame] as a seal without a burst sends it to a contact who reads
+/// device lists: a message or my word on one says it reached none of theirs
+String withNoneReached(String frame) {
+  final b = _bodyOf(frame);
+  if (b == null || b.containsKey(kReachedWord) || !ownCopyFits(b)) {
+    return frame;
+  }
+  return _withReached(frame, const []);
+}
+
+/// [frame] without the word, as it goes on to my devices
+String withoutReached(String frame) {
+  final b = _bodyOf(frame);
+  if (b == null || !b.containsKey(kReachedWord)) return frame;
+  b.remove(kReachedWord);
+  return '$kEnvelopePrefix${jsonEncode(b)}';
+}
+
 /// the own copy of [frame], sent in my chat with [peer] (their kryfo id),
 /// for my other devices: a message (one with a uid) or my edit, reaction,
 /// pin, take-back, vote or poll close, as it went. never a group's (that
@@ -2225,7 +2737,7 @@ String? ownCopyOf(int ident, String peer, String frame) {
 const _notCopied = {
   'dr', 'dl', 'db', 'dq', 'dh', 'dn', 'dk', 'dz', 'da', 'dw', 'dy', 'fl', //
   'dp', 'oc', 'os', 'of', 'ob', 'hs', 'ou', 'ty', 'pp', 'rq', 'nd', 'in', //
-  'gc', 'oa',
+  'gc', 'oa', 'oq',
 };
 
 // my words on a message that carry its uid inside
@@ -2248,6 +2760,8 @@ const kOwnPassOnKeys = {
   'm', 'w', 'op', 'bl', 'st', 'pl', 'vt', 'pc', 'u', 'r', 'pn', 'ed', 'q', //
   'i', 'un', 'cr', 'f', 'fn', 'vo', 'vd', 'pv', 'mid', 'ci', 'ct', 'b', 'g',
   'sc', 'al', 'gf', 'fa', 'sv', 'zg',
+  // its formatting: a spoiler typed on a computer stays one for the members
+  'fm',
 };
 
 Uint8List _bytes(String hex) => Uint8List.fromList([

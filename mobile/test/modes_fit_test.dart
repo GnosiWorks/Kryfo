@@ -67,6 +67,8 @@ class _Engine implements HaloEngine {
   }
 
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {'relays': _rows};
   @override
   dynamic noSuchMethod(Invocation i) =>

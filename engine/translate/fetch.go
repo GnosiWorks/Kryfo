@@ -20,6 +20,8 @@ var (
 	ErrSize   = errors.New("wrong size")
 	ErrStatus = errors.New("bad status")
 	ErrShort  = errors.New("no progress")
+	// the way there needs tor and tor is not up
+	ErrNoTor = errors.New("no tor")
 )
 
 // Chunk is how much every request asks for. all requests but a file's last

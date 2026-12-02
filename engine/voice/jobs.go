@@ -4,7 +4,9 @@ package voice
 import (
 	"context"
 	"errors"
+	"strings"
 	"sync"
+	"syscall"
 )
 
 // what a download is doing, as the app polls it
@@ -17,8 +19,8 @@ const (
 )
 
 // Status is one download as the app sees it. Kind sorts a failure: "hash"
-// for a file that did not match its pin, "net" for what a retry may get
-// past.
+// for a file that did not match its pin, "disk" for a disk with no room
+// left, "net" for what a retry may get past.
 type Status struct {
 	State string `json:"state"`
 	Done  int64  `json:"done"`
@@ -114,6 +116,8 @@ func (j *Jobs) Start(key string, fn func(ctx context.Context, prog Progress) err
 			jb.st.Kind = "net"
 			if errors.Is(err, ErrHash) || errors.Is(err, ErrSize) {
 				jb.st.Kind = "hash"
+			} else if noRoom(err) {
+				jb.st.Kind = "disk"
 			}
 		}
 	}()
@@ -186,4 +190,14 @@ func (j *Jobs) Forget(key string) {
 	if jb := j.m[key]; jb != nil && jb.ended() {
 		delete(j.m, key)
 	}
+}
+
+// the disk had no room for what was fetched. windows says it in words only
+func noRoom(err error) bool {
+	if errors.Is(err, syscall.ENOSPC) {
+		return true
+	}
+	s := strings.ToLower(err.Error())
+	return strings.Contains(s, "no space left on device") ||
+		strings.Contains(s, "not enough space on the disk")
 }

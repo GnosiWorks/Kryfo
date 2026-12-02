@@ -155,6 +155,94 @@ func TestBounceAfterPassIsNotAlmostThere(t *testing.T) {
 	}
 }
 
+// fast runs no tor: adding people and handles go direct there, like the
+// messages. automatic starts no pass on fast, so tor is never put on the
+// network for it
+func TestFastRunsNoPass(t *testing.T) {
+	f := useFakeAuto(t, wifi())
+	transportMode.Store(modeBalanced)
+	if why := autoIdleWhy(); why != "not_tor_mode" {
+		t.Fatalf("a pass may run on fast: %q", why)
+	}
+	// the loop idles on fast: it is stopped from outside
+	stop := time.AfterFunc(300*time.Millisecond, func() {
+		autoMu.Lock()
+		autoGenN++
+		autoMu.Unlock()
+	})
+	defer stop.Stop()
+	calls := runLoop(t, f, func(n int, why string) string {
+		stopLoop()
+		return seenOK
+	})
+	if len(calls) != 0 {
+		t.Fatalf("passes on fast %v", calls)
+	}
+	if len(f.applied) != 0 {
+		t.Fatalf("tried on fast %v", f.applied)
+	}
+}
+
+// fast still takes hidden chats, rooms, pair codes and badges over tor. a
+// cold start on fast with automatic left tor off the network for good.
+// once the app asks for tor there, automatic finds it a way as on private,
+// and the status still says fast uses no bridge
+func TestFastFindsTorAWayOnceAsked(t *testing.T) {
+	f := useFakeAuto(t, wifi())
+	transportMode.Store(modeBalanced)
+	autoMu.Lock()
+	bmMode = bmAuto
+	autoMu.Unlock()
+	if h := networkHold(); h != errAutoWait {
+		t.Fatalf("cold fast start not held: %q", h)
+	}
+	wantTorOffPrivate()
+	if why := autoIdleWhy(); why != "" {
+		t.Fatalf("asked for tor on fast, no pass may run: %q", why)
+	}
+	f.script["direct"] = worksAfter(2 * time.Second)
+	if r := pass(t, modeOpts{}); r != seenOK {
+		t.Fatalf("a pass on fast ended %s", r)
+	}
+	if h := networkHold(); h != "" {
+		t.Fatalf("tor still held off the network on fast: %s", h)
+	}
+	if st := bridgeStatus(); st.Phase != "not_tor_mode" || st.Method != "" {
+		t.Fatalf("fast shows a bridge: %+v", st)
+	}
+	// a blocked pass there raises no ask on fast
+	stSet(func() { autoSt.askConsent = true })
+	if st := bridgeStatus(); st.AskConsent {
+		t.Fatalf("fast asks about the tor project: %+v", st)
+	}
+	// and the loop starts one by itself
+	calls := runLoop(t, f, func(n int, why string) string {
+		stopLoop()
+		return seenOK
+	})
+	if len(calls) != 1 {
+		t.Fatalf("passes on fast %v", calls)
+	}
+}
+
+// on fast our servers answer on direct sockets, and that proves nothing of
+// tor: a step there is judged by tor's circuits alone, or a blocked direct
+// would pass on the strength of the fast route
+func TestFastRouteProvesNoTorStep(t *testing.T) {
+	useFakeAuto(t, wifi())
+	w := liveWorld()
+	transportMode.Store(modeBalanced)
+	routeNoteOK()
+	if w.proven(routeGeneration()) {
+		t.Fatal("a direct socket on fast proved a tor step")
+	}
+	transportMode.Store(modePrivate)
+	routeNoteOK()
+	if !w.proven(routeGeneration()) {
+		t.Fatal("a relay through tor no longer proves the step on private")
+	}
+}
+
 // relay and fast mode use no bridge: nothing is in use, whatever tor keeps
 func TestNotTorModeHasNothingInUse(t *testing.T) {
 	f := useFakeAuto(t, wifi())

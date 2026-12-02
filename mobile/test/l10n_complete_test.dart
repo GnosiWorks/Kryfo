@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 // may read the same as the english
 const _names = {
   'kryfo',
+  'fokia',
   'tor',
   'onion',
   'nostr',
@@ -108,6 +109,10 @@ final _same = {
     e.key: {...(e.value as List).cast<String>()},
 };
 
+// languages whose words are still being written: every key is there, some
+// still in english. a language leaves this list once it is translated
+const _filling = <String>{};
+
 Map<String, dynamic> _arb(String f) =>
     jsonDecode(File('lib/l10n/$f').readAsStringSync()) as Map<String, dynamic>;
 
@@ -154,7 +159,9 @@ void main() {
       }
       expect(missing, isEmpty, reason: 'missing');
       expect(extra, isEmpty, reason: 'not in english');
-      expect(english, isEmpty, reason: 'still english');
+      if (!_filling.contains(lang)) {
+        expect(english, isEmpty, reason: 'still english');
+      }
     });
   }
 }

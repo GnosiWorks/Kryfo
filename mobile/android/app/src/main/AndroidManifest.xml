@@ -19,6 +19,9 @@
          camera can still run kryfo, and the legacy storage grant is for
          saving to the gallery on android 9 and below, which we never do -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false" tools:node="replace" />
+    <!-- phones run upright and tablets turn (Turn.kt): a portrait screen is
+         not needed, so landscape-only devices still see the app -->
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" tools:ignore="ScopedStorage" />
     <!-- merged in by a plugin's library. kryfo never reads shared storage;
          a picked file arrives through the picker's own copy -->
@@ -43,7 +46,9 @@
              tap, link or share arriving while a picker or the camera is on
              top would otherwise stack a second, blank copy above it.
              portrait here too: the engine outlives this screen, and a lock
-             asked for from dart before it was attached never reaches it.
+             asked for from dart before it was attached never reaches it. a
+             tablet turns from onCreate on (Turn.kt): android reads this
+             value with no screen size, so a sw600dp resource never applies.
              no filter of its own: the launcher entries below are its way
              in, and only one of them is on at a time (AppIcon.kt) -->
         <activity
@@ -346,6 +351,15 @@
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- reads files nobody vouches for (a pdf's pages today), away from
+             the app: an isolated process has a uid of its own, so no data
+             folder, no keystore keys, no network. only the app binds it,
+             and unbinding ends the process (ParseService.kt, ParseLink.kt) -->
+        <service
+            android:name=".ParseService"
+            android:process=":parse"
+            android:isolatedProcess="true"
+            android:exported="false" />
         <service
             android:name=".HaloPeriodicJobService"
             android:permission="android.permission.BIND_JOB_SERVICE"

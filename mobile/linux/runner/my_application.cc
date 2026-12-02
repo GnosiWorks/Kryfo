@@ -13,6 +13,9 @@ struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
   GtkWindow* window;
+  FlView* view;
+  // kryfo draws the window's bar (gnome, unless the system's is asked for)
+  gboolean own_bar;
   GtkStatusIcon* tray;
   // a statusnotifieritem through libayatana-appindicator, when the desktop
   // has a host for one (gnome's appindicator extension, kde, xfce)
@@ -692,6 +695,222 @@ static void unwatch_screen_lock(MyApplication* self) {
   g_clear_object(&self->lock_bus);
 }
 
+// do not disturb, for kryfo's own message sound. read where the desktop
+// lets it be read: gnome's show-banners through gsettings (outside a
+// flatpak; inside one gsettings is the app's own), kde's Inhibited on the
+// notification server (allowed by the flatpak's talk-name), xfce's
+// /do-not-disturb through xfconf. anything that cannot be read plays
+static const gchar* kNotifyName = "org.freedesktop.Notifications";
+static const gchar* kNotifyPath = "/org/freedesktop/Notifications";
+static const gchar* kProps = "org.freedesktop.DBus.Properties";
+
+static gboolean gnome_banners_off() {
+  GSettingsSchemaSource* source = g_settings_schema_source_get_default();
+  if (source == nullptr) return FALSE;
+  g_autoptr(GSettingsSchema) schema = g_settings_schema_source_lookup(
+      source, "org.gnome.desktop.notifications", TRUE);
+  if (schema == nullptr || !g_settings_schema_has_key(schema, "show-banners")) {
+    return FALSE;
+  }
+  g_autoptr(GSettings) settings = g_settings_new_full(schema, nullptr, nullptr);
+  return !g_settings_get_boolean(settings, "show-banners");
+}
+
+static void quiet_answer(FlMethodCall* call, gboolean quiet) {
+  g_autoptr(FlValue) v = fl_value_new_bool(quiet);
+  fl_method_call_respond_success(call, v, nullptr);
+  g_object_unref(call);
+}
+
+// a boolean in a (v) reply, false for anything else
+static gboolean reply_bool(GVariant* reply) {
+  if (reply == nullptr) return FALSE;
+  g_autoptr(GVariant) inner = nullptr;
+  g_variant_get(reply, "(v)", &inner);
+  return inner != nullptr && g_variant_is_of_type(inner, G_VARIANT_TYPE_BOOLEAN) &&
+         g_variant_get_boolean(inner);
+}
+
+static void xfce_quiet_cb(GObject* source, GAsyncResult* res,
+                          gpointer user_data) {
+  g_autoptr(GVariant) reply = g_dbus_connection_call_finish(
+      G_DBUS_CONNECTION(source), res, nullptr);
+  quiet_answer(FL_METHOD_CALL(user_data), reply_bool(reply));
+}
+
+static void kde_quiet_cb(GObject* source, GAsyncResult* res,
+                         gpointer user_data) {
+  GDBusConnection* bus = G_DBUS_CONNECTION(source);
+  g_autoptr(GVariant) reply = g_dbus_connection_call_finish(bus, res, nullptr);
+  if (reply_bool(reply)) {
+    quiet_answer(FL_METHOD_CALL(user_data), TRUE);
+    return;
+  }
+  g_dbus_connection_call(
+      bus, "org.xfce.Xfconf", "/org/xfce/Xfconf", "org.xfce.Xfconf",
+      "GetProperty",
+      g_variant_new("(ss)", "xfce4-notifyd", "/do-not-disturb"),
+      G_VARIANT_TYPE("(v)"), G_DBUS_CALL_FLAGS_NO_AUTO_START, 500, nullptr,
+      xfce_quiet_cb, user_data);
+}
+
+static void ask_notify_quiet(MyApplication* self, FlMethodCall* call) {
+  if (gnome_banners_off()) {
+    g_autoptr(FlValue) v = fl_value_new_bool(TRUE);
+    fl_method_call_respond_success(call, v, nullptr);
+    return;
+  }
+  if (self->lock_bus == nullptr) {
+    g_autoptr(FlValue) v = fl_value_new_bool(FALSE);
+    fl_method_call_respond_success(call, v, nullptr);
+    return;
+  }
+  g_dbus_connection_call(
+      self->lock_bus, kNotifyName, kNotifyPath, kProps, "Get",
+      g_variant_new("(ss)", kNotifyName, "Inhibited"), G_VARIANT_TYPE("(v)"),
+      G_DBUS_CALL_FLAGS_NO_AUTO_START, 500, nullptr, kde_quiet_cb,
+      g_object_ref(call));
+}
+
+// the window's frame for dart's title bar: who draws it, maximized, in
+// front, and the buttons the person's gtk settings ask for
+static FlValue* window_state(MyApplication* self) {
+  FlValue* state = fl_value_new_map();
+  GdkWindow* gdk = gtk_widget_get_window(GTK_WIDGET(self->window));
+  gboolean max = gdk != nullptr &&
+                 (gdk_window_get_state(gdk) & GDK_WINDOW_STATE_MAXIMIZED) != 0;
+  fl_value_set_string_take(state, "custom", fl_value_new_bool(self->own_bar));
+  fl_value_set_string_take(state, "max", fl_value_new_bool(max));
+  fl_value_set_string_take(state, "active",
+                           fl_value_new_bool(gtk_window_is_active(self->window)));
+  fl_value_set_string_take(state, "style", fl_value_new_string("gnome"));
+  g_autofree gchar* layout = nullptr;
+  g_object_get(gtk_settings_get_default(), "gtk-decoration-layout", &layout,
+               nullptr);
+  fl_value_set_string_take(
+      state, "layout",
+      fl_value_new_string(layout != nullptr ? layout : "menu:close"));
+  return state;
+}
+
+static void say_window_state(MyApplication* self) {
+  if (self->desktop_channel == nullptr || self->window == nullptr) return;
+  g_autoptr(FlValue) state = window_state(self);
+  fl_method_channel_invoke_method(self->desktop_channel, "window", state,
+                                  nullptr, nullptr, nullptr);
+}
+
+static gboolean window_state_cb(GtkWidget*, GdkEvent*, gpointer user_data) {
+  say_window_state(MY_APPLICATION(user_data));
+  return FALSE;
+}
+
+static void window_notify_cb(GObject*, GParamSpec*, gpointer user_data) {
+  say_window_state(MY_APPLICATION(user_data));
+}
+
+// the process-wide settings outlive the window: this one is tied to the
+// window and goes with it
+static void layout_notify_cb(GObject*, GParamSpec*, gpointer user_data) {
+  GtkApplication* app = gtk_window_get_application(GTK_WINDOW(user_data));
+  if (app != nullptr) say_window_state(MY_APPLICATION(app));
+}
+
+static void toggle_maximize(MyApplication* self) {
+  if (gtk_window_is_maximized(self->window)) {
+    gtk_window_unmaximize(self->window);
+  } else {
+    gtk_window_maximize(self->window);
+  }
+}
+
+// a button event at the pointer, for the calls that want one. the caller
+// frees it
+static GdkEvent* pointer_event(MyApplication* self, GdkEventType type,
+                               guint button, GtkWidget* widget, gint* root_x,
+                               gint* root_y) {
+  GdkDisplay* display = gtk_widget_get_display(widget);
+  GdkDevice* pointer =
+      gdk_seat_get_pointer(gdk_display_get_default_seat(display));
+  GdkWindow* gdk = gtk_widget_get_window(widget);
+  if (pointer == nullptr || gdk == nullptr) return nullptr;
+  gint x = 0, y = 0;
+  gdk_device_get_position(pointer, nullptr, root_x, root_y);
+  gdk_window_get_device_position(gdk, pointer, &x, &y, nullptr);
+  GdkEvent* event = gdk_event_new(type);
+  event->button.window = GDK_WINDOW(g_object_ref(gdk));
+  event->button.send_event = TRUE;
+  event->button.time = GDK_CURRENT_TIME;
+  event->button.x = x;
+  event->button.y = y;
+  event->button.x_root = *root_x;
+  event->button.y_root = *root_y;
+  event->button.button = button;
+  gdk_event_set_device(event, pointer);
+  gdk_event_set_source_device(event, pointer);
+  return event;
+}
+
+// the bar dragged: the desktop moves the window from here on and keeps the
+// button's release to itself, so the view is told the button went up
+static void drag_window(MyApplication* self) {
+  gint root_x = 0, root_y = 0;
+  GtkWidget* box = nullptr;
+  g_autoptr(GList) kids =
+      gtk_container_get_children(GTK_CONTAINER(self->view));
+  for (GList* l = kids; l != nullptr; l = l->next) {
+    if (GTK_IS_EVENT_BOX(l->data)) box = GTK_WIDGET(l->data);
+  }
+  GdkEvent* up = box == nullptr
+                     ? nullptr
+                     : pointer_event(self, GDK_BUTTON_RELEASE, 1, box, &root_x,
+                                     &root_y);
+  if (up == nullptr) return;
+  gtk_window_begin_move_drag(self->window, 1, root_x, root_y,
+                             GDK_CURRENT_TIME);
+  gboolean handled = FALSE;
+  g_signal_emit_by_name(box, "button-release-event", up, &handled);
+  gdk_event_free(up);
+}
+
+// the desktop's own window menu at the pointer
+static void window_menu(MyApplication* self) {
+  gint root_x = 0, root_y = 0;
+  GdkEvent* press = pointer_event(self, GDK_BUTTON_PRESS, 3,
+                                  GTK_WIDGET(self->window), &root_x, &root_y);
+  if (press == nullptr) return;
+  gdk_window_show_window_menu(gtk_widget_get_window(GTK_WIDGET(self->window)),
+                              press);
+  gdk_event_free(press);
+}
+
+// a double click on the bar does what the person set for title bars
+static void bar_double_click(MyApplication* self) {
+  g_autofree gchar* action = nullptr;
+  g_object_get(gtk_settings_get_default(), "gtk-titlebar-double-click",
+               &action, nullptr);
+  if (action == nullptr || g_str_has_prefix(action, "toggle-maximize")) {
+    toggle_maximize(self);
+  } else if (g_strcmp0(action, "minimize") == 0) {
+    gtk_window_iconify(self->window);
+  } else if (g_strcmp0(action, "menu") == 0) {
+    window_menu(self);
+  }
+}
+
+// the appearance switch as dart wrote it beside the vault: 1 the system's
+// bar, 0 kryfo's, -1 never set
+static int system_title_asked() {
+  g_autofree gchar* path =
+      g_build_filename(g_get_user_data_dir(), "kryfo", "system-title", nullptr);
+  g_autofree gchar* word = nullptr;
+  if (!g_file_get_contents(path, &word, nullptr, nullptr)) return -1;
+  g_strstrip(word);
+  if (g_strcmp0(word, "1") == 0) return 1;
+  if (g_strcmp0(word, "0") == 0) return 0;
+  return -1;
+}
+
 static void desktop_call_cb(FlMethodChannel* channel, FlMethodCall* call,
                             gpointer user_data) {
   MyApplication* self = MY_APPLICATION(user_data);
@@ -746,6 +965,31 @@ static void desktop_call_cb(FlMethodChannel* channel, FlMethodCall* call,
                                     ? fl_value_new_null()
                                     : fl_value_new_bool(self->screen_locked);
     response = FL_METHOD_RESPONSE(fl_method_success_response_new(locked));
+  } else if (g_strcmp0(fl_method_call_get_name(call), "notifyQuiet") == 0) {
+    ask_notify_quiet(self, call);
+    return;
+  } else if (g_strcmp0(fl_method_call_get_name(call), "windowState") == 0) {
+    g_autoptr(FlValue) state = window_state(self);
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(state));
+  } else if (g_strcmp0(fl_method_call_get_name(call), "windowMin") == 0) {
+    gtk_window_iconify(self->window);
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
+  } else if (g_strcmp0(fl_method_call_get_name(call), "windowMax") == 0) {
+    toggle_maximize(self);
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
+  } else if (g_strcmp0(fl_method_call_get_name(call), "windowClose") == 0) {
+    // as the desktop's own close: to the tray while it is up
+    gtk_window_close(self->window);
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
+  } else if (g_strcmp0(fl_method_call_get_name(call), "windowDrag") == 0) {
+    drag_window(self);
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
+  } else if (g_strcmp0(fl_method_call_get_name(call), "windowDouble") == 0) {
+    bar_double_click(self);
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
+  } else if (g_strcmp0(fl_method_call_get_name(call), "windowMenu") == 0) {
+    window_menu(self);
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
   } else if (g_strcmp0(fl_method_call_get_name(call), "show") == 0) {
     show_window(self);
     response = FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
@@ -811,7 +1055,25 @@ static void my_application_activate(GApplication* application) {
     }
   }
 #endif
-  if (use_header_bar) {
+  // gnome: kryfo draws the bar itself, in its own colours. the appearance
+  // switch hands it back to the system, or asks for kryfo's on another
+  // desktop, from the next start
+  int asked = system_title_asked();
+  self->own_bar = asked < 0 ? use_header_bar : asked == 0;
+  if (self->own_bar) {
+    // a title bar that is never shown: gtk keeps the window's shadow and
+    // its resize edges and leaves the whole of it to the view
+    gtk_window_set_titlebar(window, gtk_fixed_new());
+    gtk_window_set_title(window, "Kryfo");
+    g_signal_connect(window, "window-state-event",
+                     G_CALLBACK(window_state_cb), self);
+    g_signal_connect(window, "notify::is-active",
+                     G_CALLBACK(window_notify_cb), self);
+    g_signal_connect_object(gtk_settings_get_default(),
+                            "notify::gtk-decoration-layout",
+                            G_CALLBACK(layout_notify_cb), window,
+                            static_cast<GConnectFlags>(0));
+  } else if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
     gtk_header_bar_set_title(header_bar, "Kryfo");
@@ -833,6 +1095,7 @@ static void my_application_activate(GApplication* application) {
       project, self->dart_entrypoint_arguments);
 
   FlView* view = fl_view_new(project);
+  self->view = view;
   GdkRGBA background_color;
   gdk_rgba_parse(&background_color, "#000000");
   fl_view_set_background_color(view, &background_color);

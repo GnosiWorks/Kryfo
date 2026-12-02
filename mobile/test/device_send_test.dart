@@ -8,6 +8,7 @@
 // without the devices word and no device of mine get today's single copy,
 // and with the switch off nothing here runs. host shim and host engine,
 // containers in one process
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -19,6 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kryfo/container.dart';
 import 'package:kryfo/device_sessions.dart';
 import 'package:kryfo/devchat/dev_key.dart';
+import 'package:kryfo/devices/device_receive.dart' show kStaleList;
 import 'package:kryfo/devices/device_send.dart';
 import 'package:kryfo/devices/device_state.dart';
 import 'package:kryfo/devices/own_sync.dart' show ownHash;
@@ -210,10 +212,10 @@ void main() {
       'as only a test turns it, none', () {
     linkedDevicesForTest = null;
     expect(linkedDevicesOn, isTrue);
-    expect(myCaps, [...kMyCaps, kCapDevices]);
+    expect(myCaps, [...kMyCaps, kCapDevices, kCapNoAppFile]);
     expect(capsFromWire(['ty', kCapDevices]), ['ty', kCapDevices]);
     linkedDevicesForTest = false;
-    expect(identical(myCaps, kMyCaps), isTrue);
+    expect(myCaps, [...kMyCaps, kCapNoAppFile]);
     expect(myCaps, isNot(contains(kCapDevices)));
     expect(capsFromWire(['ty', kCapDevices]), ['ty']);
   });
@@ -243,7 +245,12 @@ void main() {
       bool hasDesk,
     })
   >
-  world({bool desk = true, bool bobSessions = true}) async {
+  world({
+    bool desk = true,
+    bool bobSessions = true,
+    void Function(int ident, String uid)? relayed,
+    void Function(int ident, String uid)? lapsed,
+  }) async {
     final lib = shim!;
     final db = await open();
     final anaKp = testKeyPair();
@@ -344,6 +351,8 @@ void main() {
       wire: wire,
       clock: () => clock,
       random: Random(7),
+      relayed: relayed,
+      lapsed: lapsed,
     );
     return (
       db: db,
@@ -478,7 +487,9 @@ void main() {
     // bob's phone reads the frame as sent, filled to the burst
     final (t, b) = _wireOf(phone);
     final bp = await w.bob.open('ana-words', t, b);
-    expect(unpad(utf8.decode(bp)), frame);
+    // with the devices of his the burst reached
+    expect(withoutReached(unpad(utf8.decode(bp))), frame);
+    expect(devicesReachedOf(unpad(utf8.decode(bp))), [5, 17]);
     // every copy a first one: openers, so the burst is at the second size
     expect(t, kLsPreKey);
     expect(r.size, kSealSizes[1]);
@@ -536,6 +547,79 @@ void main() {
     final quiet = await w.db.query('dev_quiet');
     expect({for (final q in quiet) q['device']}, {5, 17, 9});
   });
+
+  test('the copy to bob\'s phone names the devices of his that took one, '
+      'none when his list is stale; no device copy carries it', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final w = await world();
+    Future<Map<String, dynamic>> phoneSaw(String f) async {
+      final r = await w.send.burst(
+        w.me,
+        w.toBob,
+        f,
+        phone: phoneOf(w.ana, 'bob-quiet-river'),
+      );
+      final (t, b) = _wireOf(r!.phone!);
+      return _json(unpad(utf8.decode(await w.bob.open('ana-words', t, b))));
+    }
+
+    final j = await phoneSaw(frame);
+    expect(j['dm'], [5, 17]);
+    expect(j['m'], 'hello');
+    await settle(w.wire, 3);
+    for (final d in w.bobs) {
+      final s = w.wire.sent.singleWhere((s) => s.device == d.id);
+      final text = await _openOn(d, 'ana', w.ana, s.cipher);
+      expect(_json(text).containsKey('dm'), isFalse);
+    }
+    // a restore of his left my list of him stale: his phone alone
+    await w.db.insert('dev_marks', {
+      'ident': kMainIdent,
+      'peer': w.toBob.identity,
+      'kind': kStaleList,
+      'key': '',
+      'at': 1,
+    });
+    final k = await phoneSaw('halo/1:{"u":"u-two","m":"again","w":2}');
+    expect(k['dm'], isEmpty);
+    // a receipt names nothing: it is never passed on
+    final rc = await phoneSaw('halo/1:{"dr":"u-his"}');
+    expect(rc.containsKey('dm'), isFalse);
+  });
+
+  test(
+    'a phone-only sender to a contact whose devices all went silent: no '
+    'burst between probes, so the seal says what it reached itself',
+    () async {
+      if (skip()) return;
+      linkedDevicesForTest = true;
+      final w = await world(desk: false);
+      final log = <String>[];
+      for (var i = 0; i < 6; i++) {
+        final r = await w.send.burst(
+          w.me,
+          w.toBob,
+          'halo/1:{"u":"u-s$i","m":"hi $i","w":1}',
+          phone: phoneOf(w.ana, 'bob-quiet-river'),
+        );
+        await settle(w.wire, 0);
+        if (r == null) {
+          log.add('none');
+        } else {
+          final (t, b) = _wireOf(r.phone!);
+          final j = _json(
+            unpad(utf8.decode(await w.bob.open('ana-words', t, b))),
+          );
+          log.add('${j['dm']}');
+        }
+        w.wait(const Duration(days: 11));
+      }
+      // day 33: silent, no burst (the app's seal adds 'dm': [] then)
+      expect(log[3], 'none');
+      expect(log.where((x) => x == 'none'), hasLength(1));
+    },
+  );
 
   test('M5 a send that must reach them keeps nothing when no device of '
       'theirs holds a session with this one, the own copy included', () async {
@@ -620,6 +704,145 @@ void main() {
     final p = unpad(utf8.decode(await w.cat.open('ana-words', t, b)));
     expect(p, frame);
     expect(wrapOf(r.phone!.length), wrapOf(w.wire.sent.single.cipher.length));
+  });
+
+  // linked smoothness: a copy the relay failed goes as soon as the route is
+  // back, not when its gap (up to six hours) runs out; its tries stay
+  test('a failed copy goes when the route comes back', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final w = await world(desk: false);
+    w.wire.fail[17] = 3;
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      phone: phoneOf(w.ana, 'bob-quiet-river'),
+    );
+    await settle(w.wire, 1);
+    // twice more at its gaps: the next one is ten minutes away
+    for (final g in [31, 121]) {
+      w.wait(Duration(seconds: g));
+      await w.send.pump();
+    }
+    var row = (await w.db.query('dev_out', where: 'device = 17')).single;
+    expect(row['tries'], 3);
+    await w.send.pump();
+    expect([for (final s in w.wire.sent) s.device], [5]);
+    await w.send.routeBack();
+    expect([for (final s in w.wire.sent) s.device], [5, 17]);
+    row = (await w.db.query('dev_out', where: 'device = 17')).single;
+    expect(row['state'], 'sent');
+  });
+
+  test('a linked device\'s message: sent once a relay takes a copy to one '
+      'of their devices, never for my own copies, a starter or a frame with '
+      'no uid', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final told = <String>[];
+    final lapsed = <String>[];
+    final w = await world(
+      relayed: (_, u) => told.add(u),
+      lapsed: (_, u) => lapsed.add(u),
+    );
+    w.wire.fail[5] = 1;
+    w.wire.fail[17] = 1;
+    final b = await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      force: true,
+      settle: const Duration(seconds: 5),
+    );
+    // settled: every first hand-off is over when the burst returns
+    expect(b!.copies, greaterThan(1));
+    expect([for (final s in w.wire.sent) s.device], [9]);
+    expect(told, isEmpty);
+    expect(
+      await w.send.copiesOf(kMainIdent, w.toBob.identity, frame),
+      DevCopies.owed,
+    );
+    expect(await w.send.owes('u-one'), isTrue);
+    // the same message again makes no second copy, and still waits
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      force: true,
+      settle: const Duration(seconds: 5),
+    );
+    expect(w.wire.sent, hasLength(1));
+    expect(
+      await w.send.copiesOf(kMainIdent, w.toBob.identity, frame),
+      DevCopies.owed,
+    );
+    w.wait(const Duration(seconds: 31));
+    await w.send.pump();
+    expect(told, ['u-one', 'u-one']);
+    expect(
+      await w.send.copiesOf(kMainIdent, w.toBob.identity, frame),
+      DevCopies.relayed,
+    );
+    expect(await w.send.owes('u-one'), isFalse);
+    // what is no message is never told
+    told.clear();
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      'halo/1:{"m":"no uid","w":2}',
+      force: true,
+      settle: const Duration(seconds: 5),
+    );
+    expect(told, isEmpty);
+    expect(
+      await w.send.copiesOf(
+        kMainIdent,
+        w.toBob.identity,
+        'halo/1:{"m":"no uid","w":2}',
+      ),
+      DevCopies.none,
+    );
+    // past the week the relayed one goes quietly
+    w.wait(kDeviceCopyKept + const Duration(minutes: 1));
+    await w.send.pump();
+    expect(lapsed, isEmpty);
+  });
+
+  test('a message no relay ever took is told lapsed once, as its last '
+      'copies go', () async {
+    if (skip()) return;
+    linkedDevicesForTest = true;
+    final told = <String>[];
+    final lapsed = <String>[];
+    final w = await world(
+      desk: false,
+      relayed: (_, u) => told.add(u),
+      lapsed: (_, u) => lapsed.add(u),
+    );
+    w.wire.fail[5] = 1 << 30;
+    w.wire.fail[17] = 1 << 30;
+    await w.send.burst(
+      w.me,
+      w.toBob,
+      frame,
+      force: true,
+      settle: const Duration(seconds: 5),
+    );
+    w.wait(const Duration(days: 3));
+    await w.send.pump();
+    expect(lapsed, isEmpty);
+    w.wait(const Duration(days: 4, minutes: 1));
+    await w.send.pump();
+    expect(told, isEmpty);
+    expect(lapsed, ['u-one']);
+    expect(await w.send.owes('u-one'), isFalse);
+    expect(
+      await w.send.copiesOf(kMainIdent, w.toBob.identity, frame),
+      DevCopies.none,
+    );
+    await w.send.pump();
+    expect(lapsed, ['u-one']);
   });
 
   test('a copy the relay failed goes again alone, the same wire to the '
@@ -764,7 +987,7 @@ void main() {
     }
     final (t, b) = _wireOf(r.phone!);
     final p = utf8.decode(await w.bob.open('ana-words', t, b));
-    expect(unpad(p), text);
+    expect(withoutReached(unpad(p)), text);
     expect(utf8Length(p), kSealSizes[1]);
   });
 
@@ -1626,6 +1849,46 @@ void main() {
     expect(order.toSet(), {1, 2});
     final grouped = [...order]..sort();
     expect(order, isNot(grouped), reason: 'one identity after the other');
+  });
+
+  // linked audit L5: a linked computer's last word at a start, tor not up
+  // yet: handed again until a relay takes it, or the page closes
+  test('a last word is handed again until a relay takes it', () async {
+    final wire = _Wire()..fail[1] = 2;
+    final send = DeviceSend(
+      state: DeviceState(_NoEngine()),
+      db: () async => throw StateError('no db'),
+      sessions: (_) async => throw StateError('no sessions'),
+      wire: wire,
+    );
+    const last = (arg: 'ab/1/4.00', wire: 'AA==', opener: false);
+    expect(
+      await send.handLastUntil(kMainIdent, last, gap: Duration.zero),
+      isTrue,
+    );
+    expect(wire.sent, hasLength(1));
+    // never taken: it gives up at the most, or at once when stopped
+    wire.fail[1] = 1 << 30;
+    expect(
+      await send.handLastUntil(
+        kMainIdent,
+        last,
+        gap: const Duration(milliseconds: 5),
+        most: const Duration(milliseconds: 40),
+      ),
+      isFalse,
+    );
+    final stop = Completer<void>();
+    final went = send.handLastUntil(
+      kMainIdent,
+      last,
+      gap: const Duration(hours: 1),
+      most: const Duration(hours: 1),
+      stop: stop.future,
+    );
+    stop.complete();
+    expect(await went, isFalse);
+    expect(wire.sent, hasLength(1));
   });
 }
 

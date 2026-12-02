@@ -174,4 +174,29 @@ void main() {
       await t.pumpWidget(const SizedBox());
     }
   });
+
+  // edge to edge at 48: the buttons, the handle, the keyboard, on its side
+  // with the cutout at the left, phone and tablet. tap targets too
+  testWidgets('the lock and the pin setup clear the bars at every edge size', (
+    t,
+  ) async {
+    final sem = t.ensureSemantics();
+    // the pad is its own keyboard
+    for (final s in edgeSizesNoKeyboard) {
+      barsEdge(t, s);
+      final lock = await makeLock(appOnly);
+      await t.pumpWidget(framed(LockScreen(lock: lock.state)));
+      await t.pump(const Duration(seconds: 2));
+      expect(find.byType(PinDots), findsOneWidget);
+      expectClearOfBars(t, reason: 'lock, ${s.name}');
+      await t.pumpWidget(framed(const LockSetupScreen()));
+      await t.pump(const Duration(seconds: 2));
+      expectClearOfBars(t, reason: 'setup, ${s.name}');
+      await t.pumpWidget(framed(const TorBootSplash(), still: true));
+      await t.pump();
+      expectClearOfBars(t, reason: 'splash, ${s.name}');
+      await t.pumpWidget(const SizedBox());
+    }
+    sem.dispose();
+  });
 }

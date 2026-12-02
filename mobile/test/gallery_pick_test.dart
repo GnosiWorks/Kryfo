@@ -328,13 +328,15 @@ void main() {
         'lib/screens/chat_screen.dart',
         'Future<void> _sendFromSheet(',
         'Future<void> _sendPicked(',
-        'madeVideoName(v.name)',
+        // made smaller it is named an mp4
+        "madeVideoName(small != null ? 'v.mp4' : v.name)",
       ),
       (
         'lib/screens/group_chat_screen.dart',
         'Future<void> _sendFromSheet(',
         'Future<void> _sendPicked(',
-        'madeVideoName(v.name)',
+        // made smaller it is named an mp4
+        "madeVideoName(small != null ? 'v.mp4' : v.name)",
       ),
     ]) {
       final src = sourceOf(file);
@@ -346,7 +348,7 @@ void main() {
           sourceOf('lib/recent_files.dart'),
           'Future<List<SendPick>> galleryPicksForSheet(',
         ),
-        contains('await lockState.hold(pickGallery)'),
+        allOf(contains('await lockState.hold('), contains('pickGallery')),
       );
       expect(body, contains('await readGalleryPicks('), reason: file);
       expect(body, isNot(contains('_preview')), reason: file);

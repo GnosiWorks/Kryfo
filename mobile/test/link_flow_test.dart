@@ -20,13 +20,15 @@ class _Calls implements LinkCalls {
   final said = <String>[];
   final args = <String, Map<String, Object?>>{};
   Map<String, dynamic> state = {'st': 'accept'};
+  // a state of its own per link, when set
+  Map<String, dynamic>? Function(Object? link)? stateOf;
   final answers = <String, Map<String, dynamic>>{};
 
   @override
   Map<String, dynamic> call(String op, Map<String, Object?> a) {
     if (op != 'state') said.add(op);
     args[op] = a;
-    if (op == 'state') return state;
+    if (op == 'state') return stateOf?.call(a['link']) ?? state;
     return answers[op] ?? {};
   }
 }
@@ -568,6 +570,26 @@ void main() {
     f.dispose();
   });
 
+  // linked audit A2: a phone's try that ended before the digits spends the
+  // code: a new one shows, not a failure
+  testWidgets('a code a phone\'s try ended is made afresh', (t) async {
+    final c = _Calls()
+      ..answers['join_start'] = {'link': 'J1', 'offer': 'kryfo-link:abc'};
+    c.state = {'st': 'offer', 'ready': true};
+    final f = JoinLinkFlow(c, hooks: _Join(), poll: _tick);
+    f.start();
+    await t.pump(_tick * 2);
+    expect(f.value.offer, 'kryfo-link:abc');
+    c.answers['join_start'] = {'link': 'J2', 'offer': 'kryfo-link:def'};
+    c.stateOf = (l) => l == 'J1' ? {'st': 'failed', 'why': 'gone'} : null;
+    await t.pump(_tick * 3);
+    expect(c.said, ['join_start', 'end', 'join_start']);
+    expect(f.value.end, isNull);
+    expect(f.value.step, LinkStep.showing);
+    expect(f.value.offer, 'kryfo-link:def');
+    f.dispose();
+  });
+
   testWidgets('both sides show how far the link is', (t) async {
     {
       final c = _Calls()..answers['link_start'] = {'link': 'L1'};
@@ -637,8 +659,24 @@ void main() {
       await t.pump(_tick * 2);
       await f.match();
       expect(f.value.end, LinkEnd.full);
-      expect(c.said, isNot(contains('list')));
+      expect(c.said, isNot(contains('sign')));
       expect(h.signed, isEmpty);
+      f.dispose();
+    }
+    // linked audit A6: at the limit with this computer listed already (a
+    // leftover row): it says so, not "full"
+    {
+      final c = _Calls()
+        ..answers['link_start'] = {'link': 'L1'}
+        ..answers['list'] = {'err': 'duplicate'};
+      final h = _Phone()..isFull = true;
+      final f = PhoneLinkFlow(c, code: 'kryfo-link:x', hooks: h, poll: _tick);
+      f.start();
+      await t.pump();
+      c.state = {'st': 'digits', 'sas': '123456'};
+      await t.pump(_tick * 2);
+      await f.match();
+      expect(f.value.end, LinkEnd.linkedAlready);
       f.dispose();
     }
     {
@@ -677,7 +715,7 @@ void main() {
     g.start();
     await t.pump(_tick * 2);
     expect(g.value.offer, 'kryfo-link:def');
-    c.state = {'st': 'failed', 'why': 'gone'};
+    c.state = {'st': 'failed', 'why': 'refused'};
     await t.pump(_tick * 2);
     expect(g.value.end, LinkEnd.interrupted);
     g.dispose();

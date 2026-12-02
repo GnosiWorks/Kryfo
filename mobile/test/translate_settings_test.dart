@@ -5,11 +5,14 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kryfo/translate/hub.dart';
 import 'package:kryfo/translate/settings.dart';
 
 import 'sqlite_ffi.dart';
+import 'translate_fakes.dart';
 
 void main() {
+  appTickGroup();
   test('defaults: no auto, wi-fi only', () {
     const s = TranslateSettings();
     expect(s.autoDefault, isFalse);
@@ -97,4 +100,88 @@ void main() {
     expect((await store.load()).autoDefault, isTrue);
     await db.close();
   }, skip: skip);
+}
+
+// the app's language counted as read by itself up to 0.6.3; a person who
+// had it then keeps it ticked once, and can untick it after
+void appTickGroup() {
+  group('the app language, ticked once for settings kept before', () {
+    Future<TranslationHub> ready(MemoryTranslateStore store, String app) async {
+      final f = fakeHub(store: store, app: app);
+      await f.hub.ready();
+      return f.hub;
+    }
+
+    test('kept before: the app language joins what was ticked', () async {
+      final store = MemoryTranslateStore(
+        TranslateSettings.fromJson('{"mine":["de"],"wifi":false}'),
+      );
+      final hub = await ready(store, 'ar');
+      expect(hub.settings.mine, ['ar', 'de']);
+      expect(hub.mine, {'ar', 'de'});
+      // written back, so it happens once
+      expect(store.settings.mine, ['ar', 'de']);
+      expect(store.settings.appTicked, isTrue);
+    });
+
+    test('nothing kept before: the app language is ticked', () async {
+      final store = MemoryTranslateStore(TranslateSettings.fromJson(null));
+      final hub = await ready(store, 'zh_Hant');
+      expect(hub.settings.mine, ['zh_Hant']);
+    });
+
+    test('already ticked by its base: not twice', () async {
+      final store = MemoryTranslateStore(
+        TranslateSettings.fromJson('{"mine":["zh","en"]}'),
+      );
+      final hub = await ready(store, 'zh_Hant');
+      expect(hub.settings.mine, ['zh', 'en']);
+      expect(store.settings.appTicked, isTrue);
+    });
+
+    test('unticked after: stays unticked, and a new app language is not '
+        'added', () async {
+      final store = MemoryTranslateStore(
+        TranslateSettings.fromJson('{"mine":["de"]}'),
+      );
+      final hub = await ready(store, 'ar');
+      await hub.saveSettings(hub.settings.copyWith(mine: ['de']));
+      // read again as after a restart, in another app language
+      final again = MemoryTranslateStore(
+        TranslateSettings.fromJson(jsonEncode(store.settings.toJson())),
+      );
+      final hub2 = await ready(again, 'fr');
+      expect(hub2.settings.mine, ['de']);
+      expect(hub2.mine.contains('ar'), isFalse);
+    });
+
+    test('settings made by this version are left as they are', () async {
+      final store = MemoryTranslateStore(const TranslateSettings());
+      final hub = await ready(store, 'ar');
+      expect(hub.settings.mine, isEmpty);
+    });
+
+    test('a load that fails writes nothing', () async {
+      final store = _FailingStore();
+      final hub = await ready(store, 'ar');
+      expect(hub.settings.mine, isEmpty);
+      expect(store.saves, 0);
+    });
+
+    test('the mark goes through json', () {
+      const s = TranslateSettings(mine: ['de']);
+      final back = TranslateSettings.fromJson(jsonEncode(s.toJson()));
+      expect(back.appTicked, isTrue);
+      expect(TranslateSettings.fromJson('{"mine":[]}').appTicked, isFalse);
+      expect(TranslateSettings.fromJson(null).appTicked, isFalse);
+    });
+  });
+}
+
+class _FailingStore extends MemoryTranslateStore {
+  int saves = 0;
+  @override
+  Future<TranslateSettings> load() async => throw StateError('locked');
+  @override
+  Future<void> save(TranslateSettings s) async => saves++;
 }

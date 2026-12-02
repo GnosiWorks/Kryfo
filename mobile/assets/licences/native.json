@@ -201,6 +201,14 @@
   },
   {
    "licence": "MPL-2.0",
+   "name": "Translation model, Bengali to English",
+   "texts": [
+    3
+   ],
+   "version": "14c1d9e9"
+  },
+  {
+   "licence": "MPL-2.0",
    "name": "Translation model, Chinese to English",
    "texts": [
     3
@@ -214,6 +222,14 @@
     3
    ],
    "version": "ae659d70"
+  },
+  {
+   "licence": "MPL-2.0",
+   "name": "Translation model, English to Bengali",
+   "texts": [
+    3
+   ],
+   "version": "b63c8d5f"
   },
   {
    "licence": "MPL-2.0",
@@ -262,6 +278,22 @@
     3
    ],
    "version": "248f4756"
+  },
+  {
+   "licence": "MPL-2.0",
+   "name": "Translation model, English to Japanese",
+   "texts": [
+    3
+   ],
+   "version": "59ae659f"
+  },
+  {
+   "licence": "MPL-2.0",
+   "name": "Translation model, English to Korean",
+   "texts": [
+    3
+   ],
+   "version": "ffe5ef2c"
   },
   {
    "licence": "MPL-2.0",
@@ -329,6 +361,14 @@
   },
   {
    "licence": "MPL-2.0",
+   "name": "Translation model, English to Urdu",
+   "texts": [
+    3
+   ],
+   "version": "0c29a577"
+  },
+  {
+   "licence": "MPL-2.0",
    "name": "Translation model, English to Vietnamese",
    "texts": [
     3
@@ -374,6 +414,22 @@
     3
    ],
    "version": "21b70978"
+  },
+  {
+   "licence": "MPL-2.0",
+   "name": "Translation model, Japanese to English",
+   "texts": [
+    3
+   ],
+   "version": "3a603e20"
+  },
+  {
+   "licence": "MPL-2.0",
+   "name": "Translation model, Korean to English",
+   "texts": [
+    3
+   ],
+   "version": "7cb30cbc"
   },
   {
    "licence": "MPL-2.0",
@@ -441,6 +497,14 @@
   },
   {
    "licence": "MPL-2.0",
+   "name": "Translation model, Urdu to English",
+   "texts": [
+    3
+   ],
+   "version": "4915518d"
+  },
+  {
+   "licence": "MPL-2.0",
    "name": "Translation model, Vietnamese to English",
    "texts": [
     3
@@ -472,7 +536,7 @@
    "version": null
   }
  ],
- "translationModels": "4dfa307aaa8b502f61e75003dd636a2c8e4ae35a4881e0d7a65293f549dcc0a8",
+ "translationModels": "b4f344f6fc1314b654b6182cf040294d1a717f95e984b25eb28708df79418288",
  "voice": [
   {
    "licence": "MIT",
@@ -501,5 +565,5 @@
   }
  ],
  "weights": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
- "whisper": "eccd00417f6bca0d27b80ee84f2b1c117908496c35d3a1e0224725ac93ba4a48"
+ "whisper": "48befd1ecce5f5c4a5662661a3bb063d2cedc942dc406fdb9b09f17386e2f3f7"
 }

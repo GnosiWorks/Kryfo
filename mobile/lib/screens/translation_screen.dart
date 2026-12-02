@@ -12,6 +12,7 @@ import '../theme.dart';
 import '../translate/downloads.dart';
 import '../translate/hub.dart';
 import '../translate/lang_names.dart';
+import '../translate/pack_words.dart';
 import '../translate/settings.dart';
 import '../widgets/ease_size.dart';
 import '../widgets/halo_buttons.dart';
@@ -48,14 +49,9 @@ class _TranslationScreenState extends State<TranslationScreen> {
     await hub.saveSettings(s);
   }
 
-  String _mineValue(TranslateSettings s) {
-    final app = hub.appLang();
-    return [
-      langName(app),
-      for (final l in s.mine)
-        if (l != app) langName(l),
-    ].join(', ');
-  }
+  // only the ticked ones: the app's language is not read by itself
+  String? _mineValue(TranslateSettings s) =>
+      s.mine.isEmpty ? null : [for (final l in s.mine) langName(l)].join(', ');
 
   // the languages on the phone now, by name
   String? _haveValue() {
@@ -183,7 +179,7 @@ class _TranslationScreenState extends State<TranslationScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          '${l10n.translatePrivacyNoteShown} '
+                          '${packPrivacyNoteFor(packsFast)} '
                           '${l10n.translatePrivacyKeptShown}',
                           style: HaloType.sans(
                             size: 12.5,
@@ -298,7 +294,6 @@ class _TranslationScreenState extends State<TranslationScreen> {
   ];
 
   Future<List<String>?> _pickMine(BuildContext context, TranslateSettings s) {
-    final app = hub.appLang();
     final picked = {...s.mine};
     return showHaloSheet<List<String>>(
       context,
@@ -311,8 +306,7 @@ class _TranslationScreenState extends State<TranslationScreen> {
               _PickRow(
                 label: langName(tag),
                 sub: kLanguageNames[tag] ?? tag,
-                on: tag == app || picked.contains(tag),
-                locked: tag == app,
+                on: picked.contains(tag),
                 onTap: () => set(
                   () => picked.contains(tag)
                       ? picked.remove(tag)
@@ -324,7 +318,7 @@ class _TranslationScreenState extends State<TranslationScreen> {
               label: l10n.commonDone,
               onTap: () => Navigator.pop(ctx, [
                 for (final t in availableLanguages)
-                  if (picked.contains(t) && t != app) t,
+                  if (picked.contains(t)) t,
               ]),
             ),
           ],
@@ -405,8 +399,6 @@ class _PickRow extends StatelessWidget {
   final String label;
   final String? sub;
   final bool on;
-  // the app's own language: always read, never unticked
-  final bool locked;
   final bool round;
   final VoidCallback onTap;
   const _PickRow({
@@ -414,7 +406,6 @@ class _PickRow extends StatelessWidget {
     this.sub,
     required this.on,
     required this.onTap,
-    this.locked = false,
     this.round = false,
   });
 
@@ -428,7 +419,7 @@ class _PickRow extends StatelessWidget {
       button: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
-        onTap: locked ? null : onTap,
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
           child: Row(
@@ -436,9 +427,7 @@ class _PickRow extends StatelessWidget {
               Icon(
                 mark,
                 size: 20,
-                color: on
-                    ? (locked ? HaloColors.text3 : HaloColors.amber)
-                    : HaloColors.text3,
+                color: on ? HaloColors.amber : HaloColors.text3,
               ),
               const SizedBox(width: 12),
               Expanded(

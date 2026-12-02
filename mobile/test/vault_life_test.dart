@@ -39,7 +39,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'desktop/sealed_file_test.dart' show ToyCrypto;
 
-const _h = 'hidden-wreck-tone';
+const _h = 'silent-crane-bell';
 const _v = 'visible-plain-row';
 const _m = 'member-only-one';
 const _r = 'request-from-afar';
@@ -1676,14 +1676,19 @@ void main() {
     final src = [
       'lib/app/database.dart',
       'lib/app/database_photos.dart',
+      'lib/app/database_group_photos.dart',
       'lib/router.dart',
       'lib/heal.dart',
       'lib/restore_undo.dart',
+      // made on first use, beside their messages
+      'lib/format/format_rows.dart',
+      'lib/reactions/replay_rows.dart',
     ].map((f) => File(f).readAsStringSync()).join('\n');
     // a prefixed name is another set of the signal store's tables
     final tables = {
       for (final m in RegExp(
-        r'CREATE (?:VIRTUAL )?TABLE(?: IF NOT EXISTS)? (?:\$\{prefix\})?(\w+)',
+        r'CREATE (?:VIRTUAL )?TABLE(?: IF NOT EXISTS)? '
+        r'(?:\$\{prefix\}|\$schema\.)?(\w+)',
       ).allMatches(src))
         m.group(1)!,
     };

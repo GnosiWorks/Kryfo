@@ -73,6 +73,7 @@ class HaloEngine {
   late final CStrFnDart _nostrPoll;
   late final IdentCounterFnDart _fcPk;
   late final CStrFnDart _txState;
+  late final CStrFnDart _relayRows;
   late final int Function() _torPaused;
   late final CStrFnDart _restartTor;
   late final OneArgFnDart _setMode;
@@ -117,6 +118,7 @@ class HaloEngine {
       'HaloFirstContactPk',
     );
     _txState = _lib.lookupFunction<CStrFn, CStrFnDart>('HaloTransportState');
+    _relayRows = _lib.lookupFunction<CStrFn, CStrFnDart>('HaloRelayRows');
     _torPaused = _lib.lookupFunction<Int32 Function(), int Function()>(
       'HaloTorPaused',
     );
@@ -497,6 +499,19 @@ class HaloEngine {
     }
   }
 
+  // off the private route something needs tor (the files service): on
+  // automatic tor stays off the network there until this is said
+  late final CStrFnDart _wantTor = _lib.lookupFunction<CStrFn, CStrFnDart>(
+    'HaloWantTor',
+  );
+  void wantTor() {
+    try {
+      _take(_wantTor());
+    } on ArgumentError {
+      // an older engine
+    }
+  }
+
   // a check per line of the last lines handed over, as json
   late final CStrFnDart _lineChecks = _lib.lookupFunction<CStrFn, CStrFnDart>(
     'HaloBridgeLineChecks',
@@ -679,6 +694,10 @@ class HaloEngine {
   Future<String> handleClaim(String h, String invite, String bio) =>
       _ffiOnIsolate('HaloHandleClaim', [h, invite, bio], wait: registryWait);
 
+  /// takes back a handle this key let go in the last 30 days
+  Future<String> handleReclaim(String h, String invite, String bio) =>
+      _ffiOnIsolate('HaloHandleReclaim', [h, invite, bio], wait: registryWait);
+
   Future<String> handleRelease(String h) =>
       _ffiOnIsolate('HaloHandleRelease', [h], wait: registryWait);
 
@@ -741,6 +760,17 @@ class HaloEngine {
       return jsonDecode(engineTake(_txState())) as Map<String, dynamic>;
     } catch (_) {
       return const {};
+    }
+  }
+
+  // the relay rows alone, as in transportState()['relays'] without the
+  // catch-ups: the samplers read these every few seconds, and the full
+  // state walks every address
+  List? relayRows() {
+    try {
+      return jsonDecode(engineTake(_relayRows())) as List?;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -813,11 +843,14 @@ class HaloEngine {
     String fcPk,
     String msg,
   ) =>
-      _identFfiOnIsolate('HaloNostrSendHello', ident, [
-        ownerXHex,
-        fcPk,
-        padRumor(msg),
-      ]).timeout(
+      _identFfiOnIsolate(
+        // a hidden chat's person: over tor on every route
+        hiddenSendPeer(ownerXHex)
+            ? 'HaloNostrSendHelloHidden'
+            : 'HaloNostrSendHello',
+        ident,
+        [ownerXHex, fcPk, padRumor(msg)],
+      ).timeout(
         const Duration(seconds: 60),
         onTimeout: () => 'error: relay timeout',
       );
@@ -852,9 +885,10 @@ class HaloEngine {
     final p = arg.toNativeUtf8();
     try {
       final r = engineTake(_addrCaught(ident, p));
+      if (r.startsWith('error')) return r;
       return r == '1' || r == 'p' ? r : '0';
-    } catch (_) {
-      return '0';
+    } catch (e) {
+      return 'error: ${e.runtimeType}';
     } finally {
       malloc.free(p);
     }
@@ -872,6 +906,70 @@ class HaloEngine {
       dlog('engine: send hold not set (${e.runtimeType})');
     }
   }
+
+  // light cover traffic may run (cover_traffic.dart)
+  late final IdentFnDart _coverSet = _lib.lookupFunction<IdentFn, IdentFnDart>(
+    'HaloCoverSet',
+  );
+  void coverSet(bool on) {
+    try {
+      engineTake(_coverSet(on ? 1 : 0));
+    } catch (e) {
+      dlog('engine: cover not set (${e.runtimeType})');
+    }
+  }
+
+  // the app's own gates, the switch aside: the stores' word is asked then
+  late final IdentFnDart _coverGates = _lib
+      .lookupFunction<IdentFn, IdentFnDart>('HaloCoverGates');
+  void coverGates(bool ok) {
+    try {
+      engineTake(_coverGates(ok ? 1 : 0));
+    } catch (e) {
+      dlog('engine: cover gates not set (${e.runtimeType})');
+    }
+  }
+
+  // the everyday side's blocked peers, a json list of keys: never a target
+  late final OneArgFnDart _coverBlocked = _lib
+      .lookupFunction<OneArgFn, OneArgFnDart>('HaloCoverBlocked');
+  void coverBlocked(String peersJson) {
+    final p = peersJson.toNativeUtf8();
+    try {
+      engineTake(_coverBlocked(p));
+    } finally {
+      malloc.free(p);
+    }
+  }
+
+  // a backup was restored: the old install's knock registrations are not
+  // known, so no cover for their month
+  late final CStrFnDart _coverRestored = _lib
+      .lookupFunction<CStrFn, CStrFnDart>('HaloCoverRestored');
+  void coverRestored() {
+    try {
+      engineTake(_coverRestored());
+    } catch (e) {
+      dlog('engine: cover restore not told (${e.runtimeType})');
+    }
+  }
+
+  // a knock mode used before 0.6.4 left no stamp: one now, if none is kept
+  late final CStrFnDart _coverOldKnocks = _lib
+      .lookupFunction<CStrFn, CStrFnDart>('HaloCoverOldKnocks');
+  void coverOldKnocks() {
+    try {
+      engineTake(_coverOldKnocks());
+    } catch (e) {
+      dlog('engine: cover stamp not told (${e.runtimeType})');
+    }
+  }
+
+  // what holds cover back for a while, the app's word aside: "" for nothing
+  late final CStrFnDart _coverHeld = _lib.lookupFunction<CStrFn, CStrFnDart>(
+    'HaloCoverHeld',
+  );
+  String coverHeld() => engineTake(_coverHeld());
 
   // linked devices: device-pair args ("x/their/my") on or off in the
   // engine. off refuses every one, as today
@@ -916,6 +1014,50 @@ class HaloEngine {
       ident,
       [arg, padRumor(b64Cipher)],
     ).timeout(
+      const Duration(seconds: 60),
+      onTimeout: () => 'error: relay timeout',
+    );
+  }
+
+  // a linked computer's sealed last word to its own phone, [arg] as
+  // nostrSendDevice's: the one send the engine lets past its hold, the
+  // first cipher handed and no other (send_hold.go)
+  Future<String> nostrSendLast(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) {
+    if (devPairRefused(ident, arg)) {
+      return Future.value(kDevRefused);
+    }
+    return _identFfiOnIsolate('HaloNostrSendLast', ident, [
+      arg,
+      padRumor(b64Cipher),
+      opener ? 'opener' : '',
+    ]).timeout(
+      const Duration(seconds: 60),
+      onTimeout: () => 'error: relay timeout',
+    );
+  }
+
+  // a linked computer's sealed ask to its own phone while its start check
+  // holds it, [arg] as nostrSendDevice's: a few per process go past the
+  // engine's hold (send_hold.go)
+  Future<String> nostrSendAsk(
+    int ident,
+    String arg,
+    String b64Cipher, {
+    bool opener = false,
+  }) {
+    if (devPairRefused(ident, arg)) {
+      return Future.value(kDevRefused);
+    }
+    return _identFfiOnIsolate('HaloNostrSendAsk', ident, [
+      arg,
+      padRumor(b64Cipher),
+      opener ? 'opener' : '',
+    ]).timeout(
       const Duration(seconds: 60),
       onTimeout: () => 'error: relay timeout',
     );
@@ -994,7 +1136,14 @@ class HaloEngine {
       ident,
       peerXPubHex,
       (pair) =>
-          _fcSendOnIsolate(ident, pair, fcPk, padRumor(b64Cipher)).timeout(
+          _fcSendOnIsolate(
+            ident,
+            pair,
+            fcPk,
+            padRumor(b64Cipher),
+            // a hidden chat's person: over tor on every route
+            hidden: hiddenSendPeer(peerXPubHex),
+          ).timeout(
             const Duration(seconds: 60),
             onTimeout: () => 'error: relay timeout',
           ),
@@ -1026,6 +1175,15 @@ class HaloEngine {
   // a donation is still unconfirmed. off the ui thread, as above.
   Future<String> torGetJson(String url) => _ffiOnIsolate(
     'HaloTorGetJSON',
+    [url],
+    wait: const Duration(seconds: 80),
+    what: 'tor',
+  );
+
+  // someone's @name by url, over tor on every route, on a circuit made for
+  // this read alone
+  Future<String> freshTorGetJson(String url) => _ffiOnIsolate(
+    'HaloFreshTorGetJSON',
     [url],
     wait: const Duration(seconds: 80),
     what: 'tor',
@@ -1177,8 +1335,14 @@ class HaloEngine {
   // check-ins put tor to sleep and wake it, off the ui thread
   Future<String> torStop() => _torCtlOnIsolate('HaloTorStop');
   Future<String> torResume() => _torCtlOnIsolate('HaloTorResume');
-  Future<String> startListenerBg(String dataDir) =>
-      _startListenerOnIsolate(dataDir);
+  // a phone's onion key is handed in from its seal for every start
+  Future<String> startListenerBg(String dataDir) => onDesktop
+      ? _startListenerOnIsolate(dataDir)
+      : startWithSealedOnion(
+          dataDir,
+          EngineOnionHold(_lib),
+          _startListenerOnIsolate,
+        );
   // a linked device's tor is a client with no onion of its own, from here
   // to the end of the process (engine/tor_client.go)
   Future<String> torClientOnly() => _torCtlOnIsolate('HaloTorClientOnly');
@@ -1517,6 +1681,10 @@ class _FirstWaits implements Exception {
   const _FirstWaits();
 }
 
+/// the most a last word's padded cipher may be: the engine's lastWordMost
+/// (send_hold.go), the same number
+const kLastWordMost = 8192;
+
 /// a device pair [arg] the dev gate turns down: one naming a pinned key
 /// that is not my identity [ident]. the dev chat has no devices, but the
 /// developer's own phone and computers pair like anyone's
@@ -1645,12 +1813,13 @@ Future<String> _fcSendOnIsolate(
   int ident,
   String peerXPub,
   String fcPk,
-  String msg,
-) {
+  String msg, {
+  bool hidden = false,
+}) {
   return Isolate.run(() {
     final lib = haloLibrary();
     final fn = lib.lookupFunction<IdentThreeFn, IdentThreeFnDart>(
-      'HaloNostrSendFirstContact',
+      hidden ? 'HaloNostrSendFirstContactHidden' : 'HaloNostrSendFirstContact',
     );
     final a = peerXPub.toNativeUtf8();
     final b = fcPk.toNativeUtf8();
@@ -1783,6 +1952,8 @@ class _EngineKnocks implements KnockEngine {
       engine.knockRegister(itemsJson);
   @override
   Future<String> knockCheck() => engine.knockCheck();
+  @override
+  void coverKnocked() => engine.coverRestored();
 }
 
 Future<String> _ffiOnIsolate(
@@ -1884,6 +2055,20 @@ Future<String> updateGetOnIsolate(String url) {
   return Isolate.run(() {
     final lib = haloLibrary();
     final fn = lib.lookupFunction<OneArgFn, OneArgFnDart>('HaloUpdateGet');
+    final p = url.toNativeUtf8();
+    try {
+      return engineTake(fn(p));
+    } finally {
+      malloc.free(p);
+    }
+  });
+}
+
+// the same on a computer: over tor in private, straight in balanced
+Future<String> pcUpdateGetOnIsolate(String url) {
+  return Isolate.run(() {
+    final lib = haloLibrary();
+    final fn = lib.lookupFunction<OneArgFn, OneArgFnDart>('HaloPcUpdateGet');
     final p = url.toNativeUtf8();
     try {
       return engineTake(fn(p));

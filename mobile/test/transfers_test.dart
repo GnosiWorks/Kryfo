@@ -164,6 +164,41 @@ void main() {
     });
   });
 
+  group('wi-fi as android says it', () {
+    String net(Map<String, Object?> m) => jsonEncode({'on': true, ...m});
+    test('an unmetered wi-fi or cable counts', () {
+      expect(unmeteredDetail(net({'kind': 'wifi', 'metered': false})), isTrue);
+      expect(
+        unmeteredDetail(net({'kind': 'ethernet', 'metered': false})),
+        isTrue,
+      );
+    });
+
+    test('a metered wi-fi, a hotspot android marks so, does not', () {
+      expect(unmeteredDetail(net({'kind': 'wifi', 'metered': true})), isFalse);
+    });
+
+    test('data saver on: nothing counts', () {
+      expect(
+        unmeteredDetail(net({'kind': 'wifi', 'metered': false, 'saver': true})),
+        isFalse,
+      );
+    });
+
+    test('mobile data counts as metered, an unmetered plan too', () {
+      expect(
+        unmeteredDetail(net({'kind': 'cellular', 'metered': false})),
+        isFalse,
+      );
+      expect(unmeteredDetail(jsonEncode({'on': false})), isFalse);
+    });
+
+    test('a word without metered says nothing', () {
+      expect(unmeteredDetail(net({'kind': 'wifi'})), isNull);
+      expect(unmeteredDetail('not json'), isNull);
+    });
+  });
+
   group('a waiting file says', () {
     const mb = 1024 * 1024;
     test('what it waits for', () {
@@ -181,6 +216,21 @@ void main() {
         rule: AutoGet.never,
       );
       expect(fileWaitLine(n, unmetered: false), '4.0 MB · Tap to get it');
+    });
+
+    test('one cut as the phone left wi-fi: how far it got, and that it '
+        'waits for wi-fi', () {
+      const w = FileWait(
+        size: 4 * mb,
+        state: WaitState.asks,
+        rule: AutoGet.wifi,
+        share: 0.25,
+      );
+      expect(
+        fileWaitLine(w, unmetered: false),
+        'Waiting for Wi-Fi · 1.0 MB of 4.0 MB',
+      );
+      expect(fileWaitLine(w, unmetered: true), '4.0 MB · Tap to get it');
     });
 
     test('how far it is', () {
@@ -294,7 +344,12 @@ void main() {
 
   test('under a minute says what is left in every language', () {
     // its "left" word is the one the minutes line has: a shared stem, or
-    // the first sign in a language written without spaces
+    // the first sign in a language written without spaces. a hangul
+    // syllable is a whole syllable, so two of them make a stem
+    final hangul = RegExp(r'^[\uAC00-\uD7A3]{2,}$');
+    bool stemmed(String w) =>
+        !w.contains('{') && (w.length >= 4 || hangul.hasMatch(w));
+    String stem(String w) => w.length >= 4 ? w.substring(0, 4) : w;
     for (final f in Directory('lib/l10n').listSync()) {
       final name = f.path.split(Platform.pathSeparator).last;
       if (!name.startsWith('app_') || !name.endsWith('.arb')) continue;
@@ -303,12 +358,12 @@ void main() {
       final mins = j['transferLeftMinutes'] as String;
       final stems = {
         for (final w in mins.split(RegExp(r'\s+')))
-          if (w.length >= 4 && !w.contains('{')) w.substring(0, 4),
+          if (stemmed(w)) stem(w),
       };
       final shares = soon.contains(' ')
           ? soon
                 .split(RegExp(r'\s+'))
-                .any((w) => w.length >= 4 && stems.contains(w.substring(0, 4)))
+                .any((w) => stemmed(w) && stems.contains(stem(w)))
           : soon[0] == mins[0];
       expect(shares, isTrue, reason: '$name: "$soon" beside "$mins"');
     }

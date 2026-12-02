@@ -225,11 +225,17 @@ class BridgeStatus {
   final String snowflake;
   final String errorCode;
   final bool askConsent;
+  // tor connected, the tor project asked for fresh webtunnel lines (the
+  // engine's refreshing)
+  final bool refreshing;
   // tor runs on bridge lines now, in any phase (the engine's on_bridge)
   final bool onBridge;
   // a tor vpn such as orbot seems to carry the network: automatic starts
   // on a bridge (the engine's tor_vpn)
   final bool torVpn;
+  // nothing gets through and the phone's date or time is why (the
+  // engine's clock_wrong)
+  final bool clockWrong;
 
   const BridgeStatus({
     this.mode = '',
@@ -246,8 +252,10 @@ class BridgeStatus {
     this.snowflake = '',
     this.errorCode = '',
     this.askConsent = false,
+    this.refreshing = false,
     this.onBridge = false,
     this.torVpn = false,
+    this.clockWrong = false,
   });
 
   /// before the engine has said anything
@@ -275,8 +283,10 @@ class BridgeStatus {
         snowflake: s('snowflake'),
         errorCode: s('error_code'),
         askConsent: b('ask_consent'),
+        refreshing: b('refreshing'),
         onBridge: b('on_bridge'),
         torVpn: b('tor_vpn'),
+        clockWrong: b('clock_wrong'),
       );
     } catch (_) {
       return none;
@@ -305,8 +315,10 @@ class BridgeStatus {
     snowflake: snowflake,
     errorCode: errorCode,
     askConsent: askConsent,
+    refreshing: refreshing,
     onBridge: onBridge,
     torVpn: torVpn,
+    clockWrong: clockWrong,
   );
 
   /// automatic is past the usual way: tor looked blocked or a disguise is
@@ -341,8 +353,10 @@ class BridgeStatus {
       other.snowflake == snowflake &&
       other.errorCode == errorCode &&
       other.askConsent == askConsent &&
+      other.refreshing == refreshing &&
       other.onBridge == onBridge &&
-      other.torVpn == torVpn;
+      other.torVpn == torVpn &&
+      other.clockWrong == clockWrong;
 
   @override
   int get hashCode => Object.hash(
@@ -358,8 +372,10 @@ class BridgeStatus {
     snowflake,
     errorCode,
     askConsent,
+    refreshing,
     onBridge,
     torVpn,
+    clockWrong,
   );
 }
 
@@ -422,6 +438,15 @@ BridgeLine bridgeStatusLine(
   bool decoy = false,
   String consent = 'no',
 }) {
+  // no bridge and no other mode gets past a wrong clock
+  if (s.clockWrong) {
+    return BridgeLine(
+      head: l10n.bridgesClockWrongShown,
+      detail: l10n.bridgesClockWrongFixShown,
+      detailKind: 'clock',
+      tone: BridgeTone.rose,
+    );
+  }
   if (decoy) {
     // the engine says connected, trying or offline in a decoy
     if (const {
@@ -502,6 +527,15 @@ BridgeLine bridgeStatusLine(
   }
   if (s.phase == 'connected' && s.canSend) {
     final bridge = s.method.isNotEmpty && s.method != 'direct';
+    // in, and fresh webtunnel lines on their way for next time
+    if (s.refreshing) {
+      return BridgeLine(
+        head: l10n.bridgesConnected,
+        detail: l10n.bridgesAskingForAFreshBridge,
+        detailKind: 'fresh',
+        tone: BridgeTone.green,
+      );
+    }
     return BridgeLine(
       head: l10n.bridgesConnected,
       detail: bridge ? l10n.bridgesThroughABridge : l10n.bridgesStraightToTor,

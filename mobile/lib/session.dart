@@ -270,6 +270,11 @@ class Session {
     _ownTell(d, 'clear', (id: peerId, group: false), {'t': _now()});
   }
 
+  /// a clear for both of [peerId]'s chat taken on [d]: my devices clear
+  /// theirs up to [t], not up to now
+  void tellClearUpTo(HaloDb d, String peerId, int t) =>
+      _ownTell(d, 'clear', (id: peerId, group: false), {'t': t});
+
   Future<void> clearKeyChanged(String haloId) =>
       _ofPeer(haloId).clearKeyChanged(haloId);
   Future<void> clearUnread(String peerId) async {
@@ -387,6 +392,8 @@ class Session {
   Future<bool> keyChanged(String haloId) => _ofPeer(haloId).keyChanged(haloId);
   Future<List<Map<String, Object?>>> mediaFor(String peerId) =>
       _ofPeer(peerId).mediaFor(peerId);
+  Future<List<Map<String, Object?>>> groupMediaFor(String groupId) =>
+      _ofGroup(groupId).groupMediaFor(groupId);
   Future<List<Map<String, Object?>>> messagesAfter(
     String peerId,
     int afterRowid,
@@ -440,6 +447,9 @@ class Session {
       _ofPeer(haloId).setKeyChanged(haloId, changed);
   Future<void> setMuted(String haloId, bool muted) =>
       _ofPeer(haloId).setMuted(haloId, muted);
+  Future<void> setContactHandle(String haloId, String? handle) =>
+      _ofPeer(haloId).setContactHandle(haloId, handle);
+
   Future<void> setNickname(String haloId, String? name) =>
       _ofPeer(haloId).setNickname(haloId, name);
   Future<void> setNote(String haloId, String note) =>
@@ -806,6 +816,7 @@ class Session {
     uid,
     group: groupId,
   )).closePollRow(uid, spec, finals, groupId);
+
   /// a file that came in, its downloaded copy shredded to free the space:
   /// the message stays, with no file
   Future<void> removeDownload(String msgUid) async {
@@ -874,6 +885,9 @@ class Session {
   // an unsend's message is gone already: its chat's container keeps it
   Future<void> queueUnsend(String msgUid, String peerId) =>
       _ofPeer(peerId).queueFrame(msgUid, kFrameUnsend, peerId, '');
+  // a clear for both, made at [at]: every copy of it says that time
+  Future<void> queueClear(String id, String peerId, String theirs, int at) =>
+      _ofPeer(peerId).queueClear(id, peerId, theirs, at);
   Future<void> queueReaction(
     String msgUid,
     String peerId,
@@ -1029,6 +1043,10 @@ class Session {
     if (vault == null) return primary.pendingRequestCount();
     return (await requestsInbox()).length;
   }
+
+  // checked @names are only ever asked for the everyday database's
+  // requests, never a vault's
+  Future<Map<String, String>> requestHandles() => primary.requestHandles();
 
   // the requests as their screen lists them: no support chats
   Future<List<Map<String, Object?>>> requestsInbox() async {

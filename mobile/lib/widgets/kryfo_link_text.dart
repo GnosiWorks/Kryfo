@@ -13,6 +13,7 @@ import '../lock_guard.dart';
 import '../main.dart'
     show
         LinkKin,
+        addsHere,
         appState,
         handleHaloUri,
         linkKinOf,
@@ -150,8 +151,11 @@ Future<String?> takeOutsideLink(
   }
   final g = guard ?? lockGuard;
   if (g.isLocked()) return null;
-  // invites and rooms are the phone's: a linked device takes neither
-  if (linkedRole) return l10n.linkedLinkOnPhone;
+  // rooms are the phone's: a linked device takes none. an invite it hands
+  // to its phone, once the phone said it adds for it
+  if (linkedRole && (room != null || !addsHere)) {
+    return l10n.linkedLinkOnPhone;
+  }
   final bool ok;
   var moves = false;
   if (room != null) {
@@ -257,6 +261,8 @@ Future<String?> takeOwnLink(
   final link = firstKryfoLink(raw.trim());
   final room = link == null ? null : RoomLink.parse(link);
   if (room == null) return act(raw);
+  // a room is joined on the phone a device is linked to
+  if (linkedRole) return l10n.linkedLinkOnPhone;
   final g = guard ?? lockGuard;
   if (g.isLocked()) return null;
   final (ok, moves) = await _roomGoes(context, room, g, here, movable);

@@ -15,12 +15,14 @@ import 'catalog.dart';
 import 'downloads.dart';
 import 'hub.dart';
 import 'lang_names.dart';
+import 'pack_words.dart';
 import 'translator.dart';
 
 String failLine(DlFail? f) => switch (f) {
   DlFail.noTor => l10n.translateFailNoTor,
   DlFail.badFile => l10n.translateFailBadFile,
   DlFail.noEngine => l10n.translateFailNoEngineShown,
+  DlFail.noSpace => l10n.commonPhoneFullShown,
   _ => l10n.translateFailNetwork,
 };
 
@@ -173,10 +175,11 @@ class _Controls extends StatelessWidget {
           Text(
             finishing
                 ? l10n.translateFinishing
-                : l10n.translateProgress(
-                    packSize(s.done),
-                    packSize(s.total > 0 ? s.total : this.size),
-                  ),
+                : packNoteLine(s) ??
+                      l10n.translateProgress(
+                        packSize(s.done),
+                        packSize(s.total > 0 ? s.total : this.size),
+                      ),
             key: const ValueKey('pack-progress'),
             style: HaloType.mono(size: 11, color: HaloColors.text),
           ),
@@ -295,19 +298,13 @@ Future<void> showPackSheet(
 
 // what the packs are, by language, and their size together
 String _packLine(List<LangBundle> packs) {
+  final fast = packsFast;
   final langs = [
     ...{for (final b in packs) ...b.langs},
   ];
   final size = packSize(packs.fold(0, (n, b) => n + b.gz));
   if (langs.length >= 2) {
-    return l10n.translatePackLineTwoShown(
-      langName(langs[0]),
-      langName(langs[1]),
-      size,
-    );
+    return packLineTwoFor(fast, langName(langs[0]), langName(langs[1]), size);
   }
-  return l10n.translatePackLineShown(
-    langName(langs.isEmpty ? '' : langs.first),
-    size,
-  );
+  return packLineFor(fast, langName(langs.isEmpty ? '' : langs.first), size);
 }

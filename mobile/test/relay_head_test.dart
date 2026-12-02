@@ -27,7 +27,9 @@ import 'package:kryfo/session.dart';
 import 'package:kryfo/signal_session.dart';
 import 'package:kryfo/stickers/sticker_pack.dart' show StickerLibrary;
 import 'package:kryfo/theme.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
 import 'package:kryfo/widgets/motion.dart' show TorStatus;
+import 'hand_find.dart';
 import 'signal_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -54,7 +56,7 @@ Color? _textColour(WidgetTester t, String mode) =>
     t.widget<Text>(find.text(_line(mode))).style?.color;
 
 Color? _lockColour(WidgetTester t) =>
-    t.widget<Icon>(find.byIcon(Icons.lock_outline)).color;
+    t.widget<HandIcon>(findHand(Hand.lock)).color;
 
 Future<void> _settle(WidgetTester t) async {
   for (var i = 0; i < 6; i++) {

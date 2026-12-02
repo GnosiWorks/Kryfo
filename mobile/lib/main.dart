@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import 'dart:async';
+import 'accept_wait.dart' show noteAcceptWait;
 import 'device_sessions.dart' show DeviceSessions, kOwnDevices;
 import 'devices/device_receive.dart';
 import 'devices/device_send.dart';
@@ -21,6 +22,7 @@ import 'devices/history_open.dart' show endHistoryCopies;
 import 'devices/link_calls.dart' show EngineLinkCalls;
 import 'devices/link_flow.dart';
 import 'devices/own_answer.dart';
+import 'devices/own_ask.dart';
 import 'devices/own_device_store.dart';
 import 'devices/own_gone.dart';
 import 'devices/own_sync.dart';
@@ -33,26 +35,31 @@ import 'photo_blur.dart' show makeBlurSoon;
 import 'picture_lock.dart' show capPictureCache, lockStep;
 import 'secure_store.dart';
 import 'share_targets.dart' show shareTargets;
+import 'desktop/desk_catch_up.dart';
 import 'desktop/desk_frames.dart' show deskRunApp;
 import 'desktop/desktop_trace.dart' as desk_trace;
 import 'desktop/desktop_mode.dart'
     show
+        blockAiDefaultHere,
         computerLock,
         containerClosed,
         containerOpened,
         containerSettled,
         keepComputerDecoyNote,
         kComputerDecoyNote,
+        deskQuitting,
         onDesktop,
         shotsHonouredHere,
         startEngineIn,
         takeDeskLaunchLink,
         withNativeFiles;
 import 'store.dart' show kPlayBuild, playBuild;
-import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush;
+import 'wide/wide_pane.dart' show chatNavigator, chatPush, deskPush, widePane;
+import 'widgets/covered_rebuild.dart';
 import 'widgets/boot_failed.dart';
 import 'widgets/ease_size.dart';
 import 'widgets/fade_over.dart';
+import 'widgets/once_told.dart' show OnceTold, kBackupTipTold;
 import 'widgets/tor_boot_splash.dart';
 import 'widgets/tor_wait_line.dart';
 import 'widgets/theme_refresh.dart';
@@ -65,7 +72,10 @@ import 'dart:ffi';
 import 'dart:io';
 import 'clean_media.dart' show kSaveCopies;
 import 'conn_check.dart' show connTrail;
+import 'onion_seal.dart'
+    show EngineOnionHold, dropSealedOnion, startWithSealedOnion;
 import 'shred.dart';
+import 'soak_log.dart';
 import 'heal.dart';
 import 'identities.dart';
 import 'invites.dart';
@@ -77,12 +87,21 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
-import 'image_strip.dart' show cleanSavedPhoto, photoToSendOffUi;
+import 'image_strip.dart'
+    show cleanSavedPhoto, photoToSendOffUi, pictureExt, pictureKind;
+import 'picture_gate.dart' show kindMayDecode, pictureHeadOf;
 import 'package:path_provider/path_provider.dart';
 import 'notifications.dart';
-import 'orientation.dart' show appOrientations;
+import 'orientation.dart' show OrientationAsk, askAppOrientations, tabletsTurn;
 import 'backup.dart'
-    show backupRunning, identityReplaced, restoreRunning, sweepBackupLeftovers;
+    show
+        backupRunning,
+        identityReplaced,
+        finishHeldRestores,
+        heldRestoresBeforeOpen,
+        outOfSpace,
+        restoreRunning,
+        sweepBackupLeftovers;
 import 'picked.dart'
     show dropPickerCopies, sweepFilePickerCopies, sweepPickerLeftovers;
 import 'package:qr_flutter/qr_flutter.dart';
@@ -92,17 +111,20 @@ import 'phone_seal.dart' show fileKeyOf, openPhoneSeal;
 import 'theme.dart';
 import 'wipe.dart';
 import 'group_end.dart';
+import 'group_photo.dart';
 import 'group_shots.dart';
 import 'group_media_send.dart';
 import 'media_names.dart' show mediaNamesAtOpen;
 import 'media_progress.dart';
 import 'media_trace.dart' show traceCode;
 import 'transfers.dart';
+import 'translate/downloads.dart' show ModelDownloads;
 import 'transfer_note.dart';
 import 'media_send.dart';
 import 'msg_order.dart';
 import 'send_order.dart';
 import 'media_resend.dart';
+import 'cover_traffic.dart';
 import 'delivery_mode.dart';
 import 'bridge_mode.dart';
 import 'screens/bridges_screen.dart' show BridgesScreen;
@@ -152,7 +174,14 @@ import 'screens/modes_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/my_kryfo_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'share_offline/desk/desk_screens.dart' show openDeskShare;
+import 'share_offline/share_pick_screen.dart'
+    show openShareKryfo, shareReady, warmSharePack;
+import 'share_offline/receiver_check_screen.dart'
+    show ReceiverCheck, ReceiverCheckScreen, decideReceiverCheck, receiverCheck;
 import 'contact_card.dart' show sweepCardLeftovers;
+import 'contact_name.dart' show contactHandles;
+import 'old_display_name.dart' show dropOldDisplayName;
 import 'container.dart';
 import 'lock_state.dart';
 import 'app_shell.dart';
@@ -162,7 +191,6 @@ import 'lock_layer.dart';
 import 'screens/lock_screen.dart';
 import 'screens/lock_setup_screen.dart';
 import 'screens/moved_screen.dart';
-import 'screens/link_check_screen.dart';
 import 'screens/unlinked_screen.dart';
 import 'screens/restore_screen.dart' show RestoreScreen;
 import 'pin_gate.dart';
@@ -176,9 +204,13 @@ import 'rooms.dart';
 import 'outbox.dart';
 import 'supporter.dart';
 import 'chat_shots.dart';
+import 'clear_chat.dart';
 import 'message_envelope.dart';
+import 'request_name.dart';
 import 'polls.dart';
+import 'file_kind.dart' show extOf, nameSaysPicture;
 import 'open_file.dart' show nameSaysVideo, shareGoesWithLock;
+import 'files_index.dart';
 import 'search.dart';
 import 'search_bench.dart';
 import 'session.dart';
@@ -188,6 +220,15 @@ import 'voice_choice.dart';
 import 'zip_glance.dart' show zipGlanced, zipGlanceOf;
 import 'voice_format.dart';
 import 'file_drop.dart';
+import 'drop_seal_open.dart'
+    show
+        HeldBadChunk,
+        HeldIn,
+        HeldNotTheFile,
+        HeldNotWritten,
+        kDropSealed,
+        openHeldInto;
+import 'share_offline/app_file.dart';
 import 'tools/tools_bridge.dart' show ToolsBridge;
 import 'devchat/dev_chat.dart';
 import 'devchat/dev_frame.dart' show DevSelf, devInFrame;
@@ -200,6 +241,7 @@ import 'stickers/sticker_pack.dart' show StickerLibrary;
 import 'stickers/sticker_wire.dart' show StickerWire, stickerText;
 import 'widgets/in_app_banner.dart';
 import 'widgets/motion.dart';
+import 'widgets/text_ground.dart' show AppTextGround;
 import 'pair_flow.dart';
 import 'widgets/kryfo_link_text.dart'
     show addScanned, askTakeNameSheet, takeOutsideLink, takeOwnLink;
@@ -221,6 +263,10 @@ import 'mentions.dart';
 import 'gifs/gif_source.dart' show sweepGifParts;
 import 'notes_export.dart' show dropNotesExports, sweepNotesExports;
 import 'handle_lookup.dart';
+import 'find_name.dart' show exactByUrl, lookupExact;
+import 'screens/find_name_sheet.dart' show FindNameSheet;
+import 'handle_search.dart'
+    show PeopleError, PublicHandle, kRegistryNotReached, peoplePostForTest;
 import 'invite_share.dart' show kryfoInviteOf;
 import 'handle_repoint.dart';
 import 'widgets/sheet_handle.dart';
@@ -236,8 +282,15 @@ import 'l10n/app_locale.dart';
 import 'native_libs.dart';
 import 'widgets/shift_tap_guard.dart';
 import 'wire_pad.dart';
+import 'twin_triggers.dart';
 import 'typing.dart';
+import 'caps_ask.dart';
 import 'profile_photo.dart';
+import 'my_name.dart';
+import 'reactions/react_hooks.dart';
+import 'format/format_store.dart' show hookFormatWire;
+import 'format/format_rows.dart' show maskSpoilerRows;
+import 'format/format_spans.dart' show formatKey, formatChatOf, maskSpoilers;
 
 part 'app/arrivals.dart';
 part 'app/boot.dart';
@@ -247,6 +300,7 @@ part 'app/database_chat_settings.dart';
 part 'app/database_contacts.dart';
 part 'app/database_deletes.dart';
 part 'app/database_drafts.dart';
+part 'app/database_files.dart';
 part 'app/database_group_shots.dart';
 part 'app/database_first_contact.dart';
 part 'app/database_group_owed.dart';
@@ -255,14 +309,19 @@ part 'app/database_media.dart';
 part 'app/database_messages.dart';
 part 'app/database_notifications.dart';
 part 'app/database_outbox.dart';
+part 'app/database_own_words.dart';
 part 'app/database_photos.dart';
+part 'app/database_names.dart';
+part 'app/database_group_photos.dart';
 part 'app/database_polls.dart';
 part 'app/database_rooms.dart';
 part 'app/database_search.dart';
 part 'app/dev_screen.dart';
 part 'app/devices_answer_app.dart';
+part 'app/devices_ask_app.dart';
 part 'app/devices_app.dart';
 part 'app/devices_check_app.dart';
+part 'app/devices_group_photo_app.dart';
 part 'app/devices_inbox_app.dart';
 part 'app/devices_own_app.dart';
 part 'app/devices_receive_app.dart';
@@ -291,8 +350,10 @@ part 'app/door.dart';
 part 'app/state.dart';
 part 'app/state_arrivals.dart';
 part 'app/state_bench.dart';
+part 'app/state_soak.dart';
 part 'app/state_boot.dart';
 part 'app/state_bridges.dart';
+part 'app/state_clear.dart';
 part 'app/state_contacts.dart';
 part 'app/state_delivery.dart';
 part 'app/state_devchat.dart';
@@ -305,6 +366,8 @@ part 'app/state_messages.dart';
 part 'app/state_outbox.dart';
 part 'app/state_pairing.dart';
 part 'app/state_photos.dart';
+part 'app/state_names.dart';
+part 'app/state_group_photos.dart';
 part 'app/state_prefs.dart';
 part 'app/state_profile.dart';
 part 'app/state_receive.dart';
@@ -349,6 +412,8 @@ void main() async {
   bannerOpens = (chat) =>
       lockGuard.afterUnlock(() => openNotifChat(chat, null), key: 'chat:$chat');
   haloClearBanner = clearInAppBanner;
+  // a message's formatting rides its retries too
+  hookFormatWire();
   // an unlock opens its session under the lock screen, before it lifts
   lockState.onOutcome = appState.sessionFor;
   lockState.sessionsReady = appState.containersReady;
@@ -357,13 +422,25 @@ void main() async {
   // what a hidden chat or the decoy shares goes with the next lock
   shareGoesWithLock = () => sessionQuiet || session.vault != null;
   clipGoesWithLock = () => sessionQuiet || session.vault != null;
+  // a restore cut short is finished before the lock reads its table, the
+  // leftovers go or a database opens. one that fails stops those instead:
+  // the lock and the start try it again
+  lockState.settleFirst = finishHeldRestores;
+  try {
+    await finishHeldRestores();
+  } catch (e) {
+    dlog('launch: a restore not finished (${e.runtimeType})');
+  }
   unawaited(_sweepNotesAtLaunch());
   unawaited(_sweepPlaintextLeftovers());
   // what a backup or a restore cut short left, before either can run again
   unawaited(sweepBackupLeftovers());
-  // not awaited: this is a platform call, and with no activity attached it
-  // never answers
-  unawaited(SystemChrome.setPreferredOrientations(appOrientations));
+  // a phone stays upright, a tablet turns: asked once the screen has a size,
+  // and again when it changes (a fold). not awaited: with no activity
+  // attached the call never answers
+  tabletsTurn = Platform.isAndroid && !onDesktop;
+  askAppOrientations();
+  WidgetsBinding.instance.addObserver(const OrientationAsk());
   // drawn under the bars on android 10 to 14 too, as 15 and later force.
   // older versions ignore it. android keeps this on the screen, which the
   // engine outlives: asked before one was attached, or of one since
@@ -393,6 +470,8 @@ void main() async {
   });
   // debug and profile builds: the reliability harness's sender (state_bench)
   benchListen();
+  // and the 48 h test's autopilot, only with its file there (state_soak)
+  if (!kReleaseMode) unawaited(soakStart());
   // the language, before anything says a word: the first frame, or a
   // notification from a process the job started
   await loadAppLocale();
@@ -479,7 +558,9 @@ class HaloApp extends StatelessWidget {
             locale: l10nLocale,
             face: face,
             faceLabel: label,
-            lock: (navigator) => _LockGate(child: navigator),
+            // the house text style under every entry and raw route too
+            lock: (navigator) =>
+                _LockGate(child: AppTextGround(child: navigator)),
             home: _LocaleScope(child: _OnboardingGate(child: RootShell())),
           ),
         ),

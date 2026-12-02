@@ -320,7 +320,9 @@ class FfiPinEngine implements PinEngine {
   }
 
   @override
-  Future<Map<String, dynamic>> calibrate() => Isolate.run(() {
+  Future<Map<String, dynamic>> calibrate() => _calibrate();
+
+  static Future<Map<String, dynamic>> _calibrate() => Isolate.run(() {
     final fn = _lib()
         .lookupFunction<Pointer<Utf8> Function(), Pointer<Utf8> Function()>(
           'HaloPinCalibrate',
@@ -329,7 +331,9 @@ class FfiPinEngine implements PinEngine {
   });
 
   @override
-  Future<String> newTable(int logN) => Isolate.run(() {
+  Future<String> newTable(int logN) => _newTable(logN);
+
+  static Future<String> _newTable(int logN) => Isolate.run(() {
     final fn = _lib()
         .lookupFunction<
           Pointer<Utf8> Function(Int32),
@@ -427,39 +431,47 @@ class FfiPinEngine implements PinEngine {
     final b = await _begin(pin, table, legacy);
     final h = b['h'] as String, x = b['x'] as String;
     final m = await _signed(mac, x);
-    return Isolate.run(() {
-      final fn = _lib()
-          .lookupFunction<
-            Pointer<Utf8> Function(
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-            ),
-            Pointer<Utf8> Function(
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-            )
-          >('HaloPinFinish');
-      final ch = h.toNativeUtf8(), cm = m.toNativeUtf8();
-      final t = table.toNativeUtf8(),
-          l = legacy.toNativeUtf8(),
-          k = key.toNativeUtf8();
-      try {
-        return _json(_err(_take(fn(ch, cm, t, l, k))));
-      } finally {
-        calloc.free(ch);
-        _wipeFree(cm);
-        calloc.free(t);
-        calloc.free(l);
-        calloc.free(k);
-      }
-    });
+    return _checkFinish(h, m, table, legacy, key);
   }
+
+  static Future<Map<String, dynamic>> _checkFinish(
+    String h,
+    String m,
+    String table,
+    String legacy,
+    String key,
+  ) => Isolate.run(() {
+    final fn = _lib()
+        .lookupFunction<
+          Pointer<Utf8> Function(
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+          ),
+          Pointer<Utf8> Function(
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+          )
+        >('HaloPinFinish');
+    final ch = h.toNativeUtf8(), cm = m.toNativeUtf8();
+    final t = table.toNativeUtf8(),
+        l = legacy.toNativeUtf8(),
+        k = key.toNativeUtf8();
+    try {
+      return _json(_err(_take(fn(ch, cm, t, l, k))));
+    } finally {
+      calloc.free(ch);
+      _wipeFree(cm);
+      calloc.free(t);
+      calloc.free(l);
+      calloc.free(k);
+    }
+  });
 
   @override
   Future<Map<String, dynamic>> setup(
@@ -476,46 +488,57 @@ class FfiPinEngine implements PinEngine {
     final b = await _begin(pin, table, legacy);
     final h = b['h'] as String, x = b['x'] as String;
     final m = await _signed(mac, x);
-    return Isolate.run(() {
-      final fn = _lib()
-          .lookupFunction<
-            Pointer<Utf8> Function(
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Int32,
-              Int32,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-            ),
-            Pointer<Utf8> Function(
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              int,
-              int,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-            )
-          >('HaloPinSetupFinish');
-      final ch = h.toNativeUtf8(), cm = m.toNativeUtf8();
-      final t = table.toNativeUtf8(), k = key.toNativeUtf8();
-      final c = container.toNativeUtf8(), w = wrapPlain.toNativeUtf8();
-      try {
-        return _json(_err(_take(fn(ch, cm, t, k, index, kind, c, w))));
-      } finally {
-        calloc.free(ch);
-        _wipeFree(cm);
-        calloc.free(t);
-        calloc.free(k);
-        calloc.free(c);
-        // the key's bytes go the way the pin's do
-        _wipeFree(w);
-      }
-    });
+    return _setupFinish(h, m, table, key, index, kind, container, wrapPlain);
   }
+
+  static Future<Map<String, dynamic>> _setupFinish(
+    String h,
+    String m,
+    String table,
+    String key,
+    int index,
+    int kind,
+    String container,
+    String wrapPlain,
+  ) => Isolate.run(() {
+    final fn = _lib()
+        .lookupFunction<
+          Pointer<Utf8> Function(
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Int32,
+            Int32,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+          ),
+          Pointer<Utf8> Function(
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            int,
+            int,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+          )
+        >('HaloPinSetupFinish');
+    final ch = h.toNativeUtf8(), cm = m.toNativeUtf8();
+    final t = table.toNativeUtf8(), k = key.toNativeUtf8();
+    final c = container.toNativeUtf8(), w = wrapPlain.toNativeUtf8();
+    try {
+      return _json(_err(_take(fn(ch, cm, t, k, index, kind, c, w))));
+    } finally {
+      calloc.free(ch);
+      _wipeFree(cm);
+      calloc.free(t);
+      calloc.free(k);
+      calloc.free(c);
+      // the key's bytes go the way the pin's do
+      _wipeFree(w);
+    }
+  });
 
   // two scrypt runs and two pin key calls, whatever was typed
   @override
@@ -539,46 +562,58 @@ class FfiPinEngine implements PinEngine {
     final ho = bo['h'] as String, hn = bn['h'] as String;
     final mo = await _signed(mac, bo['x'] as String);
     final mn = await _signed(mac, bn['x'] as String);
-    return Isolate.run(() {
-      final fn = _lib()
-          .lookupFunction<
-            Pointer<Utf8> Function(
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Int32,
-            ),
-            Pointer<Utf8> Function(
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              Pointer<Utf8>,
-              int,
-            )
-          >('HaloPinRewrapFinish');
-      final cho = ho.toNativeUtf8(), cmo = mo.toNativeUtf8();
-      final chn = hn.toNativeUtf8(), cmn = mn.toNativeUtf8();
-      final t = table.toNativeUtf8(), k = key.toNativeUtf8();
-      try {
-        return _json(_err(_take(fn(cho, cmo, chn, cmn, t, k, index))));
-      } finally {
-        calloc.free(cho);
-        _wipeFree(cmo);
-        calloc.free(chn);
-        _wipeFree(cmn);
-        calloc.free(t);
-        calloc.free(k);
-      }
-    });
+    return _rewrapFinish(ho, mo, hn, mn, table, key, index);
   }
 
+  static Future<Map<String, dynamic>> _rewrapFinish(
+    String ho,
+    String mo,
+    String hn,
+    String mn,
+    String table,
+    String key,
+    int index,
+  ) => Isolate.run(() {
+    final fn = _lib()
+        .lookupFunction<
+          Pointer<Utf8> Function(
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Int32,
+          ),
+          Pointer<Utf8> Function(
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            Pointer<Utf8>,
+            int,
+          )
+        >('HaloPinRewrapFinish');
+    final cho = ho.toNativeUtf8(), cmo = mo.toNativeUtf8();
+    final chn = hn.toNativeUtf8(), cmn = mn.toNativeUtf8();
+    final t = table.toNativeUtf8(), k = key.toNativeUtf8();
+    try {
+      return _json(_err(_take(fn(cho, cmo, chn, cmn, t, k, index))));
+    } finally {
+      calloc.free(cho);
+      _wipeFree(cmo);
+      calloc.free(chn);
+      _wipeFree(cmn);
+      calloc.free(t);
+      calloc.free(k);
+    }
+  });
+
   @override
-  Future<String> upgrade(String table) => Isolate.run(() {
+  Future<String> upgrade(String table) => _upgrade(table);
+
+  static Future<String> _upgrade(String table) => Isolate.run(() {
     final fn = _lib()
         .lookupFunction<
           Pointer<Utf8> Function(Pointer<Utf8>),
@@ -595,7 +630,9 @@ class FfiPinEngine implements PinEngine {
   });
 
   @override
-  Future<String> clear(String table, int index) => Isolate.run(() {
+  Future<String> clear(String table, int index) => _clear(table, index);
+
+  static Future<String> _clear(String table, int index) => Isolate.run(() {
     final fn = _lib()
         .lookupFunction<
           Pointer<Utf8> Function(Pointer<Utf8>, Int32),
@@ -683,9 +720,10 @@ class LockCounters {
   );
 
   // after a reboot the uptime clock starts from zero: the whole hold starts
-  // again from the first check that sees the new boot
+  // again from the first check that sees the new boot, or that sees the
+  // clock behind where the hold began (a computer has no boot count)
   LockCounters rebased(int uptime, int boot) {
-    if (holdLen <= 0 || boot == holdBoot) return this;
+    if (holdLen <= 0 || (boot == holdBoot && uptime >= holdStart)) return this;
     return _with(holdStart: uptime, holdBoot: boot);
   }
 
@@ -806,6 +844,10 @@ class LockState extends ChangeNotifier {
   // a pick that will not be handed over: the copies the pickers left in the
   // cache go now rather than at the next start
   Future<void> Function()? picksDropped;
+  // what must be done before the table is read: a restore cut short
+  // finishes first, its old hidden chats entry gone. a failure reads as
+  // storage that would not answer, and the load is tried again
+  Future<void> Function()? settleFirst;
   // the fingerprint key is gone or was invalidated by a new finger: no
   // finger opens kryfo until the pin has been typed once
   bool _bioStale = false;
@@ -1086,6 +1128,7 @@ class LockState extends ChangeNotifier {
 
   Future<void> load() async {
     try {
+      await settleFirst?.call();
       _enabled = (await _store.read(_kEnabled)) == 'true';
       _biometric = (await _store.read(_kBio)) == 'true';
       _decoyListed = (await _store.read(kListedContainers) ?? '')
@@ -2070,7 +2113,15 @@ class LockState extends ChangeNotifier {
     if (c.answered) base = base.answered();
     final kind = (r['k'] as num?)?.toInt() ?? 0;
     if (kind == PinKind.wipe || r['lw'] == true) return PinResult.panic;
-    if (base.holdLeft(uptime, boot) > 0) return PinResult.throttled;
+    if (base.holdLeft(uptime, boot) > 0) {
+      // a hold started again after a reboot is kept, as the lock screen does
+      if (base.encode() != _counters.encode()) {
+        _counters = base;
+        await _store.write(_kState, _counters.encode());
+        await _refreshHoldForScreen();
+      }
+      return PinResult.throttled;
+    }
     final primary = _inDecoy
         ? kind == PinKind.decoy
         : kind == PinKind.everyday || r['la'] == true;
@@ -2095,10 +2146,17 @@ class LockState extends ChangeNotifier {
       notifyListeners();
       return PinResult.invalid;
     }
-    // the pin key answered: its run of unanswered checks is cleared here too
-    if (base.unavail != _counters.unavail) {
-      _counters = base;
+    // taken: the counters go as the same pin on the lock screen leaves
+    // them, which whoever typed it could get by locking and unlocking. the
+    // decoy's pin keeps the budget. without this the one set each flow makes
+    // added up across flows until the pad held, with no wrong pin typed
+    final taken = _inDecoy
+        ? LockCounters(budget: base.budget, quiet: true)
+        : const LockCounters();
+    if (taken.encode() != _counters.encode()) {
+      _counters = taken;
       await _store.write(_kState, _counters.encode());
+      await _refreshHoldForScreen();
     }
     // taken: the pin moves under the pin key. a pin this flow does not take
     // moves nothing, so a miss here never writes more than any other miss
@@ -2190,6 +2248,16 @@ class LockState extends ChangeNotifier {
     final slot = of == null ? _vaultSlot : _slotOf(of);
     await _clearSlots([slot]);
   }
+
+  // the same from the stored table, for a start that finishes a restore
+  // before this has read it. a table from before vaults has no entry
+  Future<void> clearVaultStored(HaloContainer of) => _tableOp(() async {
+    final t = _table ?? await _store.read(_kTable);
+    if (t == null || _tableVersion(t) < 2) return;
+    final c = await _engine.clear(t, _slotOf(of));
+    await _store.write(_kTable, c);
+    if (_table != null) _table = c;
+  });
 
   // entries back to random bytes, in the lane, in one write
   Future<void> _clearSlots(List<int> slots) => _tableOp(() async {

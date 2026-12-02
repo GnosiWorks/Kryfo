@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
-// the handle registry, people search and the badge service go over tor on
-// every route. the registry runs on our relay's box: asked directly, it
-// could put a handle next to the ip that reads that phone's mailboxes. tor
-// runs on every route for the onion door, so it is there to carry them.
-// the gif lane is not one of these: it follows the route.
+// the badge service goes over tor on every route. the handle registry and
+// people search follow the route: over tor on private, never another way
+// there, and straight on fast, which runs no tor, as the messages go.
+// the gif lane follows the route too.
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"io"
+	"net"
 	"net/http"
+	"net/url"
+	"strings"
+	"sync"
 	"time"
 )
 
@@ -54,39 +59,146 @@ func servicesTorClient() (*http.Client, error) {
 // the client of [lane] whose circuits go under the socks name [name]
 func servicesTorClientAs(lane, name string) (*http.Client, error) {
 	// kept beside the route's clients, so a mode switch or a new tor drops
-	// it with them
-	key := "tor:" + lane
-	cachedNostrClientMu.Lock()
-	defer cachedNostrClientMu.Unlock()
-	if c := cachedNostrClients[key]; c != nil {
-		return c, nil
+	// it with them. as every lane's over tor: no redirect is followed
+	return cachedTorClient("tor:"+lane, "", func() string { return name })
+}
+
+// the registry's client on the route: [of]'s tor client on private, and
+// never a direct one there. fast runs no tor: a direct client, as the
+// messages take, bound to the route it was handed out on. asked again at
+// every fetch, so a call begun on private stays on tor. the route is taken
+// before the mode is read: a switch in between ends it
+func registryClientOf(of func(context.Context) (*http.Client, error)) func(context.Context) (*http.Client, error) {
+	return func(ctx context.Context) (*http.Client, error) {
+		routeC := routeEnded()
+		if !modeNeedsTor() {
+			return &http.Client{
+				Transport:     routeBound{registryDirect(), routeC},
+				Timeout:       registryDirect().Timeout,
+				CheckRedirect: noRedirect,
+			}, nil
+		}
+		return of(ctx)
 	}
-	mu.Lock()
-	t := torNode
-	mu.Unlock()
-	if t == nil {
-		return nil, fmt.Errorf("tor not started")
+}
+
+// the registry's direct transport on fast, apart from the relays'. no kept
+// connection, and it dials only for a request on a live route (routeBound)
+var registryDirect = sync.OnceValue(func() *http.Client {
+	c := directNostrClient()
+	t := c.Transport.(*http.Transport)
+	t.DisableKeepAlives = true
+	dial := t.DialContext
+	t.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
+		return routeDial(ctx, network, addr, dial)
 	}
-	d, err := torDialerAs(context.Background(), t, name)
+	return c
+})
+
+var errRouteEnded = errors.New("the route ended")
+
+// a request on the route routeC belongs to: cut when it ends, the answer
+// still being read included
+type routeBound struct {
+	c      *http.Client
+	routeC <-chan struct{}
+}
+
+func (b routeBound) RoundTrip(req *http.Request) (*http.Response, error) {
+	if routeGone(b.routeC) {
+		if req.Body != nil {
+			req.Body.Close()
+		}
+		return nil, errRouteEnded
+	}
+	ctx, cancel := onRoute(req.Context(), b.routeC)
+	resp, err := b.c.Transport.RoundTrip(req.WithContext(ctx))
 	if err != nil {
-		return nil, fmt.Errorf("tor dialer: %v", err)
+		cancel()
+		return nil, err
 	}
-	// as every lane's over tor: no redirect is followed
-	c := torLaneClient(d.DialContext)
-	cachedNostrClients[key] = c
-	return c, nil
+	resp.Body = &cancelOnClose{ReadCloser: resp.Body, cancel: cancel}
+	return resp, nil
 }
 
-// the own handle's lane: through tor whatever the route, as above
+type cancelOnClose struct {
+	io.ReadCloser
+	cancel context.CancelFunc
+}
+
+func (c *cancelOnClose) Close() error {
+	err := c.ReadCloser.Close()
+	c.cancel()
+	return err
+}
+
+// a dial for a request on a route (routeOf): none once it ended, and the
+// socket shut when it does, tls handshake included. the transport dials
+// apart from the request, so its cancel alone does not reach here
+func routeDial(ctx context.Context, network, addr string,
+	dial func(context.Context, string, string) (net.Conn, error)) (net.Conn, error) {
+	routeC := routeOf(ctx)
+	if routeC == nil || routeGone(routeC) {
+		return nil, errRouteEnded
+	}
+	dctx, cancel := onRoute(ctx, routeC)
+	defer cancel()
+	conn, err := dial(dctx, network, addr)
+	if err != nil {
+		return nil, err
+	}
+	rc := &routeConn{Conn: conn, done: make(chan struct{})}
+	go func() {
+		select {
+		case <-routeC:
+			rc.Conn.Close()
+		case <-rc.done:
+		}
+	}()
+	if routeGone(routeC) {
+		rc.Close()
+		return nil, errRouteEnded
+	}
+	return rc, nil
+}
+
+// a socket shut when its route ends
+type routeConn struct {
+	net.Conn
+	once sync.Once
+	done chan struct{}
+}
+
+func (c *routeConn) Close() error {
+	c.once.Do(func() { close(c.done) })
+	return c.Conn.Close()
+}
+
+// whether u is the registry's: its lookups follow the route, a badge call
+// on the same entry does not
+func registryURL(u string) bool {
+	p, err := url.Parse(u)
+	b, err2 := url.Parse(handleBase)
+	return err == nil && err2 == nil && p.Host != "" && strings.EqualFold(p.Host, b.Host)
+}
+
+// the own handle's lane: over tor on private, straight on fast
 func ownHandleClient(ctx context.Context) (*http.Client, error) {
-	return servicesClientOf(ctx, func() (*http.Client, error) {
-		return servicesTorClientAs(laneOwnHandle, laneName(laneOwnHandle))
-	})
+	return registryClientOf(func(ctx context.Context) (*http.Client, error) {
+		return servicesClientOf(ctx, func() (*http.Client, error) {
+			return servicesTorClientAs(laneOwnHandle, laneName(laneOwnHandle))
+		})
+	})(ctx)
 }
 
-// a client for one people search: a socks name made for it alone and no
-// kept connection, so two searches never share a circuit or a socket
+// a client for one people search: on private a socks name made for it
+// alone and no kept connection, so two searches never share a circuit or a
+// socket. straight on fast
 func searchClient(ctx context.Context) (*http.Client, error) {
+	return registryClientOf(searchTorClient)(ctx)
+}
+
+func searchTorClient(ctx context.Context) (*http.Client, error) {
 	name := freshSocksName()
 	return servicesClientOf(ctx, func() (*http.Client, error) {
 		mu.Lock()
@@ -99,13 +211,13 @@ func searchClient(ctx context.Context) (*http.Client, error) {
 		if err != nil {
 			return nil, fmt.Errorf("tor dialer: %v", err)
 		}
-		c := torLaneClient(d.DialContext)
+		c := torLaneClient(torDialCtx(d))
 		c.Transport.(*http.Transport).DisableKeepAlives = true
 		return c, nil
 	})
 }
 
-// people search over tor, a new circuit for each search
+// people search: over tor on private, a new circuit for each search
 //
 //export HaloSearchPost
 func HaloSearchPost(cUrl *C.char, cBody *C.char) *C.char {
@@ -113,6 +225,18 @@ func HaloSearchPost(cUrl *C.char, cBody *C.char) *C.char {
 }
 
 func searchPost(url, body string) string { return torPostOn(url, body, searchClient) }
+
+// someone's @name, read by url on a socks name made for this read alone and
+// with no kept connection, over tor on every route: at the registry's onion
+// on fast, at its host on private. no two reads, and nothing else, share a
+// circuit
+//
+//export HaloFreshTorGetJSON
+func HaloFreshTorGetJSON(cUrl *C.char) *C.char {
+	return C.CString(freshTorGetJSON(goStr(cUrl)))
+}
+
+func freshTorGetJSON(url string) string { return torGetJSONOn(url, searchTorClient) }
 
 // a lookup of this phone's own handle (the repoint check), on its lane
 //

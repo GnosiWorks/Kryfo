@@ -29,6 +29,9 @@ import 'package:kryfo/screens/home_screen.dart';
 import 'package:kryfo/session.dart';
 import 'package:kryfo/widgets/composer_hint.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:kryfo/widgets/hand_icons.dart';
+
+import 'hand_find.dart';
 
 import 'bars_check.dart';
 import 'dev_chat_fakes.dart';
@@ -147,7 +150,8 @@ class _GroupDb implements HaloDb {
       throw UnimplementedError('${i.memberName}');
 }
 
-Future<void> _chatWorld(WidgetTester t) async {
+// [request]: two of ours to someone who has not accepted yet
+Future<void> _chatWorld(WidgetTester t, {bool request = false}) async {
   _prefs();
   useEngineForTest(SayHiRelay());
   lockState.openForTest();
@@ -167,10 +171,11 @@ Future<void> _chatWorld(WidgetTester t) async {
       'first_seen': 1,
       'last_seen': 1,
       'accepted': 1,
-      'back_paired': 1,
+      'back_paired': request ? 0 : 1,
     });
     for (final (uid, dir, text, at) in [
-      ('u-in', 'in', 'see you at the bridge', 1000),
+      if (!request) ('u-in', 'in', 'see you at the bridge', 1000),
+      if (request) ('u-hi', 'out', 'hi, we met at the bridge', 1000),
       ('u-out', 'out', 'on my way now, a long line to fill the bubble', 2000),
     ]) {
       await m.insert('messages', {
@@ -179,6 +184,7 @@ Future<void> _chatWorld(WidgetTester t) async {
         'plaintext': text,
         'msg_uid': uid,
         'sent_at': at,
+        if (request) 'sent': 1,
       });
     }
     final db = SayHiDb(m, HaloContainer.everyday);
@@ -256,6 +262,28 @@ void main() {
     await devClose(t);
   });
 
+  testWidgets('a request of ours shows its line and one tick', (t) async {
+    await _chatWorld(t, request: true);
+    await devOpen(
+      t,
+      const ChatScreen(
+        peerHaloId: _peer,
+        peerOnion: '',
+        peerXPub: 'abab',
+        avatarSeed: _peer,
+      ),
+      size: _phone,
+      ratio: 3,
+      still: true,
+    );
+    await _settle(t);
+    await expectLater(
+      find.byType(ChatScreen),
+      matchesGoldenFile('goldens/phone_request.png'),
+    );
+    await devClose(t);
+  });
+
   testWidgets('the phone group chat is unchanged', (t) async {
     _prefs();
     lockState.openForTest();
@@ -292,7 +320,7 @@ void main() {
     await _settle(t);
     expect(t.takeException(), isNull);
     final id = t.getRect(find.text('neon-tiger-saturn'));
-    final gear = t.getRect(find.byIcon(Icons.settings_outlined));
+    final gear = t.getRect(findHand(Hand.settings));
     expect(id.top, greaterThanOrEqualTo(gear.bottom));
     // it was about 5 px tall beside the buttons
     expect(id.height, greaterThan(20));
@@ -300,15 +328,15 @@ void main() {
     await devClose(t);
   });
 
-  testWidgets('at 100% the id stays beside the buttons', (t) async {
+  testWidgets('at 100% the id has its own line under the buttons', (t) async {
     _prefs();
     lockState.openForTest();
     await t.runAsync(() => devWorld(chats: [(_peer, 3, false)]));
     await devOpen(t, devHome(), size: _small, still: true);
     await _settle(t);
     final id = t.getRect(find.text('neon-tiger-saturn'));
-    final gear = t.getRect(find.byIcon(Icons.settings_outlined));
-    expect(id.top, lessThan(gear.bottom));
+    final gear = t.getRect(findHand(Hand.settings));
+    expect(id.top, greaterThanOrEqualTo(gear.bottom));
     await devClose(t);
   });
 

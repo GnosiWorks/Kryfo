@@ -27,6 +27,9 @@ import 'package:kryfo/main.dart'
         HaloDb,
         HaloEngine,
         appState,
+        linkedRoleForTest,
+        ownPhoneIdForTest,
+        deviceGroupWaitsForTest,
         themeRevision,
         useDatabasesForTest,
         useEngineForTest,
@@ -226,6 +229,11 @@ class _Db implements HaloDb {
           0)
         r,
   ];
+
+  // the shared page's read: the thread newest first
+  @override
+  Future<List<Map<String, Object?>>> groupMediaFor(String groupId) async =>
+      (await loadGroupMessages(groupId)).reversed.toList();
 
   @override
   Future<List<Map<String, Object?>>> loadGroupMessages(String groupId) async {
@@ -675,6 +683,8 @@ void main() {
       );
       await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
       await t.pump(const Duration(seconds: 1));
+      // the quote's words show once its spoilers are known: a frame later
+      await t.pump();
       final field = t.widget<TextField>(find.byType(TextField));
       expect(field.controller!.text, 'that one, yes');
       expect(db.quoteReads, 1);
@@ -918,6 +928,73 @@ void main() {
       await _close(t);
     });
 
+    testWidgets('on a linked computer a group of only me and my phone has '
+        'nobody to read it, as on the phone', (t) async {
+      final was = appState.myId;
+      appState.myId = 'desk-own-words';
+      linkedRoleForTest = true;
+      ownPhoneIdForTest = 'me';
+      addTearDown(() {
+        appState.myId = was;
+        linkedRoleForTest = false;
+        ownPhoneIdForTest = null;
+      });
+      _use(t, _Db(members: ['me']));
+      await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
+      await t.pump(const Duration(seconds: 1));
+      expect(find.text(l10n.groupChatNobodyToReadIt), findsOneWidget);
+      expect(find.text(l10n.groupChatEveryoneHereReads), findsNothing);
+      await _close(t);
+    });
+
+    testWidgets('on a linked computer my group words handed to the phone '
+        'say so after 30 s; ones waiting for a relay say nothing', (t) async {
+      linkedRoleForTest = true;
+      ownPhoneIdForTest = 'me';
+      deviceGroupWaitsForTest = (uids) async {
+        final want = uids.toSet();
+        return (
+          relay: {'uid-1'}.intersection(want),
+          phone: {'uid-3'}.intersection(want),
+        );
+      };
+      addTearDown(() {
+        linkedRoleForTest = false;
+        ownPhoneIdForTest = null;
+        deviceGroupWaitsForTest = null;
+      });
+      Map<String, Object?> mine(int rowid, String text, Duration ago) => {
+        ..._in(rowid, 'me', text),
+        'direction': 'out',
+        'sent': 0,
+        'sent_at': DateTime.now().subtract(ago).millisecondsSinceEpoch,
+      };
+      _use(
+        t,
+        _Db(
+          rows: [
+            // waits for a relay, long past a send's minute
+            mine(1, 'by the relay', const Duration(minutes: 5)),
+            // handed to the phone a moment ago
+            mine(3, 'by the phone', const Duration(seconds: 10)),
+          ],
+        ),
+      );
+      await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
+      await t.pump(const Duration(seconds: 1));
+      final late = find.text(l10n.chatInboxSendsWhenPhoneOnline);
+      expect(find.text('by the relay'), findsOneWidget);
+      // the phone's is young: its clock only
+      expect(late, findsNothing);
+      await t.pump(const Duration(seconds: 10));
+      expect(late, findsNothing);
+      // past 30 s from when it was written
+      await t.pump(const Duration(seconds: 12));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(late, findsOneWidget);
+      await _close(t);
+    });
+
     testWidgets('the header is the chat list\'s from the first frame', (
       t,
     ) async {
@@ -977,6 +1054,8 @@ void main() {
       appState.contacts = [_contact(_anna, nick: 'Anna')];
       await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
       await t.pump(const Duration(seconds: 1));
+      // the quotes' words show once their spoilers are known: a frame later
+      await t.pump();
       for (final word in ['ok', 'Yeah']) {
         final w = t.getRect(find.text(word));
         final q = find
@@ -1014,7 +1093,7 @@ void main() {
       await t.pump(const Duration(seconds: 1));
       expect(_stripFactor(t), 0);
 
-      await t.longPress(find.bySemanticsLabel(l10n.groupChatTimedMessages));
+      await t.longPress(find.byKey(const ValueKey('plus')));
       await t.pump(const Duration(seconds: 1));
       await t.tap(find.text(l10n.chat5Minutes));
       await t.pump();
@@ -1029,8 +1108,8 @@ void main() {
       _use(t, _Db());
       await t.pumpWidget(app(const GroupChatScreen(groupId: _group)));
       await t.pump(const Duration(seconds: 1));
-      // the flame opens its picker; a time turns timed messages on
-      await t.tap(find.bySemanticsLabel(l10n.groupChatTimedMessages));
+      // a hold on the + opens the picker; a time turns timed messages on
+      await t.longPress(find.byKey(const ValueKey('plus')));
       await t.pump();
       await t.pump(const Duration(seconds: 1));
       await t.tap(find.text(l10n.chat30Seconds));
@@ -1048,7 +1127,7 @@ void main() {
         app(const GroupChatScreen(groupId: _group), still: true),
       );
       await t.pump(const Duration(seconds: 1));
-      await t.tap(find.bySemanticsLabel(l10n.groupChatTimedMessages));
+      await t.longPress(find.byKey(const ValueKey('plus')));
       await t.pump();
       await t.pump(const Duration(seconds: 1));
       await t.tap(find.text(l10n.chat30Seconds));
@@ -1942,7 +2021,12 @@ void main() {
       );
       await t.pump(const Duration(seconds: 1));
       final row = find.text(l10n.contactMute);
-      await t.ensureVisible(row);
+      // the who-they-are card sits above it: scrolled to, not only shown
+      await t.scrollUntilVisible(
+        row,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await t.pump(const Duration(milliseconds: 300));
       HaloSwitch muteSwitch() => t.widget<HaloSwitch>(
         find.descendant(
@@ -2254,7 +2338,7 @@ void main() {
       await t.scrollUntilVisible(find.text(l10n.groupInfoDeleteGroup), 200);
       expect(find.text(l10n.groupInfoDeleteGroup), findsOneWidget);
       expect(find.text(l10n.groupInfoLeaveGroup2), findsNothing);
-      expect(find.text(l10n.groupInfoClearConversation), findsNothing);
+      expect(find.text(l10n.chatClearChatTitle), findsNothing);
       expect(find.text(l10n.groupInfoEndGroup), findsNothing);
       expect(find.text(l10n.groupInfoWallpaper), findsNothing);
       expect(find.text(l10n.commonAdd), findsNothing);

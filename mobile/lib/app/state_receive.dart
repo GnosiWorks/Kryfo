@@ -602,139 +602,155 @@ extension AppStateReceive on AppState {
       _noteDrain();
     }
 
-    for (final cipher in ciphers) {
-      // dedup: same msg can arrive twice (tor late + nostr, or a retry).
-      // the first copy consumes the one-time prekey; a duplicate would
-      // crash on it, so skip anything we've already handled.
-      final h = sha256.convert(utf8.encode(cipher)).toString();
-      if (await live.alreadySeen(h)) {
-        arrived();
-        continue;
-      }
-      if (cipher.startsWith('{')) {
-        // ctl frames only ride the authenticated relay lane. raw json
-        // in the onion inbox is junk: bury it without trial decrypts.
-        arrived();
-        _strikeUndecryptable(h, 'drain');
-        continue;
-      }
-      var handled = false;
-      var shown = true;
-      final ({String id, String plain})? known;
-      try {
-        known = await _openKnown(cipher, full: await _fullShelves());
-      } on ShelfFull catch (e) {
-        // nothing waits on this lane: the copy is kept as it came, unopened
-        // and neither seen nor struck. its relay copy waits there
-        await _overflow(e.peer, cipher);
-        arrived();
-        continue;
-      }
-      if (known != null) {
-        final env = unwrapMessage(known.plain);
-        // a typing frame shows or goes: no row, no seen hash, no ring
-        if (env.typing) {
-          // never one that opened a session: its one-time key is spent, so
-          // it is marked as seen and goes unshown
-          if (_isPreKeyWire(cipher)) {
-            await live.markSeen(h);
-          } else {
-            await _typingCame(known.id, env);
-          }
+    // home is rebuilt for the drain, not for each one in it
+    await _homeOnce(() async {
+      for (final cipher in ciphers) {
+        // dedup: same msg can arrive twice (tor late + nostr, or a retry).
+        // the first copy consumes the one-time prekey; a duplicate would
+        // crash on it, so skip anything we've already handled.
+        final h = sha256.convert(utf8.encode(cipher)).toString();
+        if (await live.alreadySeen(h)) {
+          arrived();
           continue;
         }
-        try {
-          shown = AppState._shown(
-            await _applyIncomingPayload(
-              known.id,
-              env,
-              wire: known.plain,
-              reached: came(),
-            ),
-          );
-        } on CapHeld catch (e) {
-          // no relay to replay from: kept here, let in on accept
-          await _hold(e is _HeldIn ? e.into : live, known.id, known.plain, env);
+        if (cipher.startsWith('{')) {
+          // ctl frames only ride the authenticated relay lane. raw json
+          // in the onion inbox is junk: bury it without trial decrypts.
+          arrived();
+          _strikeUndecryptable(h, 'drain');
+          continue;
         }
-        if (shown) notifyListeners();
-        handled = true;
-      }
-      if (!handled) {
-        final parked = await _openParked(cipher);
-        // nobody is filed again on a typing frame
-        if (parked != null && unwrapMessage(parked.plain).typing) continue;
-        final parkedX = parked == null
-            ? null
-            : await _parkedKey(
-                parked.id,
-                unwrapMessage(parked.plain).senderXPub,
-              );
-        if (parked != null && parkedX == null) {
-          // its key was spent opening it: buried, never filed
-          dlog('drain: a deleted peer\'s frame on another key, dropped');
-          handled = true;
-        } else if (parked != null) {
-          final addr = parked.id;
-          final env = unwrapMessage(parked.plain);
-          await live.upsertContact(
-            addr,
-            env.senderOnion ?? '',
-            parkedX!,
-            accepted: 0,
-          );
-          _xPubToHaloId[parkedX] = addr;
+        var handled = false;
+        var shown = true;
+        final ({String id, String plain})? known;
+        try {
+          known = await _openKnown(cipher, full: await _fullShelves());
+        } on ShelfFull catch (e) {
+          // nothing waits on this lane: the copy is kept as it came, unopened
+          // and neither seen nor struck. its relay copy waits there
+          await _overflow(e.peer, cipher);
+          arrived();
+          continue;
+        }
+        if (known != null) {
+          final env = unwrapMessage(known.plain);
+          // a typing frame shows or goes: no row, no seen hash, no ring
+          if (env.typing) {
+            // never one that opened a session: its one-time key is spent, so
+            // it is marked as seen and goes unshown
+            if (_isPreKeyWire(cipher)) {
+              await live.markSeen(h);
+            } else {
+              await _typingCame(known.id, env);
+            }
+            continue;
+          }
           try {
-            // someone we let go who writes on in the old chat: their session
-            // proves them, and their client grinds nothing for it. a request
-            // again, under the cap and the shelf as any other, as the relay
-            // lane has it. only a block keeps them out
-            await _applyIncomingPayload(
-              addr,
-              env,
-              wire: parked.plain,
-              reached: came(),
+            shown = AppState._shown(
+              await _applyIncomingPayload(
+                known.id,
+                env,
+                wire: known.plain,
+                reached: came(),
+              ),
             );
           } on CapHeld catch (e) {
-            await _hold(e is _HeldIn ? e.into : live, addr, parked.plain, env);
+            // no relay to replay from: kept here, let in on accept
+            await _hold(
+              e is _HeldIn ? e.into : live,
+              known.id,
+              known.plain,
+              env,
+            );
           }
-          await refreshContacts();
-          notifyListeners();
+          if (shown) notifyListeners();
           handled = true;
-          dlog('drain: recovered deleted peer $addr into requests');
         }
-      }
-      var kept = false;
-      if (!handled && _isPreKeyWire(cipher)) {
-        (String, RouteTo)? paired;
-        try {
-          paired = await backPairFromCipher(cipher, reached: came());
-        } on FirstRefused catch (e) {
-          // it never opens here: buried at once
-          firstFails.note(e.why);
-          await live.markSeenLong(h);
-          if (shown) arrived();
-          continue;
-        } catch (e) {
-          dlog('drain: back-pair threw ($e)');
-          firstFails.note('file');
+        if (!handled) {
+          final parked = await _openParked(cipher);
+          // nobody is filed again on a typing frame
+          if (parked != null && unwrapMessage(parked.plain).typing) continue;
+          final parkedX = parked == null
+              ? null
+              : await _parkedKey(
+                  parked.id,
+                  unwrapMessage(parked.plain).senderXPub,
+                );
+          if (parked != null && parkedX == null) {
+            // its key was spent opening it: buried, never filed
+            dlog('drain: a deleted peer\'s frame on another key, dropped');
+            handled = true;
+          } else if (parked != null && await _turnedAwayIn(live, parked.id)) {
+            dlog('drain: turned away at their two, dropped');
+            handled = true;
+          } else if (parked != null) {
+            final addr = parked.id;
+            final env = unwrapMessage(parked.plain);
+            await live.upsertContact(
+              addr,
+              env.senderOnion ?? '',
+              parkedX!,
+              accepted: 0,
+            );
+            _xPubToHaloId[parkedX] = addr;
+            try {
+              // someone we let go who writes on in the old chat: their session
+              // proves them, and their client grinds nothing for it. a request
+              // again, under the cap and the shelf as any other, as the relay
+              // lane has it. only a block keeps them out
+              await _applyIncomingPayload(
+                addr,
+                env,
+                wire: parked.plain,
+                reached: came(),
+              );
+            } on CapHeld catch (e) {
+              await _hold(
+                e is _HeldIn ? e.into : live,
+                addr,
+                parked.plain,
+                env,
+              );
+            }
+            await refreshContacts();
+            notifyListeners();
+            handled = true;
+            dlog('drain: recovered deleted peer $addr into requests');
+          }
         }
-        handled = paired != null;
-        if (paired != null) shown = AppState._shown(paired.$2);
-        dlog('drain: back-pair ${paired != null ? "ok" : "failed"}');
-        // the door acked it already and nothing brings it again: kept on
-        // disk as it came, and tried again
-        if (!handled) kept = await _keepFirst(h, cipher, came());
+        var kept = false;
+        if (!handled && _isPreKeyWire(cipher)) {
+          (String, RouteTo)? paired;
+          try {
+            paired = await backPairFromCipher(cipher, reached: came());
+          } on FirstRefused catch (e) {
+            // it never opens here: buried at once
+            firstFails.note(e.why);
+            await live.markSeenLong(h);
+            if (shown) arrived();
+            continue;
+          } catch (e) {
+            dlog('drain: back-pair threw ($e)');
+            firstFails.note('file');
+          }
+          handled = paired != null;
+          if (paired != null) shown = AppState._shown(paired.$2);
+          dlog('drain: back-pair ${paired != null ? "ok" : "failed"}');
+          // the door acked it already and nothing brings it again: kept on
+          // disk as it came, and tried again
+          if (!handled) kept = await _keepFirst(h, cipher, came());
+        }
+        // only now is it safe to burn the dedup hash: the prekey is spent
+        // and the message is filed. an unhandled cipher stays un-seen so a
+        // later pass (or the relay replay) can still land it.
+        if (handled) {
+          await live.markSeen(h);
+        } else if (!kept) {
+          _strikeUndecryptable(h, 'drain');
+        }
+        if (shown) arrived();
       }
-      // only now is it safe to burn the dedup hash: the prekey is spent
-      // and the message is filed. an unhandled cipher stays un-seen so a
-      // later pass (or the relay replay) can still land it.
-      if (handled) {
-        await live.markSeen(h);
-      } else if (!kept) {
-        _strikeUndecryptable(h, 'drain');
-      }
-      if (shown) arrived();
-    }
+    });
   }
 
   // what the relays held, as the onion inbox above. the places in msgs of
@@ -775,34 +791,37 @@ extension AppStateReceive on AppState {
     final failed = <int>{};
     final left = <int, ShelfFull>{};
     var n = 0;
-    for (final m in ordered) {
-      // with the trace on, a crash names the frame it was in
-      final k = ++n;
-      if (desk_trace.tracing) {
-        desk_trace.trace('relay frame $k of ${ordered.length}');
+    // home is rebuilt for the batch, not for each one in it
+    await _homeOnce(() async {
+      for (final m in ordered) {
+        // with the trace on, a crash names the frame it was in
+        final k = ++n;
+        if (desk_trace.tracing) {
+          desk_trace.trace('relay frame $k of ${ordered.length}');
+        }
+        // each on its own: one that throws comes again, the rest stay kept
+        try {
+          await _receiveRelayOne(
+            (peer: m.peer, cipher: m.cipher),
+            arrived,
+            wrappedAt: m.at < written.length ? written[m.at] : null,
+            reached: m.at < reached.length ? reached[m.at] : null,
+          );
+          if (desk_trace.tracing) desk_trace.trace('relay frame $k filed');
+        } on _KnockWaits {
+          failed.add(m.at);
+        } on _FirstWaits {
+          // offered again, never acked: its kept copy is tried meanwhile
+          failed.add(m.at);
+        } on ShelfFull catch (e) {
+          dlog('relay: a full shelf leaves one on the relay');
+          left[m.at] = e;
+        } catch (e, st) {
+          dlog('relay: one not kept, it comes again ($e)\n$st');
+          failed.add(m.at);
+        }
       }
-      // each on its own: one that throws comes again, the rest stay kept
-      try {
-        await _receiveRelayOne(
-          (peer: m.peer, cipher: m.cipher),
-          arrived,
-          wrappedAt: m.at < written.length ? written[m.at] : null,
-          reached: m.at < reached.length ? reached[m.at] : null,
-        );
-        if (desk_trace.tracing) desk_trace.trace('relay frame $k filed');
-      } on _KnockWaits {
-        failed.add(m.at);
-      } on _FirstWaits {
-        // offered again, never acked: its kept copy is tried meanwhile
-        failed.add(m.at);
-      } on ShelfFull catch (e) {
-        dlog('relay: a full shelf leaves one on the relay');
-        left[m.at] = e;
-      } catch (e, st) {
-        dlog('relay: one not kept, it comes again ($e)\n$st');
-        failed.add(m.at);
-      }
-    }
+    });
     // an accept, a block or a cleared shelf while the batch ran: those come
     // again now rather than wait on the relay
     final still = <String, bool>{};
@@ -833,6 +852,12 @@ extension AppStateReceive on AppState {
     // and who was typing, in a session that is no longer the one on screen
     _typingClear();
   }
+
+  // a stranger turned away at their two, in [db]: what they send is
+  // dropped before it files them again. on his phones too: the support
+  // marker opens nothing for a key he turned away
+  Future<bool> _turnedAwayIn(HaloDb db, String id) async =>
+      !await db.isVouched(id) && await db.turnedAway(id);
 
   void _keepOpened(
     String h,
@@ -995,8 +1020,8 @@ extension AppStateReceive on AppState {
     if (parkedAt != null) {
       final env0 = unwrapMessage(wrapped!);
       final x = await _parkedKey(parkedAt, env0.senderXPub);
-      if (x == null) {
-        dlog('relay: a deleted peer\'s frame on another key, dropped');
+      if (x == null || await _turnedAwayIn(live, parkedAt)) {
+        dlog('relay: a deleted peer\'s frame, dropped');
         await live.markSeen(h);
         _relayOpened.take(h);
         arrived();

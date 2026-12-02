@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the page someone opens to bring a friend in, sorted by outcome: next to
-// you, somewhere else, or a handle. the mechanism sits under each as a
-// detail. the one screen that grows kryfo, so it gets a front door's room.
+// the page someone opens to bring a friend in: every way has its own row,
+// a qr code, a code read out, a link, an introduction, an @name. the
+// mechanism sits under each as a detail. the one screen that grows kryfo,
+// so it gets a front door's room.
 import 'package:flutter/material.dart';
 import '../lock_state.dart';
 import 'package:flutter/services.dart';
@@ -38,9 +39,11 @@ import 'handle_screen.dart';
 import 'scan_screen.dart';
 import '../l10n/l10n.dart';
 import '../widgets/shift_tap_guard.dart';
+import '../share_offline/share_pick_screen.dart'
+    show openShareKryfo, shareReady;
 import '../desktop/desktop_mode.dart' show onDesktop;
 
-enum _Way { none, here, away, handle }
+enum _Way { none, qr, code, link, intro, name }
 
 class MyKryfoScreen extends StatefulWidget {
   const MyKryfoScreen({super.key});
@@ -231,12 +234,19 @@ class _MyKryfoScreenState extends State<MyKryfoScreen> {
               ),
               const SizedBox(height: 30),
 
-              // ---- way one: next to you
-              _Way1Card(
-                open: _open == _Way.here,
-                onToggle: () => _toggle(_Way.here),
+              // ---- together: they scan this one
+              _QrCard(
+                open: _open == _Way.qr,
+                onToggle: () => _toggle(_Way.qr),
                 uri: _qr ?? _uri,
                 onScan: _scanTheirs,
+              ),
+              const SizedBox(height: 12),
+
+              // ---- eight digits read out
+              _CodeCard(
+                open: _open == _Way.code,
+                onToggle: () => _toggle(_Way.code),
                 onCode: () async {
                   await Navigator.of(
                     context,
@@ -246,10 +256,10 @@ class _MyKryfoScreenState extends State<MyKryfoScreen> {
               ),
               const SizedBox(height: 12),
 
-              // ---- way two: somewhere else
-              _Way2Card(
-                open: _open == _Way.away,
-                onToggle: () => _toggle(_Way.away),
+              // ---- somewhere else: a link
+              _LinkCard(
+                open: _open == _Way.link,
+                onToggle: () => _toggle(_Way.link),
                 uri: _uri,
                 copies: _linkCopies,
                 onCopy: _copyLink,
@@ -269,35 +279,39 @@ class _MyKryfoScreenState extends State<MyKryfoScreen> {
                   await shareContactVcf(haloId: appState.sessionId, uri: _uri!);
                 },
               ),
+              const SizedBox(height: 12),
+
+              // ---- a friend can vouch: its own row, not small print
+              _WayCard(
+                title: l10n.myKryfoWayIntro,
+                line: l10n.myKryfoWayIntroLine,
+                tile: _TileIcon(Icons.people_outline),
+                open: _open == _Way.intro,
+                onToggle: () => _toggle(_Way.intro),
+                body: Text(
+                  l10n.myKryfoAlreadyShareAFriend,
+                  style: HaloType.sans(
+                    size: 13,
+                    color: HaloColors.text,
+                    height: 1.5,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // ---- they told you an @name
+              _NameCard(
+                open: _open == _Way.name,
+                onToggle: () => _toggle(_Way.name),
+                ctrl: _handleCtrl,
+                busy: _finding,
+                onFind: _findHandle,
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(6, 8, 6, 0),
                 child: Text(
                   l10n.myKryfoIfThisLinkEnds,
                   style: HaloType.mono(size: 10, color: HaloColors.text),
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // ---- way three: they told you a handle
-              _Way3Card(
-                open: _open == _Way.handle,
-                onToggle: () => _toggle(_Way.handle),
-                ctrl: _handleCtrl,
-                busy: _finding,
-                onFind: _findHandle,
-              ),
-              const SizedBox(height: 12),
-
-              // ---- the third way in, not hidden: a friend can vouch
-              Padding(
-                padding: const EdgeInsets.fromLTRB(6, 4, 6, 6),
-                child: Text(
-                  l10n.myKryfoAlreadyShareAFriend,
-                  style: HaloType.sans(
-                    size: 12,
-                    color: HaloColors.text,
-                    height: 1.45,
-                  ),
                 ),
               ),
               const SizedBox(height: 12),
@@ -319,6 +333,20 @@ class _MyKryfoScreenState extends State<MyKryfoScreen> {
                         showHaloToast(context, l10n.myKryfoHandleCopied);
                       },
               ),
+
+              // ---- they have no kryfo yet: last, so no card above moves
+              if (!onDesktop && !appState.inDecoyView)
+                ValueListenableBuilder<bool>(
+                  valueListenable: shareReady,
+                  builder: (context, ready, _) => ready
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: _ShareWayCard(
+                            onTap: () => openShareKryfo(context),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
             ]),
           ),
         ),
@@ -348,14 +376,15 @@ const kDeskQrSide = 264.0;
 class _WayCard extends StatelessWidget {
   final String title;
   final String line;
-  final IconData icon;
+  // what stands in the small amber tile
+  final Widget tile;
   final bool open;
   final VoidCallback onToggle;
   final Widget body;
   const _WayCard({
     required this.title,
     required this.line,
-    required this.icon,
+    required this.tile,
     required this.open,
     required this.onToggle,
     required this.body,
@@ -391,7 +420,20 @@ class _WayCard extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
                 child: Row(
                   children: [
-                    Icon(icon, size: 20, color: HaloColors.amber),
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: HaloColors.amberSoft,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: HaloColors.amber.withValues(alpha: 0.55),
+                          width: 0.5,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: tile,
+                    ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -447,35 +489,177 @@ class _WayCard extends StatelessWidget {
   }
 }
 
-class _Way1Card extends StatelessWidget {
+// a way card that opens share kryfo instead of unfolding
+class _ShareWayCard extends StatelessWidget {
+  final VoidCallback onTap;
+  const _ShareWayCard({required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: HaloColors.surface2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: HaloColors.amber.withValues(alpha: 0.5),
+          width: 0.8,
+        ),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        highlightColor: HaloColors.amber.withValues(alpha: 0.06),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: HaloColors.amberSoft,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: HaloColors.amber.withValues(alpha: 0.55),
+                    width: 0.5,
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: const _TileIcon(Icons.wifi_rounded),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.shareNoKryfoYet,
+                      style: HaloType.serif(
+                        size: 19,
+                        italic: true,
+                        color: HaloColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      l10n.shareGiveOffline,
+                      style: HaloType.sans(
+                        size: 12.5,
+                        color: HaloColors.text,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? Icons.chevron_left
+                    : Icons.chevron_right,
+                size: 20,
+                color: HaloColors.text2,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// the tile's mark: an icon in amber
+class _TileIcon extends StatelessWidget {
+  final IconData icon;
+  const _TileIcon(this.icon);
+  @override
+  Widget build(BuildContext context) =>
+      Icon(icon, size: 18, color: HaloColors.amber);
+}
+
+class _QrCard extends StatelessWidget {
   final bool open;
   final VoidCallback onToggle;
   final String? uri;
   final VoidCallback onScan;
-  final VoidCallback onCode;
-  const _Way1Card({
+  const _QrCard({
     required this.open,
     required this.onToggle,
     required this.uri,
     required this.onScan,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return _WayCard(
+      title: l10n.myKryfoWayQr,
+      line: l10n.myKryfoWayQrLine,
+      tile: _TileIcon(Icons.qr_code_2_outlined),
+      open: open,
+      onToggle: onToggle,
+      body: Column(
+        children: [
+          _QrFrame(uri: uri),
+          const SizedBox(height: 14),
+          Text(
+            l10n.myKryfoPointYourPhonesAtShown,
+            textAlign: TextAlign.center,
+            style: HaloType.sans(size: 13, color: HaloColors.text, height: 1.5),
+          ),
+          // a 0.5.x phone reads this qr as an invalid link: this side
+          // says why
+          const SizedBox(height: 12),
+          Text(
+            l10n.pairCodeBothNeed06Shown,
+            textAlign: TextAlign.center,
+            style: HaloType.sans(size: 12, color: HaloColors.text),
+          ),
+          // no camera on a computer: they scan this one instead
+          if (!onDesktop) ...[
+            const SizedBox(height: 14),
+            _Ghost(
+              icon: Icons.center_focus_strong_outlined,
+              label: l10n.myKryfoScanTheirsInstead,
+              onTap: onScan,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _CodeCard extends StatelessWidget {
+  final bool open;
+  final VoidCallback onToggle;
+  final VoidCallback onCode;
+  const _CodeCard({
+    required this.open,
+    required this.onToggle,
     required this.onCode,
   });
 
   @override
   Widget build(BuildContext context) {
     return _WayCard(
-      title: l10n.myKryfoTheyReHereWith,
-      line: l10n.myKryfoPointYourPhonesAtShown,
-      icon: Icons.qr_code_2_outlined,
+      title: l10n.myKryfoWayCode,
+      line: l10n.myKryfoWayCodeLine,
+      // digits are latin in every language
+      tile: Text(
+        '123',
+        textDirection: TextDirection.ltr,
+        textScaler: TextScaler.noScaling,
+        style: HaloType.mono(
+          size: 10.5,
+          weight: FontWeight.w600,
+          color: HaloColors.amberText,
+        ),
+      ),
       open: open,
       onToggle: onToggle,
       body: Column(
         children: [
-          _QrFrame(uri: uri),
-          const SizedBox(height: 16),
-          const PairCodePanel(compact: true),
-          // a 0.5.x phone reads this qr as an invalid link and has no
-          // field for these eight digits: this side says why
+          PairCodePanel(compact: true, makeLabel: l10n.myKryfoMakeACode),
+          // a 0.5.x phone has no field for these eight digits: this side
+          // says why
           const SizedBox(height: 12),
           Text(
             l10n.pairCodeBothNeed06Shown,
@@ -483,15 +667,6 @@ class _Way1Card extends StatelessWidget {
             style: HaloType.sans(size: 12, color: HaloColors.text),
           ),
           const SizedBox(height: 14),
-          // no camera on a computer: they scan this one instead
-          if (!onDesktop) ...[
-            _Ghost(
-              icon: Icons.center_focus_strong_outlined,
-              label: l10n.myKryfoScanTheirsInstead,
-              onTap: onScan,
-            ),
-            const SizedBox(height: 8),
-          ],
           // a code that can be shown needs somewhere to be typed in
           _Ghost(
             icon: Icons.dialpad_outlined,
@@ -504,7 +679,7 @@ class _Way1Card extends StatelessWidget {
   }
 }
 
-class _Way2Card extends StatelessWidget {
+class _LinkCard extends StatelessWidget {
   final bool open;
   final VoidCallback onToggle;
   final String? uri;
@@ -513,7 +688,7 @@ class _Way2Card extends StatelessWidget {
   final VoidCallback onShare;
   final VoidCallback onCard;
   final VoidCallback onFile;
-  const _Way2Card({
+  const _LinkCard({
     required this.open,
     required this.onToggle,
     required this.uri,
@@ -529,9 +704,9 @@ class _Way2Card extends StatelessWidget {
     final ready = uri != null;
     final share = canShareOut;
     return _WayCard(
-      title: l10n.myKryfoTheyReSomewhereElse,
-      line: l10n.myKryfoSendThemALink,
-      icon: Icons.send_outlined,
+      title: l10n.myKryfoWayLink,
+      line: l10n.myKryfoWayLinkLine,
+      tile: _TileIcon(Icons.link),
       open: open,
       onToggle: onToggle,
       body: Column(
@@ -611,13 +786,13 @@ class _Way2Card extends StatelessWidget {
 
 // someone said "i'm @wren". one field, one button. the registry only ever
 // sees the handle asked about.
-class _Way3Card extends StatelessWidget {
+class _NameCard extends StatelessWidget {
   final bool open;
   final VoidCallback onToggle;
   final TextEditingController ctrl;
   final bool busy;
   final VoidCallback onFind;
-  const _Way3Card({
+  const _NameCard({
     required this.open,
     required this.onToggle,
     required this.ctrl,
@@ -628,9 +803,9 @@ class _Way3Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _WayCard(
-      title: l10n.myKryfoIKnowTheirHandle,
-      line: l10n.myKryfoTypeTheNameThey,
-      icon: Icons.alternate_email,
+      title: l10n.myKryfoWayName,
+      line: l10n.myKryfoWayNameLine,
+      tile: _TileIcon(Icons.alternate_email),
       open: open,
       onToggle: onToggle,
       body: Column(

@@ -260,19 +260,26 @@ func warmHello() {
 	}
 	warmHelloAt.Store(now.UnixNano())
 	go func() {
+		// the route is taken before the list and the clients: a warm begun
+		// straight on fast lets go when the person switches to private
+		routeC := routeEnded()
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		urls := relaysInUse(ctx)
 		cancel()
 		for _, u := range urls {
 			go func(u string) {
 				client, err := relayClientFor(laneHello, u)
-				if err != nil {
+				if err != nil || routeGone(routeC) {
 					return
 				}
-				dctx, dcancel := relayDialCtx(context.Background(), u)
+				base, bcancel := onRoute(context.Background(), routeC)
+				defer bcancel()
+				dctx, dcancel := relayDialCtx(base, u)
 				defer dcancel()
 				r := nostr.NewRelay(dctx, u, relayOptionsFor(laneHello, u))
-				if err := r.ConnectWithClient(dctx, client); err != nil {
+				err = r.ConnectWithClient(dctx, client)
+				noteRelayDialResult(u, err)
+				if err != nil {
 					log.Printf("nostr: hello lane not warmed on %s: %v", u, err)
 					return
 				}

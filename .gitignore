@@ -37,6 +37,7 @@ server/handle/kryfo-handles
 **/local.properties
 *service-account*.json
 mobile/android/key.properties
+mobile/android/sums.properties
 .env
 box.key
 *.jks
@@ -54,3 +55,9 @@ box.key
 Thumbs.db
 *.bak
 *.log
+
+# mockup renders (KRYFO_MOCKS=1)
+mobile/test/mock/
+
+# store listings live outside the repo
+/zapstore.yaml

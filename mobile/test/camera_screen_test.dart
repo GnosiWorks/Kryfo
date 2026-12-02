@@ -13,9 +13,10 @@ import 'package:kryfo/l10n/l10n.dart';
 import 'package:kryfo/l10n/numbers.dart' show twoDigits, whole;
 import 'package:kryfo/lock_state.dart';
 import 'package:kryfo/open_file.dart' show videoInfoNow;
-import 'package:kryfo/orientation.dart' show appOrientations;
+import 'package:kryfo/orientation.dart' show appOrientations, tabletsTurn;
 import 'package:kryfo/screens/camera_screen.dart';
 import 'package:kryfo/theme.dart';
+import 'package:kryfo/widgets/side_band.dart' show sideBands;
 import 'package:kryfo/widgets/clip_preview.dart';
 import 'package:kryfo/widgets/motion.dart' show BreathDot;
 import 'package:kryfo/widgets/press_scale.dart';
@@ -206,6 +207,29 @@ void main() {
     startGate = null;
     asked.clear();
     chrome.clear();
+  });
+
+  testWidgets('black to the edge in the light theme too, light controls on '
+      'it', (t) async {
+    phone(t);
+    plugin(t);
+    HaloColors.setLight(true);
+    addTearDown(() => HaloColors.setLight(false));
+    await t.pumpWidget(framed());
+    await settle(t);
+    final scaffold = t.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.backgroundColor, const Color(0xFF000000));
+    expect(sideBands.tint?.$1, const Color(0xFF000000));
+    // the shutter's ring wears the dark theme's words, not the page's ink
+    final ring = t
+        .widgetList<AnimatedContainer>(find.byType(AnimatedContainer))
+        .map((c) => c.decoration)
+        .whereType<BoxDecoration>()
+        .firstWhere((d) => d.border != null);
+    expect((ring.border! as Border).top.color, const Color(0xFFF5F1EA));
+    await t.pumpWidget(const SizedBox());
+    await settle(t);
+    expect(sideBands.tint, isNull);
   });
 
   testWidgets('permission off: a line, settings, and try again', (t) async {
@@ -714,6 +738,39 @@ void main() {
     expect(tiltOut, isNull);
   });
 
+  testWidgets('a tablet is upright while it is open and turns again after', (
+    t,
+  ) async {
+    tabletsTurn = true;
+    addTearDown(() => tabletsTurn = false);
+    t.view.physicalSize = const Size(2560, 1600);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    plugin(t);
+    await t.pumpWidget(
+      MaterialApp(
+        theme: buildHaloTheme(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (ctx) => TextButton(
+            onPressed: () => Navigator.of(ctx).push(
+              MaterialPageRoute<void>(builder: (_) => const CameraScreen()),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('open'));
+    await settle(t);
+    expect(orientationsAsked(), ['DeviceOrientation.portraitUp']);
+    await t.tap(find.bySemanticsLabel(l10n.cameraClose));
+    await settle(t);
+    expect(orientationsAsked().last, appOrientations.join(','));
+    expect(orientationsAsked().last.split(','), hasLength(4));
+  });
+
   for (final still in [false, true]) {
     testWidgets(
       still
@@ -914,5 +971,20 @@ void main() {
       await t.pumpWidget(const SizedBox());
       await settle(t);
     }
+  });
+
+  testWidgets('the camera clears the bars at every edge size', (t) async {
+    final sem = t.ensureSemantics();
+    for (final s in edgeSizesNoKeyboard) {
+      barsEdge(t, s);
+      plugin(t);
+      await t.pumpWidget(framed());
+      await settle(t);
+      expect(find.byType(Texture), findsOneWidget);
+      expectClearOfBars(t, reason: s.name);
+      await t.pumpWidget(const SizedBox());
+      await settle(t);
+    }
+    sem.dispose();
   });
 }

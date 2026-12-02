@@ -20,6 +20,10 @@ typedef _S3 =
 
 DynamicLibrary _halo() => haloLibrary();
 
+// top level: a closure made in a member could take `this` to the isolate
+Future<String?> _installedOff(String lang, String dir) =>
+    Isolate.run(() => _call(_halo(), 'HaloTranslateInstalled', [lang, dir]));
+
 // one call with string arguments; null when the engine has no such call
 String? _call(DynamicLibrary lib, String symbol, List<String> args) {
   final ps = [for (final a in args) a.toNativeUtf8()];
@@ -50,12 +54,21 @@ class FetchStatus {
   // for a failure: "hash" or "net"
   final String kind;
   final String err;
+  // while it runs: "direct" or "tor", the way it goes now
+  final String route;
+  // "tor" while it waits for tor to connect
+  final String wait;
+  // no byte came for a minute
+  final bool stalled;
   const FetchStatus(
     this.state, {
     this.done = 0,
     this.total = 0,
     this.kind = '',
     this.err = '',
+    this.route = '',
+    this.wait = '',
+    this.stalled = false,
   });
 
   static FetchStatus parse(String s) {
@@ -67,6 +80,9 @@ class FetchStatus {
         total: (j['total'] as num?)?.toInt() ?? 0,
         kind: j['kind'] as String? ?? '',
         err: j['err'] as String? ?? '',
+        route: j['route'] as String? ?? '',
+        wait: j['wait'] as String? ?? '',
+        stalled: j['stalled'] as bool? ?? false,
       );
     } catch (_) {
       return const FetchStatus('failed', kind: 'net', err: 'bad answer');
@@ -144,9 +160,7 @@ class FfiTranslateEngine implements TranslateEngine {
   @override
   Future<bool> installed(String lang, String dir) async {
     if (!_has('HaloTranslateInstalled')) return false;
-    final out = await Isolate.run(
-      () => _call(_halo(), 'HaloTranslateInstalled', [lang, dir]),
-    );
+    final out = await _installedOff(lang, dir);
     if (out == null) _missing.add('HaloTranslateInstalled');
     return out == 'yes';
   }

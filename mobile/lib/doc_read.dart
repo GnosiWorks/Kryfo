@@ -108,6 +108,8 @@ Uint8List? zipEntry(List<int> raw, String name, {required int most}) {
     at += 46 + nameLen + extraLen + noteLen;
     if (!_same(here, want)) continue;
     if (size > most || packed > b.length) return null;
+    // a stored part is as long as it is packed, whatever its size says
+    if (method == 0 && packed > most) return null;
     if (local + 30 > b.length ||
         d.getUint32(local, Endian.little) != 0x04034b50) {
       return null;

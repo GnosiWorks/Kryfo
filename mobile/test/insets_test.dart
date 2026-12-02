@@ -105,6 +105,8 @@ class _Engine implements HaloEngine {
   @override
   String bridgeLineChecks() => '[]';
   @override
+  List? relayRows() => transportState()['relays'] as List?;
+  @override
   Map<String, dynamic> transportState() => {
     'relays': [
       {'url': 'wss://relay.example', 'fails': 0},
@@ -124,30 +126,60 @@ class _Engine implements HaloEngine {
       throw UnimplementedError('${i.memberName}');
 }
 
-typedef Phone = ({String name, double nav, double kb, bool side, double top});
+typedef Phone = EdgeSize;
 
 // the android 15 and 16 sizes: the thinnest and the tallest status bar, the
 // thinnest handle and the three buttons
 const android15 = <Phone>[
-  (name: '15 thin', nav: gestureThin, kb: 0, side: false, top: statusLow),
-  (name: '15 buttons', nav: buttonBar, kb: 0, side: false, top: statusTall),
+  (
+    name: '15 thin',
+    nav: gestureThin,
+    kb: 0,
+    side: false,
+    tablet: false,
+    top: statusLow,
+  ),
+  (
+    name: '15 buttons',
+    nav: buttonBar,
+    kb: 0,
+    side: false,
+    tablet: false,
+    top: statusTall,
+  ),
   (
     name: '15 keyboard',
     nav: buttonBar,
     kb: keyboardUp,
     side: false,
+    tablet: false,
     top: statusTall,
   ),
 ];
 
 const upright = <Phone>[
-  (name: 'gesture bar', nav: gestureBar, kb: 0, side: false, top: cutoutTop),
-  (name: 'button bar', nav: buttonBar, kb: 0, side: false, top: cutoutTop),
+  (
+    name: 'gesture bar',
+    nav: gestureBar,
+    kb: 0,
+    side: false,
+    tablet: false,
+    top: cutoutTop,
+  ),
+  (
+    name: 'button bar',
+    nav: buttonBar,
+    kb: 0,
+    side: false,
+    tablet: false,
+    top: cutoutTop,
+  ),
   (
     name: 'keyboard',
     nav: gestureBar,
     kb: keyboardUp,
     side: false,
+    tablet: false,
     top: cutoutTop,
   ),
   ...android15,
@@ -169,10 +201,38 @@ const _age = PickedFile(
 
 // a sheet without a field: opening it takes the focus, and the keyboard goes
 const _noKeyboard = <Phone>[
-  (name: 'gesture bar', nav: gestureBar, kb: 0, side: false, top: cutoutTop),
-  (name: 'button bar', nav: buttonBar, kb: 0, side: false, top: cutoutTop),
-  (name: '15 thin', nav: gestureThin, kb: 0, side: false, top: statusLow),
-  (name: '15 buttons', nav: buttonBar, kb: 0, side: false, top: statusTall),
+  (
+    name: 'gesture bar',
+    nav: gestureBar,
+    kb: 0,
+    side: false,
+    tablet: false,
+    top: cutoutTop,
+  ),
+  (
+    name: 'button bar',
+    nav: buttonBar,
+    kb: 0,
+    side: false,
+    tablet: false,
+    top: cutoutTop,
+  ),
+  (
+    name: '15 thin',
+    nav: gestureThin,
+    kb: 0,
+    side: false,
+    tablet: false,
+    top: statusLow,
+  ),
+  (
+    name: '15 buttons',
+    nav: buttonBar,
+    kb: 0,
+    side: false,
+    tablet: false,
+    top: statusTall,
+  ),
 ];
 
 final _nav = GlobalKey<NavigatorState>();
@@ -239,6 +299,7 @@ Future<List<String>> sweepBars(
         keyboard: p.kb,
         landscape: p.side,
         status: p.top,
+        tablet: p.tablet,
       );
       await t.pumpWidget(
         KeyedSubtree(key: ValueKey(p.name), child: _shell(page())),
@@ -248,11 +309,11 @@ Future<List<String>> sweepBars(
         await after(t);
         await _rest(t);
       }
-      for (final h in underBars(t)) {
+      for (final h in [...underBars(t), ...tapsUnderBars(t)]) {
         hits.add('${p.name}: $h');
       }
       await scrollAllToEnd(t);
-      for (final h in underBars(t)) {
+      for (final h in [...underBars(t), ...tapsUnderBars(t)]) {
         hits.add('${p.name}, scrolled: $h');
       }
       await _gone(t);
@@ -373,6 +434,52 @@ void main() {
     }
   });
 
+  // edge to edge at 48: buttons, handle, keyboard, and on its side with the
+  // cutout at the left, phone and tablet
+  group('edge sizes', () {
+    for (final e in {
+      'settings': () => const SettingsScreen(),
+      'profile': () => const ProfileScreen(),
+      'search': () => const SearchScreen(),
+      'backup': () => const BackupScreen(),
+    }.entries) {
+      testWidgets(e.key, (t) async {
+        final hits = await sweepBars(t, e.value, phones: edgeSizes);
+        expect(hits, isEmpty, reason: hits.join('\n'));
+      });
+    }
+
+    testWidgets('settings, light', (t) async {
+      HaloColors.setLight(true);
+      final hits = await sweepBars(
+        t,
+        () => const SettingsScreen(),
+        phones: edgeSizesNoKeyboard,
+      );
+      expect(hits, isEmpty, reason: hits.join('\n'));
+    });
+
+    for (final tab in HaloTab.values) {
+      testWidgets('home, ${tab.name}', (t) async {
+        final hits = await sweepBars(
+          t,
+          devHome,
+          phones: edgeSizesNoKeyboard,
+          after: (t) async {
+            final label = switch (tab) {
+              HaloTab.chats => l10n.navBarChats,
+              HaloTab.tools => l10n.navBarTools,
+              HaloTab.support => l10n.navBarSupport,
+              HaloTab.me => l10n.navBarMe,
+            };
+            await t.tap(find.bySemanticsLabel(label).last);
+          },
+        );
+        expect(hits, isEmpty, reason: hits.join('\n'));
+      });
+    }
+  });
+
   group('sheets', () {
     // a page with one button that opens the sheet
     Future<List<String>> sheet(
@@ -398,6 +505,7 @@ void main() {
             keyboard: p.kb,
             landscape: p.side,
             status: p.top,
+            tablet: p.tablet,
           );
           await t.pumpWidget(
             KeyedSubtree(
@@ -420,12 +528,12 @@ void main() {
           await t.pump();
           await _rest(t);
           // the page under the dim is not what is checked
-          for (final h in underBars(t)) {
+          for (final h in [...underBars(t), ...tapsUnderBars(t)]) {
             if (h.contains('"open"')) continue;
             hits.add('${p.name}: $h');
           }
           await scrollAllToEnd(t);
-          for (final h in underBars(t)) {
+          for (final h in [...underBars(t), ...tapsUnderBars(t)]) {
             if (h.contains('"open"')) continue;
             hits.add('${p.name}, scrolled: $h');
           }
@@ -744,6 +852,81 @@ void main() {
 
     testWidgets('a room preview', (t) async {
       await plain(t, 'room preview', (c) => showRoomPreviewSheet(c, room));
+    });
+
+    testWidgets('a confirm, edge sizes', (t) async {
+      final hits = await sheet(
+        t,
+        (c) => showConfirmSheet(
+          c,
+          title: 'Delete?',
+          line: 'Gone for good.',
+          yes: 'Delete',
+        ),
+        last: find.text(l10n.confirmSheetKeep),
+        phones: edgeSizesNoKeyboard,
+      );
+      expect(hits, isEmpty, reason: hits.join('\n'));
+    });
+
+    testWidgets('a line typed in, edge sizes', (t) async {
+      final hits = await sheet(
+        t,
+        (c) => showInputSheet(c, title: 'Name', initial: 'Anna', save: 'Save'),
+        last: find.text('Save'),
+        phones: edgeSizes,
+      );
+      expect(hits, isEmpty, reason: hits.join('\n'));
+    });
+
+    testWidgets('a new poll, edge sizes', (t) async {
+      final hits = await sheet(
+        t,
+        showNewPollSheet,
+        last: find.text(l10n.pollSend),
+        tall: true,
+        phones: edgeSizes,
+      );
+      expect(hits, isEmpty, reason: hits.join('\n'));
+    });
+
+    testWidgets('the attach tray, edge sizes', (t) async {
+      final hits = await sheet(
+        t,
+        (c) => showHaloSheet<void>(
+          c,
+          builder: (_) => AttachGrid(
+            note: l10n.chatNoExifNeverSaved,
+            items: [
+              for (final w in ['Camera', 'Gallery', 'Video', 'File', 'Place'])
+                AttachItem(
+                  icon: (k) => Icon(Icons.photo_outlined, color: k),
+                  tint: HaloColors.amber,
+                  label: w,
+                  onTap: () {},
+                ),
+            ],
+          ),
+        ),
+        phones: edgeSizesNoKeyboard,
+      );
+      expect(hits, isEmpty, reason: hits.join('\n'));
+    });
+
+    testWidgets('a photo sheet, edge sizes', (t) async {
+      final hits = await sheet(
+        t,
+        (c) => showPhotoSheet(
+          c,
+          title: 'Your photo',
+          line: 'Only your contacts see it.',
+          seed: 'amber-slow-river',
+          add: false,
+          has: true,
+        ),
+        phones: edgeSizesNoKeyboard,
+      );
+      expect(hits, isEmpty, reason: hits.join('\n'));
     });
   });
 

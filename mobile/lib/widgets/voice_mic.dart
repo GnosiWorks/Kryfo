@@ -13,6 +13,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
+import '../screen_awake.dart';
 import '../desktop/desktop_mode.dart' show onDesktop;
 import '../desktop/win_record.dart' show micFailedLine, micRefusedLine;
 import '../dlog.dart';
@@ -26,10 +27,12 @@ import '../voice_length.dart';
 import '../voice_live.dart';
 import '../voice_mask.dart';
 import 'motion.dart';
+import 'hand_icons.dart';
 import 'key_ring.dart';
 import 'press_scale.dart';
 import 'say.dart';
 import 'voice_parts.dart';
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 /// a note as the mic hands it on. [path] is the raw take, the sender's to
 /// shred. [masked] is the file of the disguised one made for the preview,
@@ -139,12 +142,18 @@ class HoldToTalkMic extends StatefulWidget {
   final void Function(VoiceTake take) onSend;
   // asked as the hold begins: false and the mic never opens
   final bool Function()? mayRecord;
+  // the recorder runs (true) or stopped (false), for the recording
+  // indicator. [onRecordingTick] every 200 ms between
+  final void Function(bool on)? onRecording;
+  final VoidCallback? onRecordingTick;
   const HoldToTalkMic({
     super.key,
     required this.disguise,
     this.disguiseLocked = false,
     required this.onSend,
     this.mayRecord,
+    this.onRecording,
+    this.onRecordingTick,
   });
 
   // how far up the finger goes before the note records hands free
@@ -184,6 +193,8 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
   final List<double> _levels = [];
   StreamSubscription<Amplitude>? _level;
   VoidCallback? _unguard;
+  // the chat was told the recorder runs, and not yet that it stopped
+  bool _told = false;
 
   VoiceStage _stage = VoiceStage.idle;
   @visibleForTesting
@@ -288,9 +299,17 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
 
   // the note no longer holds a restart back or counts as recording
   void _release() {
+    _recorderStopped();
     _unguard?.call();
     _unguard = null;
     restartHolds.remove(this);
+    letScreenSleep(this);
+  }
+
+  void _recorderStopped() {
+    if (!_told) return;
+    _told = false;
+    widget.onRecording?.call(false);
   }
 
   Future<void> _start() async {
@@ -355,8 +374,11 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
         final from = _heardAt;
         _ms = from == null ? 0 : (t.tick - from) * 100;
         _overlay?.rebuild();
+        if (_told && t.tick % 2 == 0) widget.onRecordingTick?.call();
         if (_ms >= maxLength.inMilliseconds) _atLimit();
       });
+      _told = true;
+      widget.onRecording?.call(true);
       if (mounted) {
         // the safe area and the scaffold strip both insets from the media
         // query here, so they come from the view itself
@@ -365,7 +387,7 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
         _keyboardInset = view.viewInsets.bottom;
         final box = context.findRenderObject();
         if (box is RenderBox && box.hasSize) {
-          _micAt = box.localToGlobal(Offset.zero) & box.size;
+          _micAt = deskBoxRect(box);
         }
       }
       _overlay = RecordBarEntry(_bar);
@@ -374,6 +396,8 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
       _unguard = recordingUntil(lockGuard.closeOnLock(_abort));
       // a restart now would cut the note off
       restartHolds.add(this);
+      // nor may the screen go dark under it
+      holdScreenAwake(this);
       // no room for a minute of it, disguised: it stops as it starts, asked
       // beside the start so the mic opens no later
       roomForVoice(60 * 1000, withTake: true).then((room) {
@@ -383,6 +407,7 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
       }).ignore();
     } catch (e) {
       dlog('voice: could not start: $e');
+      _recorderStopped();
       _ticker?.cancel();
       _ticker = null;
       _level?.cancel();
@@ -506,6 +531,8 @@ class HoldToTalkMicState extends State<HoldToTalkMic> {
     if (_stage != VoiceStage.locked || _stopping) return;
     if (_ms < 400) return _abort();
     _stopping = true;
+    // the preview plays a stopped take: nothing records now
+    _recorderStopped();
     _ticker?.cancel();
     _ticker = null;
     _level?.cancel();
@@ -959,7 +986,7 @@ class MicGlyph extends StatelessWidget {
         clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
-          Icon(Icons.mic_none_rounded, size: 22, color: HaloColors.text2),
+          HandIcon(Hand.mic, size: 22, color: HaloColors.text2),
           PositionedDirectional(
             end: -6,
             bottom: -4,

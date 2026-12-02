@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // a message's language for the translation models, by script and then a
-// few common characters or words. no guess rather than a wrong one, and no
-// guess for a language without packs. kept in dart so a message's words do
-// not go to the engine for it
+// few common characters or words. no guess rather than a wrong one. a
+// language the app speaks is guessed even without packs, so its message can
+// say translation is not there yet; other languages get no guess. kept in
+// dart so a message's words do not go to the engine for it
 
 class LangGuess {
   // '' when there is no guess
@@ -31,13 +32,16 @@ final _latin = RegExp(r'\p{Script=Latin}', unicode: true);
 final _cyr = RegExp(r'\p{Script=Cyrillic}', unicode: true);
 final _arab = RegExp(r'\p{Script=Arabic}', unicode: true);
 final _deva = RegExp(r'\p{Script=Devanagari}', unicode: true);
+final _beng = RegExp(r'\p{Script=Bengali}', unicode: true);
+final _mymr = RegExp(r'\p{Script=Myanmar}', unicode: true);
+final _ethi = RegExp(r'\p{Script=Ethiopic}', unicode: true);
 final _letter = RegExp(r'\p{L}', unicode: true);
 final _space = RegExp(r'\s+');
 final _wordCut = RegExp(r"[^\p{L}\p{M}']+", unicode: true);
 
 LangGuess detectLanguage(String s) {
   var han = 0, kana = 0, hangul = 0, latin = 0, other = 0;
-  var cyr = 0, arab = 0, deva = 0;
+  var cyr = 0, arab = 0, deva = 0, beng = 0, mymr = 0, ethi = 0;
   var trad = 0, simp = 0;
   // the words without links and handles, lower case
   final kept = <String>[];
@@ -67,6 +71,12 @@ LangGuess detectLanguage(String s) {
         arab++;
       } else if (_deva.hasMatch(c)) {
         deva++;
+      } else if (_beng.hasMatch(c)) {
+        beng++;
+      } else if (_mymr.hasMatch(c)) {
+        mymr++;
+      } else if (_ethi.hasMatch(c)) {
+        ethi++;
       } else {
         other++;
       }
@@ -75,11 +85,23 @@ LangGuess detectLanguage(String s) {
   // weigh scripts in rough words: a chinese word is a character or two, an
   // english one about five letters
   final cjk = (han + kana + hangul) / 1.5;
+  // a burmese or amharic letter is most of a syllable
   final lat = latin / 5, cy = cyr / 5, ar = arab / 5, dv = deva / 5;
+  final bn = beng / 5, my = mymr / 3, et = ethi / 3;
   final oth = other / 5;
-  final all = cjk + lat + cy + ar + dv + oth;
+  final all = cjk + lat + cy + ar + dv + bn + my + et + oth;
   if (all < 1) return LangGuess.none;
-  final top = [cjk, lat, cy, ar, dv, oth].reduce((a, b) => a > b ? a : b);
+  final top = [
+    cjk,
+    lat,
+    cy,
+    ar,
+    dv,
+    bn,
+    my,
+    et,
+    oth,
+  ].reduce((a, b) => a > b ? a : b);
   if (cjk == top) {
     final n = han + kana + hangul;
     final share = cjk / all;
@@ -105,6 +127,17 @@ LangGuess detectLanguage(String s) {
     // marathi's own letter: the hindi model would read it wrong
     lang = text.contains('\u0933') ? '' : 'hi';
     share = dv / all;
+  } else if (bn == top) {
+    // assamese's own ra and wa: the bengali model would read it wrong
+    lang = text.contains('\u09f0') || text.contains('\u09f1') ? '' : 'bn';
+    share = bn / all;
+  } else if (my == top) {
+    // mon, shan and karen letters, and the extended blocks they use
+    lang = text.runes.any(_myVeto) ? '' : 'my';
+    share = my / all;
+  } else if (et == top) {
+    lang = _ethiopicLang(text);
+    share = et / all;
   } else {
     return LangGuess.none;
   }
@@ -163,8 +196,9 @@ String _latinLang(String text) {
     return words > 3 && en / words < 0.2 ? '' : 'en';
   }
   final best = _bestOf(score, words);
-  // dutch is listed so its words are not taken for german
-  return best == 'nl' ? '' : best;
+  // dutch, czech and slovak are listed so their words are not taken for
+  // german or polish
+  return best == 'nl' || best == 'cs' ? '' : best;
 }
 
 bool _accented(String text) =>
@@ -207,22 +241,50 @@ String _cyrillicLang(String text) {
 }
 
 // arabic and persian by the letters each writes yeh and kaf with, persian's
-// own letters and joiner, and arabic's article. urdu, pashto, kurdish and
-// the rest get no guess
+// own letters and joiner, and arabic's article; urdu by its own letters.
+// pashto, kurdish, sindhi, uyghur and the rest get no guess
 String _arabicLang(String text) {
-  var fa = 0, ar = 0;
+  var fa = 0, ar = 0, ur = 0;
   for (final r in text.runes) {
     if (_arabVeto.contains(r)) return '';
+    if (_urLetters.contains(r)) ur++;
     if (_faLetters.contains(r)) fa++;
     if (_arLetters.contains(r)) ar++;
   }
+  if (ur > 0) return 'ur';
   for (final w in _words(text)) {
     if (w.startsWith('\u0627\u0644')) ar++;
+  }
+  // letters tie (often none, as in مرحبا): common words of one language
+  // only, with harakat taken off. words both use do not count
+  if (fa == ar) {
+    for (final w in _words(text.replaceAll(_harakat, ''))) {
+      if (_arWords.contains(w)) ar++;
+      if (_faWords.contains(w)) fa++;
+    }
   }
   if (fa > ar) return 'fa';
   if (ar > fa) return 'ar';
   return '';
 }
+
+// amharic, unless tigrinya's own letters (the ቐ row) or its glottal a (ኣ,
+// where amharic writes አ) say otherwise. tigre, ge'ez and the rest look
+// the same and are rare in a chat
+String _ethiopicLang(String text) {
+  var tiA = 0, amA = 0;
+  for (final r in text.runes) {
+    if (r >= 0x1250 && r <= 0x125d) return '';
+    if (r == 0x12a3) tiA++;
+    if (r == 0x12a0) amA++;
+  }
+  return tiA > amA ? '' : 'am';
+}
+
+bool _myVeto(int r) =>
+    (r >= 0x105a && r <= 0x109f) ||
+    (r >= 0xa9e0 && r <= 0xa9ff) ||
+    (r >= 0xaa60 && r <= 0xaa7f);
 
 Set<int> _runes(String s) => s.runes.toSet();
 
@@ -235,11 +297,27 @@ final _ukLetters = _runes('\u0456\u0457\u0454\u0491');
 // پ چ ژ گ ک ی and the zero width non-joiner; ة ي ك ى أ إ ؤ
 final _faLetters = _runes('\u067e\u0686\u0698\u06af\u06a9\u06cc\u200c');
 final _arLetters = _runes('\u0629\u064a\u0643\u0649\u0623\u0625\u0624');
-// urdu, pashto, kurdish, sindhi and uyghur letters
+// common words of one language only, for when the letters tie. not here,
+// as both use them: سلام من ما هم به بس شو تمام عن و
+final _arWords = _set(
+  'مرحبا شكرا اهلا انا انت انتي هل نعم لا هذا هذه ماذا لماذا متى اين '
+  'هنا هناك صباح مساء الخير على مع هو هي نحن جدا اذا',
+);
+final _faWords = _set(
+  'ممنون مرسی خوب خوبم تو است هست هستم هستی نیست با از را دوست آره '
+  'اره خیلی',
+);
+// fathatan to sukun, and the dagger alif
+final _harakat = RegExp('[\u064b-\u0652\u0670]');
+// urdu's own: ٹ ڈ ڑ ں ے ۓ ہ ۂ ھ
+final _urLetters = _runes(
+  '\u0679\u0688\u0691\u06ba\u06d2\u06d3\u06c1\u06c2\u06be',
+);
+// pashto, kurdish, sindhi, uyghur and saraiki letters
 final _arabVeto = _runes(
-  '\u0679\u0688\u0691\u06ba\u06d2\u06d3\u06c1\u06c2\u06c6\u06ce'
-  '\u06d5\u0695\u06b5\u067c\u0681\u0685\u0689\u0693\u0696\u069a'
-  '\u06ab\u06bc\u06cd\u06d0\u06ad\u06c7\u06cb\u06c8',
+  '\u06c6\u06ce\u06d5\u0695\u06b5\u067c\u0681\u0685\u0689\u0693'
+  '\u0696\u069a\u06ab\u06bc\u06cd\u06d0\u06ad\u06c7\u06cb\u06c8'
+  '\u067b\u0684\u0683\u06b3\u06b1\u068a\u068f\u068d\u0699\u06bb',
 );
 // czech, slovak, croatian, hungarian, romanian, nordic, baltic, icelandic
 final _latinVeto = _runes('řěůčšžťďľĺŕőűåøæėųįāēīūðþ\u0219\u021b\u0163');
@@ -263,34 +341,50 @@ final Map<String, Set<String>> _latinCommon = {
 	einen dem den des mit auf für von zu im ins auch aber noch schon wie was wer
 	wo wann warum ja nein danke bitte hallo gut sehr mein dein kann habe hast
 	hat sind bin bist wird werden morgen heute oder wenn dann weil nur mal doch
-	jetzt hier gibt keine kein mich dich uns euch alles viel'''),
+	jetzt hier gibt keine kein mich dich uns euch alles viel
+	fuer ueber schoen moechte koennen muessen wuerde'''),
   'fr': _set('''le la les un une des du et est pas je tu il elle nous vous
 	ils elles ce cette ces que qui quoi ne dans pour avec sur au aux mais ou où
 	oui non merci bonjour salut très bien suis sont ai avez avons fait faire
 	c'est j'ai qu'il pourquoi comment quand aussi encore plus moi toi mon ma mes
-	ton ta tes son sa ses leur cela ça'''),
+	ton ta tes son sa ses leur cela ça
+	tres ca deja etre'''),
   'es': _set('''el la los las una unos unas del y que es por para con su sus lo
 	le se me te mi tu yo él ella nosotros ellos qué cómo cuándo dónde porque
 	pero muy más también ya bien sí gracias hola buenos buenas todo está estoy
-	estás son soy eres hay tiene tengo hacer'''),
+	estás son soy eres hay tiene tengo hacer
+	tambien aqui manana despues asi adios esta estan facil como estas cuando
+	donde'''),
   'pt': _set('''o os um uma do da dos das em na é que não com para por mas mais
 	muito também já bem sim obrigado obrigada olá oi tudo está estou você vocês
-	eu ele ela nós eles isso isto aqui ser tem tenho fazer como quando onde'''),
+	eu ele ela nós eles isso isto aqui ser tem tenho fazer como quando onde
+	nao voce voces tambem entao sao estao amanha'''),
   'it': _set('''il lo la gli di del della dei è che non per con ma più anche già
 	bene sì grazie ciao buongiorno tutto sono sei siamo ho hai ha abbiamo io lui
 	lei noi voi loro questo questa quello come quando dove perché molto cosa
 	fare essere'''),
-  'pl': _set('''w z na nie się że jest jak co ale tak czy od po za dla mi mnie
+  'pl': _set('''w z i na nie się że jest jak co ale tak czy od po za dla mi mnie
 	ci ty ja my wy ona oni już jeszcze bardzo dziękuję dzięki cześć dzień
-	dobry proszę tylko może być mam masz są jestem jesteś tam też'''),
+	dobry proszę tylko może być mam masz są jestem jesteś tam też
+	ze juz dziekuje czesc prosze moze byc sa jestes tez milo cie
+	bedzie chcialem chcialam wszystko dobrze gdzie kiedy dlaczego wiem
+	dzisiaj jutro teraz wlasnie mozesz mozna troche wiecej poznac'''),
   'tr': _set('''bir ve bu da ne için ben sen çok var yok mi mı mu mü evet hayır
 	teşekkürler teşekkür merhaba nasıl değil ama gibi daha sonra şimdi burada
-	neden ile her şey iyi güzel misin musun benim senin biz siz onlar'''),
+	neden ile her şey iyi güzel misin musun benim senin biz siz onlar
+	icin cok degil tesekkurler tesekkur nasil nasilsin simdi sey guzel
+	hayir bugun yarin gorusuruz'''),
   'id': _set('''yang dan di ini itu tidak saya kamu aku apa ada untuk dengan ke
 	dari akan sudah bisa juga tapi terima kasih selamat pagi baik sama dia
 	mereka kita kami belum lagi sangat bagaimana kenapa mau'''),
   'vi': _set('''không tôi bạn là có và của được này cảm ơn xin chào những một
-	người đi với cho anh em'''),
+	người đi với cho anh em
+	khong duoc nguoi chao nhung roi biet nhieu minh khoe'''),
+  // czech and slovak, mostly typed without their marks: listed so their
+  // words are not taken for polish
+  'cs': _set('''ahoj jsem jsi jsou neni dekuji diky prosim taky protoze proc
+	tady zitra dnes vecer muzu nemuzu hodne bych chtel dakujem zajtra uvidime
+	preco ked som ste mas ptas rad'''),
   'nl': _set('''de het een en is niet ik je dat van op te zijn wat maar met voor
 	ook hij zij wij jij er naar dan nog wel geen bedankt hallo goed heel hebben
 	heb heeft kan'''),

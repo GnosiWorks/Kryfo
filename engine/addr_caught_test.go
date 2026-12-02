@@ -8,6 +8,7 @@ package main
 import (
 	"encoding/hex"
 	"encoding/json"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -172,4 +173,77 @@ func TestAddrCaughtBothStores(t *testing.T) {
 			t.Fatal("keyed by the arg, not the address")
 		}
 	}
+}
+
+// the phone pair holds more than one answer's worth (own copies, file
+// slices) and the first page back goes quiet once, as over a slow circuit,
+// on a socket that keeps answering probes. the walk is asked again on that
+// socket and the address is caught: a linked computer's start check waits
+// on nothing else
+func TestAddrCaughtPastAPageThatWentQuietOnce(t *testing.T) {
+	withPageQuiet(t, 300*time.Millisecond)
+	withWalkAgain(t, 200*time.Millisecond)
+	r := newRelayStandIn(t, 0)
+	r.mu.Lock()
+	r.keep = true
+	r.mu.Unlock()
+	useStandIns(t, modeFast, nil, r)
+	t.Cleanup(func() { runnersGone(t) })
+	w := newDevWorld(t)
+	freshInbox(t)
+	addrCaughtClear()
+	t.Cleanup(addrCaughtClear)
+	seed := hex.EncodeToString(fixedSeed(3))
+	seeded := w.aHex + "/1/5." + seed
+	for i := 0; i < 130; i++ {
+		if res := nostrSend(dvA1, w.aHex+"/5/1."+seed, "copy "+strconv.Itoa(i)); res != "ok" {
+			t.Fatal(res)
+		}
+	}
+	nostrMu.Lock()
+	nostrSentIDs = map[string]bool{}
+	nostrMu.Unlock()
+	// the first answer is full, so a page is asked: that one goes quiet
+	r.mu.Lock()
+	r.asked, r.stallAt = 0, 2
+	r.mu.Unlock()
+	if res := nostrSubscribe(dvA5, seeded, false); res != "ok" {
+		t.Fatal(res)
+	}
+	defer nostrUnsubscribe(dvA5, seeded)
+	stop := make(chan struct{})
+	defer close(stop)
+	go func() {
+		for {
+			select {
+			case <-stop:
+				return
+			case <-time.After(100 * time.Millisecond):
+			}
+			if raw := nostrPoll(); raw != "" {
+				var b pollOut
+				if json.Unmarshal([]byte(raw), &b) == nil {
+					nostrAck(b.K, "")
+				}
+			}
+		}
+	}()
+	waitFor(t, "the walk asked again and caught", 10*time.Second, func() bool {
+		return addrCaughtOf(dvA5, seeded) == "1"
+	})
+	// the sends went on a socket of their own
+	reading := 0
+	for _, c := range r.snapshot() {
+		if len(c.reqs) > 0 {
+			reading++
+		}
+	}
+	if reading != 1 {
+		t.Fatalf("%d reading connections: the walk should go on on the socket it has", reading)
+	}
+}
+
+func withWalkAgain(t *testing.T, d time.Duration) {
+	old := walkAgainSet.Swap(int64(d))
+	t.Cleanup(func() { walkAgainSet.Store(old) })
 }

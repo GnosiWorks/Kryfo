@@ -21,8 +21,8 @@ extension AppStateGroups on AppState {
   // where a member list seats each of its people. one whose words are held
   // here on another key than the list gives them is someone else, on an id
   // of their own as a first contact under those words would be: whoever
-  // holds the words keeps their row and gets no seat from the list. a room
-  // seats keys, not words
+  // holds the words keeps their row and gets no seat from the list, and so
+  // does the decoy. a room seats keys, not words
   Future<Map<String, String>> _seats(
     List<Map<String, String>>? people,
     HaloDb db, {
@@ -41,7 +41,8 @@ extension AppStateGroups on AppState {
         row: db.getContact,
       );
       if ((held != null && !_eqBytes(held, key)) ||
-          (held == null && await _tombedArriving(h))) {
+          (held == null && await _tombedArriving(h)) ||
+          _decoyWords(h)) {
         out[h] = unboundIdOf(key);
       }
     }
@@ -159,6 +160,25 @@ extension AppStateGroups on AppState {
     unawaited(_ctlLane(d, groupId, member, force: true));
   }
 
+  // whether a group's admin word from [sender] is heard: the stranger gate
+  // a 1:1 frame meets, for a group. never my own words, never on a first
+  // contact's opener and never while they wait in requests, unless
+  // accepted or introduced. one met in a group or whose chat was deleted
+  // asked for nothing and is heard
+  Future<bool> _adminMaySay(
+    String sender,
+    HaloDb db, {
+    required bool opener,
+  }) async {
+    if (ownWords(sender)) return false;
+    if (await db.isAccepted(sender) || await db.isVouched(sender)) {
+      return true;
+    }
+    if (opener) return false;
+    if (!await db.askedBefore(sender)) return true;
+    return ((await db.getContact(sender))?['archived'] as int? ?? 0) == 1;
+  }
+
   Future<void> _applyGroupControl(
     String senderHaloId,
     UnwrappedMessage env,
@@ -170,10 +190,15 @@ extension AppStateGroups on AppState {
     final gc = env.groupControl!;
     final groupId = env.groupId;
     if (groupId == null) return;
+    // my own controls never come off the wire
+    if (ownWords(senderHaloId)) return;
     // a group here already takes its controls from its admin alone; a
     // room's admin is its creator's key. leave speaks only for its sender
     final exists = await db.groupExists(groupId);
-    final fromAdmin = exists && senderHaloId == await db.groupAdminId(groupId);
+    final fromAdmin =
+        exists &&
+        senderHaloId == await db.groupAdminId(groupId) &&
+        await _adminMaySay(senderHaloId, db, opener: opener);
     // an admin who left speaks for the group no more
     Future<bool> adminHere() async =>
         (await db.getGroupMembers(groupId)).contains(senderHaloId);
@@ -238,6 +263,13 @@ extension AppStateGroups on AppState {
             isAdmin: false,
             adminId: senderHaloId,
           );
+          // a re-add into the open vault: the session reads it again, so
+          // the chat routes there. an unseal does this once per batch
+          if (!_unsealing &&
+              identical(db, _openVault) &&
+              !_session.isHidden(groupId)) {
+            await _heldAgain(db);
+          }
         } else {
           // already in the group: reconcile the member list so a re-add or
           // membership change syncs instead of leaving a stale count.
@@ -437,6 +469,14 @@ extension AppStateGroups on AppState {
         // phone runs take it as it came. this one counts again here too
         await _shotsRecount(db, groupId: groupId);
         break;
+      case kGroupPhotoCtl:
+        final f = gc.photo;
+        if (f == null || !fromAdmin) return;
+        await _takeGroupPhoto(groupId, senderHaloId, f, db);
+        break;
+      case kGroupPhotoAskCtl:
+        await _answerGroupPhotoAsk(groupId, senderHaloId, db);
+        break;
     }
   }
 
@@ -523,16 +563,25 @@ extension AppStateGroups on AppState {
       return false;
     }
     final members = await session.getGroupMembers(groupId);
-    // if we are the group admin, ride the full roster on the message so any
-    // member whose list drifted self-heals the moment they receive it.
+    final d = _ownerOf(groupId);
+    // if we are the group admin, the full roster rides the message so any
+    // member whose list drifted self-heals the moment they receive it: once
+    // it changed and now and then, not on every text (14 kb a copy at 50).
+    // the members' own changes go as controls of their own
     final adminId = await session.groupAdminId(groupId);
     final amAdmin = adminId == myId;
     // ride the member keys too, not just ids: a self-healed member the
     // receiver has no contact for would otherwise throw InvalidKeyException
     // on encrypt. participants let the receiver upsert a stub.
-    final rosterParts = amAdmin ? await _buildParticipants(members) : null;
+    final allParts = amAdmin ? await _buildParticipants(members) : null;
+    final sum = allParts == null ? null : _rosterSum(members, allParts);
+    final rides = sum != null && _rosterDue(d, groupId, sum);
+    final rosterParts = rides ? allParts : null;
     final shots = amAdmin
         ? await _groupShotsOnWire(_ownerOf(groupId), groupId)
+        : null;
+    final photoVer = amAdmin
+        ? await _groupPhotoVerOnWire(_ownerOf(groupId), groupId)
         : null;
     final wrapped = await wrapMessage(
       plain,
@@ -541,9 +590,10 @@ extension AppStateGroups on AppState {
       burnSeconds: burnSeconds,
       preview: preview,
       groupId: groupId,
-      roster: amAdmin ? members : null,
+      roster: rides ? members : null,
       rosterParticipants: rosterParts,
       groupShots: shots,
+      groupPhotoVer: photoVer,
       supporterBadge: await sharedBadge(),
       sender: _mySender(),
       poll: poll?.toWire(),
@@ -552,15 +602,18 @@ extension AppStateGroups on AppState {
       silent: silent,
     );
     dlog('grpsend group=$groupId members=$members me=$myId admin=$amAdmin');
-    final d = _ownerOf(groupId);
     final to = await _othersIn(d, groupId, members);
-    final missed = await _fanOut(d, groupId, to, wrapped);
+    final via = <String, _DeviceSend>{};
+    final missed = await _fanOut(d, groupId, to, wrapped, via: via);
     final anyOk = missed.length < to.length;
+    if (rides && anyOk) _rosterWent(d, groupId, sum);
     // the tick is earned, not assumed: only a delivery to at least one
     // member flips the row to sent. the members it missed are owed it
     if (anyOk) {
-      await session.markSent(msgUid);
-      await session.lightBurn(msgUid);
+      if (await _groupWentHere(groupId, msgUid, via)) {
+        await session.markSent(msgUid);
+        await session.lightBurn(msgUid);
+      }
       await _oweText(d, msgUid, groupId, to: to, missed: missed, first: true);
     }
     notifyListeners();
@@ -616,8 +669,11 @@ extension AppStateGroups on AppState {
       ids: members,
       parts: amAdmin ? await _buildParticipants(members) : null,
     );
-    Future<(List<String>?, List<Map<String, String>>?)> roster() async {
-      if (!amAdmin) return (null, null);
+    // the list rides the first slice, once it changed, as on a text
+    final sum = held.parts == null ? null : _rosterSum(members, held.parts!);
+    final rides = sum != null && _rosterDue(d, groupId, sum);
+    Future<(List<String>?, List<Map<String, String>>?)> roster(int i) async {
+      if (!rides || i != 0) return (null, null);
       final now = await d.getGroupMembers(groupId);
       if (!now.contains(myId) || await d.groupAdminId(groupId) != myId) {
         return (null, null);
@@ -663,6 +719,14 @@ extension AppStateGroups on AppState {
     if (room == null && await _dropSize(path) && await dropsForGroup(groupId)) {
       if (fileName == null && !voice && await cleanSavedPhoto(path) == null) {
         return 'error: not clean';
+      }
+      // past the slices only the files service carries it: tor is waited
+      // for (filesLaneUp), never refused
+      if (await File(path).length() > kOldFileBytes &&
+          !await filesLaneUp(msgUid)) {
+        return mediaCancelled.contains(msgUid)
+            ? 'cancelled'
+            : 'error: drop tor';
       }
       if (owed == null) {
         mediaProgressStart(
@@ -745,7 +809,7 @@ extension AppStateGroups on AppState {
       photo: drop == null && fileName == null && !voice,
       single: drop != null,
       wrap: (slice, i, total) async {
-        final (ids, parts) = await roster();
+        final (ids, parts) = await roster(i);
         return wrapMessage(
           caption,
           msgUid: msgUid,
@@ -781,9 +845,30 @@ extension AppStateGroups on AppState {
             : withMemberToken(wrapped, marker, drop.tokens[m]),
       ),
     );
+    if (rides && r == 'ok') _rosterWent(d, groupId, sum);
     // the outbox has the row now, and goes on from what landed
     if (r == kMediaStalled) unawaited(drainOutbox());
     return r;
+  }
+
+  // one sum for a member list and its cards
+  String _rosterSum(List<String> ids, List<Map<String, String>> parts) =>
+      sha256.convert(utf8.encode(jsonEncode([ids, parts]))).toString();
+
+  // whether [sum] is new to the group's admin texts, or last went long ago
+  bool _rosterDue(HaloDb d, String groupId, String sum) {
+    final had = _rosterRode[AppState._fullKey(d.container, groupId)];
+    return had == null ||
+        had.sum != sum ||
+        DateTime.now().millisecondsSinceEpoch - had.at >=
+            kRosterRidesAgain.inMilliseconds;
+  }
+
+  void _rosterWent(HaloDb d, String groupId, String sum) {
+    _rosterRode[AppState._fullKey(d.container, groupId)] = (
+      sum: sum,
+      at: DateTime.now().millisecondsSinceEpoch,
+    );
   }
 
   // worth the files service: more than one slice, not past its size
@@ -818,7 +903,7 @@ extension AppStateGroups on AppState {
     final members = await session.getGroupMembers(groupId);
     await _toMembers(groupId, [
       for (final memberId in members)
-        if (memberId != myId) memberId,
+        if (memberId != myId && memberId != _meAsMember) memberId,
     ], wrapped);
   }
 
@@ -853,8 +938,10 @@ extension AppStateGroups on AppState {
   Future<void> reactInGroup(
     String groupId,
     String targetMsgUid,
-    String emoji,
-  ) async {
+    String emoji, {
+    // held for its effect, which the others play once
+    bool big = false,
+  }) async {
     if (groupEndOf(await session.getGroup(groupId)) != null) return;
     if (emoji.isEmpty) {
       await session.removeReaction(targetMsgUid, '');
@@ -865,7 +952,10 @@ extension AppStateGroups on AppState {
     notifyListeners();
     // a quiet session keeps it on this phone: nothing leaves
     if (sessionQuiet) return;
-    await _queueGroupFrame(groupId, groupReactRow(targetMsgUid, emoji));
+    await _queueGroupFrame(
+      groupId,
+      groupReactRow(targetMsgUid, reactBody(emoji, big: big)),
+    );
   }
 
   // an edit or a reaction of ours in a group: each member's lane keeps it
@@ -889,9 +979,19 @@ extension AppStateGroups on AppState {
 
   // who this phone is in a chat. in a room it is the room key, never the
   // kryfo id: a vote, or the final count a close carries, would otherwise
-  // put the real id in front of the room.
-  Future<String> meIn(String groupId) async =>
-      (await _roomOf(groupId, session.primary))?.pub ?? sessionId;
+  // put the real id in front of the room. a linked computer is its phone:
+  // its own container's id is no member anywhere
+  Future<String> meIn(String groupId) async {
+    final room = await _roomOf(groupId, session.primary);
+    if (room != null) return room.pub;
+    await _ownPhoneIdRead();
+    return _meAsMember;
+  }
+
+  String get _meAsMember {
+    final phone = linkedRole && !sessionQuiet ? _ownPhoneId : null;
+    return phone == null || phone.isEmpty ? sessionId : phone;
+  }
 
   // a vote goes out like a reaction: shown here at once, then to every
   // member. choosing nothing takes the vote back.
@@ -1087,6 +1187,8 @@ extension AppStateGroups on AppState {
   Future<List<Map<String, String>>> _buildParticipants(
     List<String> haloIds, {
     ({HaloDb db, String groupId})? invites,
+    // the database their keys are read from: the session's when none
+    HaloDb? from,
   }) async {
     Map<String, RosterInviteRow> held = const {};
     String? mine;
@@ -1110,7 +1212,9 @@ extension AppStateGroups on AppState {
           'ri': ?mine,
         });
       } else {
-        final c = await session.getContact(h);
+        final c = from != null
+            ? await from.getContact(h)
+            : await session.getContact(h);
         if (c != null) {
           final ri = held[h];
           out.add({
@@ -1125,10 +1229,14 @@ extension AppStateGroups on AppState {
     return out;
   }
 
+  /// [on]: the database it is made in, whatever session is open (a group
+  /// a linked device asked for is the everyday side's); the session's when
+  /// none
   Future<String> createGroupAndAnnounce(
     String name,
-    List<String> memberHaloIds,
-  ) async {
+    List<String> memberHaloIds, {
+    HaloDb? on,
+  }) async {
     // groups are made on the phone: a phone takes no group from a device
     if (linkedRole) throw const GroupOnPhone();
     // a group of only yourself is never made, whatever the screen let by
@@ -1138,22 +1246,27 @@ extension AppStateGroups on AppState {
     final groupId = newMsgUid();
     final full = [sessionId, ...memberHaloIds];
     if (full.length > AppState.kGroupMemberCap) throw const GroupFull();
-    await session.createGroup(
-      groupId,
-      name,
-      full,
-      isAdmin: true,
-      adminId: sessionId,
-    );
-    // a quiet session keeps it on this phone: nothing leaves
-    if (sessionQuiet) {
-      await refreshGroups();
-      return groupId;
+    if (on != null) {
+      await on.createGroup(groupId, name, full, isAdmin: true, adminId: myId);
+    } else {
+      await session.createGroup(
+        groupId,
+        name,
+        full,
+        isAdmin: true,
+        adminId: sessionId,
+      );
+      // a quiet session keeps it on this phone: nothing leaves
+      if (sessionQuiet) {
+        await refreshGroups();
+        return groupId;
+      }
     }
-    final d = _ownerOf(groupId);
+    final d = on ?? _ownerOf(groupId);
     final participants = await _buildParticipants(
       full,
       invites: (db: d, groupId: groupId),
+      from: on,
     );
     final gc = GroupControl(
       type: 'create',
@@ -1173,30 +1286,43 @@ extension AppStateGroups on AppState {
   // admin-only. adds members locally, sends 'add' to existing members
   // (with participants for the new ones), and sends a full 'create' to
   // each new member so they bootstrap the group.
+  ///
+  /// [on]: the database the group is in, whatever session is open; the
+  /// session's when none
   Future<void> addMembersToGroup(
     String groupId,
-    List<String> newHaloIds,
-  ) async {
+    List<String> newHaloIds, {
+    HaloDb? on,
+  }) async {
     if (linkedRole) throw const GroupOnPhone();
-    final group = await session.getGroup(groupId);
+    final group = on != null
+        ? await on.getGroup(groupId)
+        : await session.getGroup(groupId);
     if (group == null || groupEndOf(group) != null) return;
     if ((group['is_admin'] as int? ?? 0) != 1) return;
-    final existingMembers = await session.getGroupMembers(groupId);
+    final existingMembers = on != null
+        ? await on.getGroupMembers(groupId)
+        : await session.getGroupMembers(groupId);
     if (existingMembers.length + newHaloIds.length > AppState.kGroupMemberCap) {
       throw const GroupFull();
     }
     for (final h in newHaloIds) {
-      await session.addGroupMember(groupId, h);
+      if (on != null) {
+        await on.addGroupMember(groupId, h);
+      } else {
+        await session.addGroupMember(groupId, h);
+      }
     }
     // a quiet session keeps it on this phone: nothing leaves
-    if (sessionQuiet) {
+    if (on == null && sessionQuiet) {
       await refreshGroups();
       return;
     }
-    final d = _ownerOf(groupId);
+    final d = on ?? _ownerOf(groupId);
     final newParticipants = await _buildParticipants(
       newHaloIds,
       invites: (db: d, groupId: groupId),
+      from: on,
     );
     final addGc = GroupControl(
       type: 'add',
@@ -1204,10 +1330,11 @@ extension AppStateGroups on AppState {
       participants: newParticipants,
     );
     await _queueControl(groupId, addGc, to: existingMembers, on: d);
-    final allMembers = await session.getGroupMembers(groupId);
+    final allMembers = await d.getGroupMembers(groupId);
     final allParticipants = await _buildParticipants(
       allMembers,
       invites: (db: d, groupId: groupId),
+      from: on,
     );
     final createGc = GroupControl(
       type: 'create',
@@ -1221,6 +1348,8 @@ extension AppStateGroups on AppState {
       shots: await _groupShotsOnWire(d, groupId),
     );
     await _queueControl(groupId, createGc, to: newHaloIds, on: d);
+    // the group's photo after its create, to the ones just come
+    await _queueGroupPhoto(d, groupId, to: newHaloIds);
     // someone whose app cannot block pauses it, for everyone
     await _shotsRecount(d, groupId: groupId);
     await refreshGroups();
@@ -1291,15 +1420,27 @@ extension AppStateGroups on AppState {
     await refreshGroups();
   }
 
-  Future<void> renameGroupAndAnnounce(String groupId, String newName) async {
+  /// [on]: the database the group is in, whatever session is open; the
+  /// session's when none
+  Future<void> renameGroupAndAnnounce(
+    String groupId,
+    String newName, {
+    HaloDb? on,
+  }) async {
     if (linkedRole) throw const GroupOnPhone();
-    final group = await session.getGroup(groupId);
+    final group = on != null
+        ? await on.getGroup(groupId)
+        : await session.getGroup(groupId);
     if (group == null || groupEndOf(group) != null) return;
     if ((group['is_admin'] as int? ?? 0) != 1) return;
-    await session.renameGroup(groupId, newName);
+    if (on != null) {
+      await on.renameGroup(groupId, newName);
+    } else {
+      await session.renameGroup(groupId, newName);
+    }
     final gc = GroupControl(type: 'rename', name: newName);
     // a quiet session keeps it on this phone: nothing leaves
-    if (!sessionQuiet) await _queueControl(groupId, gc);
+    if (on != null || !sessionQuiet) await _queueControl(groupId, gc, on: on);
     await refreshGroups();
   }
 

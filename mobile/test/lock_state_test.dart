@@ -267,6 +267,15 @@ Map<String, dynamic> entriesOf(FakeStore s) =>
 Map<String, dynamic> countersOf(FakeStore s) =>
     jsonDecode(s.m['halo.lock.state']!) as Map<String, dynamic>;
 
+// the held line as the screen shows it: the clock is read for it and for
+// the line it is checked against, and a second can tick over between them
+void expectHeldLine(LockState lock) {
+  final before = tooManyTriesLine(lock.throttleLeft);
+  final line = pinNotTakenLine(lock);
+  final after = tooManyTriesLine(lock.throttleLeft);
+  expect(line, anyOf(before, after));
+}
+
 void main() {
   late FakeStore store;
   late FakeEngine engine;
@@ -748,7 +757,7 @@ void main() {
       }
       expect(countersOf(store)['r'], 5);
       expect(lock.throttleLeft, greaterThan(Duration.zero));
-      expect(pinNotTakenLine(lock), tooManyTriesLine(lock.throttleLeft));
+      expectHeldLine(lock);
       // held: refused before the engine is asked, whatever the pin
       for (final set in <Future<bool> Function()>[
         () => lock.setupPin('1234'),
@@ -788,7 +797,7 @@ void main() {
       expect(countersOf(store)['r'], 5);
       expect(countersOf(store)['b'], 5);
       expect(lock.throttleLeft, greaterThan(Duration.zero));
-      expect(pinNotTakenLine(lock), tooManyTriesLine(lock.throttleLeft));
+      expectHeldLine(lock);
       final table = store.m['halo.lock.table'];
       // held: refused before the engine is asked, the hidden chats' pin
       // and a free one alike

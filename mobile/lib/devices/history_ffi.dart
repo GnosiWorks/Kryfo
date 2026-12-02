@@ -354,13 +354,12 @@ class HistorySender {
   }
 
   /// closes the text and reads every file once, off the screen's isolate
-  Future<void> plan() async {
-    final h = _h;
-    await Isolate.run(() {
-      final fn = _lib().lookupFunction<_StrC, _Str>('HaloHistSendPlan');
-      _text(fn(h));
-    });
-  }
+  Future<void> plan() => _planOff(_h);
+
+  static Future<void> _planOff(int h) => Isolate.run(() {
+    final fn = _lib().lookupFunction<_StrC, _Str>('HaloHistSendPlan');
+    _text(fn(h));
+  });
 
   HistoryHead head() {
     final fn = _l.lookupFunction<_StrC, _Str>('HaloHistSendHead');

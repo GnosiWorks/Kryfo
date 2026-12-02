@@ -31,6 +31,51 @@ class _EngineDeviceWire implements DeviceWire {
       _held ? 'held' : engine.nostrSendDevice(ident, arg, cipher, opener: true);
 }
 
+// a linked computer's last word to its phone, as it ends: the start check's
+// hold does not hold it (the end may come before the check could pass), the
+// decoy's and a removal's do. only while an end runs, and the engine takes
+// one sealed message on this path, to my own phone alone
+class _LastWordWire implements DeviceWire {
+  static bool get _held =>
+      !_linkedEnding ||
+      _linkRemoved ||
+      sessionQuiet ||
+      (_madeApp?._quietMarked ?? false);
+
+  @override
+  Future<String> send(int ident, String arg, String cipher) async =>
+      _held ? 'held' : engine.nostrSendLast(ident, arg, cipher);
+  @override
+  Future<String> sendOpener(int ident, String arg, String cipher) async =>
+      _held ? 'held' : engine.nostrSendLast(ident, arg, cipher, opener: true);
+}
+
+@visibleForTesting
+DeviceWire get lastWordWireForTest => _LastWordWire();
+
+// a linked computer's ask to its phone while its start check cannot tell:
+// only while that check runs, never in the decoy, a quiet session or after
+// a removal, and the engine takes a few sealed asks on this path, to my
+// own phone alone
+class _CheckAskWire implements DeviceWire {
+  static bool get _held =>
+      linkCheck.value == null ||
+      _linkRemoved ||
+      _linkedEnding ||
+      sessionQuiet ||
+      (_madeApp?._quietMarked ?? false);
+
+  @override
+  Future<String> send(int ident, String arg, String cipher) async =>
+      _held ? 'held' : engine.nostrSendAsk(ident, arg, cipher);
+  @override
+  Future<String> sendOpener(int ident, String arg, String cipher) async =>
+      _held ? 'held' : engine.nostrSendAsk(ident, arg, cipher, opener: true);
+}
+
+@visibleForTesting
+DeviceWire get checkAskWireForTest => _CheckAskWire();
+
 // the device sessions the send and receive loops use. on a linked device
 // a contact's phone, and mine, are devices here: built as the phone's own
 // identity they would be refused, and nothing from device 1 would open
@@ -62,6 +107,9 @@ void _bootDeviceSend(DeviceState ds) {
     listen: engine.deviceListenBg,
     door: _devDoor,
     hiddenRemovals: true,
+    // a linked device's message is sent once a relay holds a copy
+    relayed: (_, uid) => unawaited(_madeApp?._deviceRelayed(uid)),
+    lapsed: (_, uid) => unawaited(_madeApp?._deviceLapsed(uid)),
     changed: (changes) {
       final a = _madeApp;
       if (a == null) return;
@@ -117,21 +165,95 @@ Future<({DevMe me, DevContact c})?> _devWhoOf(
   );
 }
 
+// the phone's seal with linked devices on: the burst's copy of the phone,
+// or today's seal when no burst went
+Future<String> _phoneSeal(
+  int ident,
+  SignalSession ss,
+  String peer,
+  String framed,
+  Future<String> Function(String frame, int? size) seal,
+) async {
+  final d = await _deviceSeal(ident, ss, peer, framed, (
+    measure: (f) => ss.sealSize(peer, f),
+    seal: seal,
+  ));
+  final phone = d.phone;
+  if (phone != null) return phone;
+  // no burst: to a contact who reads device lists it says it reached none
+  // of their devices, so their phone passes it on
+  final cipher = await seal(
+    await _readsLists(peer) ? withNoneReached(framed) : framed,
+    null,
+  );
+  // no burst carried my own copy: it goes alone, once the seal went
+  if (d.owed) await _ownCopyAlone(ident, peer, framed);
+  return cipher;
+}
+
+// whether [peer]'s row, where their chat lives, says they read device lists
+Future<bool> _readsLists(String peer) async {
+  final home = _devHomeDb(peer);
+  if (home == null) return false;
+  try {
+    final r = await (await home.open()).query(
+      'contacts',
+      columns: ['caps'],
+      where: 'halo_id = ?',
+      whereArgs: [peer],
+      limit: 1,
+    );
+    return r.isNotEmpty &&
+        capsOfText(r.first['caps'] as String?).contains(kCapDevices);
+  } catch (_) {
+    return false;
+  }
+}
+
+// my own copy of what the phone sealed without a burst (a contact with no
+// identity key, one the engine does not hold, a device step that failed),
+// as a burst would carry it: the same uid, so a device files it once
+Future<void> _ownCopyAlone(int ident, String peer, String framed) async {
+  final own = _ownSync;
+  if (own == null || linkedRole) return;
+  try {
+    if (!_ownSends || ownCopyOf(ident, peer, framed) == null) return;
+    final chat = (id: peer, group: false);
+    if (!await _ownChatShared(chat)) return;
+    await own.copy(ident, chat, framed);
+  } catch (e) {
+    dlog('own: a copy of mine not sent (${e.runtimeType})');
+  }
+}
+
+/// the phone's seal with linked devices on, as signalSeal runs it
+@visibleForTesting
+Future<String> phoneSealForTest(
+  int ident,
+  SignalSession ss,
+  String peer,
+  String framed,
+  Future<String> Function(String frame, int? size) seal,
+) => _phoneSeal(ident, ss, peer, framed, seal);
+
 // signalSeal's fan-out: every copy of [framed] to [peer] and to my own
 // devices, the phone's copy sealed by [phone] and handed back. null when
-// the phone alone takes it: today's seal then, byte for byte
-Future<String?> _deviceSeal(
+// the phone alone takes it: today's seal then, byte for byte, and owed
+// when my own copy did not go with it
+Future<({String? phone, bool owed})> _deviceSeal(
   int ident,
   SignalSession ss,
   String peer,
   String framed,
   DevPhone phone,
 ) async {
-  if (!linkedDevicesOn || isDevId(peer)) return null;
+  const none = (phone: null, owed: false);
+  if (!linkedDevicesOn || isDevId(peer)) return none;
   // a hidden chat's go from the open vault's side, never while it is shut
   final home = _devHomeDb(peer);
   final send = home == null ? null : _devSendFor(peer);
-  if (send == null) return null;
+  if (send == null) return none;
+  final everyday = identical(home, live);
   // anything of the devices' that fails before the phone's copy is sealed
   // leaves that copy to today's seal: a device never stops the chat. what
   // the phone's own seal throws (a key held, an answer awaited) is the
@@ -139,12 +261,12 @@ Future<String?> _deviceSeal(
   var sealing = false;
   try {
     final who = await _devWhoOf(ident, peer, ss, on: home);
-    if (who == null) return null;
+    if (who == null) return (phone: null, owed: everyday);
     // my own devices get a copy only of a chat they share (devices_own_app)
     var own = false;
     try {
       own =
-          identical(home, live) &&
+          everyday &&
           _ownSends &&
           await _ownChatShared((id: peer, group: false));
     } catch (e) {
@@ -163,18 +285,20 @@ Future<String?> _deviceSeal(
         },
       ),
     );
-    return b?.phone;
+    return (phone: b?.phone, owed: b == null && everyday);
   } catch (e) {
     if (sealing) rethrow;
     dlog('devices: no copies for devices (${e.runtimeType})');
-    return null;
+    return (phone: null, owed: everyday);
   }
 }
 
 // a linked device's seal: every copy of [framed] to [peer]'s devices and
 // my own, queued and handed out here. false when none could go: a contact
-// this device holds no list of, an older Kryfo, a hidden chat
-Future<bool> _deviceSealHere(
+// this device holds no list of, an older Kryfo, a hidden chat. null for a
+// message whose copies wait and no relay took one yet: it is not sent
+// until one does, and a send of it again makes no second copy
+Future<bool?> _deviceSealHere(
   int ident,
   SignalSession ss,
   String peer,
@@ -194,8 +318,16 @@ Future<bool> _deviceSealHere(
       ownCopy: _ownSends && await _ownChatShared((id: peer, group: false)),
       // a contact whose devices never wrote to this one is not reached
       mustReach: true,
+      // a text of mine waits a moment for a relay, so a quick one shows
+      // sent at once; a group's frame or a file's slice counts as gone
+      // once queued and waits for nothing
+      settle: _textFrame(framed) ? kDeviceSettleMost : null,
     );
-    return b != null && b.copies > 0;
+    return switch (await send.copiesOf(ident, who.c.identity, framed)) {
+      DevCopies.relayed => true,
+      DevCopies.owed => null,
+      DevCopies.none => b != null && b.copies > 0,
+    };
   } catch (e) {
     dlog('devices: no copies from this device (${e.runtimeType})');
     return false;
@@ -223,6 +355,75 @@ Future<bool> deviceReaches(String peer) async {
     return await send.reaches(who.me, who.c);
   } catch (e) {
     dlog('devices: reach not read (${e.runtimeType})');
+    return false;
+  }
+}
+
+bool _textFrame(String framed) {
+  try {
+    final j = jsonDecode(framed.substring(framed.indexOf(':') + 1));
+    if (j is! Map || j['u'] is! String || j['mid'] != null || j['ci'] != null) {
+      return false;
+    }
+    // a group's words, poll or sticker; never its photo in one piece, a
+    // file or a control
+    return j['g'] == null ||
+        (j['i'] == null &&
+            j['f'] == null &&
+            j['bl'] == null &&
+            j['gc'] == null);
+  } catch (_) {
+    return false;
+  }
+}
+
+Future<({Set<String> relay, Set<String> phone})> Function(Iterable<String>)?
+_groupWaitsForTest;
+
+@visibleForTesting
+set deviceGroupWaitsForTest(
+  Future<({Set<String> relay, Set<String> phone})> Function(Iterable<String>)?
+  f,
+) => _groupWaitsForTest = f;
+
+@visibleForTesting
+bool deviceTextFrameForTest(String framed) => _textFrame(framed);
+
+/// on a linked device: of my group messages [uids], the ones whose copies
+/// wait here for a relay (relay) and the ones handed to my phone (phone).
+/// both show waiting, not failed
+Future<({Set<String> relay, Set<String> phone})> deviceGroupWaits(
+  Iterable<String> uids,
+) async {
+  final relay = <String>{};
+  final phone = <String>{};
+  final t = _groupWaitsForTest;
+  if (t != null) return t(uids);
+  if (!linkedDevicesOn || !linkedRole) return (relay: relay, phone: phone);
+  final want = uids.toSet();
+  if (want.isEmpty) return (relay: relay, phone: phone);
+  try {
+    final handed = await ownHandedUids(await live.open());
+    phone.addAll(want.where(handed.contains));
+  } catch (e) {
+    dlog('devices: handed not read (${e.runtimeType})');
+  }
+  for (final u in want) {
+    if (await deviceCopyOwed(u)) relay.add(u);
+  }
+  return (relay: relay, phone: phone);
+}
+
+/// on a linked device, whether my message [uid] waits here for a relay
+/// to take a copy: it shows waiting, not failed
+Future<bool> deviceCopyOwed(String uid) async {
+  if (!linkedDevicesOn || !linkedRole) return false;
+  final send = _deviceSend;
+  if (send == null) return false;
+  try {
+    return await send.owes(uid);
+  } catch (e) {
+    dlog('devices: owed not read (${e.runtimeType})');
     return false;
   }
 }
@@ -333,6 +534,7 @@ Future<void> _pumpDevices(DeviceSend? send, HaloDb home) async {
         final ss = await signalOfIdent(ident);
         return _devWhoOf(ident, r.first['halo_id'] as String, ss, on: home);
       },
+      apart: (ident, identity) => _devApartOf(home, ident, identity),
       phone: (me, c) => _devicePushPhone(me.ident, c.peer),
       send: (me, c, cipher) async {
         final x = await peerXPubOf(c.peer);
@@ -393,7 +595,40 @@ Future<void> _devAdded(String haloId) async {
 @visibleForTesting
 Future<void> devForgetForTest(String haloId) => _devForget(haloId);
 
-Future<void> _devForget(String haloId, {bool sessions = false}) async {
+/// a delete's device part, for the tests
+@visibleForTesting
+Future<void> devDeleteForTest(String haloId) => _devForget(haloId, gone: true);
+
+// one of my [ident] in [home] I deleted or blocked, by their identity key,
+// with a session held with their phone: my removals reach it, nothing
+// else. none is started for it
+Future<({DevMe me, DevContact c})?> _devApartOf(
+  HaloDb home,
+  int ident,
+  String identity,
+) async {
+  final db = await home.open();
+  final r = await db.query(
+    'contacts',
+    columns: ['halo_id'],
+    where: 'ident = ? AND ikey = ? AND (accepted = 0 OR blocked = 1)',
+    whereArgs: [ident, identity],
+    limit: 1,
+  );
+  if (r.isEmpty) return null;
+  final peer = r.first['halo_id'] as String;
+  final ss = await signalOfIdent(ident);
+  if (await ss.sessionInfo(peer) == null) return null;
+  return _devWhoOf(ident, peer, ss, on: home);
+}
+
+// [gone]: a delete. one who could hold a computer of mine is still sent
+// my removals (DeviceSend.forget)
+Future<void> _devForget(
+  String haloId, {
+  bool sessions = false,
+  bool gone = false,
+}) async {
   final ds = _deviceState;
   if (ds == null || !linkedDevicesOn || isDevId(haloId)) return;
   // a hidden chat's from the open vault; nothing while it is shut
@@ -420,7 +655,8 @@ Future<void> _devForget(String haloId, {bool sessions = false}) async {
       if (e.why != 'unknown') rethrow;
     }
     if (vault) _vaultDevPeers.remove(ikey);
-    await _devSendFor(haloId)?.forget(ident, ikey);
+    // a linked computer sends no lists: the phone keeps the mark
+    await _devSendFor(haloId)?.forget(ident, ikey, gone: gone && !linkedRole);
     // "not them": their devices' sessions go too, as their phone's does
     if (sessions) {
       final dss = DeviceSessions(

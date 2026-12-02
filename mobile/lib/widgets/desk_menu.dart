@@ -12,10 +12,12 @@ import 'package:flutter/services.dart';
 import '../desktop/desktop_mode.dart' show onDesktop;
 import '../l10n/l10n.dart';
 import '../lock_guard.dart' show lockGuard;
+import '../reactions/reaction_kinds.dart' show ReactionGlyph, reactionName;
 import '../theme.dart';
 import 'halo_sheet.dart';
 import 'key_ring.dart' show KeyLead, KeyRing;
 import 'message_menu.dart';
+import '../desktop/title_bar.dart' show deskBoxRect, deskToApp;
 
 /// asks the focused item for its menu
 class DeskMenuIntent extends Intent {
@@ -60,7 +62,8 @@ class DeskMenuAt {
   }
 
   static ({Offset? point, Rect? rect}) take() {
-    final r = (point: _point, rect: _rect);
+    final p = _point;
+    final r = (point: p == null ? null : deskToApp(p), rect: _rect);
     _point = null;
     _rect = null;
     return r;
@@ -77,7 +80,7 @@ class DeskMenuAt {
 Rect? deskRectOf(BuildContext context) {
   final box = context.findRenderObject();
   if (box is! RenderBox || !box.hasSize || !box.attached) return null;
-  return box.localToGlobal(Offset.zero) & box.size;
+  return deskBoxRect(box);
 }
 
 /// the menu key and shift+f10 on whatever has focus under [child]. on a
@@ -255,10 +258,34 @@ Future<T?> showDeskMenu<T>(
 }
 
 /// where a menu of [menu] goes in [area]: from the point down and to the
-/// end, flipped where the window ends, never past [pad] from an edge. a key
-/// opens it under the item, or over it where there is no room below
+/// end, flipped where the window ends, never past [pad] from an edge or
+/// into [safe] (a system bar, a cutout, a keyboard). a key opens it under
+/// the item, or over it where there is no room below
 @visibleForTesting
 Offset deskMenuSpot({
+  required Size area,
+  required Size menu,
+  Offset? point,
+  Rect? rect,
+  TextDirection dir = TextDirection.ltr,
+  double pad = 8,
+  EdgeInsets safe = EdgeInsets.zero,
+}) {
+  final o = _spotIn(
+    area: Size(
+      math.max(0, area.width - safe.horizontal),
+      math.max(0, area.height - safe.vertical),
+    ),
+    menu: menu,
+    point: point?.translate(-safe.left, -safe.top),
+    rect: rect?.shift(Offset(-safe.left, -safe.top)),
+    dir: dir,
+    pad: pad,
+  );
+  return o.translate(safe.left, safe.top);
+}
+
+Offset _spotIn({
   required Size area,
   required Size menu,
   Offset? point,
@@ -287,6 +314,18 @@ Offset deskMenuSpot({
   y = y.clamp(pad, math.max(pad, area.height - pad - menu.height));
   return Offset(x, y);
 }
+
+/// what a computer's menu keeps clear of: the system's bars and cutouts,
+/// and a keyboard on a touch screen
+EdgeInsets deskMenuSafe(MediaQueryData mq) => EdgeInsets.fromLTRB(
+  math.max(mq.padding.left, mq.viewPadding.left),
+  math.max(mq.padding.top, mq.viewPadding.top),
+  math.max(mq.padding.right, mq.viewPadding.right),
+  math.max(
+    math.max(mq.padding.bottom, mq.viewPadding.bottom),
+    mq.viewInsets.bottom,
+  ),
+);
 
 class _DeskMenuRoute<T> extends PopupRoute<T> {
   final Offset? point;
@@ -352,6 +391,7 @@ class _DeskMenuRoute<T> extends PopupRoute<T> {
             point: point,
             rect: rect,
             dir: Directionality.of(context),
+            safe: deskMenuSafe(MediaQuery.of(context)),
           ),
           child: DeskMenu(
             label: label,
@@ -392,7 +432,13 @@ class _Place extends SingleChildLayoutDelegate {
   final Offset? point;
   final Rect? rect;
   final TextDirection dir;
-  const _Place({required this.point, required this.rect, required this.dir});
+  final EdgeInsets safe;
+  const _Place({
+    required this.point,
+    required this.rect,
+    required this.dir,
+    this.safe = EdgeInsets.zero,
+  });
 
   static const pad = 8.0;
 
@@ -400,8 +446,8 @@ class _Place extends SingleChildLayoutDelegate {
   BoxConstraints getConstraintsForChild(BoxConstraints c) =>
       BoxConstraints.loose(
         Size(
-          math.max(0, c.maxWidth - 2 * pad),
-          math.max(0, c.maxHeight - 2 * pad),
+          math.max(0, c.maxWidth - 2 * pad - safe.horizontal),
+          math.max(0, c.maxHeight - 2 * pad - safe.vertical),
         ),
       );
 
@@ -413,11 +459,15 @@ class _Place extends SingleChildLayoutDelegate {
     rect: rect,
     dir: dir,
     pad: pad,
+    safe: safe,
   );
 
   @override
   bool shouldRelayout(_Place old) =>
-      old.point != point || old.rect != rect || old.dir != dir;
+      old.point != point ||
+      old.rect != rect ||
+      old.dir != dir ||
+      old.safe != safe;
 }
 
 /// the card itself: the reactions on top, the groups under them with a
@@ -752,15 +802,16 @@ class _Reactions extends StatelessWidget {
     return Semantics(
       button: true,
       selected: picked,
-      label: e,
+      label: reactionName(e),
       onTap: pick,
       excludeSemantics: true,
       child: _Pick(
         onPick: pick,
         autofocus: autofocus,
         radius: const BorderRadius.all(Radius.circular(9)),
+        // seven fit the menu's 220 px at 30 each
         builder: (_) => Container(
-          width: 34,
+          width: 30,
           height: 34,
           alignment: Alignment.center,
           decoration: picked
@@ -770,7 +821,7 @@ class _Reactions extends StatelessWidget {
                   borderRadius: BorderRadius.circular(9),
                 )
               : null,
-          child: Text(e, style: const TextStyle(fontSize: 19)),
+          child: ReactionGlyph(e, size: 19),
         ),
       ),
     );

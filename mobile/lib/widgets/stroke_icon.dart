@@ -9,6 +9,8 @@ class StrokeIcon extends StatelessWidget {
   // an arrow or a chevron: drawn the other way round in a right-to-left
   // language, as material's own arrows are
   final bool pointing;
+  // a lighter inner line, 1.3 at 70%, the way the onion has its layers
+  final List<String> inner;
   const StrokeIcon(
     this.paths, {
     super.key,
@@ -16,6 +18,7 @@ class StrokeIcon extends StatelessWidget {
     required this.color,
     this.stroke = 1.6,
     this.pointing = false,
+    this.inner = const [],
   });
 
   @override
@@ -23,7 +26,7 @@ class StrokeIcon extends StatelessWidget {
     final icon = SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(painter: _StrokePainter(paths, color, stroke)),
+      child: CustomPaint(painter: _StrokePainter(paths, color, stroke, inner)),
     );
     if (!pointing || Directionality.of(context) != TextDirection.rtl) {
       return icon;
@@ -36,7 +39,8 @@ class _StrokePainter extends CustomPainter {
   final List<String> paths;
   final Color color;
   final double stroke;
-  _StrokePainter(this.paths, this.color, this.stroke);
+  final List<String> inner;
+  _StrokePainter(this.paths, this.color, this.stroke, this.inner);
 
   static final Map<String, Path> _cache = {};
 
@@ -53,11 +57,21 @@ class _StrokePainter extends CustomPainter {
     for (final d in paths) {
       canvas.drawPath(_cache[d] ??= parseSvgPath(d), paint);
     }
+    if (inner.isEmpty) return;
+    paint
+      ..strokeWidth = 1.3
+      ..color = color.withValues(alpha: color.a * 0.7);
+    for (final d in inner) {
+      canvas.drawPath(_cache[d] ??= parseSvgPath(d), paint);
+    }
   }
 
   @override
   bool shouldRepaint(_StrokePainter old) =>
-      old.color != color || old.stroke != stroke || old.paths != paths;
+      old.color != color ||
+      old.stroke != stroke ||
+      old.paths != paths ||
+      old.inner != inner;
 }
 
 String svgCircle(double cx, double cy, double r) =>

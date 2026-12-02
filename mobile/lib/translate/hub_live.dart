@@ -2,14 +2,11 @@
 // the phone's translation hub: settings in the identity's database, packs
 // in the app's own storage, downloads by the engine over tor, bergamot when
 // the build has it.
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../desktop/desktop_mode.dart' show onDesktop;
 import '../lock_state.dart' show lockState;
-import '../transfers.dart' show unmeteredNow;
 import '../main.dart' show appState, session, sessionQuiet;
 import 'bergamot_ffi.dart';
 import 'catalog.dart';
@@ -22,17 +19,6 @@ import 'settings.dart';
 Future<String> modelsDir() async =>
     p.join((await getApplicationSupportDirectory()).path, 'translate');
 
-// a computer: a cable or a vpn counts as wi-fi does for its downloads
-Future<bool> _onWifi() async {
-  if (onDesktop) return unmeteredNow();
-  try {
-    return (await Connectivity().checkConnectivity()).contains(
-      ConnectivityResult.wifi,
-    );
-  } catch (_) {
-    return false;
-  }
-}
 
 TranslationHub translationHub() => TranslationHub.instance ??= _live();
 
@@ -50,7 +36,6 @@ TranslationHub _live() {
   late final TranslationHub hub;
   final downloads = ModelDownloads(
     backend: EngineModelBackend(engine, modelsDir, () => catalog),
-    onWifi: _onWifi,
     wifiOnly: () => hub.settings.wifiOnly,
     quiet: () => sessionQuiet,
     // asked for off wi-fi: starts by itself once the phone is on it

@@ -3,8 +3,8 @@
 
 part of '../main.dart';
 
-// tries a queued reaction gets before it is let go: about a day at the
-// longest wait
+// tries a queued reaction or receipt gets before it is let go: about a
+// day at the longest wait
 const kFrameTries = 150;
 
 // the wait after [tries] tries of a queued row or frame: doubling from
@@ -15,6 +15,9 @@ int queueGap(int tries) {
 }
 
 const kFrameUnsend = 'unsend';
+// a clear for both of a 1:1 chat (clear_chat.dart): uid is the clear's id,
+// body the newest row of theirs it reaches. it never ages out
+const kFrameClear = 'clear';
 const kFrameReaction = 'reaction';
 // a receipt that could not be sealed while a session waits on their card
 const kFrameReceipt = 'receipt';
@@ -22,6 +25,9 @@ const kFrameReceipt = 'receipt';
 // goes (shotsOnWire), so one per chat
 const kFrameShots = 'shots';
 String shotsUid(String peer) => 'shots:$peer';
+// an ask for their caps list (caps_ask.dart), never queued
+const kFrameCapsAsk = 'capsask';
+String capsAskUid(String peer) => 'capsask:$peer';
 // the old switch for the whole app, kept until home asks about it
 const kOldShotsKey = 'block_screenshots';
 // and how long it waits at most

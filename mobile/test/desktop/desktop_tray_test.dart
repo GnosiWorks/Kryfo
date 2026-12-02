@@ -139,13 +139,15 @@ class _Shade extends AndroidFlutterLocalNotificationsPlugin {
   Future<void> createNotificationChannel(AndroidNotificationChannel c) async {}
 }
 
-DesktopRun _run(_Kv kv, _Tray tray, StartPlace? place) => DesktopRun(
-  tray: tray,
-  place: place,
-  read: kv.read,
-  write: kv.write,
-  trayWait: Duration.zero,
-);
+DesktopRun _run(_Kv kv, _Tray tray, StartPlace? place, {bool fresh = false}) =>
+    DesktopRun(
+      tray: tray,
+      place: place,
+      fresh: fresh,
+      read: kv.read,
+      write: kv.write,
+      trayWait: Duration.zero,
+    );
 
 Future<void> _world(WidgetTester t) async {
   SharedPreferences.setMockInitialValues({
@@ -413,6 +415,111 @@ void main() {
       });
     });
 
+    test('a new install turns the start on, once', () async {
+      final kv = _Kv(), place = _Place();
+      final run = _run(kv, _Tray(), place, fresh: true);
+      await run.begin();
+      expect(run.startAskDue, isFalse);
+      expect(place.asked, [true]);
+      expect(run.start, StartAnswer.on);
+      // turned off by hand: the next open leaves it off
+      await run.setStart(false);
+      final again = _run(kv, _Tray(), place);
+      await again.begin();
+      expect(place.asked, [true, false]);
+      expect(again.start, StartAnswer.off);
+      expect(again.startAskDue, isFalse);
+    });
+
+    test('an update is asked, never switched on by itself', () async {
+      for (final kept in [
+        null,
+        jsonEncode({'hinted': true, 'tray': true}),
+      ]) {
+        final kv = _Kv();
+        if (kept != null) kv.m[runEntry] = kept;
+        final place = _Place();
+        final run = _run(kv, _Tray(), place);
+        await run.begin();
+        expect(place.asked, isEmpty);
+        expect(run.start, StartAnswer.off);
+        expect(run.startAskDue, isTrue);
+      }
+    });
+
+    test(
+      'the question\'s yes turns it on, and it is not asked again',
+      () async {
+        final kv = _Kv(), place = _Place();
+        final run = _run(kv, _Tray(), place);
+        await run.begin();
+        await run.answerStartAsk(true);
+        expect(place.asked, [true]);
+        expect(run.start, StartAnswer.on);
+        expect(run.startAskDue, isFalse);
+        await run.setStart(false);
+        final again = _run(kv, _Tray(), place);
+        await again.begin();
+        expect(again.startAskDue, isFalse);
+        expect(place.asked, [true, false]);
+      },
+    );
+
+    test('not now leaves it off, and it is not asked again', () async {
+      final kv = _Kv(), place = _Place();
+      final run = _run(kv, _Tray(), place);
+      await run.begin();
+      await run.answerStartAsk(false);
+      expect(place.asked, isEmpty);
+      expect(run.startAskDue, isFalse);
+      final again = _run(kv, _Tray(), place);
+      await again.begin();
+      expect(again.startAskDue, isFalse);
+      expect(place.asked, isEmpty);
+    });
+
+    test('the switch turned by hand answers the question', () async {
+      final kv = _Kv(), place = _Place();
+      final run = _run(kv, _Tray(), place);
+      await run.begin();
+      await run.setStart(true);
+      expect(run.startAskDue, isFalse);
+      final again = _run(kv, _Tray(), place);
+      await again.begin();
+      expect(again.startAskDue, isFalse);
+    });
+
+    test(
+      'an update already on, held off or in a flatpak is not asked',
+      () async {
+        final on = _Place()..now = StartAnswer.on;
+        final a = _run(_Kv(), _Tray(), on);
+        await a.begin();
+        expect(a.startAskDue, isFalse);
+        final held = _Place()..now = StartAnswer.heldOff;
+        final b = _run(_Kv(), _Tray(), held);
+        await b.begin();
+        expect(b.startAskDue, isFalse);
+        expect(held.asked, isEmpty);
+        final kv = _Kv();
+        final portal = _Portal();
+        final c = _run(
+          kv,
+          _Tray(),
+          PortalStart(portal, read: kv.read, write: kv.write),
+        );
+        await c.begin();
+        expect(c.startAskDue, isFalse);
+        expect(portal.asked, isEmpty);
+      },
+    );
+
+    test('one windows holds off stays as windows has it', () async {
+      final place = _Place()..now = StartAnswer.heldOff;
+      await _run(_Kv(), _Tray(), place, fresh: true).begin();
+      expect(place.asked, isEmpty);
+    });
+
     test('every place is mended once the vault opens', () async {
       final place = _Place();
       await _run(_Kv(), _Tray(), place).begin();
@@ -584,17 +691,37 @@ void main() {
         expect(find.text(_word(k)), findsNothing, reason: k);
       }
       expect(find.text(l10n.desktopRunSection), findsOneWidget);
-      expect(find.text(l10n.desktopTrayRow), findsOneWidget);
+      expect(find.text(l10n.desktopCloseRow), findsOneWidget);
+      expect(find.text(l10n.desktopCloseKeep), findsOneWidget);
       expect(find.text(l10n.desktopTrayHint), findsOneWidget);
       expect(find.text(l10n.desktopStartRow), findsOneWidget);
       expect(find.text(l10n.notificationsEachShows), findsOneWidget);
       expect(find.text(l10n.desktopTrayOffLine), findsNothing);
 
-      await t.tap(find.text(l10n.desktopTrayRow));
+      // closing the window: keep running or quit, from a sheet
+      await t.tap(find.text(l10n.desktopCloseRow));
+      await _settle(t);
+      expect(find.text(l10n.desktopCloseKeepLine), findsOneWidget);
+      expect(find.text(l10n.desktopCloseQuitLine), findsOneWidget);
+      expect(tray.calls, isEmpty);
+      await t.tap(find.byKey(const ValueKey('close-quit')));
       await _settle(t);
       expect(tray.calls, ['hide']);
       expect(run.trayOn, isFalse);
+      expect(find.text(l10n.desktopCloseQuit), findsOneWidget);
+      expect(find.text(l10n.desktopTrayHint), findsNothing);
       expect(find.text(l10n.desktopTrayOffLine), findsOneWidget);
+      // and back: the same sheet, the other way
+      await t.tap(find.text(l10n.desktopCloseRow));
+      await _settle(t);
+      await t.tap(find.byKey(const ValueKey('close-keep')));
+      await _settle(t);
+      expect(run.trayOn, isTrue);
+      expect(tray.calls.last, isNot('hide'));
+      await t.tap(find.text(l10n.desktopCloseRow));
+      await _settle(t);
+      await t.tap(find.byKey(const ValueKey('close-quit')));
+      await _settle(t);
 
       await t.tap(find.text(l10n.desktopStartRow));
       await _settle(t);
@@ -622,12 +749,12 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
-    testWidgets('a computer: a sound switch, kept, read by every post', (
+    testWidgets('a computer: kryfo, system or no sound, kept, read by posts', (
       t,
     ) async {
       await _world(t);
       onDesktop = true;
-      addTearDown(() => deskSound.value = true);
+      addTearDown(() => deskSound.value = DeskSound.kryfo);
       desktopRun = _run(_Kv(), _Tray(), _Place());
       await t.pumpWidget(devApp(const NotificationsScreen(), still: true));
       await _settle(t);
@@ -635,24 +762,53 @@ void main() {
         find.text(l10n.notificationsSoundAndVibrationDesk),
         findsOneWidget,
       );
-      expect(find.text(l10n.notificationsPlaySound), findsOneWidget);
+      // kryfo's own by default: the post itself stays silent
+      expect(find.text(l10n.notificationsDeskSound), findsOneWidget);
+      expect(find.text(l10n.notificationsDeskSoundKryfo), findsOneWidget);
       expect(find.text(l10n.notificationsPlaySoundHint), findsOneWidget);
-      expect(quietDetails().suppressSound, isFalse);
-      await t.tap(find.text(l10n.notificationsPlaySound));
-      await _settle(t);
-      expect(deskSound.value, isFalse);
       expect(quietDetails().suppressSound, isTrue);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool('desk_sound'), isFalse);
+      Future<void> pick(String now, String to) async {
+        await t.tap(find.text(now));
+        await _settle(t);
+        await t.tap(find.text(to).last);
+        await _settle(t);
+      }
+
+      await pick(
+        l10n.notificationsDeskSoundKryfo,
+        l10n.notificationsDeskSoundSystem,
+      );
+      expect(deskSound.value, DeskSound.system);
+      expect(quietDetails().suppressSound, isFalse);
+      expect(prefs.getString('desk_sound_kind'), 'system');
+      await pick(l10n.notificationsDeskSoundSystem, l10n.commonOff);
+      expect(deskSound.value, DeskSound.off);
+      expect(quietDetails().suppressSound, isTrue);
       // the next start reads it back
-      deskSound.value = true;
+      deskSound.value = DeskSound.kryfo;
       await readDeskSound();
-      expect(deskSound.value, isFalse);
-      await t.tap(find.text(l10n.notificationsPlaySound));
-      await _settle(t);
-      expect(deskSound.value, isTrue);
-      expect(prefs.getBool('desk_sound'), isTrue);
+      expect(deskSound.value, DeskSound.off);
       await t.pumpWidget(const SizedBox());
+    });
+
+    test('the old switch turned off stays off, on becomes kryfo', () async {
+      addTearDown(() => deskSound.value = DeskSound.kryfo);
+      SharedPreferences.setMockInitialValues({'desk_sound': false});
+      await readDeskSound();
+      expect(deskSound.value, DeskSound.off);
+      SharedPreferences.setMockInitialValues({'desk_sound': true});
+      await readDeskSound();
+      expect(deskSound.value, DeskSound.kryfo);
+      SharedPreferences.setMockInitialValues({});
+      await readDeskSound();
+      expect(deskSound.value, DeskSound.kryfo);
+      // a pick drops the old key
+      SharedPreferences.setMockInitialValues({'desk_sound': false});
+      await setDeskSound(DeskSound.system);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('desk_sound'), isNull);
+      expect(prefs.getString('desk_sound_kind'), 'system');
     });
 
     testWidgets('the phone: the modes, sound and battery, no tray', (t) async {
@@ -663,8 +819,8 @@ void main() {
         expect(find.text(_word(k)), findsWidgets, reason: k);
       }
       expect(find.text(l10n.desktopRunSection), findsNothing);
-      expect(find.text(l10n.desktopTrayRow), findsNothing);
-      expect(find.text(l10n.notificationsPlaySound), findsNothing);
+      expect(find.text(l10n.desktopCloseRow), findsNothing);
+      expect(find.text(l10n.notificationsDeskSound), findsNothing);
       await t.pumpWidget(const SizedBox());
     });
   });
@@ -800,13 +956,18 @@ void main() {
       expect(shown(), real);
     });
 
-    test('in all 17 languages, each its own and in sentence case', () {
-      expect(arbs, hasLength(17));
+    test('in all 23 languages, each its own and in sentence case', () {
+      expect(arbs, hasLength(23));
       final added = [
         for (final k in keys) '${k}Desk',
         'bridgesThisNetworkWantsADesk',
         'desktopRunSection',
-        'desktopTrayRow',
+        'desktopCloseRow',
+        'desktopCloseKeep',
+        'desktopCloseQuit',
+        'desktopCloseKeepLine',
+        'desktopCloseQuitLine',
+        'desktopStartRowWindows',
         'desktopTrayHint',
         'desktopTrayOffLine',
         'desktopTrayNoneLine',
@@ -831,13 +992,13 @@ void main() {
           for (final k in added) {
             final v = arb[k] as String;
             final words = [
-              for (final sentence in v.split(RegExp(r'[.,] ')))
+              for (final sentence in v.split(RegExp(r'[.,?] ')))
                 ...sentence.split(' ').skip(1),
             ];
             for (final w in words) {
-              // windows' own page names
+              // windows' own page names, and kryfo's own menu row
               if (RegExp(
-                r'^(Kryfo|PIN|Windows|Settings|Apps|Startup)\b',
+                r'^(Kryfo|PIN|Windows|Settings|Apps|Startup|Hide)\b',
               ).hasMatch(w)) {
                 continue;
               }
@@ -911,7 +1072,8 @@ void main() {
 
   group('linux tray on gnome', () {
     final cc = File('linux/runner/my_application.cc').readAsStringSync();
-    final cmake = File('linux/runner/CMakeLists.txt').readAsStringSync() +
+    final cmake =
+        File('linux/runner/CMakeLists.txt').readAsStringSync() +
         File('linux/CMakeLists.txt').readAsStringSync();
 
     test('a statusnotifieritem comes first, the status icon after', () {
@@ -920,8 +1082,7 @@ void main() {
       final status = cc.indexOf('gtk_status_icon_new_from_file', make);
       expect(indicated, greaterThan(make));
       expect(status, greaterThan(indicated));
-      expect(cc.indexOf('if (indicated) return;', indicated),
-          lessThan(status));
+      expect(cc.indexOf('if (indicated) return;', indicated), lessThan(status));
     });
 
     test('the indicator library is opened at run time, never linked', () {
@@ -935,16 +1096,20 @@ void main() {
       final shown = cc.indexOf('static gboolean tray_shown(');
       expect(cc.indexOf('return sni_host();', shown), greaterThan(shown));
       final make = cc.indexOf('static gboolean make_indicator(');
-      expect(cc.indexOf('if (!sni_host()) return FALSE;', make),
-          greaterThan(make));
+      expect(
+        cc.indexOf('if (!sni_host()) return FALSE;', make),
+        greaterThan(make),
+      );
     });
 
     test('the tray switch off and the end drop the indicator', () {
       final drop = cc.indexOf('static void drop_tray(');
       expect(cc.indexOf('drop_indicator(self);', drop), greaterThan(drop));
       final dispose = cc.indexOf('static void my_application_dispose(');
-      expect(cc.indexOf('drop_indicator(self);', dispose),
-          greaterThan(dispose));
+      expect(
+        cc.indexOf('drop_indicator(self);', dispose),
+        greaterThan(dispose),
+      );
     });
   });
 }

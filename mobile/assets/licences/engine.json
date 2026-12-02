@@ -6,13 +6,13 @@
    "name": "OpenCC",
    "sha256": "b534e465949558eec2597b04f5092b5e161236a68dfbfd04d547592ac3964308",
    "texts": [
-    63
+    65
    ],
    "version": null
   }
  ],
  "go": "1.26.9",
- "libtor": "7208897eae1d96552cb000ab1eda4a4ed9de805a2a64bb0af9b4495df5974788",
+ "libtor": "0839f9d5a197dd8b3cd154fc2ab36651e6fce3a455a0032e66bc89b6fd94b36c",
  "licences": [
   {
    "id": "Unlicense",
@@ -117,6 +117,10 @@
   {
    "id": "MIT",
    "text": "Copyright (c) 2016 Mail.Ru Group\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
+  },
+  {
+   "id": "MIT AND Apache-2.0",
+   "text": "MIT License\n\nCopyright (c) 2018 Daisuke MAKIUCHI (MakKi; makki_d)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n\n========================================================================\nOriginal zxing License\nCopyright 2007-2018 ZXing authors\n========================================================================\n\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n\n"
   },
   {
    "id": "BSD-3-Clause",
@@ -239,6 +243,10 @@
    "text": "Additional IP Rights Grant (Patents)\n\n\"This implementation\" means the copyrightable works distributed by\nGoogle as part of the Go project.\n\nGoogle hereby grants to You a perpetual, worldwide, non-exclusive,\nno-charge, royalty-free, irrevocable (except as stated in this section)\npatent license to make, have made, use, offer to sell, sell, import,\ntransfer and otherwise run, modify and propagate the contents of this\nimplementation of Go, where such license applies only to those patent\nclaims, both currently owned or controlled by Google and acquired in\nthe future, licensable by Google that are necessarily infringed by this\nimplementation of Go.  This grant does not include claims that would be\ninfringed only as a consequence of further modification of this\nimplementation.  If you or your agent or exclusive licensee institute or\norder or agree to the institution of patent litigation against any\nentity (including a cross-claim or counterclaim in a lawsuit) alleging\nthat this implementation of Go or any code incorporated within this\nimplementation of Go constitutes direct or contributory patent\ninfringement, or inducement of patent infringement, then any patent\nrights granted to you under this License for this implementation of Go\nshall terminate as of the date such litigation is filed.\n"
   },
   {
+   "id": "BSD-3-Clause",
+   "text": "Copyright (c) 2019 The Go Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n   * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n   * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and/or other materials provided with the\ndistribution.\n   * Neither the name of Google Inc. nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
+  },
+  {
    "id": "MIT",
    "text": "                    This file contains the license for Tor,\n        a free software project to provide anonymity on the Internet.\n\n        It also lists the licenses for other components used by Tor.\n\n       For more information about Tor, see https://www.torproject.org/.\n\n             If you got this file as a part of a larger bundle,\n        there may be other license terms that you should be aware of.\n\n===============================================================================\nTor is distributed under the \"3-clause BSD\" license, a commonly used\nsoftware license that means Tor is both free software and open source:\n\nCopyright (c) 2001-2004, Roger Dingledine\nCopyright (c) 2004-2006, Roger Dingledine, Nick Mathewson\nCopyright (c) 2007-2019, The Tor Project, Inc.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n    * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n\n    * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and/or other materials provided with the\ndistribution.\n\n    * Neither the names of the copyright owners nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n===============================================================================\nsrc/ext/strlcat.c and src/ext/strlcpy.c by Todd C. Miller are licensed\nunder the following license:\n\n * Copyright (c) 1998 Todd C. Miller <Todd.Miller@courtesan.com>\n * All rights reserved.\n *\n * Redistribution and use in source and binary forms, with or without\n * modification, are permitted provided that the following conditions\n * are met:\n * 1. Redistributions of source code must retain the above copyright\n *    notice, this list of conditions and the following disclaimer.\n * 2. Redistributions in binary form must reproduce the above copyright\n *    notice, this list of conditions and the following disclaimer in the\n *    documentation and/or other materials provided with the distribution.\n * 3. The name of the author may not be used to endorse or promote products\n *    derived from this software without specific prior written permission.\n *\n * THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES,\n * INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY\n * AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL\n * THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,\n * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,\n * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;\n * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,\n * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR\n * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF\n * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n===============================================================================\nsrc/ext/tor_queue.h is licensed under the following license:\n\n * Copyright (c) 1991, 1993\n *      The Regents of the University of California.  All rights reserved.\n *\n * Redistribution and use in source and binary forms, with or without\n * modification, are permitted provided that the following conditions\n * are met:\n * 1. Redistributions of source code must retain the above copyright\n *    notice, this list of conditions and the following disclaimer.\n * 2. Redistributions in binary form must reproduce the above copyright\n *    notice, this list of conditions and the following disclaimer in the\n *    documentation and/or other materials provided with the distribution.\n * 3. Neither the name of the University nor the names of its contributors\n *    may be used to endorse or promote products derived from this software\n *    without specific prior written permission.\n *\n * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND\n * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n * ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE\n * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\n * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS\n * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)\n * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT\n * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY\n * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF\n * SUCH DAMAGE.\n\n===============================================================================\nsrc/ext/csiphash.c is licensed under the following license:\n\n Copyright (c) 2013  Marek Majkowski <marek@popcount.org>\n\n Permission is hereby granted, free of charge, to any person obtaining a copy\n of this software and associated documentation files (the \"Software\"), to deal\n in the Software without restriction, including without limitation the rights\n to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n copies of the Software, and to permit persons to whom the Software is\n furnished to do so, subject to the following conditions:\n\n The above copyright notice and this permission notice shall be included in\n all copies or substantial portions of the Software.\n\n THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\n THE SOFTWARE.\n===============================================================================\nTrunnel is distributed under this license:\n\nCopyright 2014  The Tor Project, Inc.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n    * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n\n    * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and/or other materials provided with the\ndistribution.\n\n    * Neither the names of the copyright owners nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n===============================================================================\ngetdelim.c is distributed under this license:\n\n Copyright (c) 2011 The NetBSD Foundation, Inc.\n All rights reserved.\n\n This code is derived from software contributed to The NetBSD Foundation\n by Christos Zoulas.\n\n Redistribution and use in source and binary forms, with or without\n modification, are permitted provided that the following conditions\n are met:\n 1. Redistributions of source code must retain the above copyright\n    notice, this list of conditions and the following disclaimer.\n 2. Redistributions in binary form must reproduce the above copyright\n    notice, this list of conditions and the following disclaimer in the\n    documentation and/or other materials provided with the distribution.\n\n THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS\n ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED\n TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR\n PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION OR CONTRIBUTORS\n BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n POSSIBILITY OF SUCH DAMAGE.\n\n===============================================================================\nsrc/config/geoip and src/config/geoip6:\n\nThese files are based on the IPFire Location Database. For more\ninformation, see https://location.ipfire.org/.\n\nThe data is distributed under a creative commons \"BY-SA 4.0\" license.\n\nFind the full license terms at:\n     https://creativecommons.org/licenses/by-sa/4.0/\n\n===============================================================================\nm4/pc_from_ucontext.m4 is available under the following license.  Note that\nit is *not* built into the Tor software.\n\nCopyright (c) 2005, Google Inc.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n    * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n    * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and/or other materials provided with the\ndistribution.\n    * Neither the name of Google Inc. nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n===============================================================================\nm4/pkg.m4 is available under the following license.  Note that\nit is *not* built into the Tor software.\n\npkg.m4 - Macros to locate and utilise pkg-config.            -*- Autoconf -*-\nserial 1 (pkg-config-0.24)\n\nCopyright \u00a9 2004 Scott James Remnant <scott@netsplit.com>.\n\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the GNU General Public License as published by\nthe Free Software Foundation; either version 2 of the License, or\n(at your option) any later version.\n\nThis program is distributed in the hope that it will be useful, but\nWITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU\nGeneral Public License for more details.\n\nYou should have received a copy of the GNU General Public License\nalong with this program; if not, write to the Free Software\nFoundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.\n\nAs a special exception to the GNU General Public License, if you\ndistribute this file as part of a program that contains a\nconfiguration script generated by Autoconf, you may include it under\nthe same distribution terms that you use for the rest of that program.\n===============================================================================\nsrc/ext/readpassphrase.[ch] are distributed under this license:\n\n  Copyright (c) 2000-2002, 2007 Todd C. Miller <Todd.Miller@courtesan.com>\n\n  Permission to use, copy, modify, and distribute this software for any\n  purpose with or without fee is hereby granted, provided that the above\n  copyright notice and this permission notice appear in all copies.\n\n  THE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\n  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\n  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\n  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\n  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\n  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\n  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\n  Sponsored in part by the Defense Advanced Research Projects\n  Agency (DARPA) and Air Force Research Laboratory, Air Force\n  Materiel Command, USAF, under agreement number F39502-99-1-0512.\n\n===============================================================================\nsrc/ext/mulodi4.c is distributed under this license:\n\n     =========================================================================\n     compiler_rt License\n     =========================================================================\n\n     The compiler_rt library is dual licensed under both the\n     University of Illinois \"BSD-Like\" license and the MIT license.\n     As a user of this code you may choose to use it under either\n     license.  As a contributor, you agree to allow your code to be\n     used under both.\n\n     Full text of the relevant licenses is included below.\n\n     =========================================================================\n\n     University of Illinois/NCSA\n     Open Source License\n\n     Copyright (c) 2009-2016 by the contributors listed in CREDITS.TXT\n\n     All rights reserved.\n\n     Developed by:\n\n         LLVM Team\n\n         University of Illinois at Urbana-Champaign\n\n         http://llvm.org\n\n     Permission is hereby granted, free of charge, to any person\n     obtaining a copy of this software and associated documentation\n     files (the \"Software\"), to deal with the Software without\n     restriction, including without limitation the rights to use,\n     copy, modify, merge, publish, distribute, sublicense, and/or sell\n     copies of the Software, and to permit persons to whom the\n     Software is furnished to do so, subject to the following\n     conditions:\n\n         * Redistributions of source code must retain the above\n           copyright notice, this list of conditions and the following\n           disclaimers.\n\n         * Redistributions in binary form must reproduce the above\n           copyright notice, this list of conditions and the following\n           disclaimers in the documentation and/or other materials\n           provided with the distribution.\n\n         * Neither the names of the LLVM Team, University of Illinois\n           at Urbana-Champaign, nor the names of its contributors may\n           be used to endorse or promote products derived from this\n           Software without specific prior written permission.\n\n     THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\n     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES\n     OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\n     NONINFRINGEMENT.  IN NO EVENT SHALL THE CONTRIBUTORS OR COPYRIGHT\n     HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n     WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\n     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\n     OTHER DEALINGS WITH THE SOFTWARE.\n\n     =========================================================================\n\n     Copyright (c) 2009-2015 by the contributors listed in CREDITS.TXT\n\n     Permission is hereby granted, free of charge, to any person\n     obtaining a copy of this software and associated documentation\n     files (the \"Software\"), to deal in the Software without\n     restriction, including without limitation the rights to use,\n     copy, modify, merge, publish, distribute, sublicense, and/or sell\n     copies of the Software, and to permit persons to whom the\n     Software is furnished to do so, subject to the following\n     conditions:\n\n     The above copyright notice and this permission notice shall be\n     included in all copies or substantial portions of the Software.\n\n     THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\n     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES\n     OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\n     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT\n     HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n     WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\n     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\n     OTHER DEALINGS IN THE SOFTWARE.\n\n     =========================================================================\n     Copyrights and Licenses for Third Party Software Distributed with LLVM:\n     =========================================================================\n\n     The LLVM software contains code written by third parties.  Such\n     software will have its own individual LICENSE.TXT file in the\n     directory in which it appears.  This file will describe the\n     copyrights, license, and restrictions which apply to that code.\n\n     The disclaimer of warranty in the University of Illinois Open\n     Source License applies to all code in the LLVM Distribution, and\n     nothing in any of the other licenses gives permission to use the\n     names of the LLVM Team or the University of Illinois to endorse\n     or promote products derived from this Software.\n\n===============================================================================\nParts of src/ext/polyval are based on Thomas Pornin's GHASH implementation in\nBearSSL, and distributed under the following license:\n\n        Copyright (c) 2016 Thomas Pornin <pornin@bolet.org>\n\n        Permission is hereby granted, free of charge, to any person obtaining\n        a copy of this software and associated documentation files (the\n        \"Software\"), to deal in the Software without restriction, including\n        without limitation the rights to use, copy, modify, merge, publish,\n        distribute, sublicense, and/or sell copies of the Software, and to\n        permit persons to whom the Software is furnished to do so, subject to\n        the following conditions:\n\n        The above copyright notice and this permission notice shall be\n        included in all copies or substantial portions of the Software.\n\n        THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\n        EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\n        MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\n        NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS\n        BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN\n        ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\n        CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n        SOFTWARE.\n\n\n===============================================================================\nIf you got Tor as a static binary with OpenSSL included, then you should know:\n \"This product includes software developed by the OpenSSL Project\n for use in the OpenSSL Toolkit (http://www.openssl.org/)\"\n===============================================================================\n"
   },
@@ -271,7 +279,7 @@
    "text": "Apache License\nVersion 2.0, January 2004\nhttp://www.apache.org/licenses/\n\nTERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n1. Definitions.\n\n\"License\" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.\n\n\"Licensor\" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.\n\n\"Legal Entity\" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, \"control\" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.\n\n\"You\" (or \"Your\") shall mean an individual or Legal Entity exercising permissions granted by this License.\n\n\"Source\" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.\n\n\"Object\" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.\n\n\"Work\" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).\n\n\"Derivative Works\" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.\n\n\"Contribution\" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, \"submitted\" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as \"Not a Contribution.\"\n\n\"Contributor\" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.\n\n2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.\n\n3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.\n\n4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:\n\n   1. You must give any other recipients of the Work or Derivative Works a copy of this License; and\n\n   2. You must cause any modified files to carry prominent notices stating that You changed the files; and\n\n   3. You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and\n\n   4. If the Work includes a \"NOTICE\" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.\n\nYou may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.\n\n5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.\n\n6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.\n\n7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.\n\n8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.\n\n9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.\n\nEND OF TERMS AND CONDITIONS\n\n"
   }
  ],
- "modules": "7c64fa9ed3c7d34f34549ce630a2771f6566d8081abdfceee908eb307dd642e1",
+ "modules": "e324aaca945bc6be59d354f63f3dd2c7dbc9b52004fb724290e4bf6d07f9bfeb",
  "parts": [
   {
    "licence": "Unlicense",
@@ -480,10 +488,18 @@
    "version": "v0.9.2"
   },
   {
+   "licence": "MIT AND Apache-2.0",
+   "name": "github.com/makiuchi-d/gozxing",
+   "texts": [
+    26
+   ],
+   "version": "v0.1.1"
+  },
+  {
    "licence": "BSD-3-Clause",
    "name": "github.com/miekg/dns",
    "texts": [
-    26
+    27
    ],
    "version": "v1.1.65"
   },
@@ -507,7 +523,7 @@
    "licence": "MIT",
    "name": "github.com/nbd-wtf/go-nostr",
    "texts": [
-    27
+    28
    ],
    "version": "v0.52.3"
   },
@@ -515,7 +531,7 @@
    "licence": "MIT",
    "name": "github.com/patrickmn/go-cache",
    "texts": [
-    28
+    29
    ],
    "version": "v2.1.0+incompatible"
   },
@@ -523,7 +539,7 @@
    "licence": "MIT",
    "name": "github.com/pion/datachannel",
    "texts": [
-    29
+    30
    ],
    "version": "v1.6.0"
   },
@@ -531,7 +547,7 @@
    "licence": "MIT",
    "name": "github.com/pion/dtls/v3",
    "texts": [
-    30
+    31
    ],
    "version": "v3.1.4"
   },
@@ -539,7 +555,7 @@
    "licence": "MIT",
    "name": "github.com/pion/ice/v4",
    "texts": [
-    29
+    30
    ],
    "version": "v4.2.0"
   },
@@ -547,7 +563,7 @@
    "licence": "MIT",
    "name": "github.com/pion/interceptor",
    "texts": [
-    29
+    30
    ],
    "version": "v0.1.43"
   },
@@ -555,7 +571,7 @@
    "licence": "MIT",
    "name": "github.com/pion/logging",
    "texts": [
-    29
+    30
    ],
    "version": "v0.2.4"
   },
@@ -563,7 +579,7 @@
    "licence": "MIT",
    "name": "github.com/pion/mdns/v2",
    "texts": [
-    31
+    32
    ],
    "version": "v2.1.0"
   },
@@ -571,7 +587,7 @@
    "licence": "MIT",
    "name": "github.com/pion/randutil",
    "texts": [
-    32
+    33
    ],
    "version": "v0.1.0"
   },
@@ -579,7 +595,7 @@
    "licence": "MIT",
    "name": "github.com/pion/rtcp",
    "texts": [
-    29
+    30
    ],
    "version": "v1.2.16"
   },
@@ -587,7 +603,7 @@
    "licence": "MIT",
    "name": "github.com/pion/rtp",
    "texts": [
-    33
+    34
    ],
    "version": "v1.10.1"
   },
@@ -595,7 +611,7 @@
    "licence": "MIT",
    "name": "github.com/pion/sctp",
    "texts": [
-    29
+    30
    ],
    "version": "v1.9.2"
   },
@@ -603,7 +619,7 @@
    "licence": "MIT",
    "name": "github.com/pion/sdp/v3",
    "texts": [
-    29
+    30
    ],
    "version": "v3.0.17"
   },
@@ -611,7 +627,7 @@
    "licence": "MIT",
    "name": "github.com/pion/srtp/v3",
    "texts": [
-    29
+    30
    ],
    "version": "v3.0.10"
   },
@@ -619,7 +635,7 @@
    "licence": "MIT",
    "name": "github.com/pion/stun/v3",
    "texts": [
-    30
+    31
    ],
    "version": "v3.1.5"
   },
@@ -627,7 +643,7 @@
    "licence": "MIT",
    "name": "github.com/pion/transport/v4",
    "texts": [
-    30
+    31
    ],
    "version": "v4.0.2"
   },
@@ -635,7 +651,7 @@
    "licence": "MIT",
    "name": "github.com/pion/turn/v4",
    "texts": [
-    29
+    30
    ],
    "version": "v4.1.4"
   },
@@ -643,7 +659,7 @@
    "licence": "MIT",
    "name": "github.com/pion/webrtc/v4",
    "texts": [
-    29
+    30
    ],
    "version": "v4.2.3-securityfix"
   },
@@ -651,7 +667,7 @@
    "licence": "BSD-2-Clause",
    "name": "github.com/pkg/errors",
    "texts": [
-    34
+    35
    ],
    "version": "v0.9.1"
   },
@@ -667,7 +683,7 @@
    "licence": "ISC",
    "name": "github.com/realclientip/realclientip-go",
    "texts": [
-    35
+    36
    ],
    "version": "v1.0.0"
   },
@@ -683,7 +699,7 @@
    "licence": "BSD-3-Clause",
    "name": "github.com/templexxx/cpu",
    "texts": [
-    36
+    37
    ],
    "version": "v0.1.1"
   },
@@ -691,7 +707,7 @@
    "licence": "MIT",
    "name": "github.com/templexxx/xhex",
    "texts": [
-    37
+    38
    ],
    "version": "v0.0.0-20200614015412-aed53437177b"
   },
@@ -699,7 +715,7 @@
    "licence": "MIT",
    "name": "github.com/theodorsm/covert-dtls",
    "texts": [
-    38
+    39
    ],
    "version": "v1.5.0"
   },
@@ -707,7 +723,7 @@
    "licence": "MIT",
    "name": "github.com/tidwall/gjson",
    "texts": [
-    39
+    40
    ],
    "version": "v1.18.0"
   },
@@ -715,7 +731,7 @@
    "licence": "MIT",
    "name": "github.com/tidwall/match",
    "texts": [
-    39
+    40
    ],
    "version": "v1.1.1"
   },
@@ -723,7 +739,7 @@
    "licence": "MIT",
    "name": "github.com/tidwall/pretty",
    "texts": [
-    40
+    41
    ],
    "version": "v1.2.1"
   },
@@ -731,7 +747,7 @@
    "licence": "Apache-2.0",
    "name": "github.com/tjfoc/gmsm",
    "texts": [
-    41
+    42
    ],
    "version": "v1.4.1"
   },
@@ -747,7 +763,7 @@
    "licence": "MIT",
    "name": "github.com/txthinking/runnergroup",
    "texts": [
-    42
+    43
    ],
    "version": "v0.0.0-20241229123329-7b873ad00768"
   },
@@ -755,7 +771,7 @@
    "licence": "MIT",
    "name": "github.com/txthinking/socks5",
    "texts": [
-    43
+    44
    ],
    "version": "v0.0.0-20251011041537-5c31f201a10e"
   },
@@ -763,7 +779,7 @@
    "licence": "MIT",
    "name": "github.com/tyler-smith/go-bip39",
    "texts": [
-    44
+    45
    ],
    "version": "v1.1.0"
   },
@@ -771,7 +787,7 @@
    "licence": "BSD-3-Clause",
    "name": "github.com/wlynxg/anet",
    "texts": [
-    45
+    46
    ],
    "version": "v0.0.5"
   },
@@ -779,7 +795,7 @@
    "licence": "MIT",
    "name": "github.com/xtaci/kcp-go/v5",
    "texts": [
-    46
+    47
    ],
    "version": "v5.6.24"
   },
@@ -787,7 +803,7 @@
    "licence": "MIT",
    "name": "github.com/xtaci/smux",
    "texts": [
-    47
+    48
    ],
    "version": "v1.5.56"
   },
@@ -795,7 +811,7 @@
    "licence": "BSD-3-Clause",
    "name": "gitlab.com/yawning/edwards25519-extra",
    "texts": [
-    48
+    49
    ],
    "version": "v0.0.0-20231005122941-2149dcafc266"
   },
@@ -811,8 +827,8 @@
    "licence": "BSD-3-Clause, GPL-3.0",
    "name": "gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird",
    "texts": [
-    49,
-    50
+    50,
+    51
    ],
    "version": "v0.0.0-20260115133752-0b10edbb61e0"
   },
@@ -820,7 +836,7 @@
    "licence": "BSD-3-Clause",
    "name": "gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/ptutil",
    "texts": [
-    51
+    52
    ],
    "version": "v0.0.0-20250815012447-418f76dcf315"
   },
@@ -828,7 +844,7 @@
    "licence": "BSD-3-Clause",
    "name": "gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/v2",
    "texts": [
-    52
+    53
    ],
    "version": "v2.14.1"
   },
@@ -836,7 +852,7 @@
    "licence": "MIT",
    "name": "gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel",
    "texts": [
-    53
+    54
    ],
    "version": "v0.0.3-0.20250724131018-aab00213ba56"
   },
@@ -845,7 +861,7 @@
    "name": "Go",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "1.26.9"
   },
@@ -853,8 +869,8 @@
    "licence": "BSD-3-Clause",
    "name": "golang.org/x/arch",
    "texts": [
-    54,
-    55
+    55,
+    56
    ],
    "version": "v0.15.0"
   },
@@ -863,7 +879,7 @@
    "name": "golang.org/x/crypto",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.57.0"
   },
@@ -872,7 +888,7 @@
    "name": "golang.org/x/exp",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.0.0-20250305212735-054e65f0b394"
   },
@@ -881,7 +897,7 @@
    "name": "golang.org/x/mod",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.41.0"
   },
@@ -890,7 +906,7 @@
    "name": "golang.org/x/net",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.60.0"
   },
@@ -899,7 +915,7 @@
    "name": "golang.org/x/sync",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.23.0"
   },
@@ -908,7 +924,7 @@
    "name": "golang.org/x/sys",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.48.0"
   },
@@ -917,7 +933,7 @@
    "name": "golang.org/x/text",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.42.0"
   },
@@ -926,7 +942,7 @@
    "name": "golang.org/x/time",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.14.0"
   },
@@ -935,15 +951,24 @@
    "name": "golang.org/x/tools",
    "texts": [
     3,
-    55
+    56
    ],
    "version": "v0.49.0"
   },
   {
    "licence": "BSD-3-Clause",
+   "name": "golang.org/x/xerrors",
+   "texts": [
+    57,
+    56
+   ],
+   "version": "v0.0.0-20200804184101-5ec99f83aff1"
+  },
+  {
+   "licence": "BSD-3-Clause",
    "name": "libevent",
    "texts": [
-    60
+    62
    ],
    "version": "2.2.1-alpha-dev"
   },
@@ -951,7 +976,7 @@
    "licence": "BSD-3-Clause",
    "name": "libopus",
    "texts": [
-    62
+    64
    ],
    "version": "1.6.1"
   },
@@ -959,7 +984,7 @@
    "licence": "Apache-2.0",
    "name": "OpenSSL",
    "texts": [
-    59
+    61
    ],
    "version": "3.6.3"
   },
@@ -967,17 +992,17 @@
    "licence": "BSD-3-Clause",
    "name": "tor",
    "texts": [
-    56,
-    57,
-    58
+    58,
+    59,
+    60
    ],
-   "version": "0.4.9.15"
+   "version": "0.4.9.17"
   },
   {
    "licence": "Zlib",
    "name": "zlib",
    "texts": [
-    61
+    63
    ],
    "version": "1.3.2"
   }

@@ -3,15 +3,84 @@
 
 part of '../main.dart';
 
+// a run of arrivals (a relay batch, an onion drain) rebuilds home once at
+// its start, at most every [_HomeBatch.every] after, and once at its end:
+// not once per message. open chats still hear of each one
+final Object _homeBatchKey = Object();
+
+class _HomeBatch {
+  static const every = Duration(milliseconds: 400);
+  bool contacts = false;
+  bool groups = false;
+  final Stopwatch contactsAt = Stopwatch();
+  final Stopwatch groupsAt = Stopwatch();
+  static bool due(Stopwatch w) => !w.isRunning || w.elapsed >= every;
+}
+
 extension AppStateRefresh on AppState {
+  // [body] with home's refreshes gathered (see _homeBatchKey)
+  Future<T> _homeOnce<T>(Future<T> Function() body) async {
+    if (Zone.current[_homeBatchKey] != null) return body();
+    final b = _HomeBatch();
+    try {
+      return await runZoned(body, zoneValues: {_homeBatchKey: b});
+    } finally {
+      // a list that will not read leaves what the batch kept as it is
+      try {
+        if (b.contacts) await _refreshContactsNow();
+        if (b.groups) await _refreshGroupsNow();
+      } catch (e) {
+        dlog('home: not rebuilt after the batch (${e.runtimeType})');
+      }
+    }
+  }
+
+  // inside a batch: true when this one is left for later
+  bool _homeLater(_HomeBatch? b, {required bool groups}) {
+    if (b == null) return false;
+    final w = groups ? b.groupsAt : b.contactsAt;
+    if (_HomeBatch.due(w)) {
+      w
+        ..reset()
+        ..start();
+      // the trailing one covers what comes after this
+      if (groups) {
+        b.groups = false;
+      } else {
+        b.contacts = false;
+      }
+      return false;
+    }
+    if (groups) {
+      b.groups = true;
+    } else {
+      b.contacts = true;
+    }
+    // an open chat follows its rows on each notify
+    notifyListeners();
+    return true;
+  }
+
   Future<void> refreshContacts() async {
+    final b = Zone.current[_homeBatchKey] as _HomeBatch?;
+    if (_homeLater(b, groups: false)) return;
+    await _refreshContactsNow();
+  }
+
+  Future<void> _refreshContactsNow() async {
     final s = session;
     final (list, pending, dev) = await _contactsOf(s);
+    final asked = await _requestHandlesOf(s);
     final waiting = _devModeIn(s) ? await s.support.waiting() : null;
     // a session swapped while this read keeps what it was given
     if (!identical(s, _session)) return;
     _photosFollow(s);
     contacts = list;
+    contactHandles = {
+      ...asked,
+      for (final c in list)
+        if (c.handle != null) c.haloId: c.handle!,
+    };
     pendingCount = pending;
     devRow = dev;
     if (waiting != null) supportWaiting = waiting;
@@ -54,7 +123,7 @@ extension AppStateRefresh on AppState {
     } else if (isVoiceName(fileName)) {
       body = l10n.appVoiceMessage2;
     } else if (fileName != null) {
-      body = fileName;
+      body = mediaWordOf(fileName);
     } else if (media != null) {
       body = l10n.appPhoto;
     } else {
@@ -65,6 +134,28 @@ extension AppStateRefresh on AppState {
       body.isEmpty ? null : body,
       at is! num ? null : DateTime.fromMillisecondsSinceEpoch(at.toInt()),
     );
+  }
+
+  // the checked @names of requests, for their chat's header: a request is
+  // not in the contacts list
+  Future<Map<String, String>> _requestHandlesOf(Session s) async {
+    try {
+      return {...await _memberHandlesOf(s), ...await s.requestHandles()};
+    } catch (e) {
+      dlog('request names: not read (${e.runtimeType})');
+      return const {};
+    }
+  }
+
+  // the checked @names of group members who are no contact
+  // (state_names.dart)
+  Future<Map<String, String>> _memberHandlesOf(Session s) async {
+    try {
+      return await s.primary.memberHandles();
+    } catch (e) {
+      dlog('member names: not read (${e.runtimeType})');
+      return const {};
+    }
   }
 
   Future<(List<ContactPreview>, int, DevRow?)> _contactsOf(Session s) async {
@@ -97,6 +188,7 @@ extension AppStateRefresh on AppState {
         ContactPreview(
           haloId: haloId,
           nickname: r['nickname'] as String?,
+          handle: r['handle'] as String?,
           avatarSeed: haloId,
           avatar: (r['avatar'] as num?)?.toInt(),
           preview: preview,
@@ -155,6 +247,12 @@ extension AppStateRefresh on AppState {
   // ---- groups ----
 
   Future<void> refreshGroups() async {
+    final b = Zone.current[_homeBatchKey] as _HomeBatch?;
+    if (_homeLater(b, groups: true)) return;
+    await _refreshGroupsNow();
+  }
+
+  Future<void> _refreshGroupsNow() async {
     final s = session;
     final list = await _groupsOf(s);
     if (!identical(s, _session)) return;

@@ -721,8 +721,9 @@ func wrapLibevent(tgt string, lock *lockJson) (string, string, error) {
 	numver := regexp.MustCompile("AC_DEFINE\\(NUMERIC_VERSION, (0x[0-9a-z]{8}),").FindSubmatch(conf)[1]
 	strver := regexp.MustCompile("AC_INIT\\(libevent,(.+)\\)").FindSubmatch(conf)[1]
 
-	// Hook the make system and gather the needed sources
-	maker := exec.Command("make", "--dry-run", "libevent.la")
+	// Hook the make system and gather the needed sources. right after the
+	// install nothing may be stale, so ask what a changed config.h rebuilds
+	maker := exec.Command("make", "--dry-run", "-W", "config.h", "libevent.la")
 	maker.Dir = tgtf
 
 	out, err := maker.CombinedOutput()

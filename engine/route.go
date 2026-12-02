@@ -76,6 +76,7 @@ func routeNoteOKAt(gen int64) bool {
 	firstFailAt = time.Time{}
 	okGen = routeGen
 	lastAnswerAt = time.Now()
+	deafClearLocked()
 	rescues = 0
 	deadWait = 0
 	// a route that carried again starts the gaps from the first
@@ -92,6 +93,7 @@ func routeAliveOn(gen int64, u string) {
 	if !modeNeedsTor() || atomic.LoadInt32(&bounceOff) == 1 {
 		return
 	}
+	torHealthAlive(u)
 	if routeNoteOKAt(gen) {
 		routeAnswered(u, gen)
 		txMu.Lock()
@@ -206,6 +208,8 @@ func routeNoteFailFrom(u string, began time.Time) {
 var (
 	routeAskGap  = time.Minute
 	routeAskWait = 15 * time.Second
+	// each socket probes at a moment drawn in this, well inside the wait
+	routeAskSpread = newDur(5 * time.Second)
 	// the last ask, under routeMu
 	routeAskAt time.Time
 	routeAsk   = struct {
@@ -213,6 +217,18 @@ var (
 		c chan struct{}
 	}{c: make(chan struct{})}
 )
+
+// the moment a socket probes when n are live: a few probe at once, as
+// they did, so a small phone keeps the whole verdict wait for the answer
+func routeAskSpreadFor(n int) time.Duration {
+	if d := routeAskSpread.Load(); d > 0 && n >= routeAskSpreadFrom {
+		return time.Duration(mrand.Int64N(d + 1))
+	}
+	return 0
+}
+
+// the fewest live sockets the probes are spread for
+const routeAskSpreadFrom = 4
 
 // closed at the next ask
 func routeAskChan() <-chan struct{} {
@@ -230,17 +246,20 @@ func routeAskLive() {
 
 // the phone slept: a dead spell begun before it starts again from the wake
 func routeSlept() {
+	torHealthReset()
 	routeMu.Lock()
 	for k := range failedSinceOK {
 		delete(failedSinceOK, k)
 	}
 	firstFailAt = time.Time{}
 	deadWait = 0
+	deafClearLocked()
 	routeMu.Unlock()
 }
 
 // the route is about to be torn down on purpose. returns the new generation.
 func routeBump() int64 {
+	torHealthReset()
 	routeMu.Lock()
 	routeGen++
 	g := routeGen
@@ -271,13 +290,10 @@ func routeVerdict(st string) (bool, int64) {
 	if st != "bootstrapped" && st != "publishing" && st != "reachable" {
 		return false, routeGen
 	}
-	if okGen != routeGen {
-		// nothing has connected since the latest bounce, or ever
-		return false, routeGen
-	}
-	// an ask under way: the live sockets' answers first
-	asking := !routeAskAt.IsZero() && time.Since(routeAskAt) < routeAskWait
-	return !(len(failedSinceOK) >= 2 && time.Since(firstFailAt) > 20*time.Second && !asking), routeGen
+	// nothing has connected since the latest bounce, or ever, or two relays
+	// failed and nothing answers: an ask under way, or tor still opening
+	// streams to our relays, is a hiccup
+	return !routeDeafLocked(time.Now()), routeGen
 }
 
 func torStatusNow() string {
@@ -286,8 +302,9 @@ func torStatusNow() string {
 	return torStatus
 }
 
-// status|bootstrap|hsdir uploads|route carries traffic|route generation,
-// from one reading of tor's status: the app derives every view from it
+// status|bootstrap|hsdir uploads|route carries traffic|route generation|
+// our relays down while tor carries (t1), from one reading of tor's
+// status: the app derives every view from it
 func statusLine() string {
 	statusMu.RLock()
 	st, pct, up := torStatus, bootstrapPct, hsdirUploads
@@ -303,7 +320,11 @@ func statusLine() string {
 	if ok {
 		n = 1
 	}
-	return fmt.Sprintf("%s|%d|%d|%d|%d", st, pct, up, n, gen)
+	down := 0
+	if !ok && relaysDownNow(time.Now()) {
+		down = 1
+	}
+	return fmt.Sprintf("%s|%d|%d|%d|%d|%d", st, pct, up, n, gen, down)
 }
 
 func routeGeneration() int64 {
@@ -412,20 +433,39 @@ func routeWatch() {
 			// every live socket asks its probe, waiting runners dial now
 			log.Printf("halo: route rescue: %s", why)
 			kickRelays()
+		case strings.HasPrefix(why, deafNewnymWhy):
+			log.Printf("halo: route rescue: %s", why)
+			go rescueNewnym()
+		case strings.HasPrefix(why, deafRestartWhy):
+			log.Printf("halo: route rescue: %s", why)
+			atomic.StoreInt64(&lastTorRestart, 0)
+			go rescueRestart(rescueKind(strings.TrimPrefix(why, deafRestartWhy)))
 		default:
 			log.Printf("halo: route rescue: %s", why)
 			atomic.StoreInt64(&lastTorRestart, 0)
-			go reconnectTorFor(rescueKind(why))
+			go rescueBounce(rescueKind(why))
 		}
 	}
 }
+
+// the route watch's bounce. a var: the load test's tor stand-in has no
+// control port and bounces itself
+var rescueBounce func(why string)
+
+func init() { rescueBounce = func(why string) { reconnectTorFor(why) } }
 
 // the decision, apart from the loop so it can be tested with a clock. "" when
 // nothing should happen, otherwise the reason. records the rescue it allows.
 func routeNeedsRescue(now time.Time) string {
 	// a spell from before a sleep is not judged on
 	wakeCheck()
-	if !modeNeedsTor() || torIsPaused() {
+	// fast keeps tor for its rooms, hidden chats and public relays: a tor
+	// that stalls there gets the stall rule's bounce, and nothing else of
+	// private's watch
+	fast := !modeNeedsTor()
+	if torIsPaused() {
+		// asleep on purpose: the spell is over, the wake starts afresh
+		deafClear()
 		return ""
 	}
 	// no network: nothing can get through, and a rescue then only spends
@@ -446,7 +486,28 @@ func routeNeedsRescue(now time.Time) string {
 	// before routeMu: it takes mu
 	up := st == "off" && torUp()
 	live := netValidated()
+	// a network android validated, no bridges: there, or where the route
+	// carried lately, a stall may be judged fast. a cold start on a
+	// censored or a bridged network keeps the slower rules
+	valid := live
 	since := netSince()
+	stallWhy := torStallWhy(now)
+	ready := st == "bootstrapped" || st == "publishing" || st == "reachable"
+	// before routeMu: bridgeMu, torHealth, reconnectMu, netInfoMu
+	bridged := bridgesEnabled()
+	onionCoded := onionRefusedNow(now)
+	bouncedAt := lastBounceTime()
+	unchecked := netUnchecked()
+	others := otherOKAt()
+	if fast {
+		if stallWhy == "" || !ready || !valid || !torUp() {
+			return ""
+		}
+		if !fastStallDue(now) {
+			return ""
+		}
+		return stallWhy
+	}
 
 	routeMu.Lock()
 	defer routeMu.Unlock()
@@ -461,39 +522,49 @@ func routeNeedsRescue(now time.Time) string {
 	gapOver := lastRescue.IsZero() || now.Sub(lastRescue) >= rescueWait
 	switch {
 	case st == "bootstrapped" || st == "publishing" || st == "reachable":
-		dead := deadWait
-		if dead == 0 {
-			dead = deadFor
-		}
-		if len(failedSinceOK) < 2 || now.Sub(firstFailAt) < dead {
+		// bytes of ours moving over tor: no spell, no step that could cut
+		// the transfer (a big upload holds the probes' pongs back)
+		if torFlowingAt(now) {
+			deafClearLocked()
 			return ""
 		}
-		failing := now.Sub(firstFailAt).Round(time.Second).String()
-		// no bounce yet in this spell: new circuits first, or a probe when they came lately
-		if rescues == 0 {
-			if spellStepAt.Before(firstFailAt) {
-				circuits := circuitsAt.IsZero() || now.Sub(circuitsAt) >= circuitsNext
-				// a probe lately: the live sockets' own probes answer meanwhile
-				if !circuits && !probeAt.IsZero() && now.Sub(probeAt) < probeNext {
-					return ""
-				}
-				spellStepAt, spellStepHold = now, rescueJitter(circuitsFor)
-				if circuits {
-					circuitsAt, circuitsNext = now, rescueJitter(circuitsGap)
-					return circuitsWhy + "every relay has failed for " + failing
-				}
-				probeAt, probeNext = now, rescueJitter(probeGap)
-				return probeWhy + "every relay has failed for " + failing
-			}
-			if now.Sub(spellStepAt) < spellStepHold {
-				return ""
-			}
+		why := readyRescueLocked(now, stallWhy, valid, since, gapOver, live)
+		if why == "" {
+			return deafRescueLocked(now, deafLook{live: live, bridged: bridged, onionCoded: onionCoded, bouncedAt: bouncedAt, unchecked: unchecked, others: others})
 		}
-		if !gapOver {
-			return ""
+		// the old rules' steps and bounces are the spell's too: its gaps
+		// count from them, and its ladder goes on from where they left it
+		switch {
+		case !rescueIsStep(why):
+			kicked := deafSteps >= 1
+			deafSteps = max(deafSteps, 1) + 1
+			// our onions refused from tor's memory: a bounce clears none
+			// of it, the one NEWNYM in half an hour does. before the
+			// relays-down look (review f1): stale memory and a relay that
+			// is down look alike until the memory is gone
+			if kicked && !deafRelaysDown && deafNewnymDueLocked(now, onionCoded) {
+				deafStepAt = now
+				return deafNewnymWhy + why
+			}
+			// tor carries for others: our relays are down, and nothing
+			// past a bounce helps (t1)
+			if relaysDownLocked(now, others, onionCoded) {
+				deafStepAt = now
+				return why
+			}
+			// as far as the spell's own bounces would have taken it: a new
+			// tor, or the wish for one
+			if deafRuleOn && deafSteps >= deafRestartAt && !unchecked {
+				if hardRestartDueLocked(now) {
+					deafStepAt = now
+					return deafRestartWhy + why
+				}
+				noteRestartWanted(now)
+			}
+		case deafSteps == 0:
+			deafSteps = 1
 		}
-		why := "tor says ready but every relay has failed for " + failing
-		noteRescue(now, live)
+		deafStepAt = now
 		return why
 	case st == "starting":
 		if pct != stallPct {
@@ -528,10 +599,74 @@ func routeNeedsRescue(now time.Time) string {
 		}
 		why := "tor has been off for " + now.Sub(offSince).Round(time.Second).String()
 		noteRescue(now, live)
+		deafStepAt = now
+		// its control port does not answer either: a bounce cannot reach
+		// it, a tor of its own process can be ended and started anew
+		if ctrlSilentCount() >= ctrlSilentDead {
+			if hardRestartDueLocked(now) {
+				return deafRestartWhy + why
+			}
+			// an embedded tor whose port is gone: only a new process
+			// brings one, the bounce is tried all the same. not on a
+			// sign-in page, as in the ready branch: the next network asks
+			if !torRestartable() && !unchecked {
+				noteRestartWanted(now)
+			}
+		}
 		return why
 	}
 	// an off tor that never started is the app's watchdog: it starts it
 	return ""
+}
+
+// the ready branch's rules from before the deaf spell: the stall rule and the
+// relays' dead spell. under routeMu
+func readyRescueLocked(now time.Time, stallWhy string, valid bool, since time.Time, gapOver, live bool) string {
+	// tor itself opens no stream, whatever the relays: their spell
+	// rule waits on two relays failing and a minute, and its first
+	// step, new circuits, builds them on the same stuck guard path.
+	// straight to the bounce, under the same gaps
+	if why := stallWhy; why != "" && (valid || provenHereLately(now, since)) {
+		if !gapOver {
+			return ""
+		}
+		noteRescue(now, live)
+		return why
+	}
+	dead := deadWait
+	if dead == 0 {
+		dead = deadFor
+	}
+	if len(failedSinceOK) < 2 || now.Sub(firstFailAt) < dead {
+		return ""
+	}
+	failing := now.Sub(firstFailAt).Round(time.Second).String()
+	// no bounce yet in this spell: new circuits first, or a probe when they came lately
+	if rescues == 0 {
+		if spellStepAt.Before(firstFailAt) {
+			circuits := circuitsAt.IsZero() || now.Sub(circuitsAt) >= circuitsNext
+			// a probe lately: the live sockets' own probes answer meanwhile
+			if !circuits && !probeAt.IsZero() && now.Sub(probeAt) < probeNext {
+				return ""
+			}
+			spellStepAt, spellStepHold = now, rescueJitter(circuitsFor)
+			if circuits {
+				circuitsAt, circuitsNext = now, rescueJitter(circuitsGap)
+				return circuitsWhy + "every relay has failed for " + failing
+			}
+			probeAt, probeNext = now, rescueJitter(probeGap)
+			return probeWhy + "every relay has failed for " + failing
+		}
+		if now.Sub(spellStepAt) < spellStepHold {
+			return ""
+		}
+	}
+	if !gapOver {
+		return ""
+	}
+	why := "tor says ready but every relay has failed for " + failing
+	noteRescue(now, live)
+	return why
 }
 
 // a bounce is let go: the next one waits longer, on a validated network
@@ -557,7 +692,11 @@ func rescueKind(why string) string {
 	return whyRelays
 }
 
-// new socks names give new streams new circuits; no NEWNYM, which would drop the vanguards and onion descriptors
+// new socks names give new streams new circuits; no NEWNYM, which would
+// drop the vanguards and onion descriptors. every runner dials now, its
+// bench gone (benched while the route was dead, it did nothing wrong),
+// drained through the tor line a gap apart: a bench clear without the
+// drain was a wave (tor load test)
 var rescueCircuits = func() {
 	if torIsPaused() {
 		return
@@ -565,6 +704,9 @@ var rescueCircuits = func() {
 	noteBounce(whyCircuits)
 	freshLaneNames()
 	nostrDropClients()
+	relayClearBenches()
+	// after the clear, which ends any wave
+	torLineDrain()
 	kickRelays()
 }
 
@@ -592,6 +734,7 @@ func routeFreshNetwork() {
 	probeAt, probeNext = time.Time{}, 0
 	stallPct = -1
 	offSince = time.Time{}
+	deafClearLocked()
 	routeMu.Unlock()
 }
 
@@ -669,6 +812,9 @@ func networkChangedTo(online bool) {
 		return
 	}
 	was := setOffline(!online)
+	if online {
+		paceNetChanged()
+	}
 	networkChanged()
 	if !online {
 		// at once, not after the quiet window: every guard tor tries with
@@ -1100,4 +1246,400 @@ func netCheck(epoch int64) string {
 		log.Printf("halo: no relay through tor %s after the bounce, bouncing again", k.proof)
 		k.reconnect()
 	}
+}
+
+// ---- the deaf spell ----
+//
+// tor says ready and no relay answers through it: the pill reads "Waiting
+// for a relay". the rules above act on failures, and only where android
+// vouched for the network or the route carried lately: a computer says
+// nothing of its network, a process that never had an answer has no
+// "lately", an onion tor refuses from its own caches is no stall, and a
+// runner parked on a bench dials nothing at all. so a spell like that could
+// sit for good. this times the spell itself, from the first look that saw
+// it, through the bounces it gets, until something answers: first every
+// runner dials now on new circuits, then a bounce, then bounces a few
+// minutes apart, and where tor is a process of its own, a new tor. where
+// it is not (android, linux), the app is told a restart would help
+
+// the steps that are no bounce
+const (
+	deafNewnymWhy  = "newnym: "
+	deafRestartWhy = "restart: "
+)
+
+// when the spell began (zero: none), its steps so far and the last one, the
+// last NEWNYM and the last new tor. routeMu
+var (
+	deafFrom      time.Time
+	deafSteps     int
+	deafStepAt    time.Time
+	deafNewnymAt  time.Time
+	hardRestartAt time.Time
+	// this spell is our relays down, not tor (t1)
+	deafRelaysDown bool
+)
+
+// vars for the tests. new circuits at a minute, the first bounce a minute
+// after, then bounces deafGapNext and deafGapMost apart; a new tor at the
+// fourth step at most every hardRestartGap, then deafGapLate and
+// deafGapLast apart. bridges get twice the time
+var (
+	deafRuleOn     = true
+	deafKickAfter  = time.Minute
+	deafGapFirst   = time.Minute
+	deafGapNext    = 3 * time.Minute
+	deafGapMost    = 5 * time.Minute
+	deafGapLate    = 10 * time.Minute
+	deafGapLast    = 15 * time.Minute
+	deafRestartAt  = 4
+	hardRestartGap = 30 * time.Minute
+	// SIGNAL NEWNYM drops the vanguards and every onion descriptor; it is
+	// the only thing that clears tor's memory of failed introductions and
+	// of directories asked lately. so only when tor refuses our onions from
+	// that memory, and rarely
+	deafNewnymGap = 30 * time.Minute
+)
+
+// tor is a process of its own here. a var for the tests
+var torRestartable = torHardRestartable
+
+// control calls in a row nothing answered: past this the port is gone
+const ctrlSilentDead = 2
+
+// a step that is no bounce
+func rescueIsStep(why string) bool {
+	for _, p := range []string{circuitsWhy, probeWhy, deafNewnymWhy} {
+		if strings.HasPrefix(why, p) {
+			return true
+		}
+	}
+	return false
+}
+
+// the spell is over: an answer, a new network, a wake, a pause
+func deafClear() {
+	routeMu.Lock()
+	deafClearLocked()
+	routeMu.Unlock()
+}
+
+func deafClearLocked() {
+	deafFrom, deafSteps, deafStepAt = time.Time{}, 0, time.Time{}
+	deafRelaysDown = false
+	// what the spell wished for goes with it: a new network, a wake or a
+	// pause gets its own look first
+	restartWantedAt.Store(0)
+}
+
+// the route is deaf at now: nothing answered since the latest bounce, or
+// two relays failed with no answer since and the live sockets' ask is
+// over. routeMu
+func routeDeafLocked(now time.Time) bool {
+	// a transfer moving over tor: the route carries, whatever the probes
+	if torFlowingAt(now) {
+		return false
+	}
+	if okGen != routeGen {
+		return true
+	}
+	asking := !routeAskAt.IsZero() && now.Sub(routeAskAt) < routeAskWait
+	return len(failedSinceOK) >= 2 && now.Sub(firstFailAt) > relaysDoubtFor && !asking && !torStillOpens(now)
+}
+
+// how long two relays may fail with no answer before the route is in doubt
+const relaysDoubtFor = 20 * time.Second
+
+// a hiccup is not a dead route: tor keeps opening streams to our relays
+// after the failures, so the sockets are on their way back. held for this
+// long at most
+var opensHoldFor = 90 * time.Second
+
+// tor opened a stream to our relays after the latest failure, within
+// opensHoldFor of the first. routeMu
+func torStillOpens(now time.Time) bool {
+	if now.Sub(firstFailAt) >= opensHoldFor {
+		return false
+	}
+	torHealth.Lock()
+	ok := torHealth.lastOK
+	torHealth.Unlock()
+	return ok.After(lastFailAt)
+}
+
+// a new tor may be made now. routeMu
+func hardRestartDueLocked(now time.Time) bool {
+	if !torRestartable() {
+		return false
+	}
+	if !hardRestartAt.IsZero() && now.Sub(hardRestartAt) < hardRestartGap {
+		return false
+	}
+	hardRestartAt = now
+	return true
+}
+
+// the gap after step n of a spell (1: after the kick). past the new tor
+// the gaps grow again: a network where nothing answers for half an hour is
+// not bounced every few minutes for good
+func deafGap(n int) time.Duration {
+	switch {
+	case n == 1:
+		return deafGapFirst
+	case n == 2:
+		return deafGapNext
+	case n < deafRestartAt:
+		return deafGapMost
+	case n == deafRestartAt:
+		return deafGapLate
+	}
+	return deafGapLast
+}
+
+// what the deaf spell reads from outside routeMu
+type deafLook struct {
+	// the network carried lately (noteRescue's live)
+	live bool
+	// bridges in use
+	bridged bool
+	// our onions turned down by tor's own memory
+	onionCoded bool
+	// the last bounce anyone made: automatic, the dialer watch, a new
+	// tor.exe, the button
+	bouncedAt time.Time
+	// android says the network does not reach the internet (a sign-in
+	// page): bounces only, never a new tor or process for it
+	unchecked bool
+	// when tor last carried a stream not ours (otherOKAt)
+	others time.Time
+}
+
+// the deaf spell's step now, "" for none. routeMu
+func deafRescueLocked(now time.Time, l deafLook) string {
+	live, bridged, onionCoded := l.live, l.bridged, l.onionCoded
+	if !deafRuleOn {
+		return ""
+	}
+	if !routeDeafLocked(now) {
+		deafClearLocked()
+		return ""
+	}
+	if deafFrom.IsZero() {
+		deafFrom = now
+		return ""
+	}
+	scale := time.Duration(1)
+	if bridged {
+		scale = 2
+	}
+	d := now.Sub(deafFrom)
+	spell := d.Round(time.Second).String()
+	if deafSteps == 0 {
+		if d < deafKickAfter*scale {
+			return ""
+		}
+		deafSteps, deafStepAt = 1, now
+		return circuitsWhy + "no relay answered for " + spell
+	}
+	// new circuits of the old rules get their own time first
+	if !spellStepAt.IsZero() && now.Sub(spellStepAt) < spellStepHold {
+		return ""
+	}
+	last := deafStepAt
+	for _, at := range []time.Time{lastRescue, l.bouncedAt} {
+		if at.After(last) {
+			last = at
+		}
+	}
+	if now.Sub(last) < deafGap(deafSteps)*scale {
+		return ""
+	}
+	deafSteps++
+	deafStepAt = now
+	noteRescue(now, live)
+	why := "tor says ready but no relay answered for " + spell
+	// the one NEWNYM first (review f1): tor's onion memory after a dead
+	// spell looks like our relays down until it is gone
+	if !deafRelaysDown && deafNewnymDueLocked(now, onionCoded) {
+		return deafNewnymWhy + why
+	}
+	// tor carries for others: our relays are down. bounces at the spell's
+	// gaps only, no new tor, no new process (t1). the check comes before
+	// every step past a bounce
+	if relaysDownLocked(now, l.others, l.onionCoded) {
+		return why
+	}
+	if deafSteps >= deafRestartAt && !l.unchecked {
+		if hardRestartDueLocked(now) {
+			return deafRestartWhy + why
+		}
+		noteRestartWanted(now)
+	}
+	return why
+}
+
+// the one NEWNYM in deafNewnymGap, for our relay onions tor turns down
+// from its own memory, and only after the kick (the callers' word).
+// taken when it says yes. routeMu
+func deafNewnymDueLocked(now time.Time, onionCoded bool) bool {
+	if !deafRuleOn || !onionCoded {
+		return false
+	}
+	if !deafNewnymAt.IsZero() && now.Sub(deafNewnymAt) < deafNewnymGap {
+		return false
+	}
+	deafNewnymAt = now
+	// what tor refused from the memory it now drops says nothing more:
+	// refusals after this are new ones
+	torOnionForget()
+	return true
+}
+
+// how lately tor must have carried a stream not ours to count as carrying
+var othersFresh = 5 * time.Minute
+
+// tor carried a stream not ours since the spell began, and lately. routeMu
+func torCarriesOthersLocked(now, others time.Time) bool {
+	if others.IsZero() || now.Sub(others) >= othersFresh {
+		return false
+	}
+	from := deafFrom
+	if from.IsZero() {
+		from = now.Add(-othersFresh)
+	}
+	return !others.Before(from)
+}
+
+// our relays down, not tor: in a deaf spell, tor carries for others and
+// turns our onions down with an onion code. a guard that half works (our
+// onion streams time out, clearnet still opens some) is not this: it gets
+// the steps past a bounce. kept for the rest of the spell once seen, so
+// the pill does not flip on every bounce. routeMu
+func relaysDownLocked(now, others time.Time, onionCoded bool) bool {
+	if deafRelaysDown {
+		return true
+	}
+	// only once a NEWNYM cleared tor's onion memory and the refusals came
+	// again after it (the counts start over at the NEWNYM, review f1). the
+	// NEWNYM is this spell's, or one so recent that no other may come yet
+	// (re-review r2)
+	if deafNewnymAt.IsZero() {
+		return false
+	}
+	ours := !deafFrom.IsZero() && !deafNewnymAt.Before(deafFrom)
+	if !ours && now.Sub(deafNewnymAt) >= deafNewnymGap {
+		return false
+	}
+	// the flag the caller read before routeMu may be from before the
+	// NEWNYM: the refusals are looked at again here (re-review r1).
+	// torHealth is a leaf lock
+	if !onionCoded || !onionRefusedSince(now, deafNewnymAt) {
+		return false
+	}
+	if torCarriesOthersLocked(now, others) {
+		deafRelaysDown = true
+	}
+	return deafRelaysDown
+}
+
+// the same for the status line, outside a rescue: a spell under way and
+// tor ready, or one already read as relays down
+func relaysDownNow(now time.Time) bool {
+	ready := false
+	switch torStatusNow() {
+	case "bootstrapped", "publishing", "reachable":
+		ready = true
+	}
+	others := otherOKAt()
+	coded := onionRefusedNow(now)
+	routeMu.Lock()
+	defer routeMu.Unlock()
+	if deafRelaysDown {
+		return true
+	}
+	if !ready || !routeDeafLocked(now) {
+		return false
+	}
+	return relaysDownLocked(now, others, coded)
+}
+
+// the same, with the refusals begun after from
+func onionRefusedSince(now, from time.Time) bool {
+	torHealth.Lock()
+	first := torHealth.firstOnionFail
+	torHealth.Unlock()
+	return !first.IsZero() && first.After(from) && onionRefusedNow(now)
+}
+
+// our onions turned down by tor itself, most of the failures since the
+// last onion stream opened carrying an onion reason
+func onionRefusedNow(now time.Time) bool {
+	torHealth.Lock()
+	defer torHealth.Unlock()
+	if torHealth.onionFails < onionStuckFails || torHealth.firstOnionFail.IsZero() {
+		return false
+	}
+	// a burst in one second is no memory of tor's yet
+	if now.Sub(torHealth.firstOnionFail) < onionStuckFor {
+		return false
+	}
+	return 2*torHealth.onionCoded >= torHealth.onionFails
+}
+
+// unix ms of the last spell that a new process would help, 0 for none. the
+// app's restart out of sight reads it (transportState restart_wanted)
+var restartWantedAt atomic.Int64
+
+func noteRestartWanted(now time.Time) {
+	if restartWantedAt.Load() == 0 {
+		log.Println("halo: tor says ready and nothing answers past every bounce, a new process would help")
+	}
+	restartWantedAt.Store(now.UnixMilli())
+}
+
+// a new process is wanted: a spell that outlived the bounces, not answered
+// since, in the last half hour
+func restartWanted() bool {
+	at := restartWantedAt.Load()
+	return at != 0 && time.Since(time.UnixMilli(at)) < 30*time.Minute
+}
+
+// tor's onion memory goes (failed introductions, directories asked
+// lately), then the kick
+var rescueNewnym = func() {
+	mu.Lock()
+	t := torNode
+	mu.Unlock()
+	if t != nil && t.Control != nil && !torIsPaused() {
+		if err := ctrlDo(t, "SIGNAL NEWNYM", func(c *control.Conn) error {
+			return c.Signal("NEWNYM")
+		}); err != nil {
+			log.Printf("halo: newnym: %v", err)
+		}
+	}
+	rescueCircuits()
+}
+
+// a new tor where tor is a process of its own: the old one ends, and its
+// end starts the next (tor_gone.go). elsewhere a bounce, and the app hears
+// that a new process would help
+var rescueRestart = func(why string) {
+	if torHardRestart() {
+		noteBounce(whyTorOff)
+		return
+	}
+	rescueBounce(why)
+}
+
+// when a reconnect last took the slot, zero for never
+func lastBounceTime() time.Time {
+	reconnectMu.Lock()
+	defer reconnectMu.Unlock()
+	return lastBounceAt
+}
+
+// android has spoken and says this network does not reach the internet
+func netUnchecked() bool {
+	n, ok := netDetailTrusted()
+	return ok && n.On && (!n.Validated || n.Limited)
 }

@@ -21,7 +21,11 @@ class HaloDb
         _NotifRows,
         _DraftRows,
         _GroupShotsRows,
-        _PhotoRows
+        _PhotoRows,
+        _NameRows,
+        _GroupPhotoRows,
+        _FileRows,
+        _OwnWordsRows
     implements GroupOwedStore {
   HaloDb([this.container = HaloContainer.everyday]);
 
@@ -45,7 +49,7 @@ class HaloDb
 
   // the schema open() upgrades every file to
   // moves with version: below
-  static const schema = 98;
+  static const schema = 100;
 
   Database? _db;
   String? _given;
@@ -60,6 +64,9 @@ class HaloDb
     if (given != null) return given;
     final name = container.keyName;
     if (name == null) throw StateError('${container.dbFile} has no key here');
+    // a restore cut short: its key goes to the file it belongs to, and
+    // the rest of it is done, before any file opens
+    await heldRestoresBeforeOpen();
     final kept = await keyStoreCall(() => _storage.read(key: name));
     if (kept != null) return kept;
     if (await File(await container.dbPath()).exists()) {
@@ -97,6 +104,7 @@ class HaloDb
     _given = null;
     _unfinished = null;
     _strandedLit = false;
+    _filesReady = false;
     await d?.close();
   }
 
@@ -174,7 +182,7 @@ class HaloDb
       path,
       password: pw,
       // the upgrade tests read this line: it stays the number, = schema
-      version: 98,
+      version: 100,
       onConfigure: eraseFreedPages,
       onCreate: (db, _) async {
         await db.execute('''
@@ -224,7 +232,11 @@ class HaloDb
             ident INTEGER NOT NULL DEFAULT 0,
             ikey TEXT,
             heal_last INTEGER,
-            chat_burn INTEGER
+            chat_burn INTEGER,
+            handle TEXT,
+            req_sent INTEGER NOT NULL DEFAULT 0,
+            req_recv INTEGER NOT NULL DEFAULT 0,
+            hint_off INTEGER NOT NULL DEFAULT 0
           )
         ''');
         await db.execute('''
@@ -382,6 +394,7 @@ class HaloDb
         await wallpaperTable(db);
         await draftsTable(db);
         await photoTables(db);
+        await nameTables(db);
         await healTables(db);
         await takenTables(db);
         await deviceTables(db, addColumn);
@@ -965,6 +978,14 @@ class HaloDb
         if (oldV < 98) {
           await chatBurnColumns(db);
         }
+        // their @name, kept from the registry's answer on an add
+        if (oldV < 99) {
+          await contactHandleColumn(db);
+        }
+        // the request cap's own counts, which no delete takes back
+        if (oldV < 100) {
+          await requestCountColumns(db);
+        }
         // profile photos (profile_photo.dart), first made at 93. every
         // step is safe twice and runs on any upgrade, last, so a file that
         // took a later number without them still gets them
@@ -997,6 +1018,8 @@ class HaloDb
     } catch (e) {
       dlog('heal: tables not made (${e.runtimeType})');
     }
+    // a group's photo (group_photo.dart): no version step either
+    await groupPhotoTablesAtOpen(_db!);
     // our unsends and edits kept for a contact's restore (restore_undo.dart)
     try {
       await takenTablesAtOpen(_db!);
@@ -1015,6 +1038,26 @@ class HaloDb
       await silentColumnAtOpen(_db!);
     } catch (e) {
       dlog('silent: column not made (${e.runtimeType})');
+    }
+    // my @name to my people and theirs to me: no version step
+    await nameTables(_db!);
+    // my @name off their frames for good: no version step
+    try {
+      await hintOffColumnAtOpen(_db!);
+    } catch (e) {
+      dlog('hint: column not made (${e.runtimeType})');
+    }
+    // what hangs off a uid stays with its own chat: no version step
+    try {
+      await twinTriggersAtOpen(_db!);
+    } catch (e) {
+      dlog('twin triggers: not made again (${e.runtimeType})');
+    }
+    // the files library's index: no version step, so any file gets it
+    try {
+      await fileIndexTables(_db!);
+    } catch (e) {
+      dlog('files index: not made (${e.runtimeType})');
     }
     // folders by number and files under names that say nothing, before a
     // row is read; then the phone seals what is still plain
@@ -1119,11 +1162,7 @@ Future<void> _pollTables(Database db) async {
       PRIMARY KEY (poll_uid, voter)
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS poll_votes_follow AFTER DELETE ON messages '
-    'WHEN old.msg_uid IS NOT NULL BEGIN '
-    'DELETE FROM poll_votes WHERE poll_uid = old.msg_uid; END',
-  );
+  await db.execute(kTwinTriggers['poll_votes_follow']!);
   // a poll that just went, for an hour: a vote naming it after that is
   // dropped at the door instead of waiting for a poll that is not coming
   await db.execute('''
@@ -1132,12 +1171,7 @@ Future<void> _pollTables(Database db) async {
       at INTEGER NOT NULL
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS polls_gone_mark AFTER DELETE ON messages '
-    'WHEN old.poll IS NOT NULL AND old.msg_uid IS NOT NULL BEGIN '
-    'INSERT OR REPLACE INTO polls_gone (uid, at) VALUES '
-    "(old.msg_uid, CAST(strftime('%s','now') AS INTEGER) * 1000); END",
-  );
+  await db.execute(kTwinTriggers['polls_gone_mark']!);
 }
 
 /// an ALTER TABLE .. ADD COLUMN in an upgrade. two of sqlite's errors mean
@@ -1383,6 +1417,18 @@ Future<void> silentColumnAtOpen(DatabaseExecutor db) async {
   );
 }
 
+// a contact my @name no longer rides to: set once they answered, added me
+// back, asked first or wrote, and never set back, so a pair made again
+// does not bring it back. made at open, not by a version step
+Future<void> hintOffColumnAtOpen(DatabaseExecutor db) async {
+  final cols = await db.rawQuery('PRAGMA table_info(contacts)');
+  if (cols.isEmpty || cols.any((c) => c['name'] == 'hint_off')) return;
+  await addColumn(
+    db,
+    'ALTER TABLE contacts ADD COLUMN hint_off INTEGER NOT NULL DEFAULT 0',
+  );
+}
+
 Future<void> albumIndex(DatabaseExecutor db) => db.execute(
   'CREATE INDEX IF NOT EXISTS idx_messages_album ON messages(album_id)',
 );
@@ -1618,13 +1664,7 @@ Future<void> _heldTable(Database db) async {
 Future<String?> Function() readFcCounter = () =>
     secureStore.read(key: 'fc_counter');
 
-const kOpenerGoesWithRow = '''
-  CREATE TRIGGER IF NOT EXISTS opener_again_row_gone
-  AFTER DELETE ON messages
-  BEGIN
-    DELETE FROM opener_again WHERE msg_uid = OLD.msg_uid;
-  END
-''';
+final kOpenerGoesWithRow = kTwinTriggers['opener_again_row_gone']!;
 
 // a stranger's opener that opened and did not file here, kept as it came
 // under its hash, with its sender and uid, and tried again; and an opener
@@ -1685,10 +1725,7 @@ Future<void> notifRingTables(DatabaseExecutor db) async {
       at INTEGER NOT NULL
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS notif_rings_follow AFTER DELETE ON '
-    'messages BEGIN DELETE FROM notif_rings WHERE msg_uid = old.msg_uid; END',
-  );
+  await db.execute(kTwinTriggers['notif_rings_follow']!);
 }
 
 Future<void> wallpaperTable(DatabaseExecutor db) async {
@@ -1919,11 +1956,7 @@ Future<void> frameOrderTable(DatabaseExecutor db) async {
       PRIMARY KEY (msg_uid, sender, kind)
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS frame_order_follow AFTER DELETE ON '
-    'messages WHEN old.msg_uid IS NOT NULL BEGIN '
-    'DELETE FROM frame_order WHERE msg_uid = old.msg_uid; END',
-  );
+  await db.execute(kTwinTriggers['frame_order_follow']!);
 }
 
 // a 1:1 message that came in and burned or was deleted here (kGoneFor).
@@ -1980,11 +2013,7 @@ Future<void> groupOwedTables(DatabaseExecutor db) async {
       PRIMARY KEY (msg_uid, member)
     )
   ''');
-  await db.execute(
-    'CREATE TRIGGER IF NOT EXISTS group_media_owed_follow AFTER DELETE ON '
-    'messages WHEN old.msg_uid IS NOT NULL BEGIN '
-    'DELETE FROM group_media_owed WHERE msg_uid = old.msg_uid; END',
-  );
+  await db.execute(kTwinTriggers['group_media_owed_follow']!);
 }
 
 // a group control each member is still to get, in the order it was made: a
@@ -2219,6 +2248,44 @@ Future<void> rosterTableAtOpen(DatabaseExecutor db) async {
       'ALTER TABLE roster_invites ADD COLUMN kept INTEGER NOT NULL DEFAULT 0',
     );
   }
+}
+
+/// the upgrade to 99: a contact's @name, as the registry answered it when
+/// they were added by it (contact_name.dart)
+Future<void> contactHandleColumn(DatabaseExecutor db) =>
+    addColumn(db, 'ALTER TABLE contacts ADD COLUMN handle TEXT');
+
+/// the upgrade to 100: how many request messages went to a contact and
+/// came from one, kept on the row so a delete, a timer or a cleared chat
+/// frees no slot. they start from the rows there are, and a second run
+/// never lowers an open one. what came counts only from someone not taken
+/// in, what went only while they have not answered
+Future<void> requestCountColumns(DatabaseExecutor db) async {
+  await addColumn(
+    db,
+    'ALTER TABLE contacts ADD COLUMN req_sent INTEGER NOT NULL DEFAULT 0',
+  );
+  await addColumn(
+    db,
+    'ALTER TABLE contacts ADD COLUMN req_recv INTEGER NOT NULL DEFAULT 0',
+  );
+  const heard =
+      "IFNULL(back_paired, 0) = 1 OR EXISTS (SELECT 1 FROM messages m WHERE "
+      'm.peer_id = contacts.halo_id AND m.group_id IS NULL AND '
+      "m.direction = 'in')";
+  await db.execute('UPDATE contacts SET req_sent = 0 WHERE $heard');
+  await db.execute(
+    'UPDATE contacts SET req_sent = MIN($kRequestSentMost, MAX(req_sent, '
+    '(SELECT COUNT(*) FROM messages m WHERE m.peer_id = contacts.halo_id '
+    "AND m.group_id IS NULL AND m.direction = 'out'))) WHERE NOT ($heard)",
+  );
+  // taken in by an app that kept no count: none left on the row
+  await db.execute('UPDATE contacts SET req_recv = 0 WHERE accepted = 1');
+  await db.execute(
+    'UPDATE contacts SET req_recv = MAX(req_recv, (SELECT COUNT(*) FROM '
+    'messages m WHERE m.peer_id = contacts.halo_id AND m.group_id IS NULL '
+    "AND m.direction = 'in')) WHERE accepted = 0",
+  );
 }
 
 // my identity for each contact, and their identity key (0x05 and the x

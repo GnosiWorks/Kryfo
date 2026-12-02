@@ -4,8 +4,10 @@
 // in place on our own copy and then read again. what still reads as
 // anything is refused, never passed on half clean. anything else is not
 // media and is left exactly as it is. a send or a note (copyForSend) draws
-// a picture the cleaner refuses again as a clean jpeg, and sends one that
-// cannot be drawn as it is, never asking
+// a picture the cleaner refuses again as a clean jpeg. a send also cleans
+// documents and songs (doc_clean/). a picture that cannot be drawn, and a
+// document or a song that cannot be cleaned, do not go unless the user
+// says they may, as they are
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
@@ -14,13 +16,15 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import 'file_kind.dart' show bytesSayIsoVideo;
+import 'doc_clean/doc_clean.dart';
+import 'file_kind.dart' show bytesSayIsoAudio, bytesSayIsoVideo;
 import 'image_strip.dart';
 import 'meta/file_source.dart';
 import 'meta/meta_reader.dart';
 import 'mp4_strip.dart';
 import 'shred.dart';
 import 'desktop/desktop_mode.dart' show onDesktop, runIsolated;
+import 'desktop/sealed_io.dart' show runSealedFor;
 import 'picture_convert.dart' show cleanJpegOf, kConvertMost, kDeskConvertMost;
 
 enum MediaClean { clean, notMedia, refused }
@@ -34,22 +38,75 @@ class MediaCleaned {
   /// refused because the disk stopped it (full, gone), not for what the
   /// file holds: such a file never goes as it is
   final bool io;
-  const MediaCleaned(this.how, {this.video = false, this.io = false});
+
+  /// a document or a song, cleaned or refused
+  final bool doc;
+
+  /// what came off a document or a song
+  final Set<DocTrace> removed;
+
+  /// why a document or a song was refused
+  final DocFail? fail;
+  const MediaCleaned(
+    this.how, {
+    this.video = false,
+    this.io = false,
+    this.doc = false,
+    this.removed = const {},
+    this.fail,
+  });
 }
 
 /// cleans [path] in place, off the ui thread. [name] is what the file was
-/// called; a [raw] picture is never walked as a video
+/// called; a [raw] picture is never walked as a video. [docs]: documents
+/// and songs too, as a send cleans them
 Future<MediaCleaned> cleanMediaFile(
   String path, {
   String name = '',
   bool raw = false,
+  bool docs = false,
 }) async {
+  final MediaCleaned media;
   try {
-    return await runIsolated(
+    media = await runIsolated(
       () => cleanMediaFileHere(path, name: name, raw: raw),
     );
   } catch (_) {
     return MediaCleaned(MediaClean.refused, video: videoNameNeedsStrip(name));
+  }
+  if (!docs || raw || media.how != MediaClean.notMedia) return media;
+  // a document or a song in an isolate of its own, killed past its time:
+  // a crafted file must not keep the send (and a core) busy for hours
+  try {
+    final limit = docCleanLimit(await File(path).length());
+    return await runSealedFor(_docJob(path, name), limit);
+  } catch (_) {
+    // past its time, or the isolate died (out of memory on a big pdf): it
+    // was on its way to the document cleaner, so it is asked about as a
+    // document, never with a photo's words
+    return const MediaCleaned(MediaClean.refused, doc: true);
+  }
+}
+
+// made here: a closure takes its maker's whole context to the isolate
+Future<MediaCleaned> Function() _docJob(String path, String name) =>
+    () => cleanDocHere(path, name);
+
+/// how long a document or a song may take to clean: 20 s, and a second
+/// more for each MB. past it the clean is refused and the user asked
+@visibleForTesting
+Duration Function(int bytes) docCleanLimit = (bytes) =>
+    Duration(seconds: 20 + (bytes >> 20));
+
+/// the document and song part of a clean, as cleanMediaFileHere does it
+/// with docs, for a file that is no picture or video. never throws
+Future<MediaCleaned> cleanDocHere(String path, String name) async {
+  try {
+    return await _docPart(path, name);
+  } on FileSystemException {
+    return const MediaCleaned(MediaClean.refused, io: true, doc: true);
+  } catch (_) {
+    return const MediaCleaned(MediaClean.refused, doc: true);
   }
 }
 
@@ -59,9 +116,10 @@ Future<MediaCleaned> cleanMediaFileHere(
   String path, {
   String name = '',
   bool raw = false,
+  bool docs = false,
 }) async {
   try {
-    return await _clean(path, name, raw);
+    return await _clean(path, name, raw, docs);
   } on FileSystemException {
     return MediaCleaned(
       MediaClean.refused,
@@ -73,7 +131,12 @@ Future<MediaCleaned> cleanMediaFileHere(
   }
 }
 
-Future<MediaCleaned> _clean(String path, String name, bool raw) async {
+Future<MediaCleaned> _clean(
+  String path,
+  String name,
+  bool raw,
+  bool docs,
+) async {
   if (!raw && (videoNameNeedsStrip(name) || await bytesSayIsoVideo(path))) {
     final ok = stripMp4Sync(path) == true && mp4MetadataCountSync(path) == 0;
     return MediaCleaned(
@@ -81,10 +144,41 @@ Future<MediaCleaned> _clean(String path, String name, bool raw) async {
       video: true,
     );
   }
+  if (docs && !raw && await bytesSayIsoAudio(path)) return _docPart(path, name);
   final ok = await stripPictureFile(path);
   if (ok == null) return const MediaCleaned(MediaClean.refused);
-  if (!ok) return const MediaCleaned(MediaClean.notMedia);
+  if (!ok) {
+    return docs
+        ? _docPart(path, name)
+        : const MediaCleaned(MediaClean.notMedia);
+  }
   return MediaCleaned(readsClean(path) ? MediaClean.clean : MediaClean.refused);
+}
+
+Future<MediaCleaned> _docPart(String path, String name) async {
+  if (await bytesSayIsoAudio(path)) {
+    // an m4a is an mp4 with sound alone: the video cleaner walks it
+    final had = mp4MetadataCountSync(path);
+    final ok = stripMp4Sync(path) == true && mp4MetadataCountSync(path) == 0;
+    return MediaCleaned(
+      ok ? MediaClean.clean : MediaClean.refused,
+      doc: true,
+      removed: ok && had != null && had > 0 ? const {DocTrace.tags} : const {},
+    );
+  }
+  return _doc(path, name);
+}
+
+MediaCleaned _doc(String path, String name) {
+  final kind = docKindOfFile(path, name);
+  if (kind == null) return const MediaCleaned(MediaClean.notMedia);
+  final done = cleanDocFileSync(path, kind);
+  return MediaCleaned(
+    done.ok ? MediaClean.clean : MediaClean.refused,
+    doc: true,
+    removed: done.removed,
+    fail: done.fail,
+  );
 }
 
 /// true when the reader finds nothing beside the picture or video in [path]
@@ -158,6 +252,7 @@ Future<MediaCleaned> copyClean(
   String dest, {
   String name = '',
   bool raw = false,
+  bool docs = false,
   Directory? cache,
   @visibleForTesting Future<void> Function(String from, String to)? copier,
 }) async {
@@ -170,7 +265,7 @@ Future<MediaCleaned> copyClean(
     final part = '${dir.path}/${_safe(name)}';
     await dir.create(recursive: true);
     await (copier ?? (a, b) => File(a).copy(b))(src, part);
-    done = await cleanMediaFile(part, name: name, raw: raw);
+    done = await cleanMediaFile(part, name: name, raw: raw, docs: docs);
     if (done.how == MediaClean.refused) {
       await shredTree(dir.path);
       return done;
@@ -202,28 +297,74 @@ Future<MediaCleaned> copyClean(
 
 /// a file made ready to send or keep: its copy at [path] under [name], or
 /// no path when it cannot go (a video the cleaner refuses, a read that
-/// fails; [video] says which)
-typedef ReadyCopy = ({String? path, String name, bool video});
+/// fails; [video] says which). [doc]: a document or a song that could not
+/// be cleaned, [photo]: a picture that could be neither cleaned nor drawn;
+/// either goes only when the user says so (asItIs). [removed]: what came
+/// off a document or a song, [fail] why one could not be cleaned
+typedef ReadyCopy = ({
+  String? path,
+  String name,
+  bool video,
+  bool doc,
+  bool photo,
+  Set<DocTrace> removed,
+  DocFail? fail,
+});
+
+extension ReadyCopyAsk on ReadyCopy {
+  /// not made, but it may go as it is if the user says so
+  bool get asks => path == null && (doc || photo);
+}
+
+ReadyCopy _ready(
+  String? path,
+  String name, {
+  bool video = false,
+  bool doc = false,
+  bool photo = false,
+  Set<DocTrace> removed = const {},
+  DocFail? fail,
+}) => (
+  path: path,
+  name: name,
+  video: video,
+  doc: doc,
+  photo: photo,
+  removed: removed,
+  fail: fail,
+);
 
 /// [src] copied to [dest] for a send or a note, under [name]. media is
 /// cleaned on our copy (copyClean). a picture the cleaner cannot clean, a
 /// [raw] one first of all, is drawn again as a clean jpeg (cleanJpegOf)
-/// and goes as a .jpg; one that cannot be drawn goes as it is, never asked
-/// about. a video that cannot be cleaned does not go
+/// and goes as a .jpg. a video that cannot be cleaned does not go. a
+/// document or a song is cleaned too. a picture that cannot be drawn, and
+/// a document or a song that cannot be cleaned, do not go unless [asItIs]:
+/// the user chose to send it unchanged
 Future<ReadyCopy> copyForSend(
   String src,
   String dest, {
   required String name,
   bool raw = false,
+  bool asItIs = false,
   Directory? cache,
 }) async {
   var io = false;
+  if (asItIs) return _plainCopy(src, dest, name);
   if (!raw) {
-    final done = await copyClean(src, dest, name: name, cache: cache);
+    final done = await copyClean(
+      src,
+      dest,
+      name: name,
+      docs: true,
+      cache: cache,
+    );
     if (done.how != MediaClean.refused) {
-      return (path: dest, name: name, video: false);
+      return _ready(dest, name, doc: done.doc, removed: done.removed);
     }
-    if (done.video) return (path: null, name: name, video: true);
+    if (done.video) return _ready(null, name, video: true);
+    // a disk that stopped the clean is said as such, not asked about
+    if (done.doc) return _ready(null, name, doc: !done.io, fail: done.fail);
     io = done.io;
   }
   final jpeg = await _drawnClean(src);
@@ -231,14 +372,15 @@ Future<ReadyCopy> copyForSend(
     final to = p.setExtension(dest, '.jpg');
     try {
       await File(to).writeAsBytes(jpeg, flush: true);
-      return (path: to, name: p.setExtension(name, '.jpg'), video: false);
+      return _ready(to, p.setExtension(name, '.jpg'));
     } catch (_) {
       try {
         await shredFile(to);
       } catch (_) {}
     }
   }
-  // a raw one the cleaner may still take part of, else as it is
+  // a raw one the cleaner may still clean. one it does not know would go
+  // with all it holds: asked about, like any picture it cannot clean
   if (raw) {
     final done = await copyClean(
       src,
@@ -247,22 +389,31 @@ Future<ReadyCopy> copyForSend(
       raw: true,
       cache: cache,
     );
-    if (done.how != MediaClean.refused) {
-      return (path: dest, name: name, video: false);
+    if (done.how == MediaClean.clean) return _ready(dest, name);
+    if (done.how == MediaClean.notMedia) {
+      try {
+        await shredFile(dest);
+      } catch (_) {
+        return _ready(null, name);
+      }
     }
     io = done.io;
   }
   // a clean the disk stopped is no picture the cleaner cannot read: it
   // would go with all it holds
-  if (io) return (path: null, name: name, video: false);
+  if (io) return _ready(null, name);
+  return _ready(null, name, photo: true);
+}
+
+Future<ReadyCopy> _plainCopy(String src, String dest, String name) async {
   try {
     await File(src).copy(dest);
-    return (path: dest, name: name, video: false);
+    return _ready(dest, name);
   } catch (_) {
     try {
       await shredFile(dest);
     } catch (_) {}
-    return (path: null, name: name, video: false);
+    return _ready(null, name);
   }
 }
 

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // chat screen: bubbles, composer, live receive over tor.
 
+import '../contact_name.dart' show shownName;
 import '../lock_state.dart';
 import '../capture_watch.dart';
 import '../chat_find.dart';
@@ -25,11 +26,15 @@ import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import '../photo_blur.dart' show makeBlurSoon;
 import '../picked.dart';
-import '../picture_convert.dart' show photoLaneBytes;
+import '../picture_convert.dart' show kGifMostBytes, photoLaneBytes;
 import '../share_files.dart';
 import 'share_files_sheet.dart' show askSendSharedFiles, landFiles;
+import '../accept_wait.dart' show acceptWaitLeft;
 import '../album.dart';
+import '../widgets/paced_edit_scroll.dart';
 import '../widgets/file_stack.dart';
+import '../widgets/hand_icons.dart';
+import '../widgets/seal_mark.dart' show SealLine;
 import '../widgets/spoiler_cover.dart';
 import '../show_in_chat.dart';
 import '../viewer_rules.dart';
@@ -47,6 +52,7 @@ import '../widgets/shared_media.dart' show openShared;
 import '../widgets/photo_shape.dart';
 import 'media_send_screen.dart';
 import '../sent_name.dart';
+import '../video_shrink.dart' show shrinkVideo;
 import '../desktop/desktop_mode.dart' show canShareOut, onDesktop;
 import '../desktop/attach_tray.dart';
 import '../desktop/drag_in.dart' show DragInZone;
@@ -65,6 +71,7 @@ import '../widgets/media_bubbles.dart'
     show
         VoiceBubble,
         humanFileSize,
+        limitSize,
         VoiceMakingBubble,
         fileCard,
         fileTooBigLine,
@@ -75,16 +82,21 @@ import '../widgets/confirm_sheet.dart';
 import '../widgets/hidden_mark.dart';
 import '../widgets/pins.dart';
 import '../widgets/row_anchor.dart';
+import '../widgets/row_gate.dart';
 import '../widgets/video_bubble.dart';
 import '../sound_player.dart' show SoundItem, SoundPlayer;
 import '../recent_files.dart';
 import '../widgets/send_hold.dart';
 import '../widgets/send_sheet.dart';
+import '../widgets/plus_sheet.dart';
+import '../widgets/stroke_icon.dart';
+import '../widgets/supporter_mark.dart';
 import '../widgets/file_viewer_parts.dart' show openWithAside;
 import '../widgets/file_actions.dart'
     show
         FileView,
         canForwardFile,
+        openWithOffered,
         fileHeroTag,
         fileFactsOrName,
         fileViewAt,
@@ -94,7 +106,9 @@ import '../widgets/file_actions.dart'
         viewInKryfo;
 import '../widgets/kryfo_link_text.dart';
 import '../open_file.dart';
-import '../file_drop.dart' show dropDayDone, dropTryLater;
+import '../file_drop.dart' show dropDayDone, dropNeedsTor, dropTryLater;
+import '../share_offline/app_file.dart';
+import '../share_offline/share_chat.dart' show AppFileCard, appFileShown;
 import '../file_kind.dart'
     show
         FileShape,
@@ -105,6 +119,7 @@ import '../file_kind.dart'
         readFileFactsFresh,
         sendLaneCleans;
 import '../file_save.dart' show saveReceivedFile;
+import '../media_save_set.dart' show MediaOut, saveMediaSet;
 import '../widgets/notice_banner.dart';
 import '../widgets/shield_note.dart';
 import '../scam_shield.dart' show ShieldFlag;
@@ -126,6 +141,8 @@ import '../widgets/earlier_chip.dart';
 import '../media_send.dart'
     show sendChunkedMediaTo, cancelMediaSend, mediaInflight, mediaSendsTick;
 import '../clean_media.dart';
+import '../doc_clean/doc_kinds.dart' show DocTrace;
+import '../doc_clean/doc_words.dart' show askSendAsItIs, docCleanedLine;
 import '../image_strip.dart';
 import '../widgets/desk_select.dart';
 import '../widgets/decode_px.dart';
@@ -145,15 +162,18 @@ import 'dev_about_sheet.dart'
         showDevAboutSheet,
         startNewDevChat;
 import '../widgets/kryfo_avatar.dart';
+import '../backup.dart' show outOfSpace;
 import '../main.dart'
     show
         ChatHit,
         typeLeaf,
         linkedRole,
+        deviceCopyOwed,
         deviceReaches,
         deviceReplyLine,
         deviceSealOutcome,
         ownClearLine,
+        ownChatEndsHere,
         ownBlockLine,
         engine,
         sendFirstContactNoted,
@@ -194,6 +214,7 @@ import '../main.dart'
         AppStateVoice,
         AppStateDevchat,
         AppStatePairing,
+        AppStateClear,
         AppStateRefresh;
 import '../widgets/reconnect_valve.dart';
 import '../widgets/press_scale.dart';
@@ -218,7 +239,11 @@ import '../widgets/enter_sends.dart';
 import '../widgets/shift_tap_guard.dart';
 import '../widgets/held_menu.dart';
 import '../widgets/menu_backdrop.dart';
+import '../widgets/seen_rows.dart';
+import '../widgets/tick_swap.dart';
+import '../widgets/menu_place.dart';
 import '../widgets/chat_parts.dart';
+import '../widgets/send_flight.dart' show SendFrom;
 import '../widgets/shots_line.dart';
 import '../chat_shots.dart'
     show ChatShots, ShotsPacer, kShotsByMe, kShotsByNone, shotsKeeps;
@@ -242,7 +267,6 @@ export '../atmosphere.dart'
         AtmosphereWash;
 import '../atmosphere.dart';
 import '../widgets/halo_sheet.dart';
-import '../widgets/link_wait_strip.dart';
 import '../widgets/moved_strip.dart';
 import '../l10n/l10n.dart';
 import '../l10n/dates.dart';
@@ -277,10 +301,15 @@ import '../voice_length.dart' show voiceFileMs;
 import '../voice_opus.dart' show voiceForWire;
 import '../voice_speed.dart' show VoiceSpeed;
 import '../widgets/react_taps.dart';
+import '../widgets/row_ticks.dart';
+import '../format/format_lane.dart';
+import '../reactions/react_hint.dart';
+import '../widgets/once_told.dart';
 import '../widgets/burn_sheet.dart';
 import '../widgets/voice_parts.dart' show voiceFileFree, voicePeaksSame;
 import '../wide/read_width.dart';
 import '../wide/wide_pane.dart' show PaneBack, PaneFind;
+import '../desktop/title_bar.dart' show deskBoxRect;
 
 // the chats open in the stack, by id: shared words land in the one on top
 // rather than in a second copy of it
@@ -455,6 +484,8 @@ class ChatScreen extends StatefulWidget {
   final String? nickname;
   final String? initialText;
   final String? jumpToUid;
+  // kryfo's own app file, to send as the chat opens (share kryfo offline)
+  final AppFileSend? appFile;
   // a support chat on the developer's own phone: the composer instead of
   // accept and decline, and the first reply takes it on
   final bool support;
@@ -469,6 +500,7 @@ class ChatScreen extends StatefulWidget {
     this.nickname,
     this.initialText,
     this.jumpToUid,
+    this.appFile,
     this.support = false,
   });
 
@@ -486,6 +518,11 @@ class _Ready {
   final bool spoiler;
   const _Ready(this.uid, this.path, {this.fileName, this.spoiler = false});
 }
+
+/// rows a window holds before its far end goes, read far down from a jump
+/// (a page of slack above it). a test sets a smaller one
+@visibleForTesting
+int chatHoldMost = 600;
 
 class _Msg with WordLinks {
   final String direction;
@@ -675,18 +712,19 @@ Widget _outMark(
   required bool unconfirmed,
   required Color color,
   bool waits = false,
+  // parked for their answer to the hello: it sends when they accept
+  bool helloParked = false,
   bool word = true,
-}) => AnimatedSwitcher(
-  duration: motionStill(context)
-      ? Duration.zero
-      : const Duration(milliseconds: 200),
+}) => TickSwap(
   child: waits
       ? Icon(
           Icons.schedule_rounded,
           key: const ValueKey('waits'),
           size: 10,
           color: color,
-          semanticLabel: l10n.chatWaitsToSend,
+          semanticLabel: helloParked
+              ? l10n.chatSendsWhenAccepted
+              : l10n.chatWaitsToSend,
         )
       : unconfirmed
       ? Icon(
@@ -820,7 +858,7 @@ int Function(String seed)? grindPowForTest;
 
 class _ChatScreenState extends State<ChatScreen>
     with WidgetsBindingObserver, BackOnTop<ChatScreen>, HeldMenu<ChatScreen> {
-  final _msgCtrl = TextEditingController();
+  final _msgCtrl = FormatController();
   // a reply raises the keyboard at once, like a tap on the field
   final _composerFocus = FocusNode();
   // the newest row held when the chat was last left: what came after it is
@@ -853,11 +891,10 @@ class _ChatScreenState extends State<ChatScreen>
   int _lastBurnSec = 0;
   final _scrollCtrl = HoldScrollController();
   static const _pageSize = 60;
+  // the first rows come in over a few frames as the chat opens
+  final _reveal = RowReveal();
   bool _hasMore = false;
   bool _loadingOlder = false;
-  // set once the user paged deep or jumped, so reloads keep the full thread
-  // so their scroll position doesn't collapse back to one page.
-  bool _pagedOut = false;
 
   Future<void> _loadOlder() async {
     if (_loadingOlder || !_hasMore) return;
@@ -873,8 +910,6 @@ class _ChatScreenState extends State<ChatScreen>
       if (!mounted) return;
       _hasMore = rows.length > _pageSize;
       if (_hasMore) rows.removeAt(0);
-      // the whole thread is in only when the newest is too
-      if (!_hasMore && _windowEnd == null) _pagedOut = true;
       final older = <_Msg>[];
       final uids = <String>[];
       for (final r in rows) {
@@ -946,6 +981,35 @@ class _ChatScreenState extends State<ChatScreen>
     }
   }
 
+  // read far down a window, the oldest rows held go: they page in again
+  // by _loadOlder
+  void _trimOlder() {
+    final n = _messages.length;
+    if (n <= chatHoldMost + _pageSize || !mounted) return;
+    if (_loading || _loadingOlder || _searching || _selecting || _jumpActive) {
+      return;
+    }
+    final drop = n - chatHoldMost;
+    final gone = _messages.sublist(0, drop);
+    if (gone.any(_mustStay)) return;
+    setState(() {
+      _messages.removeRange(0, drop);
+      _hasMore = true;
+      _normaliseMessages();
+    });
+  }
+
+  // a row that is still going, leaving or being made keeps its place. a
+  // reply's quote holds its own copy, so the row it answers may go
+  bool _mustStay(_Msg m) =>
+      m.sending ||
+      m.preparing ||
+      m.removing ||
+      m.making != null ||
+      (m.msgUid != null &&
+          (_ownSends.containsKey(m.msgUid) ||
+              mediaInflight.contains(m.msgUid)));
+
   void _onScrollPage() {
     if (!_scrollCtrl.hasClients) return;
     final p = _scrollCtrl.position;
@@ -999,6 +1063,7 @@ class _ChatScreenState extends State<ChatScreen>
           _windowEnd = null;
           _windowNew.clear();
           _unseenNew = 0;
+          _unseenIds.clear();
         } else {
           final last = rows.last;
           _windowEnd = (
@@ -1008,6 +1073,7 @@ class _ChatScreenState extends State<ChatScreen>
         }
         if (_searching && _query.isNotEmpty) _relight();
       });
+      _trimOlder();
     } catch (e) {
       dlog('window: next page not read (${e.runtimeType})');
     } finally {
@@ -1229,6 +1295,8 @@ class _ChatScreenState extends State<ChatScreen>
   // stickers flying in from the sheet, by message uid. a bubble stays
   // hidden until its flight is down
   final Map<String, StickerLanding> _landings = {};
+  // where typed words stood as they were sent, by message, for a moment
+  final Map<String, SendFrom> _sendFroms = {};
   final List<VoidCallback> _flights = [];
   // serialize signal encryption across sends. a fast burst must not encrypt
   // every message against the same pre-session state, or they all come out as
@@ -1357,8 +1425,10 @@ class _ChatScreenState extends State<ChatScreen>
       final row = await session.getContact(widget.peerHaloId);
       if (row == null || !mounted) return;
       // a long name cut, so the line stays a few lines on a narrow window
-      final full =
-          _nickname ?? (row['nickname'] as String?) ?? widget.peerHaloId;
+      final full = shownName(
+        widget.peerHaloId,
+        _nickname ?? (row['nickname'] as String?),
+      );
       final c = full.characters;
       final name = c.length > 24 ? '${c.take(22)}\u2026' : full;
       final String? line;
@@ -1374,15 +1444,21 @@ class _ChatScreenState extends State<ChatScreen>
         // their caps came without the devices word: an older Kryfo. none
         // came yet: nothing is known of their version
         final known = capsOfText(row['caps'] as String?).isNotEmpty;
-        line = await deviceReplyLine(
+        final l = await deviceReplyLine(
           widget.peerHaloId,
           name,
           older: known,
           unknown: !known,
         );
+        // a phone that passes on sends the words from here
+        viaPhone = await appState.passesOnHere(widget.peerHaloId);
+        line = viaPhone ? null : l;
       } else if (!await deviceReaches(widget.peerHaloId)) {
-        // none of their devices opened to this one yet
-        line = await deviceReplyLine(widget.peerHaloId, name, older: false);
+        // none of their devices opened to this one yet: the line asks my
+        // phone to push my list, so the pair comes, whoever sends meanwhile
+        final l = await deviceReplyLine(widget.peerHaloId, name, older: false);
+        viaPhone = await appState.passesOnHere(widget.peerHaloId);
+        line = viaPhone ? null : l;
       } else {
         line = null;
       }
@@ -1543,11 +1619,12 @@ class _ChatScreenState extends State<ChatScreen>
   // sender-side lock: messaging a stranger who hasn't accepted, past the cap.
   // once they engage (reply/back-pair) or we accept them, it clears.
   bool get _requestPending => !_peerEngaged && _recvCount == 0;
-  // ours to someone who has not accepted: the pill says so, not the route
+  // ours to someone who has not accepted: no route pill, one tick once gone
   bool get _waitsAccept =>
       _requestPending && !_vouched && !_isDev && !widget.support;
+  // the dev chat has no request limit, only its proof of work
   bool get _requestLocked =>
-      _requestPending && _sentCount >= (_isDev ? kDevCap : 2) && !_vouched;
+      !_isDev && _requestPending && _sentCount >= 2 && !_vouched;
   // receiver-side: a stranger has messaged us and we haven't accepted yet.
   bool get _incomingRequest => !_accepted && _recvCount > 0 && !widget.support;
   // a reaction says this phone read it: none in a request or a block
@@ -1556,6 +1633,19 @@ class _ChatScreenState extends State<ChatScreen>
   // no card under it
   bool get _plainLinks =>
       !_isDev && (_requestPending || (!_accepted && _recvCount > 0));
+  // a request by link or code just accepted: their words are on their way
+  // for a minute at most, then the plain empty chat comes back
+  Timer? _comingEnds;
+  bool _wordsComing() {
+    final left = acceptWaitLeft(widget.peerHaloId);
+    if (left == null) return false;
+    _comingEnds ??= Timer(left, () {
+      _comingEnds = null;
+      if (mounted) setState(() {});
+    });
+    return true;
+  }
+
   // someone added here who knows nothing of it: nothing went to them and
   // nothing came (anything that came marks them engaged), so they hear of
   // this phone only with a first message
@@ -1582,7 +1672,11 @@ class _ChatScreenState extends State<ChatScreen>
   // file, voice note or gif goes from here, and their side holds any that
   // come. an introduced one, the dev chat and his support chats keep theirs
   bool get _mediaWaits =>
-      _viaPhone || (_requestPending && !_vouched && !_isDev && !widget.support);
+      _filesOnPhone ||
+      (_requestPending && !_vouched && !_isDev && !widget.support);
+  // a computer answering through a phone that takes no pictures or files
+  // from it: words alone go from here
+  bool get _filesOnPhone => _viaPhone && !appState.phoneTakesMedia;
   // their side of it: what a stranger sent with a file waits, unshown,
   // until the accept. a decline shreds it
   bool _heldBack(_Msg m) =>
@@ -1596,7 +1690,7 @@ class _ChatScreenState extends State<ChatScreen>
     if (!_mediaWaits) return false;
     if (!mounted) return true;
     // on a computer answering through the phone it rises from the composer
-    if (_viaPhone) {
+    if (_filesOnPhone) {
       _composerToast.say(_mediaLaterLine);
     } else {
       showHaloToast(context, _mediaLaterLine);
@@ -1607,8 +1701,9 @@ class _ChatScreenState extends State<ChatScreen>
   final _composerToast = ComposerToastLine();
 
   // what a file reached for where only words go says
-  String get _mediaLaterLine =>
-      _viaPhone ? l10n.chatInboxFilesFromPhone : l10n.requestSenderMediaLater;
+  String get _mediaLaterLine => _filesOnPhone
+      ? l10n.chatInboxFilesFromPhone
+      : l10n.requestSenderMediaLater;
 
   // an attach or camera tap where only words go
   void _sayFilesFromPhone() => _sayMediaLater();
@@ -1619,15 +1714,23 @@ class _ChatScreenState extends State<ChatScreen>
   // their messages that came in while reading back, for the jump button.
   // counted as they arrive: older pages and reloads add none
   int _unseenNew = 0;
+  // the new ones counted on the jump button, each let go as it comes into
+  // view, so the count goes down as they are read
+  final Set<String> _unseenIds = {};
   // came in written well before the bottom, up the thread (EarlierChip)
   final _earlier = EarlierArrivals();
   String? _rippleUid;
   _Msg? _replyFlash;
+  // a bubble drawn again alone: a reaction and its ring
+  final _rowTicks = RowTicks();
   String? _note;
 
   // the developer chat: his header and first line, the note before the
   // first send, and the one start every kind of message asks for
   late final bool _isDev = isDevChat(widget.peerHaloId);
+  // the seal line at the top of a new chat, once: chats that showed it
+  static final _sealShown = <String>{};
+  bool _sealLine = false;
   DevOpening? _devOpening;
   // this chat in the session that opened it, for what is kept between visits
   late final String _memo;
@@ -1746,10 +1849,38 @@ class _ChatScreenState extends State<ChatScreen>
     showHaloToast(context, captureLine(what));
   }
 
+  // a quote's words wait for its spoilers to be read: shown once they are
+  bool _formatsWait = false;
+  void _formatsIn() {
+    if (!_formatsWait || !mounted) return;
+    _formatsWait = false;
+    setState(() {});
+  }
+
+  // the lock let go of every range: read the chat's again at once, so its
+  // bubbles do not wait one by one
+  void _formatsAgain() {
+    if (!lockState.locked && mounted) {
+      unawaited(formatCache.loadChat(widget.peerHaloId));
+    }
+  }
+
+  // [text] of [m] with its spoilers hidden, or a wait until they are read
+  String _spoilerSafe(FormatKey? k, String text) {
+    final shown = formatCache.masked(k, text);
+    if (shown != null) return shown;
+    _formatsWait = true;
+    return '\u2026';
+  }
+
   @override
   void initState() {
     super.initState();
     _unwatchCaptures = captureWatch.watch(_captured);
+    // the hold menu's first-time pill asks without waiting
+    OnceTold.warm(kReactHoldTold);
+    formatCache.addListener(_formatsIn);
+    lockState.addListener(_formatsAgain);
     _memo = session.chatKey(widget.peerHaloId);
     _tray.addListener(_trayMoved);
     chatShown(widget.peerHaloId);
@@ -1818,8 +1949,12 @@ class _ChatScreenState extends State<ChatScreen>
     appState.addListener(_onAppStateChanged);
     mediaSendsTick.addListener(_mediaSendsMoved);
     fileWaits.addListener(_waitsMoved);
+    appFiles.addListener(_appFilesMoved);
     lockState.addListener(_lockLifted);
     claimChat(widget.peerHaloId);
+    if (widget.appFile case final a?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _sendAppFile(a));
+    }
     (_openChats[widget.peerHaloId] ??= []).add(this);
     // opened under the lock: marked read once it lifts
     lockGuard.isLocked() ? _underLock = true : _markRead();
@@ -1838,14 +1973,22 @@ class _ChatScreenState extends State<ChatScreen>
     // words handed in by a share or a forward are a draft from the start;
     // after a stop, once the row they join is read
     if (kept != null && _handedIn) _keepDraft();
-    session.getContact(widget.peerHaloId).then((c) {
-      if (mounted) {
-        setState(() {
-          _nickname = c?['nickname'] as String?;
-          _note = c?['note'] as String?;
-          _peerFace = (c?['avatar'] as num?)?.toInt() ?? _peerFace;
-        });
-      }
+    // their row read once for the head, the flags and the bar: the database
+    // answers one read at a time, and the thread waits behind each
+    final contactRead = session.getContact(widget.peerHaloId).then((c) {
+      if (!mounted) return;
+      bool flag(String col) => (c?[col] as int? ?? 0) == 1;
+      setState(() {
+        _nickname = c?['nickname'] as String?;
+        _note = c?['note'] as String?;
+        _peerFace = (c?['avatar'] as num?)?.toInt() ?? _peerFace;
+        _backPaired = flag('back_paired');
+        _blocked = flag('blocked');
+        _muted = flag('muted');
+        _verified = flag('verified');
+        _accepted = flag('accepted');
+        _peerBadge = c?['supporter_badge'] as String?;
+      });
     });
     // no one vouches for him and the shield never reads him
     if (!_isDev) {
@@ -1862,27 +2005,11 @@ class _ChatScreenState extends State<ChatScreen>
         setState(() => _peerXPub = v);
       }
     });
-    session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _backPaired = v);
-    });
     _scrollCtrl.addListener(_onScrollPage);
-    final blockedRead = session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _blocked = v);
-    });
-    session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _muted = v);
-    });
-    session.isVerified(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _verified = v);
-    });
-    unawaited(_loadBadge());
     // request lock: are they an accepted contact, have they engaged, and how
     // many messages have we already sent while unaccepted.
     final barReads = <Future<void>>[
-      blockedRead,
-      session.isAccepted(widget.peerHaloId).then((v) {
-        if (mounted) setState(() => _accepted = v);
-      }),
+      contactRead,
       _readEngaged().then((v) {
         if (mounted) setState(() => _peerEngaged = v);
       }),
@@ -1915,6 +2042,9 @@ class _ChatScreenState extends State<ChatScreen>
     Future.delayed(const Duration(milliseconds: 1200), () {
       if (mounted) _suppressSticky = false;
     });
+    // the load reads the thread as it is now: only a bump after this one
+    // reads it again, or every open read it twice
+    _lastRev = appState.chatRevOf(widget.peerHaloId);
     // read once more against the app as it is now: what failed while the
     // chat was shut is tried, and what changed while it loaded is shown
     _loadMessages().then((_) => _onAppStateChanged());
@@ -2069,8 +2199,10 @@ class _ChatScreenState extends State<ChatScreen>
     // every app notify is a lag spike in long chats
     final rev = appState.chatRevOf(widget.peerHaloId);
     if (rev != _lastRev) {
+      // the rows the bumps since named: only those are read again
+      final touched = appState.chatTouchedSince(widget.peerHaloId, _lastRev);
       _lastRev = rev;
-      _tryAppendNew();
+      _tryAppendNew(touched: touched);
       unawaited(_refreshDelivered());
       _loadShots();
       unawaited(_loadHealLines());
@@ -2157,6 +2289,10 @@ class _ChatScreenState extends State<ChatScreen>
     });
     session.countMessagesFrom(widget.peerHaloId).then((v) {
       if (mounted && v != _recvCount) setState(() => _recvCount = v);
+    });
+    // added back while it is open: a request's tick never turns to a clock
+    session.isBackPaired(widget.peerHaloId).then((v) {
+      if (mounted && v != _backPaired) setState(() => _backPaired = v);
     });
   }
 
@@ -2273,6 +2409,59 @@ class _ChatScreenState extends State<ChatScreen>
     if (mounted) setState(() {});
   }
 
+  // a checked app file's card replaces its plain file card
+  void _appFilesMoved() {
+    if (mounted) setState(() {});
+  }
+
+  // kryfo's own app file: a copy in the chat's media like any file sent,
+  // its facts kept for its card, then sent as a file is. media_send checks
+  // its signature again and cuts it into parts
+  Future<void> _sendAppFile(AppFileSend a) async {
+    if (_isDev && !await _ensureDevStarted()) return;
+    if (!mounted || _requestLocked || _sayMediaLater()) return;
+    final uid = newMsgUid();
+    final facts = AppFileFacts(
+      version: a.version,
+      size: a.size,
+      words: a.words,
+      out: true,
+    );
+    // its card shows at once, while the copy is made
+    setAppFile(uid, facts);
+    final shown = _Msg('out', '', DateTime.now(), sending: true, msgUid: uid)
+      ..fileName = appFileName(a.version)
+      ..preparing = true;
+    setState(() {
+      _messages.add(shown);
+      _normaliseMessages();
+    });
+    _scrollToEnd();
+    try {
+      final mediaDir = await session.mediaDirOf(widget.peerHaloId);
+      final dest = '${mediaDir.path}/f_$uid.apk';
+      await File(a.path).copy(dest);
+      await keepAppFile(
+        await session.chatDb(widget.peerHaloId),
+        uid,
+        facts,
+        cert: a.cert,
+      );
+      if (!mounted) return;
+      await _sendReady(
+        _Ready(uid, dest, fileName: appFileName(a.version)),
+        '',
+        shown: shown,
+      );
+    } catch (e) {
+      dlog('chat: app file not sent (${e.runtimeType})');
+      setAppFile(uid, null);
+      if (!mounted) return;
+      setState(() => _messages.remove(shown));
+      showHaloToast(context, l10n.chatCouldNotReadThat);
+    }
+  }
+
   // a beat after the tick, so a send that just let go has written its row
   void _mediaSendsMoved() {
     _followTimer?.cancel();
@@ -2376,9 +2565,77 @@ class _ChatScreenState extends State<ChatScreen>
     if (at != null) m.burnAt = at;
   }
 
+  // a receipt, a reaction or an edit names its row: that row is read again,
+  // not every row held. [uids] null (a change that names none): all of them
+  void _reloadRows(Set<String>? uids) {
+    if (uids == null || !_loaded || _loading || _searching) {
+      _loadMessages();
+      return;
+    }
+    unawaited(_patchRows(uids));
+  }
+
+  Future<void> _patchRows(Set<String> uids) async {
+    // a quote of one of them, read from far up, is read again when drawn
+    for (final u in uids) {
+      _farQuotes.remove(u);
+      _farGone.remove(u);
+    }
+    final held = [
+      for (final m in _messages)
+        if (m.msgUid != null && uids.contains(m.msgUid) && !m.removing) m,
+    ];
+    if (held.isEmpty) {
+      if (mounted) setState(() {});
+      return;
+    }
+    final rows = <String, Map<String, Object?>>{};
+    try {
+      for (final m in held) {
+        final r = await session.messageIn(widget.peerHaloId, m.msgUid!);
+        // gone (taken back, burned): the full read lets it leave as it does
+        if (r == null) return _loadMessages();
+        rows[m.msgUid!] = r;
+      }
+      final reactions = await session.loadReactionsFor(rows.keys.toList());
+      if (!mounted) return;
+      var pins = false;
+      setState(() {
+        for (final m in held) {
+          final r = rows[m.msgUid!];
+          if (r == null) continue;
+          m.text = (r['plaintext'] as String?) ?? m.text;
+          m.edited = (r['edited'] as int? ?? 0) == 1;
+          final pinned = (r['pinned'] as int? ?? 0) == 1;
+          if (pinned != m.pinned) pins = true;
+          m.pinned = pinned;
+          m.saved = (r['saved'] as int? ?? 0) == 1;
+          m.spoiler = r['spoiler'] == 1;
+          if ((r['delivered'] as int? ?? 0) == 1) m.delivered = true;
+          final burnAt = r['burn_at'] as int?;
+          if (burnAt != null) m.burnAt = burnAt;
+          final pv = r['preview'] as String?;
+          if (pv != null && pv.isNotEmpty) {
+            try {
+              final d = jsonDecode(pv) as Map<String, dynamic>;
+              m.preview = d.map((k, v) => MapEntry(k, v.toString()));
+            } catch (_) {}
+          }
+          m.reactions
+            ..clear()
+            ..addEntries(reactions[m.msgUid!] ?? const []);
+        }
+      });
+      if (pins) unawaited(_refreshPinCount());
+    } catch (e) {
+      dlog('rows: not read again (${e.runtimeType})');
+      if (mounted) _loadMessages();
+    }
+  }
+
   // fast path for a live message: append rows newer than the newest we hold,
   // so a full rebuild does not eat the bubble-in animation
-  Future<void> _tryAppendNew() async {
+  Future<void> _tryAppendNew({Set<String>? touched}) async {
     if (!_loaded || _searching) {
       _loadMessages();
       return;
@@ -2400,7 +2657,7 @@ class _ChatScreenState extends State<ChatScreen>
       }
       if (!mounted) return;
       setState(() => _unseenNew = _windowNew.length);
-      _loadMessages();
+      _reloadRows(touched);
       return;
     }
     final lastRowid = _messages.isEmpty
@@ -2457,7 +2714,7 @@ class _ChatScreenState extends State<ChatScreen>
         .toList();
     if (brandNew.isEmpty) {
       if (_earlier.count > 0) _lookEarlierSoon();
-      _loadMessages();
+      _reloadRows(touched);
       return;
     }
     // someone reading back stays where they are. near the newest, where the
@@ -2539,7 +2796,13 @@ class _ChatScreenState extends State<ChatScreen>
     setState(() {
       _messages.addAll(fresh);
       _normaliseMessages();
-      if (!follow) _unseenNew += theirs;
+      if (!follow) {
+        _unseenNew += theirs;
+        _unseenIds.addAll([
+          for (final m in fresh)
+            if (m.direction != 'out' && below(m) && m.msgUid != null) m.msgUid!,
+        ]);
+      }
     });
     if (mounted) sayArrivals(context, theirs);
     _lookEarlierSoon();
@@ -2773,32 +3036,69 @@ class _ChatScreenState extends State<ChatScreen>
     if (ModalRoute.isCurrentOf(context) == false) return;
     final box = bubbleContext.findRenderObject() as RenderBox?;
     if (box == null) return;
-    final offset = box.localToGlobal(Offset.zero);
+    // in the overlay's own terms: the window's bar or a side inset moves
+    // it from the screen's
+    final over = Overlay.of(context).context.findRenderObject();
+    final offset = over is RenderBox
+        ? box.localToGlobal(Offset.zero, ancestor: over)
+        : deskBoxRect(box).topLeft;
     final bubbleSize = box.size;
     const pickerH = 54.0;
     // theirs in a language the person does not read
     final trKey = trKeyOf(target.msgUid, target.came);
     final translation = _translation;
+    // the words it is made from: no spoiler's, as the bubble's line
+    final trText = formatCache.masked(
+      bubbleFormatKey(
+        target.msgUid,
+        widget.peerHaloId,
+        out: target.direction == 'out',
+        from: widget.peerHaloId,
+      ),
+      target.text,
+    );
     final trOffer =
         translation != null &&
+            trText != null &&
             !welcome &&
             target.direction == 'in' &&
             target.sticker == null
-        ? translation.offer(target.text)
+        ? translation.offer(trText)
         : null;
     final canTranslate = translation != null && trOffer != null;
+    // any message with words, ours too, while translation runs: Translate
+    // is always there for it
+    // hidden for one already in the language translations go into, or in
+    // one the person reads
+    final ask =
+        translation != null &&
+            trText != null &&
+            trText.trim().isNotEmpty &&
+            !welcome &&
+            target.sticker == null &&
+            translation.hub.on &&
+            !translation.hub.locked
+        ? (translation.shown(trKey, trText)
+              ? const MenuAsk(null, null)
+              : translation.menuAsk(trText, _sideTexts(target)))
+        : null;
+    final canAsk = ask != null;
     // a voice note copies its words while they show, as a text would
     final heard = target.msgUid != null && isVoiceName(target.fileName)
         ? _transcripts?.shownText(target.msgUid!)
         : null;
     final copyWords = target.text.isEmpty ? heard ?? '' : target.text;
-    // the card's height from its rows, so it is placed where it fits
+    // the card's height from its rows, a guess for the pill
     final out = target.direction == 'out';
     final media = target.mediaPath != null || target.filePath != null;
     final rows = welcome
         ? 1
         // the rows, Select among them
-        : (canTranslate ? 7 : 4) +
+        : (canTranslate
+                  ? 7
+                  : canAsk
+                  ? 5
+                  : 4) +
               (target.text.isNotEmpty && target.sticker == null ? 1 : 0) +
               (target.sticker == null ? 1 : 0) +
               (target.filePath != null && !isVoiceName(target.fileName)
@@ -2825,19 +3125,11 @@ class _ChatScreenState extends State<ChatScreen>
     final bubbleTop = offset.dy;
     final bubbleBottom = offset.dy + bubbleSize.height;
     final aboveTop = bubbleTop - pickerH - 14;
-    double reactTop;
-    double? menuTop;
-    double? menuBottom;
-    if (aboveTop >= safeTop && safeBottom - bubbleBottom >= menuH + 14) {
-      reactTop = aboveTop;
-      menuTop = bubbleBottom + 10;
-    } else if (aboveTop >= safeTop) {
-      reactTop = aboveTop;
-      menuBottom = screenH - (reactTop - 8);
-    } else {
-      reactTop = bubbleBottom + 10;
-      menuTop = reactTop + pickerH + 8;
-    }
+    // a first guess at the bar's place, for the pill over it: the bar and
+    // the card themselves are placed from their measured sizes (MenuPlace)
+    final reactTop = aboveTop >= safeTop ? aboveTop : bubbleBottom + 10;
+    final cardAbove =
+        aboveTop >= safeTop && safeBottom - bubbleBottom < menuH + 14;
     // a file of its own, not a voice note: it is looked at, sent on and
     // handed out from here
     // in a set of files, the one held
@@ -2858,6 +3150,14 @@ class _ChatScreenState extends State<ChatScreen>
               fileFactsOrName(fileAt.filePath!, fileAt.fileName),
             ) !=
             null;
+    // a photo or video saved to the device as the viewer saves it. an
+    // album saves all of its own
+    final mediaSave = kept
+        ? null
+        : (album == null ? null : _albumSave(album)) ??
+              (shareOn == null || !_isMedia(shareOn)
+                  ? null
+                  : _mediaSave(shareOn));
     // a gif, theirs or mine, can be kept in the favourites. nothing kept
     // to this chat leaves it, so not one under its rules
     final gifPath = shareOn?.mediaPath;
@@ -2872,6 +3172,17 @@ class _ChatScreenState extends State<ChatScreen>
     // pin the bar to the message's side so it never runs off the edge
     final alignRight = target.direction == 'out';
     final still = motionStill(context);
+    // the first time, with room: the pill over the bar
+    final barKey = GlobalKey();
+    final holdHint =
+        !welcome &&
+        _canReact &&
+        reactHintNow(
+          still: still,
+          barTop: reactTop,
+          safeTop: safeTop,
+          cardAbove: cardAbove,
+        );
 
     // what the menu can do, the phone's card and the computer's menu alike.
     // [dismiss] takes the menu down first, then runs what it is given
@@ -2948,14 +3259,19 @@ class _ChatScreenState extends State<ChatScreen>
             _pick(target);
           },
         ),
-      if (canTranslate)
+      if (translation != null && (canTranslate || canAsk))
         MenuAction(
           icon: Icons.translate_rounded,
-          label: translation.shown(trKey, target.text)
+          label: translation.shown(trKey, trText!)
               ? l10n.translateShowOriginal
               : l10n.translateAction,
           onTap: () => dismiss(
-            then: () => askTranslate(context, translation, trKey, target.text),
+            then: () => _translateAsked(
+              translation,
+              trKey,
+              trText,
+              ask ?? MenuAsk(trOffer?.seen, trOffer),
+            ),
           ),
         ),
       // the translate line's own menu, in rows of their
@@ -3010,15 +3326,20 @@ class _ChatScreenState extends State<ChatScreen>
       MenuAction(
         icon: Icons.download_rounded,
         label: l10n.fileSaveToDevice,
-        // in an album, the one held. nothing kept to this
-        // chat leaves it
-        onTap:
-            kept ||
-                shareOn == null ||
-                _keptHere(shareOn) ||
-                shareOn.filePath == null ||
-                shareOn.fileName == null ||
-                isVoiceName(shareOn.fileName)
+        // in an album, all of it. nothing kept to this chat leaves it.
+        // a photo or video goes as the viewer saves it
+        onTap: mediaSave != null
+            ? () {
+                dismiss(now: true);
+                mediaSave();
+              }
+            : kept ||
+                  shareOn == null ||
+                  _isMedia(shareOn) ||
+                  _keptHere(shareOn) ||
+                  shareOn.filePath == null ||
+                  shareOn.fileName == null ||
+                  isVoiceName(shareOn.fileName)
             ? null
             : () {
                 dismiss(now: true);
@@ -3054,7 +3375,8 @@ class _ChatScreenState extends State<ChatScreen>
         onTap:
             kept ||
                 !canShare ||
-                knownInstaller(shareOn.filePath!, shareOn.fileName)
+                knownInstaller(shareOn.filePath!, shareOn.fileName) ||
+                !openWithOffered(shareOn.filePath)
             ? null
             : () {
                 dismiss(now: true);
@@ -3208,11 +3530,12 @@ class _ChatScreenState extends State<ChatScreen>
                           begin: 0.0,
                           end: still || closing ? 0.0 : 1.0,
                         ),
-                        duration: kHouseTime,
-                        curve: kHouseCurve,
+                        duration: kLiftTime,
+                        curve: Curves.easeOutCubic,
                         child: Material(
                           type: MaterialType.transparency,
                           child: _Bubble(
+                            chat: widget.peerHaloId,
                             msg: target,
                             newestOut: switch (_newestOut()) {
                               final n? =>
@@ -3228,6 +3551,7 @@ class _ChatScreenState extends State<ChatScreen>
                             transcripts: _transcripts,
                             plainLinks: _plainLinks,
                             waitsAccept: _waitsAccept,
+                            helloWaits: _helloWait.waits,
                           ),
                         ),
                         builder: (_, t, child) => Transform.scale(
@@ -3242,45 +3566,58 @@ class _ChatScreenState extends State<ChatScreen>
                   ),
                 ),
 
-                if (!welcome && _canReact)
-                  PositionedDirectional(
-                    top: reactTop,
-                    start: alignRight ? null : 12,
-                    end: alignRight ? 12 : null,
-                    child: MenuPop(
+                // the bar and the card, measured and kept inside the safe
+                // part of the screen
+                Positioned.fill(
+                  child: MenuPlace(
+                    bubble: offset & bubbleSize,
+                    atEnd: alignRight,
+                    barSlot: pickerH,
+                    rise: 14,
+                    bar: !welcome && _canReact
+                        ? MenuPop(
+                            key: barKey,
+                            fromRight: alignRight,
+                            closing: closing,
+                            rise: kBarRise,
+                            child: ReactionPicker(
+                              replyLabel: l10n.chatReply,
+                              emojis: kQuickReactions,
+                              selected: target.reactions[''],
+                              onPick: (e) => dismiss(
+                                then: () {
+                                  final added = reactOn.reactions[''] != e;
+                                  _toggleReaction(reactOn, e);
+                                  if (added) _flashReaction(reactOn);
+                                },
+                              ),
+                              // held for its big effect: it stays on
+                              onHold: (e) => dismiss(
+                                then: () {
+                                  _toggleReaction(reactOn, e, big: true);
+                                  _flashReaction(reactOn);
+                                },
+                              ),
+                              // no reply bar or keyboard over the lock
+                              onReply: () => dismiss(
+                                then: () {
+                                  if (!lockGuard.isLocked()) _replyWith(anchor);
+                                },
+                              ),
+                            ),
+                          )
+                        : null,
+                    hint: holdHint
+                        ? ReactHoldHint(bar: barKey, closing: closing)
+                        : null,
+                    onHintShown: reactHintSeen,
+                    card: MenuPop(
                       fromRight: alignRight,
                       closing: closing,
-                      child: ReactionPicker(
-                        replyLabel: l10n.chatReply,
-                        emojis: kQuickReactions,
-                        selected: target.reactions[''],
-                        onPick: (e) => dismiss(
-                          then: () {
-                            final added = reactOn.reactions[''] != e;
-                            _toggleReaction(reactOn, e);
-                            if (added) _flashReaction(reactOn);
-                          },
-                        ),
-                        // no reply bar or keyboard over the lock
-                        onReply: () => dismiss(
-                          then: () {
-                            if (!lockGuard.isLocked()) _replyWith(anchor);
-                          },
-                        ),
+                      child: MessageMenuCard(
+                        note: theirsKept ? l10n.chatShotsMenuNote : null,
+                        actions: actionsWith(dismiss),
                       ),
-                    ),
-                  ),
-                PositionedDirectional(
-                  top: menuTop,
-                  bottom: menuBottom,
-                  start: alignRight ? null : 12,
-                  end: alignRight ? 12 : null,
-                  child: MenuPop(
-                    fromRight: alignRight,
-                    closing: closing,
-                    child: MessageMenuCard(
-                      note: theirsKept ? l10n.chatShotsMenuNote : null,
-                      actions: actionsWith(dismiss),
                     ),
                   ),
                 ),
@@ -3387,6 +3724,29 @@ class _ChatScreenState extends State<ChatScreen>
     unawaited(_sendUnsendFrame(uid));
   }
 
+  // a short message reads as the language its side of the chat mostly
+  // writes in
+  List<String> _sideTexts(_Msg t) => [
+    for (final m in _messages)
+      if (m.direction == t.direction && m.sticker == null) m.text,
+  ];
+
+  // the menu's Translate
+  Future<void> _translateAsked(
+    ChatTranslation tr,
+    String key,
+    String words,
+    MenuAsk? ask,
+  ) async {
+    if (tr.shown(key, words)) return askTranslate(context, tr, key, words);
+    final o = ask?.offer;
+    if (o == null) {
+      showHaloToast(context, notTranslated(ask?.lang));
+      return;
+    }
+    await askTranslate(context, tr, key, words, asked: o);
+  }
+
   Future<void> _unsendMessage(_Msg m) async {
     if (m.msgUid == null) return;
     // the confirm sheet hands focus back to the composer on close, which pops
@@ -3395,7 +3755,7 @@ class _ChatScreenState extends State<ChatScreen>
     final confirm = await showConfirmSheet(
       context,
       title: l10n.chatUnsendMessage,
-      line: l10n.chatItDisappearsWithNoShown,
+      line: l10n.chatItDisappearsWithNo,
       yes: l10n.chatUnsend,
     );
     FocusManager.instance.primaryFocus?.unfocus();
@@ -3424,7 +3784,7 @@ class _ChatScreenState extends State<ChatScreen>
     final confirm = await showConfirmSheet(
       context,
       title: l10n.albumUnsendTitle,
-      line: l10n.chatAlbumItDisappearsWithNoShown,
+      line: l10n.chatAlbumItDisappearsWithNo,
       yes: l10n.chatUnsend,
     );
     FocusManager.instance.primaryFocus?.unfocus();
@@ -3632,7 +3992,9 @@ class _ChatScreenState extends State<ChatScreen>
 
   // toggle a reaction on a message. tap same emoji again to remove.
   // tap a different emoji to replace.
-  Future<void> _toggleReaction(_Msg m, String emoji) async {
+  // [big]: held for its effect, which the far side plays once. it puts
+  // the reaction on, never takes it off
+  Future<void> _toggleReaction(_Msg m, String emoji, {bool big = false}) async {
     // read before anything is written: a block this screen has not seen yet
     // keeps the reaction off both sides
     if (await appState.blockedAnywhere(widget.peerHaloId)) return;
@@ -3642,22 +4004,26 @@ class _ChatScreenState extends State<ChatScreen>
       await session.assignUidIfMissing(widget.peerHaloId, m.came, uid);
     }
     final current = m.reactions[''];
-    final remove = current == emoji; // tapping same emoji = unreact
+    final remove = current == emoji && !big; // tapping same emoji = unreact
     final newEmoji = remove ? '' : emoji;
-    setState(() {
-      if (remove) {
-        m.reactions.remove('');
-      } else {
-        m.reactions[''] = emoji;
-      }
-    });
+    if (remove) {
+      m.reactions.remove('');
+    } else {
+      m.reactions[''] = emoji;
+    }
+    _redrawRow(m);
     if (remove) {
       await session.removeReaction(m.msgUid!, '');
     } else {
       await session.addReaction(m.msgUid!, '', emoji);
     }
     // queued first, sent now: if the route is down the outbox carries it
-    await appState.reactInChat(widget.peerHaloId, m.msgUid!, newEmoji);
+    await appState.reactInChat(
+      widget.peerHaloId,
+      m.msgUid!,
+      newEmoji,
+      big: big,
+    );
   }
 
   final Set<String> _seenUids = <String>{};
@@ -3691,6 +4057,8 @@ class _ChatScreenState extends State<ChatScreen>
       await _loadMessagesInner();
     } finally {
       _loading = false;
+      // a read that failed shows nothing to wait for
+      _reveal.skip();
       if (_reloadPending && mounted) {
         _reloadPending = false;
         _loadMessages();
@@ -3700,19 +4068,25 @@ class _ChatScreenState extends State<ChatScreen>
 
   Future<void> _loadMessagesInner() async {
     await session.purgeExpiredBurns();
+    // its formatted messages with its first page: no other bubble waits
+    await formatCache.loadChat(widget.peerHaloId);
     if (_isDev) {
       _devChat = await session.devChat.load();
       _syncDev();
     }
-    session.isBackPaired(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _backPaired = v);
-    });
-    session.isBlocked(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _blocked = v);
-    });
-    session.isMuted(widget.peerHaloId).then((v) {
-      if (mounted) setState(() => _muted = v);
-    });
+    // a reload rebuilds the whole page for each: only what changed does.
+    // the first load has them from the contact read
+    if (_loaded) {
+      session.isBackPaired(widget.peerHaloId).then((v) {
+        if (mounted && v != _backPaired) setState(() => _backPaired = v);
+      });
+      session.isBlocked(widget.peerHaloId).then((v) {
+        if (mounted && v != _blocked) setState(() => _blocked = v);
+      });
+      session.isMuted(widget.peerHaloId).then((v) {
+        if (mounted && v != _muted) setState(() => _muted = v);
+      });
+    }
     // a reload keeps the pages already scrolled in: a receipt, a reaction
     // or an edit must not drop what is being read. a jump to a far message
     // starts a little above it
@@ -3725,24 +4099,19 @@ class _ChatScreenState extends State<ChatScreen>
       _windowEnd = null;
       _windowNew.clear();
       _unseenNew = 0;
-      _pagedOut = false;
+      _unseenIds.clear();
     }
-    final wantAll = _pagedOut && _windowEnd == null;
-    final held = wantAll || !_loaded || fresh ? null : _oldestHeld();
+    // never the whole thread: from the oldest row held, which is all of it
+    // only once it was all paged in
+    final held = !_loaded || fresh ? null : _oldestHeld();
     final windowEnd = _windowEnd;
     final keepFrom =
         _reachFrom ??
         (held == null
             ? null
             : (id: held.rowid, at: held.when.millisecondsSinceEpoch));
-    // opened on a message: the newest page, and the whole thread only when
-    // it is further up than that
-    final jumpTo = _didJump ? null : widget.jumpToUid;
     List<Map<String, Object?>> rows;
-    if (wantAll) {
-      rows = await session.messagesFor(widget.peerHaloId);
-      _hasMore = false;
-    } else if (keepFrom != null) {
+    if (keepFrom != null) {
       rows = List.of(
         windowEnd != null
             ? await session.messagesBetween(
@@ -3762,11 +4131,6 @@ class _ChatScreenState extends State<ChatScreen>
       );
       _hasMore = rows.length > _pageSize;
       if (_hasMore) rows.removeAt(0);
-      if (jumpTo != null && !rows.any((r) => r['msg_uid'] == jumpTo)) {
-        rows = await session.messagesFor(widget.peerHaloId);
-        _hasMore = false;
-        _pagedOut = true;
-      }
     }
     if (!mounted) return;
     // collect msg_uids first, batch-load reactions, then setState.
@@ -3898,7 +4262,10 @@ class _ChatScreenState extends State<ChatScreen>
           m.sending &&
           appState.sendLooksDead(m.when, msgUid: m.msgUid)) {
         m.sending = false;
-        if (backPaired) {
+        // a linked device's copies that wait for a relay: waiting, and
+        // sent once one takes them
+        if (backPaired &&
+            !(m.msgUid != null && await deviceCopyOwed(m.msgUid!))) {
           m.failed = true;
         } else {
           m.parked = true;
@@ -3907,6 +4274,7 @@ class _ChatScreenState extends State<ChatScreen>
     }
     // a reload rebuilds every row; the retry count rides across, or a
     // failed send never reaches its cap
+    if (!mounted) return;
     final carry = {
       for (final m in _messages)
         if (m.msgUid != null) m.msgUid!: (m.autoRetries, m.gaveUp),
@@ -3921,6 +4289,16 @@ class _ChatScreenState extends State<ChatScreen>
     unawaited(_refreshPinCount());
     // someone reading back stays where they are
     final snap = !_loaded || _atNewest;
+    // opened at the newest: its rows come in a few a frame
+    if (!_loaded &&
+        loaded.isNotEmpty &&
+        keepFrom == null &&
+        widget.jumpToUid == null &&
+        !_searching) {
+      _reveal.start();
+    } else {
+      _reveal.skip();
+    }
     setState(() {
       final before = List<_Msg>.of(_messages);
       final wasLoaded = _loaded;
@@ -3946,7 +4324,11 @@ class _ChatScreenState extends State<ChatScreen>
     if (_rowUnread && kept != null) unawaited(_readDraft(kept));
     // the search asked again over the fresh rows, staying where it is
     if (_searching && _query.isNotEmpty) {
-      unawaited(_onQueryChanged(_query, land: false));
+      // a window brought in around a hit: the hits stand as they are, and
+      // nothing is looked through again
+      if (_reachFrom == null) {
+        unawaited(_onQueryChanged(_query, land: false));
+      }
     } else if (!_didJump && widget.jumpToUid != null) {
       _didJump = true;
       _jumpToUid(widget.jumpToUid!);
@@ -4144,7 +4526,10 @@ class _ChatScreenState extends State<ChatScreen>
     if (id == null || !mounted) return;
     setState(_picked.clear);
     if (words) {
-      final text = rows.map((x) => x.text.trim()).join('\n\n');
+      final text = [
+        for (final x in rows) (await _forwardWords(x)).trim(),
+      ].join('\n\n');
+      if (!mounted) return;
       if (id == widget.peerHaloId) return _takeWords(text);
       final route = await wordsRoute(id, text);
       if (route == null || !mounted) return;
@@ -4188,6 +4573,48 @@ class _ChatScreenState extends State<ChatScreen>
               !isVoiceName(m.fileName) &&
               fileShapeNow(m.filePath, m.fileName) == FileShape.video));
 
+  // a photo or video of the chat as itself, not a voice note or a sticker:
+  // what the viewer shows once it is here
+  bool _isMedia(_Msg m) =>
+      m.sticker == null &&
+      (m.mediaPath != null ||
+          (m.filePath != null &&
+              !isVoiceName(m.fileName) &&
+              fileShapeNow(m.filePath, m.fileName) == FileShape.video));
+
+  // a photo or video saved to the device, from the viewer or a long press:
+  // only one the viewer shows, under its rules (viewer_rules.dart)
+  MediaOut? _mediaOut(_Msg x) {
+    if (!_swipes(x)) return null;
+    return mediaSaveOf(
+      mediaPath: x.mediaPath,
+      filePath: x.filePath,
+      fileName: x.fileName,
+      when: x.when,
+      blocking: _shots.blocking,
+      timed: x.burnSecs != null,
+      marked: x.secure,
+      spoiler: x.spoiler,
+      hidden: session.isHidden(widget.peerHaloId),
+    );
+  }
+
+  // an album saves every photo and video in it that may leave
+  VoidCallback? _albumSave(AlbumRun<_Msg> album) {
+    final outs = [
+      for (final x in album.present)
+        if (_isMedia(x) && !_keptHere(x)) ?_mediaOut(x),
+    ];
+    if (outs.length < 2) return null;
+    return () => saveMediaSet(context, outs);
+  }
+
+  VoidCallback? _mediaSave(_Msg x) {
+    final out = _mediaOut(x);
+    if (out == null) return null;
+    return () => saveReceivedFile(context, out.path, out.name);
+  }
+
   // every photo and video of the chat in the viewer, from [m], with save,
   // forward and unsend where the chat lets them leave (viewer_rules.dart)
   bool _openChatMedia(BuildContext c, _Msg m, Object? tag) {
@@ -4220,16 +4647,7 @@ class _ChatScreenState extends State<ChatScreen>
       start: at,
       secure: _shots.blocking,
       actions: ViewerActions(
-        save: (i) {
-          final x = rows[i];
-          if (!leaves(x)) return null;
-          final path = x.mediaPath ?? x.filePath!;
-          return () => saveReceivedFile(
-            context,
-            path,
-            x.fileName ?? savedPhotoName(path, x.when),
-          );
-        },
+        save: (i) => _mediaSave(rows[i]),
         forward: (i) {
           final x = rows[i];
           if (!leaves(x) || _isDev) return null;
@@ -4257,11 +4675,12 @@ class _ChatScreenState extends State<ChatScreen>
     return true;
   }
 
+  // opened on a message: one further up than the newest page comes in
+  // with a window around it, as a quote's does, never the whole thread
   void _jumpToUid(String uid) {
     final idx = _messages.indexWhere((m) => m.msgUid == uid);
     if (idx < 0) {
-      _jumpActive = false;
-      _scrollToEnd();
+      unawaited(_toQuoted(uid));
       return;
     }
     _landOn(_rowKey(_messages[idx]));
@@ -4292,14 +4711,15 @@ class _ChatScreenState extends State<ChatScreen>
       });
       return;
     }
-    if (instant) {
+    // no glide when the phone asks for no movement
+    if (instant || motionStill(context)) {
       _safeJump(0);
     } else {
       if (!_scrollReady) return;
       _scrollCtrl.animateTo(
         0,
         duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOut,
+        curve: Curves.easeOutCubic,
       );
     }
   }
@@ -4521,6 +4941,7 @@ class _ChatScreenState extends State<ChatScreen>
             edPub: appState.sessionEdPub,
             onion: appState.sessionOnion,
             xPub: appState.sessionXPub,
+            handle: appState.myHandleHint,
           ),
           // or a retried sticker arrives as its emoji
           sticker: msg.sticker?.value,
@@ -4586,12 +5007,25 @@ class _ChatScreenState extends State<ChatScreen>
   // a one-shot amber ring on a bubble when a reaction lands on it
   void _flashReaction(_Msg msg) {
     HapticFeedback.selectionClick();
-    if (msg.msgUid == null) return;
-    setState(() => _rippleUid = msg.msgUid);
+    final uid = msg.msgUid;
+    if (uid == null) return;
+    final was = _byUid[_rippleUid];
+    _rippleUid = uid;
+    if (was != null && !identical(was, msg)) _redrawRow(was);
+    _redrawRow(msg);
     Future.delayed(const Duration(milliseconds: 650), () {
-      if (!mounted) return;
-      if (_rippleUid == msg.msgUid) setState(() => _rippleUid = null);
+      if (!mounted || _rippleUid != uid) return;
+      _rippleUid = null;
+      _redrawRow(msg);
     });
+  }
+
+  // only [m]'s bubble changed: it alone is built again. one whose row is
+  // not built under its key (a uid just given) takes the whole thread
+  void _redrawRow(_Msg m) {
+    if (!mounted) return;
+    final lead = _albums.runOf(m)?.lead ?? m;
+    if (!_rowTicks.redraw(_rowKey(lead))) setState(() {});
   }
 
   // a retry has nothing to do for a file that went, or is going. a reload
@@ -4688,8 +5122,8 @@ class _ChatScreenState extends State<ChatScreen>
   }
 
   Future<void> _showStickers() async {
-    // a sticker is no answer a computer hands the phone
-    if (_viaPhone) {
+    // a sticker goes through the phone only to one that takes them
+    if (_filesOnPhone) {
       _sayMediaLater();
       return;
     }
@@ -4779,7 +5213,7 @@ class _ChatScreenState extends State<ChatScreen>
   Rect? _landingGuess(bool rtl) {
     final box = _listKey.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return null;
-    final r = box.localToGlobal(Offset.zero) & box.size;
+    final r = deskBoxRect(box);
     const side = kStickerBubble, pad = 16.0;
     return Rect.fromLTWH(
       rtl ? r.left + pad : r.right - pad - side,
@@ -4792,7 +5226,7 @@ class _ChatScreenState extends State<ChatScreen>
   // the same tiles as the group chat's, so attaching looks one way
   // what goes into the chat, in one sheet: the gallery, the phone's
   // files, and files already in this container's chats
-  Future<void> _showAttachSheet() async {
+  Future<void> _showAttachSheet({SendTab start = SendTab.gallery}) async {
     final most = await appState.fileLimitFor(widget.peerHaloId);
     final spoilers = await appState.spoilersFor(widget.peerHaloId);
     if (!mounted) return;
@@ -4800,8 +5234,13 @@ class _ChatScreenState extends State<ChatScreen>
       context,
       most: most,
       spoilers: spoilers,
-      to: _isDev ? l10n.devName : _nickname ?? widget.peerHaloId,
-      pickGallery: galleryPicksForSheet,
+      // a pick past the old limit asks their phone what it takes now
+      askBigger: (b) => appState.askCapsFor(widget.peerHaloId, b),
+      mostAgain: () => appState.fileLimitFor(widget.peerHaloId),
+      to: _isDev ? l10n.devName : shownName(widget.peerHaloId, _nickname),
+      start: start,
+      pickGallery: () => galleryPicksForSheet(quiet: !onDesktop),
+      pickPhoneGallery: onDesktop ? null : phoneGalleryPicksForSheet,
       pickFiles: filePicksForSheet,
       recent: () => recentFilesIn(
         session.peerDb(widget.peerHaloId),
@@ -4822,12 +5261,6 @@ class _ChatScreenState extends State<ChatScreen>
           l10n.chatVideo,
           HaloColors.rose,
           _pickAndSendVideo,
-        ),
-        SendShortcut(
-          (c) => Icon(Icons.gif_box_outlined, color: c),
-          l10n.chatGifFromPhoneShown,
-          HaloColors.violet,
-          _pickAndSendGif,
         ),
       ],
     );
@@ -5181,8 +5614,10 @@ class _ChatScreenState extends State<ChatScreen>
   // preview as a pick does; the clip's private copy is shredded once it is
   // done with, sent or not
   Future<void> _openCamera() async {
+    // over the whole app, as on a phone: never in a tablet's pane
     final r = await Navigator.of(
       context,
+      rootNavigator: true,
     ).push<CaptureResult>(haloRoute<CaptureResult>(const CameraScreen()));
     if (r == null || !mounted) return;
     if (r.photo != null) {
@@ -5245,9 +5680,11 @@ class _ChatScreenState extends State<ChatScreen>
       return;
     }
     final ready = <_Ready>[];
+    final cleaned = <DocTrace>{};
     for (final (path, name) in files) {
       if (!mounted || lockState.locked) break;
-      if (await _readyFile(path, name, asked: asked) case final r?) {
+      if (await _readyFile(path, name, asked: asked, cleaned: cleaned)
+          case final r?) {
         ready.add(
           spoilers.contains(path)
               ? _Ready(r.uid, r.path, fileName: r.fileName, spoiler: true)
@@ -5262,6 +5699,7 @@ class _ChatScreenState extends State<ChatScreen>
       }
       return;
     }
+    if (ready.isNotEmpty) _sayCleaned(cleaned);
     for (final x in albumPlan(
       ready,
       caption,
@@ -5283,6 +5721,8 @@ class _ChatScreenState extends State<ChatScreen>
     String? uid,
     // the big file's question was asked in the preview or the sheet
     bool asked = false,
+    // one of a set: what came off is gathered here for one toast after
+    Set<DocTrace>? cleaned,
   }) async {
     final name = sentFileName(picked);
     final int size;
@@ -5294,7 +5734,7 @@ class _ChatScreenState extends State<ChatScreen>
     }
     // an empty file would read as sent with nothing gone
     if (size == 0) {
-      if (mounted) showHaloToast(context, l10n.chatCouldNotReadThat);
+      if (mounted) showHaloToast(context, l10n.chatFileEmpty);
       return null;
     }
     final most = await appState.fileLimitFor(widget.peerHaloId);
@@ -5320,9 +5760,17 @@ class _ChatScreenState extends State<ChatScreen>
     // one that cannot be read through, or still reads as anything after,
     // is not sent. a raw picture is never walked as a video. the copy is
     // made and cleaned out of the media folder and only moved in clean. a
-    // picture it cannot clean is drawn again as a clean jpeg, or goes as it
-    // is, never asked about (copyForSend)
-    final done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // picture it cannot clean is drawn again as a clean jpeg (copyForSend)
+    var done = await copyForSend(src, dest.path, name: name, raw: raw);
+    // a document, a song or a picture that cannot be cleaned goes only
+    // when asked
+    if (done.asks) {
+      if (!mounted ||
+          !await askSendAsItIs(context, done.fail, photo: done.photo)) {
+        return null;
+      }
+      done = await copyForSend(src, dest.path, name: name, asItIs: true);
+    }
     final at = done.path;
     if (at == null) {
       if (mounted) {
@@ -5333,10 +5781,21 @@ class _ChatScreenState extends State<ChatScreen>
       }
       return null;
     }
+    if (cleaned != null) {
+      cleaned.addAll(done.removed);
+    } else {
+      _sayCleaned(done.removed);
+    }
     makeBlurSoon(at);
     // its glance ready before its bubble draws: no stand-in on our side
     if (mounted) await warmSentPreview(context, at, done.name);
     return _Ready(msgUid, at, fileName: done.name);
+  }
+
+  // the one toast for what came off a file, or a set of them
+  void _sayCleaned(Set<DocTrace> removed) {
+    final line = docCleanedLine(removed);
+    if (line != null && mounted) showHaloToast(context, line);
   }
 
   // a photo made ready the same way: cleaned of what the gallery's
@@ -5346,6 +5805,12 @@ class _ChatScreenState extends State<ChatScreen>
     final bytes = await photoLaneBytes(raw);
     if (bytes == null) {
       if (mounted) showHaloToast(context, l10n.cameraCouldNotStripThat);
+      return null;
+    }
+    // a gif from the gallery goes as one, animated, under the gif picker's
+    // own cap: it is never drawn again, so its size is what goes
+    if (pictureKind(bytes) == PictureKind.gif && bytes.length > kGifMostBytes) {
+      if (mounted) showHaloToast(context, l10n.chatGifTooBig8);
       return null;
     }
     // the chat went while it was cleaned: nothing is written
@@ -5511,14 +5976,23 @@ class _ChatScreenState extends State<ChatScreen>
       if (!mounted) break;
       final m = waiting[k];
       final v = go.item.video;
+      // a video made smaller first, to about 720p
+      final shrunk = v == null
+          ? null
+          : await shrinkVideo(v.path, uid: m.msgUid);
+      final small = shrunk?.path;
+      // stopped on its bubble while it was made smaller: it does not go
+      if (shrunk?.stopped ?? false) continue;
       final one = v != null
           ? await _readyFile(
-              v.path,
-              madeVideoName(v.name),
+              small ?? v.path,
+              // made smaller it is an mp4, whatever it was picked as
+              madeVideoName(small != null ? 'v.mp4' : v.name),
               uid: m.msgUid,
               asked: true,
             )
           : await _readyPhoto(go.item.photo!, uid: m.msgUid);
+      if (small != null) await shredFile(small);
       if (one != null) ready.add((m, one));
     }
     if (!mounted) {
@@ -5559,10 +6033,9 @@ class _ChatScreenState extends State<ChatScreen>
     }
   }
 
-  // the slots the dev chat has left before his first word: kDevCap in all.
-  // a stranger's request takes none (_mediaWaits)
-  int get _roomLeft =>
-      _requestPending && !_vouched && _isDev ? kDevCap - _sentCount : kPickMax;
+  // the tray's own most: the dev chat has no request limit, and a
+  // stranger's request takes none (_mediaWaits)
+  int get _roomLeft => kPickMax;
 
   // the sheet's one question, before any of it goes: its whole size and
   // the time the tray showed for it. asked when what is not a photo is big,
@@ -5574,7 +6047,8 @@ class _ChatScreenState extends State<ChatScreen>
     for (final run in r.runs) {
       for (final p in run.picks) {
         if (run.media && !p.video) continue;
-        weighs += p.size;
+        // a video made smaller is asked about at what it goes as
+        weighs += r.goesAs[p.path] ?? p.size;
         if (!run.media) files.add(p);
       }
     }
@@ -5697,6 +6171,7 @@ class _ChatScreenState extends State<ChatScreen>
           edPub: appState.sessionEdPub,
           onion: appState.sessionOnion,
           xPub: appState.sessionXPub,
+          handle: appState.myHandleHint,
           avatar: appState.myAvatar,
         ),
         progressKey: _memo,
@@ -5757,9 +6232,11 @@ class _ChatScreenState extends State<ChatScreen>
     final shown = _messages.where(
       (m) => m.msgUid != null && m.msgUid == msg.msgUid,
     );
-    final later = dropTryLater(result) || dropDayDone(result);
+    final later =
+        dropTryLater(result) || dropDayDone(result) || dropNeedsTor(result);
     if (dropTryLater(result)) showHaloToast(context, l10n.fileServerTryLater);
     if (dropDayDone(result)) showHaloToast(context, l10n.fileDayLimit);
+    if (dropNeedsTor(result)) showHaloToast(context, l10n.fileNeedsTor);
     setState(() {
       for (final m in {msg, ...shown}) {
         m.sending = false;
@@ -5805,7 +6282,7 @@ class _ChatScreenState extends State<ChatScreen>
     if (data == null) return;
     // a gif must not be re-encoded, that kills the animation, so it skips the
     // resize path. capped to keep send time and memory sane over tor.
-    if (data.length > 8 * 1024 * 1024) {
+    if (data.length > kGifMostBytes) {
       if (mounted) showHaloToast(context, l10n.chatGifTooBig8);
       return;
     }
@@ -5979,6 +6456,8 @@ class _ChatScreenState extends State<ChatScreen>
     if (!mounted) return;
     final typed = sticker == null && fromComposer;
     final msgUid = newMsgUid();
+    // its formatting goes with it, before the composer is cleared
+    if (typed) keepComposerFormat(widget.peerHaloId, msgUid, text, _msgCtrl);
     // claimed from the start: a reload while it grinds or seals keeps it
     // sending, and no retry sends it alongside
     appState.claimSend(msgUid);
@@ -6007,8 +6486,28 @@ class _ChatScreenState extends State<ChatScreen>
       msg.preview = preview;
       onRow?.call(msg);
       void sealing(bool on) => _sealing += on ? 1 : -1;
+      // read off the box before it is cleared; at the newest only, where
+      // the row comes in at the bottom
+      final from = typed && _atNewest && !motionStill(context)
+          ? SendFrom.of(_composerFocus.context)
+          : null;
+      if (from != null) {
+        _sendFroms[msgUid] = from;
+        Future.delayed(const Duration(seconds: 2), () {
+          _sendFroms.remove(msgUid);
+        });
+      }
+      // the chat's very first message: the seal line shows once, over the
+      // top of the thread
+      final first =
+          _loaded &&
+          _messages.isEmpty &&
+          !_isDev &&
+          !widget.support &&
+          _sealShown.add(widget.peerHaloId);
 
       setState(() {
+        if (first) _sealLine = true;
         _messages.add(msg);
         _normaliseMessages();
         sealing(true);
@@ -6050,6 +6549,9 @@ class _ChatScreenState extends State<ChatScreen>
           msg.sending = false;
           msg.failed = true;
           sealing(false);
+          // a full phone is the one reason worth a line: Try again alone
+          // would fail the same way
+          if (outOfSpace(e)) _status = l10n.commonPhoneFullShown;
         });
         return;
       }
@@ -6098,6 +6600,7 @@ class _ChatScreenState extends State<ChatScreen>
             edPub: appState.sessionEdPub,
             onion: appState.sessionOnion,
             xPub: appState.sessionXPub,
+            handle: appState.myHandleHint,
           ),
           sticker: sticker?.value,
           writtenAt: msg.when.millisecondsSinceEpoch,
@@ -6148,9 +6651,9 @@ class _ChatScreenState extends State<ChatScreen>
             _helloWait = wait;
             return;
           }
+          // a failed row stays and its retry goes: it keeps its slot
           msg.sending = false;
           msg.failed = true;
-          if (slot) _sentCount--;
           if (devKeyFailed(e)) {
             _devKeyFailed = true;
           } else if (out == null) {
@@ -6231,9 +6734,12 @@ class _ChatScreenState extends State<ChatScreen>
 
   void _markRead() {
     _reads.look();
-    session
-        .clearUnread(widget.peerHaloId)
-        .then((_) => appState.refreshContacts());
+    // the list behind rebuilds whole on it: after the rows are in, never
+    // in the frames that bring them. this chat looks again at once
+    session.clearUnread(widget.peerHaloId).then((_) {
+      _onAppStateChanged();
+      _reveal.whenDone(appState.refreshContacts);
+    });
     unawaited(clearNotificationsFor(widget.peerHaloId));
   }
 
@@ -6390,7 +6896,7 @@ class _ChatScreenState extends State<ChatScreen>
       text: shotsLineText(
         on: s.on,
         mine: s.by == kShotsByMe,
-        name: _nickname ?? widget.peerHaloId,
+        name: shownName(widget.peerHaloId, _nickname),
       ),
     );
   }
@@ -6415,7 +6921,7 @@ class _ChatScreenState extends State<ChatScreen>
   // under the newest row, the wait for their update after a restore here
   List<Widget> _healLinesAt(int ix, {required bool below}) {
     if (_messages.isEmpty) return const [];
-    final name = _nickname ?? widget.peerHaloId;
+    final name = shownName(widget.peerHaloId, _nickname);
     return [
       for (final l in _healLines)
         if (_lineHere(ix, DateTime.fromMillisecondsSinceEpoch(l.at), below))
@@ -6561,6 +7067,25 @@ class _ChatScreenState extends State<ChatScreen>
     return null;
   }
 
+  // one unbuildable message must never cost the whole conversation: a
+  // stub, and the rest carries on. a row drawn again alone lands here too
+  Widget _rowSafe(BuildContext c, int i, bool searchActive) {
+    try {
+      return _buildRow(c, i, searchActive);
+    } catch (e) {
+      dlog('bubble failed: $e');
+      return _brokenRow();
+    }
+  }
+
+  Widget _brokenRow() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Text(
+      l10n.chatThisMessageCanT,
+      style: HaloType.sans(size: 12, color: HaloColors.text),
+    ),
+  );
+
   Widget _buildRow(BuildContext c, int i, bool searchActive) {
     final ix = _messages.length - 1 - i;
     final row = _messages[ix];
@@ -6617,7 +7142,15 @@ class _ChatScreenState extends State<ChatScreen>
           quoted = l10n.stickerLabel;
           quotedSticker = original.sticker;
         } else if (original.text.isNotEmpty) {
-          quoted = original.text;
+          quoted = _spoilerSafe(
+            bubbleFormatKey(
+              original.msgUid,
+              widget.peerHaloId,
+              out: original.direction == 'out',
+              from: widget.peerHaloId,
+            ),
+            original.text,
+          );
         } else if (_albums.runOf(original) != null) {
           quoted = l10n.albumQuoted;
         } else if (original.mediaPath != null) {
@@ -6672,6 +7205,7 @@ class _ChatScreenState extends State<ChatScreen>
         // back with no fade: the menu's copy has just landed right on it
         duration: lifted ? const Duration(milliseconds: 300) : Duration.zero,
         child: _Bubble(
+          chat: widget.peerHaloId,
           msg: m,
           openMedia: _openChatMedia,
           newestOut: switch (_newestOut()) {
@@ -6684,11 +7218,13 @@ class _ChatScreenState extends State<ChatScreen>
           stickers: _stickers,
           stickerOrder: i,
           landing: m.msgUid == null ? null : _landings[m.msgUid],
+          sendFrom: m.msgUid == null ? null : _sendFroms[m.msgUid],
           quotedSticker: quotedSticker,
           linkTitle: _linkPreview(m)?['title'],
           linkBySender: _linkPreview(m)?['by'] == 'sender',
           plainLinks: _plainLinks,
           waitsAccept: _waitsAccept,
+          helloWaits: _helloWait.waits,
           firstInGroup: firstInGroup,
           lastInGroup: lastInGroup,
           revealed: m.msgUid != null && m.msgUid == _revealedUid,
@@ -6762,7 +7298,10 @@ class _ChatScreenState extends State<ChatScreen>
                 x.msgUid != null &&
                 (x.msgUid == _rippleUid || identical(x, _replyFlash)),
           ),
+          // a request's own shows the plain sent tick, no clock: its
+          // receipt waits on their accept
           unconfirmed:
+              !_waitsAccept &&
               !m.welcome &&
               m.msgUid != null &&
               waitsForReceipt(
@@ -6861,6 +7400,11 @@ class _ChatScreenState extends State<ChatScreen>
 
   @override
   void dispose() {
+    _comingEnds?.cancel();
+    _rowTicks.dispose();
+    _reveal.dispose();
+    formatCache.removeListener(_formatsIn);
+    lockState.removeListener(_formatsAgain);
     // a sound of this chat stops with it
     final playing = SoundPlayer.instance.item?.path;
     if (playing != null && _messages.any((m) => m.filePath == playing)) {
@@ -6892,6 +7436,7 @@ class _ChatScreenState extends State<ChatScreen>
     appState.removeListener(_onAppStateChanged);
     mediaSendsTick.removeListener(_mediaSendsMoved);
     fileWaits.removeListener(_waitsMoved);
+    appFiles.removeListener(_appFilesMoved);
     _followTimer?.cancel();
     wallpaperRevision.removeListener(_loadWall);
     _devOpening
@@ -6929,7 +7474,7 @@ class _ChatScreenState extends State<ChatScreen>
   Future<void> _openMediaGallery() => openShared(
     context,
     chatId: widget.peerHaloId,
-    title: _isDev ? l10n.devName : _nickname ?? widget.peerHaloId,
+    title: _isDev ? l10n.devName : shownName(widget.peerHaloId, _nickname),
     blocking: _shots.blocking,
   );
 
@@ -7165,7 +7710,7 @@ class _ChatScreenState extends State<ChatScreen>
           [
             MenuSheetRow(
               icon: Icons.delete_sweep_outlined,
-              label: l10n.chatClearConversation,
+              label: l10n.chatClearChatTitle,
               danger: true,
               onTap: () => pick('clear'),
             ),
@@ -7181,15 +7726,18 @@ class _ChatScreenState extends State<ChatScreen>
     );
   }
 
+  // the menu's "Introduce to..." and the + sheet's tile
+  Future<void> _introduce() => showIntroduceSheet(
+    context,
+    peerId: widget.peerHaloId,
+    peerName: _nickname ?? widget.peerHaloId,
+  );
+
   Future<void> _onChatAction(String? action, {required bool hidden}) async {
     if (action == 'contact') {
       _openContact();
     } else if (action == 'introduce') {
-      await showIntroduceSheet(
-        context,
-        peerId: widget.peerHaloId,
-        peerName: _nickname ?? widget.peerHaloId,
-      );
+      await _introduce();
     } else if (action == 'mute') {
       await _toggleMute();
     } else if (action == 'archive') {
@@ -7310,6 +7858,7 @@ class _ChatScreenState extends State<ChatScreen>
       hasPhoto: !follows && before.photo != null,
       photo: before.photo,
       defaultPhoto: byDefault.photo,
+      defaultAtmo: byDefault.atmo,
       onPreview: (a) {
         if (mounted) setState(() => _wall = ChatWall(a));
       },
@@ -7346,18 +7895,23 @@ class _ChatScreenState extends State<ChatScreen>
     _loadWall();
   }
 
+  // "Clear chat": mine alone, or theirs too when the box is ticked
   Future<void> _clearConversation() async {
-    final confirm = await showConfirmSheet(
+    final offer = await appState.clearOfferOf(widget.peerHaloId);
+    if (!mounted) return;
+    final both = await showClearChatSheet(
       context,
-      title: l10n.chatClearThisConversation,
-      line: ownClearLine(group: false),
-      yes: l10n.chatClear,
-      keep: l10n.commonCancel,
+      name: widget.peerHaloId,
+      box: offer.shown,
+      canBoth: offer.peerCan,
+      // a computer's own clear says it stays on the computer
+      onlyLine: ownChatEndsHere
+          ? ownClearLine(group: false)
+          : l10n.chatClearOnlyYou,
     );
-    if (confirm != true) return;
+    if (both == null) return;
     HapticFeedback.selectionClick();
-    await session.clearConversation(widget.peerHaloId);
-    await appState.refreshContacts();
+    await appState.clearChat(widget.peerHaloId, both: both);
     if (!mounted) return;
     setState(() {
       _messages.clear();
@@ -7451,6 +8005,8 @@ class _ChatScreenState extends State<ChatScreen>
   Future<void> _declineRequestPeer() async {
     HapticFeedback.selectionClick();
     await appState.declineRequest(widget.peerHaloId);
+    // what they send from now on is dropped, kept nowhere
+    if (mounted) showHaloToast(context, l10n.requestsDeclinedNotKept);
     await appState.refreshContacts();
     if (mounted) Navigator.pop(context);
   }
@@ -7517,7 +8073,7 @@ class _ChatScreenState extends State<ChatScreen>
       ? null
       : _isDev
       ? l10n.devName
-      : _nickname ?? widget.peerHaloId;
+      : shownName(widget.peerHaloId, _nickname);
 
   Future<void> _forwardMessage(_Msg m) async {
     final id = await pickWordsChat(
@@ -7528,16 +8084,30 @@ class _ChatScreenState extends State<ChatScreen>
       dev: _isDev ? null : devForwardTarget,
     );
     if (id == null || !mounted) return;
+    // its words go on plain: a spoiler's stay hidden
+    final words = await _forwardWords(m);
+    if (!mounted) return;
     // to this very chat: under what its composer holds, never a second
     // copy of it on top
     if (id == widget.peerHaloId) {
-      _takeWords(m.text);
+      _takeWords(words);
       return;
     }
-    final route = await wordsRoute(id, m.text);
+    final route = await wordsRoute(id, words);
     if (route == null || !mounted) return;
     Navigator.of(context).push(route);
   }
+
+  // [m]'s words as they go on to another chat: no spoiler's
+  Future<String> _forwardWords(_Msg m) => formatCache.maskedNow(
+    bubbleFormatKey(
+      m.msgUid,
+      widget.peerHaloId,
+      out: m.direction == 'out',
+      from: widget.peerHaloId,
+    ),
+    m.text,
+  );
 
   // words shared from another app, under what the composer holds
   void _takeWords(String words) =>
@@ -7580,6 +8150,18 @@ class _ChatScreenState extends State<ChatScreen>
         nonEmpty: e.nonEmpty,
       ),
     );
+  }
+
+  // a voice note records in this chat, or stopped: the same frames and
+  // rules as typing (typing.dart)
+  void _recording(bool on) {
+    if (_isDev || widget.support) return;
+    unawaited(appState.recordingNow(widget.peerHaloId, on: on));
+  }
+
+  void _recordingTick() {
+    if (_isDev || widget.support) return;
+    unawaited(appState.recordingBeat(widget.peerHaloId));
   }
 
   // where this chat's draft is kept, while the session still holds the
@@ -7711,7 +8293,15 @@ class _ChatScreenState extends State<ChatScreen>
     final pos = _scrollCtrl.position;
     // reversed list: bottom is offset 0
     final show = pos.pixels > _jumpButtonAt || _windowEnd != null;
-    if (!show) _unseenNew = 0;
+    if (!show) {
+      _unseenNew = 0;
+      _unseenIds.clear();
+    } else if (_unseenIds.isNotEmpty && _windowEnd == null) {
+      final read = takeShown(_unseenIds, _readAnchors);
+      if (read > 0 && mounted) {
+        setState(() => _unseenNew = (_unseenNew - read).clamp(0, 1 << 20));
+      }
+    }
     if (show != _showScrollDown && mounted) {
       setState(() => _showScrollDown = show);
     }
@@ -7723,12 +8313,17 @@ class _ChatScreenState extends State<ChatScreen>
       return;
     }
     if (!_scrollReady) return;
+    _unseenIds.clear();
     setState(() => _unseenNew = 0);
     // reversed list: newest sits at offset 0.
+    if (motionStill(context)) {
+      _safeJump(0);
+      return;
+    }
     _scrollCtrl.animateTo(
       0,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOut,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOutCubic,
     );
   }
 
@@ -7920,10 +8515,7 @@ class _ChatScreenState extends State<ChatScreen>
             if (over != null) {
               showHaloToast(
                 context,
-                l10n.sharePhotoOverLimit(
-                  humanFileSize(over),
-                  humanFileSize(most),
-                ),
+                l10n.sharePhotoOverLimit(humanFileSize(over), limitSize(most)),
               );
             }
             if (fit.isEmpty) return Future.value(null);
@@ -7938,11 +8530,13 @@ class _ChatScreenState extends State<ChatScreen>
       }
       if (files.isEmpty || !mounted || lockState.locked) return;
       if (!await askSendSharedFiles(context, files)) return;
+      final cleaned = <DocTrace>{};
       for (final f in files) {
         if (!mounted || lockState.locked) break;
-        final ready = await _readyFile(f.path, f.name);
+        final ready = await _readyFile(f.path, f.name, cleaned: cleaned);
         if (ready != null) await _sendReady(ready, '');
       }
+      if (!lockState.locked) _sayCleaned(cleaned);
     } finally {
       _sharedHeld.removeAll(got);
       await SharedInbox.release(got);
@@ -8300,7 +8894,12 @@ class _ChatScreenState extends State<ChatScreen>
                                 (_messages.isEmpty && !(_barKnown && _hiKnown))
                             ? const SizedBox.shrink(key: ValueKey('wait'))
                             : _messages.isEmpty
-                            ? _sayHi
+                            ? _wordsComing()
+                                  ? const _EmptyConversation(
+                                      key: ValueKey('coming'),
+                                      coming: true,
+                                    )
+                                  : _sayHi
                                   // holds the room the card sits over
                                   ? const SizedBox.expand(key: ValueKey('hi'))
                                   : const _EmptyConversation(
@@ -8349,30 +8948,26 @@ class _ChatScreenState extends State<ChatScreen>
                                               key: ValueKey(id),
                                             );
                                           }
-                                          return RowAnchor(
+                                          return RowGate(
                                             key: ValueKey(id),
-                                            anchors: _anchors,
-                                            id: id,
-                                            child: _buildRow(
-                                              c,
-                                              i,
-                                              searchActive,
+                                            reveal: _reveal,
+                                            index: i,
+                                            builder: (_) => RowAnchor(
+                                              anchors: _anchors,
+                                              id: id,
+                                              child: ListenableBuilder(
+                                                listenable: _rowTicks.of(id),
+                                                builder: (c, _) => _rowSafe(
+                                                  c,
+                                                  i,
+                                                  searchActive,
+                                                ),
+                                              ),
                                             ),
                                           );
                                         } catch (e) {
                                           dlog('bubble failed: $e');
-                                          return Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 6,
-                                            ),
-                                            child: Text(
-                                              l10n.chatThisMessageCanT,
-                                              style: HaloType.sans(
-                                                size: 12,
-                                                color: HaloColors.text,
-                                              ),
-                                            ),
-                                          );
+                                          return _brokenRow();
                                         }
                                       },
                                     ),
@@ -8396,6 +8991,17 @@ class _ChatScreenState extends State<ChatScreen>
                           ),
                         ),
                       ),
+                      if (_sealLine)
+                        Positioned(
+                          top: 10,
+                          left: 16,
+                          right: 16,
+                          child: SealLine(
+                            onDone: () {
+                              if (mounted) setState(() => _sealLine = false);
+                            },
+                          ),
+                        ),
                       Positioned(
                         left: 0,
                         right: 0,
@@ -8566,6 +9172,15 @@ class _ChatScreenState extends State<ChatScreen>
                 child: _replyTo != null && !_blocked
                     ? _ReplyQuoteBar(
                         target: _replyTo!,
+                        shown: _spoilerSafe(
+                          bubbleFormatKey(
+                            _replyTo!.msgUid,
+                            widget.peerHaloId,
+                            out: _replyTo!.direction == 'out',
+                            from: widget.peerHaloId,
+                          ),
+                          _replyTo!.text,
+                        ),
                         onCancel: () {
                           setState(() => _replyTo = null);
                           _keepDraft();
@@ -8679,6 +9294,11 @@ class _ChatScreenState extends State<ChatScreen>
                               ),
                             ),
                             TrayStrip(tray: _tray),
+                            FormatBarAnchor(
+                              controller: _msgCtrl,
+                              focusNode: _composerFocus,
+                              tip: !_isDev,
+                            ),
                             PasteFiles(
                               onFiles: _stage,
                               onPicture: _stagePicture,
@@ -8688,11 +9308,22 @@ class _ChatScreenState extends State<ChatScreen>
                                 media: !_mediaWaits || _viaPhone,
                                 voice: !_viaPhone,
                                 staged: !_tray.isEmpty,
-                                onAttach: _viaPhone
+                                onAttach: _filesOnPhone
                                     ? _sayFilesFromPhone
                                     : _showAttachSheet,
+                                onFile: _filesOnPhone
+                                    ? _sayFilesFromPhone
+                                    : () => _showAttachSheet(
+                                        start: SendTab.files,
+                                      ),
+                                // as in the menu: not for someone blocked,
+                                // never in the developer's chat
+                                onIntroduce: _blocked || _isDev
+                                    ? null
+                                    : _introduce,
+                                introduceWaits: !_accepted,
                                 onStickers: _showStickers,
-                                onCamera: _viaPhone
+                                onCamera: _filesOnPhone
                                     ? _sayFilesFromPhone
                                     : _openCamera,
                                 ghost: _ghost,
@@ -8707,7 +9338,6 @@ class _ChatScreenState extends State<ChatScreen>
                                         : l10n.chatPhotoProtectionOff,
                                   );
                                 },
-                                onToggleGhost: _pickBurnDuration,
                                 onPickBurn: _pickBurnDuration,
                                 burnSeconds: _burnSeconds,
                                 controller: _msgCtrl,
@@ -8721,6 +9351,8 @@ class _ChatScreenState extends State<ChatScreen>
                                 disguise: _voiceDisguise,
                                 disguiseLocked: _devAnon,
                                 onVoice: _sendVoice,
+                                onRecording: _recording,
+                                onRecordingTick: _recordingTick,
                               ),
                             ),
                           ],
@@ -9041,7 +9673,7 @@ class _RequestBanner extends StatelessWidget {
           ),
           SizedBox(height: compact ? 2 : 5),
           Text(
-            l10n.chatTheyNeedToAccept,
+            l10n.chatSeesInRequests,
             maxLines: compact ? 1 : null,
             overflow: compact ? TextOverflow.ellipsis : null,
             style: HaloType.sans(
@@ -9233,7 +9865,12 @@ class _ChatHead extends StatelessWidget {
           PaneBack(
             child: IconButton(
               tooltip: l10n.commonBack,
-              icon: Icon(Icons.chevron_left, color: HaloColors.text2, size: 26),
+              icon: HandIcon(
+                Hand.back,
+                color: HaloColors.text2,
+                size: 26,
+                pointing: true,
+              ),
               onPressed: onBack,
             ),
           ),
@@ -9282,8 +9919,8 @@ class _ChatHead extends StatelessWidget {
                                   ),
                           ),
                           child: Text(
-                            nickname ?? haloId,
-                            key: ValueKey<String>(nickname ?? haloId),
+                            shownName(haloId, nickname),
+                            key: ValueKey<String>(shownName(haloId, nickname)),
                             overflow: TextOverflow.ellipsis,
                             style: HaloType.sans(
                               size: onDesktop ? 15.5 : 14,
@@ -9300,29 +9937,11 @@ class _ChatHead extends StatelessWidget {
                           color: HaloColors.amber,
                         ),
                       ],
-                      if (supporterBadge != null) ...[
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 5,
-                            vertical: 1,
-                          ),
-                          decoration: BoxDecoration(
-                            color: HaloColors.amber.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(5),
-                            border: Border.all(
-                              color: HaloColors.amber.withValues(alpha: 0.4),
-                            ),
-                          ),
-                          child: Text(
-                            l10n.chatSupporter,
-                            style: HaloType.mono(
-                              size: 7.5,
-                              color: HaloColors.amberText,
-                            ),
-                          ),
+                      if (supporterBadge != null)
+                        const Padding(
+                          padding: EdgeInsetsDirectional.only(start: 4),
+                          child: SupporterMark(),
                         ),
-                      ],
                     ],
                   ),
                   if (nickname != null)
@@ -9338,12 +9957,17 @@ class _ChatHead extends StatelessWidget {
                       showing: appState.typing.board.of(
                         appState.typingKey(haloId),
                       ),
+                      recording: appState.typing.board.recordingOf(
+                        appState.typingKey(haloId),
+                      ),
+                      // the header's line is narrow: one word
+                      shortRecording: true,
                       style: typingStyle(size: 10, mono: true),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            Icons.lock_outline,
+                          HandIcon(
+                            Hand.lock,
                             size: 10,
                             // fast and tor told apart by their own colours,
                             // never by the accent
@@ -9432,12 +10056,12 @@ class _ChatHead extends StatelessWidget {
           PinHeaderButton(count: pinnedCount, onTap: onPinned),
           IconButton(
             tooltip: l10n.chatSearchThisChat,
-            icon: Icon(Icons.search_rounded, color: HaloColors.text2, size: 21),
+            icon: HandIcon(Hand.search, color: HaloColors.text2, size: 21),
             onPressed: onSearch,
           ),
           IconButton(
             tooltip: l10n.chatContactOptions,
-            icon: Icon(Icons.more_vert, color: HaloColors.text2, size: 21),
+            icon: HandIcon(Hand.more, color: HaloColors.text2, size: 21),
             onPressed: onMore,
           ),
         ],
@@ -9736,11 +10360,25 @@ class _NavBtn extends StatelessWidget {
 // a voice note's bubble, by its message: the key play-on finds it by
 String _voiceKeyOf(_Msg m) => 'vb_${m.msgUid ?? m.filePath}';
 
+/// a photo, video or file of ours that went and has no receipt this long
+/// after it was written says it waits for them
+const kWaitsThemAfter = Duration(minutes: 2);
+
 class _Bubble extends StatelessWidget {
   // uids whose entrance animation already played, so a list rebuild doesn't
   // replay it
   static final Set<String> _entered = {};
   final _Msg msg;
+  // the peer's id: whose chat it is, for the formatting's key
+  final String chat;
+
+  // whose ranges the words are drawn with
+  FormatKey? get _fkey => bubbleFormatKey(
+    msg.msgUid,
+    chat,
+    out: msg.direction == 'out',
+    from: chat,
+  );
   final void Function(_Msg)? onRetry;
   // a file's ring: stops it on its way
   final void Function(_Msg)? onStop;
@@ -9776,12 +10414,16 @@ class _Bubble extends StatelessWidget {
   final bool linkBySender;
   // a request's links: shown as the words they are, never tappable
   final bool plainLinks;
-  // a request they have not accepted: the pill waits, nothing turns
+  // a request they have not accepted: no pill, one tick once it went
   final bool waitsAccept;
+  // added by a hello not answered yet: what is ours waits for it
+  final bool helloWaits;
   // a sticker row: the chat's budget, its place in it, and its flight
   final StickerBudget? stickers;
   final int stickerOrder;
   final StickerLanding? landing;
+  // typed words leaving the composer: the bubble flies up from them
+  final SendFrom? sendFrom;
   // the quoted message is a sticker
   final StickerWire? quotedSticker;
   // sent, with no receipt yet, to someone who has not added us back
@@ -9804,6 +10446,7 @@ class _Bubble extends StatelessWidget {
   // the newest of ours: the only one that spells Delivered
   final bool newestOut;
   const _Bubble({
+    this.chat = '',
     required this.msg,
     this.newestOut = false,
     this.translation,
@@ -9814,6 +10457,7 @@ class _Bubble extends StatelessWidget {
     this.stickers,
     this.stickerOrder = 0,
     this.landing,
+    this.sendFrom,
     this.quotedSticker,
     this.onRetry,
     this.onStop,
@@ -9838,6 +10482,7 @@ class _Bubble extends StatelessWidget {
     this.linkBySender = false,
     this.plainLinks = false,
     this.waitsAccept = false,
+    this.helloWaits = false,
     this.firstInGroup = true,
     this.lastInGroup = true,
     this.unconfirmed = false,
@@ -9851,25 +10496,49 @@ class _Bubble extends StatelessWidget {
     // a caption is the words of a text bubble; under a photo there is no
     // amber behind them
     final base = HaloType.message(onAmber: isOut && !image);
+    // a translation is drawn plain: the ranges were put on other words
+    final fkey = words == null ? _fkey : null;
     if (query.isEmpty && plainLinks) {
-      final t = words ?? msg.text;
-      return Text(t, style: withHan(base, t), textDirection: writtenDir(t));
+      return ListenableBuilder(
+        listenable: formatCache,
+        builder: (context, _) {
+          // drawn plain, but a spoiler's words stay hidden
+          final t = words ?? formatCache.masked(_fkey, msg.text) ?? '';
+          return Text(t, style: withHan(base, t), textDirection: writtenDir(t));
+        },
+      );
     }
     if (query.isEmpty) {
-      return KryfoLinkText(
+      final linkColor = (isOut && !image)
+          ? HaloColors.onAmber
+          : HaloColors.amber;
+      return FormattedBody(
+        fkey: fkey,
         text: words ?? msg.text,
         style: base,
         onAmber: isOut && !image,
-        linkColor: (isOut && !image) ? HaloColors.onAmber : HaloColors.amber,
+        linkColor: linkColor,
+        plain: KryfoLinkText(
+          text: words ?? msg.text,
+          style: base,
+          onAmber: isOut && !image,
+          linkColor: linkColor,
+        ),
       );
     }
-    final text = msg.text;
-    return Text.rich(
-      TextSpan(
-        style: withHan(base, text),
-        children: searchLit(text, query, onAmber: isOut && !image),
-      ),
-      textDirection: writtenDir(text),
+    return ListenableBuilder(
+      listenable: formatCache,
+      builder: (context, _) {
+        // a hit shows no spoiler's words
+        final text = formatCache.masked(_fkey, msg.text) ?? '';
+        return Text.rich(
+          TextSpan(
+            style: withHan(base, text),
+            children: searchLit(text, query, onAmber: isOut && !image),
+          ),
+          textDirection: writtenDir(text),
+        );
+      },
     );
   }
 
@@ -9935,8 +10604,24 @@ class _Bubble extends StatelessWidget {
         unconfirmed;
     // ours kept until it can go says so in its bubble: its time and a clock
     final showStamp = (showTime || (isOut && parked)) && !frameless;
-    // a set of files shows each row's own ring: no pill under it
-    final showPill = isOut && pending && !(album?.tag.files ?? false);
+    // ours that cannot go yet, or went and is not with them after a while
+    // (a session starting afresh, their phone away): never a bare clock,
+    // the pill says what it waits for
+    // a request from a code or link add waits for their answer to the hello
+    final helloParked = parked && helloWaits;
+    final waitsThem =
+        isOut &&
+        !pending &&
+        !failedShown &&
+        (parked ||
+            (waitsAck &&
+                DateTime.now().difference(msg.when) > kWaitsThemAfter));
+    // a set of files shows each row's own ring: no pill under it. a
+    // request's own goes quietly, as fast does, and lands on one tick
+    final showPill =
+        isOut &&
+        ((pending && !waitsAccept) || waitsThem) &&
+        !(album?.tag.files ?? false);
     final reacted = msg.reactions.isNotEmpty;
     final roomTime = motionStill(context) ? Duration.zero : kHouseTime;
     // full ink for 4.5:1 on every accent: the small mono size keeps it
@@ -10025,6 +10710,7 @@ class _Bubble extends StatelessWidget {
                 BubbleEntrance(
                   isOut: isOut,
                   active: isOut ? justSent : justArrived,
+                  from: sendFrom,
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
@@ -10195,9 +10881,30 @@ class _Bubble extends StatelessWidget {
                                             ),
                                           ),
                                         ),
+                                      // kryfo's own app file: its own card,
+                                      // waiting, coming, or checked
+                                      if (album == null &&
+                                          msg.fileName != null &&
+                                          appFileShown(msg.msgUid, isOut))
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 2,
+                                          ),
+                                          child: AppFileCard(
+                                            uid: msg.msgUid!,
+                                            isOut: isOut,
+                                            path: msg.filePath,
+                                            sending: isOut && msg.sending,
+                                            onGet: appState.downloadNow,
+                                            onPause: appState.pauseDownload,
+                                            onCancel: onStop == null
+                                                ? null
+                                                : () => onStop!(msg),
+                                          ),
+                                        )
                                       // here before its file: a card that
                                       // brings it, in place of the file
-                                      if (album == null &&
+                                      else if (album == null &&
                                           !isOut &&
                                           fileWaitOf(msg.msgUid) != null)
                                         Padding(
@@ -10239,41 +10946,53 @@ class _Bubble extends StatelessWidget {
                                           padding: const EdgeInsets.symmetric(
                                             vertical: 2,
                                           ),
-                                          child: VoiceMakingBubble(
-                                            progress: msg.making!,
-                                            isOut: isOut,
+                                          child: Align(
+                                            alignment: AlignmentDirectional
+                                                .centerStart,
+                                            child: VoiceMakingBubble(
+                                              progress: msg.making!,
+                                              isOut: isOut,
+                                            ),
                                           ),
                                         )
                                       else if (isVoiceName(msg.fileName) &&
                                           msg.filePath != null)
+                                        // at the start under a wider quote,
+                                        // not pushed to the end with it
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
                                             vertical: 2,
                                           ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              VoiceBubble(
-                                                key: ValueKey(_voiceKeyOf(msg)),
-                                                path: msg.filePath!,
-                                                isOut: isOut,
-                                                disguised: msg.voiceDisguised,
-                                                onPlay: onAct,
-                                                playKey: _voiceKeyOf(msg),
-                                                next: voiceAfter == null
-                                                    ? null
-                                                    : () => voiceAfter!(msg),
-                                              ),
-                                              VoiceTranscript(
-                                                chat: transcripts,
-                                                uid: msg.msgUid,
-                                                path: msg.filePath!,
-                                                isOut: isOut,
-                                                translation: translation,
-                                              ),
-                                            ],
+                                          child: Align(
+                                            alignment: AlignmentDirectional
+                                                .centerStart,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                VoiceBubble(
+                                                  key: ValueKey(
+                                                    _voiceKeyOf(msg),
+                                                  ),
+                                                  path: msg.filePath!,
+                                                  isOut: isOut,
+                                                  disguised: msg.voiceDisguised,
+                                                  onPlay: onAct,
+                                                  playKey: _voiceKeyOf(msg),
+                                                  next: voiceAfter == null
+                                                      ? null
+                                                      : () => voiceAfter!(msg),
+                                                ),
+                                                VoiceTranscript(
+                                                  chat: transcripts,
+                                                  uid: msg.msgUid,
+                                                  path: msg.filePath!,
+                                                  isOut: isOut,
+                                                  translation: translation,
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         )
                                       else if (msg.filePath != null &&
@@ -10563,31 +11282,41 @@ class _Bubble extends StatelessWidget {
                                                   onTap: onReveal,
                                                   child: writtenStart(
                                                     msg.text,
-                                                    TranslatedBody(
-                                                      chat: translation,
-                                                      msgKey: trKeyOf(
-                                                        msg.msgUid,
-                                                        msg.came,
-                                                      ),
-                                                      came: msg.came,
-                                                      text: msg.text,
-                                                      enabled:
-                                                          !isOut &&
-                                                          query.isEmpty &&
-                                                          msg.sticker == null &&
-                                                          !msg.welcome,
-                                                      original: _body(
-                                                        isOut,
-                                                        image:
-                                                            msg.mediaPath !=
-                                                            null,
-                                                      ),
-                                                      translated: (t) => _body(
-                                                        isOut,
-                                                        image:
-                                                            msg.mediaPath !=
-                                                            null,
-                                                        words: t,
+                                                    spoilerFree(
+                                                      _fkey,
+                                                      msg.text,
+                                                      (src) => TranslatedBody(
+                                                        chat: translation,
+                                                        msgKey: trKeyOf(
+                                                          msg.msgUid,
+                                                          msg.came,
+                                                        ),
+                                                        came: msg.came,
+                                                        text: src ?? msg.text,
+                                                        enabled:
+                                                            src != null &&
+                                                            query.isEmpty &&
+                                                            msg.sticker ==
+                                                                null &&
+                                                            !msg.welcome,
+                                                        offers: !isOut,
+                                                        onAmber:
+                                                            isOut &&
+                                                            msg.mediaPath ==
+                                                                null,
+                                                        original: _body(
+                                                          isOut,
+                                                          image:
+                                                              msg.mediaPath !=
+                                                              null,
+                                                        ),
+                                                        translated: (t) => _body(
+                                                          isOut,
+                                                          image:
+                                                              msg.mediaPath !=
+                                                              null,
+                                                          words: t,
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
@@ -10713,6 +11442,8 @@ class _Bubble extends StatelessWidget {
                                                                     unconfirmed ||
                                                                     waitsAck,
                                                                 waits: parked,
+                                                                helloParked:
+                                                                    helloParked,
                                                                 color:
                                                                     metaColor,
                                                                 word: newestOut,
@@ -10944,10 +11675,20 @@ class _Bubble extends StatelessWidget {
                                                 ))))) ...[
                                   SendProgressLabel(msgUid: msg.msgUid!),
                                   const SizedBox(width: 6),
-                                ],
+                                ] else if (album != null && msg.msgUid != null)
+                                  // its tiles show the share: only why it waits
+                                  SendProgressLabel(
+                                    msgUid: msg.msgUid!,
+                                    album: [
+                                      for (final m in album!.present) ?m.msgUid,
+                                    ],
+                                  ),
                                 SendPill(
                                   mode: _pmFrom(appState.sendMode),
-                                  waiting: waitsAccept,
+                                  waiting: waitsThem,
+                                  waitingLabel: helloParked
+                                      ? l10n.chatSendsWhenAccepted
+                                      : null,
                                 ),
                               ],
                             ),
@@ -11242,7 +11983,7 @@ class _Bubble extends StatelessWidget {
                 // the pill folds as the stamp grows, as under a bubble
                 if (isOut)
                   GrowSwap(
-                    child: !pending
+                    child: !pending || waitsAccept
                         ? const SizedBox.shrink(key: ValueKey('no-pill'))
                         : Padding(
                             key: const ValueKey('pill'),
@@ -11250,10 +11991,7 @@ class _Bubble extends StatelessWidget {
                               top: 4,
                               end: 4,
                             ),
-                            child: SendPill(
-                              mode: _pmFrom(appState.sendMode),
-                              waiting: waitsAccept,
-                            ),
+                            child: SendPill(mode: _pmFrom(appState.sendMode)),
                           ),
                   ),
               ],
@@ -11309,7 +12047,7 @@ class _Bubble extends StatelessWidget {
       ),
       child: !reacted
           ? const SizedBox.shrink(key: ValueKey('no-chips'))
-          : Wrap(
+          : ReactionChipWrap(
               key: const ValueKey('chips'),
               spacing: 3,
               children: _buildReactionChips(msg),
@@ -11359,7 +12097,13 @@ const kCaptionCorner = 10.0;
 class _ReplyQuoteBar extends StatelessWidget {
   final _Msg target;
   final VoidCallback onCancel;
-  const _ReplyQuoteBar({required this.target, required this.onCancel});
+  // its words as they may show: no spoiler's
+  final String? shown;
+  const _ReplyQuoteBar({
+    required this.target,
+    required this.onCancel,
+    this.shown,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -11408,7 +12152,7 @@ class _ReplyQuoteBar extends StatelessWidget {
                   )
                 else
                   Text(
-                    target.text,
+                    shown ?? target.text,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: HaloType.sans(
@@ -11436,7 +12180,9 @@ class _ReplyQuoteBar extends StatelessWidget {
 }
 
 class _EmptyConversation extends StatelessWidget {
-  const _EmptyConversation({super.key});
+  const _EmptyConversation({super.key, this.coming = false});
+  // their first words are on the way, after an accept
+  final bool coming;
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -11483,7 +12229,7 @@ class _EmptyConversation extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                l10n.chatSayHi,
+                coming ? l10n.chatTheirWordsComing : l10n.chatSayHi,
                 textAlign: TextAlign.center,
                 style: HaloType.serif(
                   size: 24,
@@ -11519,18 +12265,27 @@ class _Composer extends StatelessWidget {
   // held send: the same words, posted without sound on their side
   final VoidCallback? onSendSilent;
   final bool ghost;
-  final VoidCallback onToggleGhost;
   final bool secure;
   final VoidCallback onToggleSecure;
   final VoidCallback onPickBurn;
   final int burnSeconds;
+  // photos and videos: the send sheet on its gallery
   final VoidCallback onAttach;
+  // the send sheet on its files
+  final VoidCallback onFile;
+  // null: not offered
+  final VoidCallback? onIntroduce;
+  // still a request: the tile says to accept them first
+  final bool introduceWaits;
   final VoidCallback onStickers;
   final VoidCallback onCamera;
   final bool disguise;
   // on for good in this chat: the anonymous dev chat
   final bool disguiseLocked;
   final void Function(VoiceTake take) onVoice;
+  // the recorder runs or stopped, and its tick: the recording indicator
+  final void Function(bool on)? onRecording;
+  final VoidCallback? onRecordingTick;
   // photos, files, the camera and voice notes: off in a request to a
   // stranger until they accept
   final bool media;
@@ -11547,17 +12302,21 @@ class _Composer extends StatelessWidget {
     required this.onSend,
     this.onSendSilent,
     required this.ghost,
-    required this.onToggleGhost,
     required this.secure,
     required this.onToggleSecure,
     required this.onPickBurn,
     required this.burnSeconds,
     required this.onAttach,
+    required this.onFile,
+    this.onIntroduce,
+    this.introduceWaits = false,
     required this.onStickers,
     required this.onCamera,
     required this.disguise,
     this.disguiseLocked = false,
     required this.onVoice,
+    this.onRecording,
+    this.onRecordingTick,
     this.voice = true,
   });
 
@@ -11566,11 +12325,38 @@ class _Composer extends StatelessWidget {
     // a phone whose identity has moved has no engine running: a message
     // typed here would sit in the outbox for good. nowhere to type it.
     if (appState.movedAway) return const MovedStrip();
-    // a linked computer not confirmed as linked yet sends nothing
-    return LinkHeldSwap(child: Builder(builder: _composer));
+    // a linked computer not confirmed as linked yet types as ever: what is
+    // sent waits in the outbox until it is
+    return Builder(builder: _composer);
   }
 
-  Widget _composer(BuildContext context) {
+  Widget _composer(BuildContext context) => PlusBar(child: _bar(context));
+
+  // what the + sheet holds in a chat with one person
+  List<PlusTile> _tiles() {
+    final kinds = plusKinds(
+      group: false,
+      desktop: onDesktop,
+      media: media,
+      introduce: onIntroduce != null,
+    );
+    return [
+      for (final k in kinds)
+        switch (k) {
+          PlusKind.photos => PlusTile(k, onAttach),
+          PlusKind.file => PlusTile(k, onFile),
+          PlusKind.introduce => PlusTile(
+            k,
+            onIntroduce ?? () {},
+            waits: introduceWaits,
+            waitsLine: l10n.chatAcceptThemFirst,
+          ),
+          PlusKind.poll => PlusTile(k, () {}),
+        },
+    ];
+  }
+
+  Widget _bar(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: onDesktop
@@ -11650,74 +12436,58 @@ class _Composer extends StatelessWidget {
           ),
           Row(
             children: [
-              PressScale(
-                label: ghost
-                    ? '${l10n.chatTimedMessages}, ${burnShort(burnSeconds)}'
-                    : l10n.chatTimedMessages,
-                onTap: onToggleGhost,
-                onLongPress: onPickBurn,
-                scale: 0.88,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: ghost ? HaloColors.amber : HaloColors.surface3,
-                    boxShadow: ghost
-                        ? [
-                            BoxShadow(
-                              color: HaloColors.amber.withValues(alpha: 0.45),
-                              blurRadius: 12,
-                              spreadRadius: 1,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(
-                    Icons.local_fire_department_outlined,
-                    size: 18,
-                    color: ghost ? HaloColors.onAmber : HaloColors.text2,
-                  ),
-                ),
+              // the + takes the flame's circle: a tap opens its sheet, a
+              // hold the timer
+              ComposerPlus(
+                timerOn: ghost,
+                secs: burnSeconds,
+                onTimer: onPickBurn,
+                tiles: _tiles,
               ),
-              // how long, beside the flame while it is on
+              // how long, beside the + while a timer is on
               FlameTime(on: ghost, secs: burnSeconds),
               // the shield toggle stays hidden until it is verified end to
               // end. the flag, the wire and the viewer are all in place.
               const SizedBox(width: 1),
-              // the camera that keeps its photos inside kryfo. each icon
-              // sits in a finger-sized box, so a tap between them lands
-              if (!onDesktop && media)
-                PressScale(
-                  label: l10n.chatOpenTheCamera,
-                  onTap: onCamera,
-                  scale: 0.86,
-                  child: SizedBox(
-                    width: 38,
-                    height: 40,
-                    child: Icon(
-                      Icons.photo_camera_outlined,
-                      size: 22,
-                      color: HaloColors.text2,
-                    ),
-                  ),
-                ),
+              // the camera that keeps its photos inside kryfo, in a
+              // finger-sized box. a computer has none: its file button
+              // sits here. either folds away while typing
               if (media)
-                PressScale(
-                  label: l10n.chatAttachAPhoto,
-                  onTap: onAttach,
-                  scale: 0.86,
-                  child: SizedBox(
-                    width: 38,
-                    height: 40,
-                    child: Icon(
-                      Icons.add_photo_alternate_outlined,
-                      size: 22,
-                      color: HaloColors.text2,
-                    ),
-                  ),
+                FoldWhileTyping(
+                  controller: controller,
+                  child: onDesktop
+                      ? PressScale(
+                          label: l10n.plusSendFile,
+                          onTap: onFile,
+                          scale: 0.86,
+                          child: SizedBox(
+                            width: 38,
+                            height: 40,
+                            child: Center(
+                              child: HandIcon(
+                                Hand.file,
+                                size: 22,
+                                color: HaloColors.text2,
+                              ),
+                            ),
+                          ),
+                        )
+                      : PressScale(
+                          label: l10n.chatOpenTheCamera,
+                          onTap: onCamera,
+                          scale: 0.86,
+                          child: SizedBox(
+                            width: 38,
+                            height: 40,
+                            child: Center(
+                              child: HandIcon(
+                                Hand.camera,
+                                size: 22,
+                                color: HaloColors.text2,
+                              ),
+                            ),
+                          ),
+                        ),
                 )
               else
                 const SizedBox(width: 8),
@@ -11730,50 +12500,54 @@ class _Composer extends StatelessWidget {
                     onSend: onSend,
                     child: ShiftTapGuard(
                       controller: controller,
-                      child: TextField(
+                      child: PacedEditScroll(
                         controller: controller,
-                        enableIMEPersonalizedLearning: false,
-                        focusNode: focusNode,
-                        textDirection: dir,
-                        inputFormatters: const [UnmarkedInput()],
-                        cursorColor: HaloColors.amber,
-                        style: HaloType.sans(
-                          size: 14,
-                        ).copyWith(locale: hanLocaleOf(controller.text)),
-                        minLines: 1,
-                        maxLines: 4,
-                        decoration: InputDecoration(
-                          hint: ComposerHint(l10n.chatMessage),
-                          // stickers sit inside the field: no width taken from the row
-                          suffixIcon: StickerButton(onTap: onStickers),
-                          suffixIconConstraints: const BoxConstraints(
-                            minWidth: 40,
-                            minHeight: 36,
-                          ),
-                          isDense: true,
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: onDesktop ? 16 : 14,
-                            vertical: onDesktop ? 13 : 10,
-                          ),
-                          filled: true,
-                          fillColor: HaloColors.surface2,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
-                            borderSide: BorderSide.none,
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
-                            borderSide: BorderSide.none,
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
-                            borderSide: BorderSide(
-                              color: HaloColors.amber,
-                              width: 0.5,
+                        builder: (scroll) => TextField(
+                          scrollController: scroll,
+                          controller: controller,
+                          enableIMEPersonalizedLearning: false,
+                          focusNode: focusNode,
+                          textDirection: dir,
+                          inputFormatters: const [UnmarkedInput()],
+                          cursorColor: HaloColors.amber,
+                          style: HaloType.sans(
+                            size: 14,
+                          ).copyWith(locale: hanLocaleOf(controller.text)),
+                          minLines: 1,
+                          maxLines: 4,
+                          decoration: InputDecoration(
+                            hint: ComposerHint(l10n.chatMessage),
+                            // stickers sit inside the field: no width taken from the row
+                            suffixIcon: StickerButton(onTap: onStickers),
+                            suffixIconConstraints: const BoxConstraints(
+                              minWidth: 40,
+                              minHeight: 36,
+                            ),
+                            isDense: true,
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: onDesktop ? 16 : 14,
+                              vertical: onDesktop ? 13 : 10,
+                            ),
+                            filled: true,
+                            fillColor: HaloColors.surface2,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none,
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide(
+                                color: HaloColors.amber,
+                                width: 0.5,
+                              ),
                             ),
                           ),
+                          onSubmitted: (_) => onSend(),
                         ),
-                        onSubmitted: (_) => onSend(),
                       ),
                     ),
                   ),
@@ -11795,6 +12569,8 @@ class _Composer extends StatelessWidget {
                             disguise: disguise,
                             disguiseLocked: disguiseLocked,
                             onSend: onVoice,
+                            onRecording: onRecording,
+                            onRecordingTick: onRecordingTick,
                           ),
                         )
                       : KeyedSubtree(
@@ -11836,8 +12612,8 @@ class _Composer extends StatelessWidget {
                                         : null,
                                   ),
                                   alignment: Alignment.center,
-                                  child: Icon(
-                                    Icons.arrow_upward,
+                                  child: HandIcon(
+                                    Hand.send,
                                     size: 18,
                                     color: canSend
                                         ? HaloColors.onAmber

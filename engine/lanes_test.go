@@ -680,10 +680,13 @@ func TestRelayOptionsByLane(t *testing.T) {
 	}
 	for _, m := range []string{modeBalanced, modeFast} {
 		transportMode.Store(m)
-		if o := relayOptionsFor(laneEveryday, own); o.PingInterval != 0 || o.PongTimeout != 0 {
-			t.Errorf("%s everyday to ours, direct: %+v", m, o)
+		// the first contacts go straight on fast, as the everyday sends do
+		for _, lane := range []string{laneEveryday, laneFirstContact, laneHello} {
+			if o := relayOptionsFor(lane, own); o.PingInterval != 0 || o.PongTimeout != 0 {
+				t.Errorf("%s %s to ours, direct: %+v", m, laneKind(lane), o)
+			}
 		}
-		for _, lane := range []string{laneFirstContact, laneHello, roomLane("ab"), pairLane("cd"), laneHidden + ":x"} {
+		for _, lane := range []string{roomLane("ab"), pairLane("cd"), laneHidden + ":x"} {
 			if o := relayOptionsFor(lane, own); !isTor(o) {
 				t.Errorf("%s %s to ours goes through tor and got %+v", m, laneKind(lane), o)
 			}
@@ -721,8 +724,7 @@ func TestShortPongWaitClosesTheSocket(t *testing.T) {
 }
 
 // balanced and fast skip tor: one client for every lane, as before, and
-// nothing but a burner room's addresses and the first-contact address goes
-// near the socks port
+// nothing but a burner room's addresses goes near the socks port
 func TestDirectModesUnchanged(t *testing.T) {
 	for _, m := range []string{modeBalanced, modeFast} {
 		t.Run(m, func(t *testing.T) {
@@ -756,14 +758,14 @@ func TestDirectModesUnchanged(t *testing.T) {
 				}
 				return n == l.sockets()
 			})
-			// only the room's two addresses and the first-contact address
-			// go through tor (laneKeepsTor)
-			want := 1
+			// only the room's two addresses go through tor (laneKeepsTor):
+			// the first-contact address goes straight as the messages do
+			want := 0
 			for _, r := range l.rooms {
 				want += len(r)
 			}
 			if n := socks.count(); n != want {
-				t.Fatalf("%d streams went through socks in %s mode, want the room's and the first-contact address's %d", n, m, want)
+				t.Fatalf("%d streams went through socks in %s mode, want the room's %d", n, m, want)
 			}
 		})
 	}

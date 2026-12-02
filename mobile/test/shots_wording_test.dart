@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// the screenshot blocking lines say what android's secure flag cannot stop,
-// in every language, and never promise more
+// the screenshot blocking lines say what they block, in every language, and
+// never promise more. what they can't stop lives in the threat model
 import 'dart:convert';
 import 'dart:io';
 
@@ -51,14 +51,16 @@ const _langs = [
 ];
 
 void main() {
-  test('the english lines name what blocking cannot stop', () {
-    const limit =
-        'It can’t stop apps allowed to read the screen, or a phone or app '
-        'changed to get around it.';
-    expect(l10n.chatShotsBothPhones, endsWith(limit));
-    expect(l10n.chatShotsBlocksBoth, endsWith(limit));
-    expect(l10n.roomShotsBlocked, endsWith(limit));
-    expect(l10n.groupShotsBlocksAll, endsWith(limit));
+  test('the english lines say what blocking does, nothing more', () {
+    for (final v in [
+      l10n.chatShotsBothPhones,
+      l10n.chatShotsBlocksBoth,
+      l10n.roomShotsBlocked,
+      l10n.groupShotsBlocksAll,
+    ]) {
+      expect(v, endsWith('copying, forwarding or saving each other’s messages.'));
+      expect(v, isNot(contains('can’t stop')));
+    }
     expect(
       l10n.chatTheNextPhotoYou,
       'The next photo you send opens protected · Kryfo blocks screenshots of '
@@ -66,19 +68,21 @@ void main() {
     );
   });
 
-  test('every language carries the same limit on each explaining line', () {
-    for (final lang in _langs) {
+  test('every language keeps each explaining line to one sentence', () {
+    final all = [
+      for (final f in Directory('lib/l10n').listSync())
+        if (RegExp(r'app_(\w+)\.arb$').firstMatch(f.path) case final m?)
+          m.group(1)!,
+    ];
+    expect(all, hasLength(23));
+    for (final lang in all) {
       final m = _arb(lang);
-      // the limit is the line's last sentence and the same in each
-      String tail(String k) {
+      for (final k in _explains) {
         final v = (m[k] as String).trim();
-        final cut = v.lastIndexOf(RegExp(r'[.。] ?'), v.length - 2);
-        return v.substring(cut + 1).trim();
+        final ends = RegExp('[.።।။۔。]').allMatches(v).length;
+        expect(ends, 1, reason: '$lang $k');
+        expect(v, matches(RegExp(r'[.።।။۔。]$')), reason: '$lang $k');
       }
-
-      final tails = {for (final k in _explains) tail(k)};
-      expect(tails, hasLength(1), reason: lang);
-      expect(tails.single.length, greaterThan(20), reason: lang);
     }
   });
 

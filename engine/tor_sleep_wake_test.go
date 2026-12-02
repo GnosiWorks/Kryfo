@@ -139,7 +139,13 @@ func TestSleepWakeThenModeSwitch(t *testing.T) {
 		// answers tor here (nos.lol and nostr.mom refuse it) sits in its
 		// one-dial-at-a-time backoff and proves nothing about the wake
 		var want []string
-		for _, u := range strings.Split(testRelays, ",") {
+		urls := strings.Split(testRelays, ",")
+		for _, u := range urls {
+			// a store's clearnet name stands by while its onion carries
+			// (onionWay, 0.6.3): it is not dialled at a wake, by design
+			if clearnetStandsBy(urls, u) {
+				continue
+			}
 			if isOwnRelay(u) || !relayConnectedAt(u).IsZero() {
 				want = append(want, u)
 			}
@@ -200,4 +206,21 @@ func TestSleepWakeThenModeSwitch(t *testing.T) {
 				round, took.Round(time.Millisecond), status(), lastReconnectOutcome())
 		}
 	}
+}
+
+// u is the clearnet name of a store that the list also reaches by an onion
+func clearnetStandsBy(urls []string, u string) bool {
+	if isOnion(u) {
+		return false
+	}
+	st := storeOf(urls, u)
+	if st == "" {
+		return false
+	}
+	for _, e := range storeEntries(urls, st) {
+		if isOnion(e) {
+			return true
+		}
+	}
+	return false
 }

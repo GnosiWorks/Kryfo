@@ -66,6 +66,8 @@ mixin _BlockRows {
         }
       }
       await _dropFilesComingFrom(t, haloId);
+      // their request count outlives the row: only an accept resets it
+      final asked = await askedCountOf(t, haloId);
       for (final (table, col) in const [
         ('reactions', 'reactor'),
         ('poll_votes', 'voter'),
@@ -104,6 +106,9 @@ mixin _BlockRows {
       ]) {
         await t.delete(table, where: '$col = ?', whereArgs: [haloId]);
       }
+      await keepAskedCount(t, haloId, recv: asked.recv, at: asked.at);
+      // and the marks a clear for both left between us
+      await clearFloorsDrop(t, haloId);
       // a frame of theirs waiting to go on to my devices (own sync), where
       // the device tables are
       if ((await t.rawQuery(
@@ -272,7 +277,12 @@ mixin _BlockRows {
         whereArgs: [haloId],
         limit: 1,
       );
-      if (own.isEmpty) {
+      // a row that counts a request stays as it was: their key is blocked
+      // for both sides, and a row changed here would tell what the other
+      // side did
+      if (own.isEmpty &&
+          await _keptCount(t, haloId, 'req_recv') == 0 &&
+          await _keptCount(t, haloId, 'req_sent') == 0) {
         await t.delete(
           'contacts',
           where: 'halo_id = ? AND accepted = ?',

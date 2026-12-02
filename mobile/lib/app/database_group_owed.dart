@@ -601,9 +601,49 @@ mixin _GroupOwedRows implements GroupOwedStore {
     });
   }
 
+  /// [id] is on the relay for one who has not added me back: next tried at
+  /// [at], or when they do
+  Future<void> parkGroupCtl(int id, int at) async {
+    final db = await open();
+    await db.update(
+      'group_ctl_out',
+      {'next_at': at},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
   Future<void> dropGroupCtl(int id) async {
     final db = await open();
     await db.delete('group_ctl_out', where: 'id = ?', whereArgs: [id]);
+  }
+
+  /// the members of [groupId] still to get its create: the group is not
+  /// there for them yet, and a frame that reaches them first is dropped
+  Future<List<String>> groupCreateOwed(String groupId) async {
+    final db = await open();
+    final out = <String>{};
+    // only rows that may be a create are read, then each is checked
+    for (final r in await db.query(
+      'group_ctl_out',
+      columns: ['member', 'ctl'],
+      where: 'group_id = ? AND ctl LIKE ?',
+      whereArgs: [groupId, '%"t":"create"%'],
+    )) {
+      final c = r['ctl'];
+      if (groupUnsendOf(c) != null ||
+          groupFrameOf(c) != null ||
+          groupWrappedOf(c) != null) {
+        continue;
+      }
+      try {
+        final gc = GroupControl.fromWire(AppState._jsonOf(c));
+        if (gc?.type == 'create') out.add(r['member'] as String);
+      } catch (_) {
+        // a row that does not read is no create
+      }
+    }
+    return out.toList()..sort();
   }
 
   /// the members still to get a control of [groupId]

@@ -23,6 +23,7 @@ const kHantHk = Locale.fromSubtags(
   countryCode: 'HK',
 );
 const kJapanese = Locale('ja');
+const kKorean = Locale('ko');
 
 // one of the phone's chinese languages, as the glyphs it wants
 Locale _chineseOf(Locale l) {
@@ -35,10 +36,13 @@ Locale _chineseOf(Locale l) {
 }
 
 /// the locale han text is drawn in: null leaves it to the ui's own locale.
-/// a japanese or korean ui already says which glyphs it wants
+/// a japanese or korean ui says which glyphs it wants, whatever the phone's
+/// first language is
 Locale? cjkTextLocale({String? app, List<Locale>? system}) {
   final lang = app ?? currentLanguage;
   final phone = system ?? _phoneLocales;
+  if (lang == 'ja') return kJapanese;
+  if (lang == 'ko') return kKorean;
   if (lang == 'zh') return kHans;
   if (lang == 'zh_Hant') {
     for (final l in phone) {

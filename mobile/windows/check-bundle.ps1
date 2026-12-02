@@ -19,7 +19,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $Bundle 'kryfo.exe'))) {
   exit 1
 }
 $need = @('kryfo.exe', 'flutter_windows.dll', 'halo.dll', 'kryfo_signal.dll', 'sqlcipher.dll',
-  'data\app.so', 'data\icudtl.dat', 'data\flutter_assets', 'tor\tor.exe', 'tor\openssl.cnf',
+  'data\app.so', 'data\icudtl.dat', 'data\flutter_assets', 'data\message.wav', 'tor\tor.exe', 'tor\openssl.cnf',
   'tor\licenses\tor.txt', 'tor\licenses\openssl.txt', 'tor\licenses\libevent.txt', 'tor\licenses\zlib.txt')
 foreach ($n in $need) {
   if (-not (Test-Path -LiteralPath (Join-Path $Bundle $n))) { No "$n missing" }

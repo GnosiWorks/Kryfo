@@ -63,8 +63,45 @@ String? inviteFromRegistryJson(
   }
 }
 
-// the invite, or a toast line prefixed 'error: '. fetch is passed in so
-// tests can hand in a canned answer.
+/// what one exact registry read gave: an invite, or why there is none.
+/// typed, so no caller reads it off the words of an error line
+enum HandleRead { invite, nobody, busy, unreached, notHandle }
+
+/// one exact read of [handle]: the invite, or why there is none. fetch is
+/// passed in so tests can hand in a canned answer
+Future<({HandleRead read, String? invite})> readHandle(
+  String handle,
+  Future<String> Function(String url) fetch, {
+  String Function(String pub)? idOf,
+  String? Function(String invite)? v4FaceOf,
+}) async {
+  final h = handle.toLowerCase();
+  if (!_handleRe.hasMatch(h)) return (read: HandleRead.notHandle, invite: null);
+  final String body;
+  try {
+    body = await fetch('$kHandleRegistry/.well-known/kryfo.json?name=$h');
+  } catch (_) {
+    return (read: HandleRead.unreached, invite: null);
+  }
+  if (body.startsWith('error:')) {
+    // the engine's own line, never the registry's words
+    final status = _statusRe.firstMatch(body)?.group(1);
+    final read = status == '404'
+        ? HandleRead.nobody
+        : status == '429'
+        ? HandleRead.busy
+        : HandleRead.unreached;
+    return (read: read, invite: null);
+  }
+  final inv = inviteFromRegistryJson(body, h, idOf: idOf, v4FaceOf: v4FaceOf);
+  return inv == null
+      ? (read: HandleRead.nobody, invite: null)
+      : (read: HandleRead.invite, invite: inv);
+}
+
+final _statusRe = RegExp(r'\bstatus (\d{3})\b');
+
+// the invite, or a toast line prefixed 'error: '
 Future<String> resolveHandle(
   String handle,
   Future<String> Function(String url) fetch, {
@@ -72,21 +109,12 @@ Future<String> resolveHandle(
   String? Function(String invite)? v4FaceOf,
 }) async {
   final h = handle.toLowerCase();
-  if (!_handleRe.hasMatch(h)) return 'error: that is not a handle';
-  final String body;
-  try {
-    body = await fetch('$kHandleRegistry/.well-known/kryfo.json?name=$h');
-  } catch (_) {
-    return "error: couldn't reach the registry";
-  }
-  if (body.startsWith('error:')) {
-    return body.contains('status 404')
-        ? 'error: nobody has claimed @$h'
-        : body.contains('status 429')
-        ? 'error: the registry is busy'
-        : "error: couldn't reach the registry";
-  }
-  final inv = inviteFromRegistryJson(body, h, idOf: idOf, v4FaceOf: v4FaceOf);
-  if (inv == null) return 'error: nobody has claimed @$h';
-  return inv;
+  final r = await readHandle(h, fetch, idOf: idOf, v4FaceOf: v4FaceOf);
+  return switch (r.read) {
+    HandleRead.invite => r.invite!,
+    HandleRead.notHandle => 'error: that is not a handle',
+    HandleRead.nobody => 'error: nobody has claimed @$h',
+    HandleRead.busy => 'error: the registry is busy',
+    HandleRead.unreached => "error: couldn't reach the registry",
+  };
 }

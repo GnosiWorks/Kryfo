@@ -189,6 +189,8 @@ extension AppStateGroupLanes on AppState {
   Future<void> _owedDueFor(String member) async {
     var due = 0;
     var ctl = 0;
+    // their phone may hold an older list: the next admin text carries it
+    _rosterRode.clear();
     for (final d in [live, ?_openVault]) {
       try {
         ctl += await d.groupCtlDueNow(member);
@@ -285,6 +287,18 @@ extension AppStateGroupLanes on AppState {
         final gc = un != null || fr != null || wr != null
             ? null
             : GroupControl.fromWire(AppState._jsonOf(r['ctl']));
+        // a photo's slice waits with no bytes: they are read as it goes,
+        // and one a newer photo or a take-back replaced goes nowhere
+        final GroupControl? sends;
+        if (gc != null && gc.type == kGroupPhotoCtl) {
+          sends = await _groupPhotoFilled(d, groupId, gc);
+          if (sends == null) {
+            await d.dropGroupCtl(id);
+            continue;
+          }
+        } else {
+          sends = gc;
+        }
         // no longer theirs to get: the next one goes. a take-back is kept
         // only where it can still go: members who left, were taken out, or
         // saw us leave or be taken out may hold the message yet, and act
@@ -297,6 +311,7 @@ extension AppStateGroupLanes on AppState {
             gc != null && await _ctlStillOwed(d, groupId, member, gc);
         if (!owed) {
           await d.dropGroupCtl(id);
+          _createLeft(gc);
           continue;
         }
         if ((r['tries'] as int? ?? 0) >= kGroupOwedTries) {
@@ -311,6 +326,7 @@ extension AppStateGroupLanes on AppState {
               gc?.type == 'end' && await d.groupExists(groupId);
           if (un == null && !kept) {
             await d.dropGroupCtl(id);
+            _createLeft(gc);
             continue;
           }
           if (!force) return false;
@@ -321,6 +337,15 @@ extension AppStateGroupLanes on AppState {
           await whenMediaFree(un);
           if (haloWiping || everydayHeld) return false;
           continue;
+        }
+        // one who has not added me back and was tried already waits for
+        // the lane's own schedule, or their add: a send of mine forcing it
+        // sends the same copy again for every text (200 copies to 29)
+        if (force &&
+            (r['tries'] as int? ?? 0) > 0 &&
+            (r['next_at'] as int? ?? 0) > now &&
+            !await d.isBackPaired(member)) {
+          return false;
         }
         // only a pass on the lane's own schedule costs a try. one a send
         // forces is free, or a busy group would spend them in hours.
@@ -334,7 +359,7 @@ extension AppStateGroupLanes on AppState {
             await wrapMessage(
               '',
               groupId: groupId,
-              groupControl: gc,
+              groupControl: sends,
               unsend: un,
               edit: edit == null
                   ? null
@@ -346,7 +371,21 @@ extension AppStateGroupLanes on AppState {
               // when it was queued
               writtenAt: (r['since'] as num?)?.toInt(),
             );
-        if (!await _sendGroupEnvelope(groupId, member, wrapped)) {
+        var parked = false;
+        if (!await _sendGroupEnvelope(
+          groupId,
+          member,
+          wrapped,
+          parked: () => parked = true,
+        )) {
+          // on the relay for them already: a create waits for their add,
+          // anything else its next try
+          if (parked) {
+            if (force) await d.triedGroupCtl(id, now);
+            if (gc?.type == 'create') {
+              await d.parkGroupCtl(id, now + kGroupCtlParked.inMilliseconds);
+            }
+          }
           final what =
               gc?.type ??
               (un != null
@@ -359,6 +398,7 @@ extension AppStateGroupLanes on AppState {
         }
         await d.dropGroupCtl(id);
         sent = true;
+        _createLeft(gc);
       }
     } catch (e) {
       dlog('group ctl: ${e.runtimeType}');
@@ -373,6 +413,14 @@ extension AppStateGroupLanes on AppState {
       }
     }
     return true;
+  }
+
+  // a create gone from a lane, sent or not: the members my phone tells my
+  // devices still wait for one change, and they may send them again
+  void _createLeft(GroupControl? gc) {
+    if (gc?.type == 'create' && linkedDevicesOn && !linkedRole) {
+      _ownPassSoon();
+    }
   }
 
   Future<bool> _frameStillOwed(
@@ -437,14 +485,15 @@ extension AppStateGroupLanes on AppState {
     HaloDb d,
     String groupId,
     List<String> to,
-    String wrapped,
-  ) async {
+    String wrapped, {
+    Map<String, _DeviceSend>? via,
+  }) async {
     final waiting = await d.groupCtlWaiting(groupId);
     Future<bool> one(String m) async {
       if (waiting.contains(m) && !await _ctlLane(d, groupId, m, force: true)) {
         return false;
       }
-      return _sendGroupEnvelope(groupId, m, wrapped, message: true);
+      return _sendGroupEnvelope(groupId, m, wrapped, message: true, via: via);
     }
 
     final ok = await Future.wait([for (final m in to) one(m)]);

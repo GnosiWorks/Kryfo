@@ -26,6 +26,7 @@ import 'package:kryfo/devices/device_send.dart';
 import 'package:kryfo/devices/device_state.dart';
 import 'package:kryfo/devices/device_store.dart' show deviceTables;
 import 'package:kryfo/devices/own_sync.dart';
+import 'package:kryfo/devices/own_unlink.dart' show kGoneItself;
 import 'package:kryfo/file_drop.dart';
 import 'package:kryfo/jpeg_strip.dart' show jpegHasExif;
 import 'package:kryfo/l10n/l10n.dart';
@@ -42,6 +43,9 @@ import 'package:kryfo/main.dart'
         ownNotesGoForTest,
         ownSyncForTest,
         notesApp,
+        notesSynced,
+        ownGoneHereForTest,
+        ownRemovedHereForTest,
         searchTables,
         session,
         useDatabasesForTest,
@@ -183,8 +187,10 @@ class _Mine extends OwnSync {
     int ident,
     String kind,
     OwnChat? chat,
-    Map<String, Object?> a,
-  ) async {
+    Map<String, Object?> a, {
+    OwnPeer? only,
+    OwnPeer? except,
+  }) async {
     ops.add((kind, chat == null ? null : ownChatName(chat), a));
     return true;
   }
@@ -571,8 +577,9 @@ void main() {
           {'q': 'n-1'},
           {'b': 30},
           {'g': 'g1'},
+          // an edit names a note here: one of none is not taken
           {
-            'ed': {'u': 'n-1', 'm': 'x'},
+            'ed': {'u': 'n-none', 'm': 'x'},
           },
           {
             'pl': {'q': 'x'},
@@ -668,6 +675,89 @@ void main() {
       expect(isSealedHead(_raw(path)), isTrue);
       expect(eng.gots, [('ab' * 16, _tok4)]);
       expect(await fetchOf(s, 'n-f'), isNull);
+    }, skip: skip);
+  });
+
+  group('my phone and its linked computer', () {
+    // what one side sends, filed by the other: the row it made is taken
+    // away first, as the other side never had it
+    Future<Map<String, Object?>> across(String frame, String uid) async {
+      await s.delete('messages', where: 'msg_uid = ?', whereArgs: [uid]);
+      expect(await copy(frame), isTrue);
+      return (await notes()).singleWhere((r) => r['msg_uid'] == uid);
+    }
+
+    test('a file kept in the computer\'s note to self reaches the phone, '
+        'and is filed there with its bytes', () async {
+      linkedRoleForTest = true;
+      mine.to = [(id: 1, key: 'k1', reg: 1)];
+      expect(await notesShared(), isTrue);
+      final src = await made('from-pc.txt', 3000);
+      final item = (await readyNoteFile(src, 'from-pc.txt')).item!;
+      await keepNoteItem(item, caption: 'from my desk');
+      await ownNotesGoForTest();
+      final c = mine.copies.single;
+      expect(c.chat, 'p:_notes_self_');
+      expect(_body(c.frame)['fn'], 'from-pc.txt');
+      // on the phone
+      linkedRoleForTest = false;
+      final r = await across(c.frame, item.uid);
+      expect(r['direction'], 'in');
+      expect(r['plaintext'], 'from my desk');
+      expect(r['file_name'], 'from-pc.txt');
+      expect(File(r['file_path'] as String).readAsBytesSync(), hasLength(3000));
+    }, skip: skip);
+
+    test('a file kept in the phone\'s note to self reaches the computer, '
+        'and is filed there with its bytes', () async {
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      final src = await made('from-phone.txt', 2500);
+      final item = (await readyNoteFile(src, 'from-phone.txt')).item!;
+      await keepNoteItem(item);
+      await ownNotesGoForTest();
+      final c = mine.copies.single;
+      // on the computer
+      linkedRoleForTest = true;
+      final r = await across(c.frame, item.uid);
+      expect(r['file_name'], 'from-phone.txt');
+      expect(File(r['file_path'] as String).readAsBytesSync(), hasLength(2500));
+    }, skip: skip);
+
+    test('a computer the phone removed gets no more notes, and the notes say '
+        'they stay here', () async {
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      await keepNoteWords('before');
+      await ownNotesGoForTest();
+      expect(mine.copies, hasLength(1));
+      expect(notesSynced.value, isTrue);
+      // removed: my list names no other device now
+      mine.to = [];
+      expect(await notesShared(), isFalse);
+      expect(notesSynced.value, isFalse);
+      await keepNoteWords('after');
+      await ownNotesGoForTest();
+      expect(mine.copies, hasLength(1));
+      expect(await owed(), isEmpty);
+    }, skip: skip);
+
+    test('the last computer gone without the devices page: the notes say '
+        'they stay here at once', () async {
+      Future<void> settle() =>
+          Future<void>.delayed(const Duration(milliseconds: 50));
+      // it unlinked itself, or went unused: the phone's removal finished
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      expect(await notesShared(), isTrue);
+      mine.to = [];
+      ownRemovedHereForTest(['u4'], kGoneItself);
+      await settle();
+      expect(notesSynced.value, isFalse);
+      // on a linked device: removed on another one
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      expect(await notesShared(), isTrue);
+      mine.to = [];
+      await ownGoneHereForTest(0, [(id: 4, key: 'k4', reg: 1)]);
+      await settle();
+      expect(notesSynced.value, isFalse);
     }, skip: skip);
   });
 
@@ -860,6 +950,91 @@ void main() {
       ownNoteForTest('lit', kOwnNotes, {'b': {}});
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(mine.ops, isEmpty);
+    }, skip: skip);
+  });
+
+  group('edits', () {
+    Future<String> editFrame(String uid, String text, int at) => wrapMessage(
+      '',
+      msgUid: 'e-$at',
+      writtenAt: at,
+      edit: EditFrame(targetUid: uid, newText: text),
+    );
+
+    test('a note edited here reaches my devices as an own copy; a computer '
+        'the phone removed gets none', () async {
+      mine.to = [(id: 4, key: 'k4', reg: 1)];
+      await keepNoteWords('first words');
+      await ownNotesGoForTest();
+      expect(mine.copies, hasLength(1));
+      final uid = (await notes()).single['msg_uid'] as String;
+      await editNote(uid, 'second words');
+      expect((await notes()).single['plaintext'], 'second words');
+      expect((await notes()).single['edited'], 1);
+      expect(mine.copies, hasLength(2));
+      final c = mine.copies.last;
+      expect(c.chat, 'p:_notes_self_');
+      expect(c.only, isNull);
+      expect(_body(c.frame)['ed'], {'u': uid, 'm': 'second words'});
+      // its waiting copy is the note's, so a delete drops it with the note
+      expect(
+        ownNoteUidOf(
+          _f({
+            'oc': {'c': 'p:_notes_self_', 'f': c.frame},
+          }),
+        ),
+        uid,
+      );
+      // removed: my list names no other device now
+      mine.to = [];
+      await editNote(uid, 'third words');
+      expect((await notes()).single['plaintext'], 'third words');
+      expect(mine.copies, hasLength(2));
+    }, skip: skip);
+
+    test('an edit from a device of mine changes the note here; an older one '
+        'stays out', () async {
+      expect(await copy(_f({'u': 'n-1', 'm': 'hello'})), isTrue);
+      expect(await copy(await editFrame('n-1', 'hello there', 2000)), isTrue);
+      expect((await notes()).single['plaintext'], 'hello there');
+      expect((await notes()).single['edited'], 1);
+      expect(await copy(await editFrame('n-1', 'old words', 1000)), isFalse);
+      expect((await notes()).single['plaintext'], 'hello there');
+      // edited here after: a device's edit made before it stays out
+      await editNote('n-1', 'mine, later');
+      final before = DateTime.now().millisecondsSinceEpoch - 60000;
+      expect(await copy(await editFrame('n-1', 'theirs', before)), isFalse);
+      expect((await notes()).single['plaintext'], 'mine, later');
+    }, skip: skip);
+
+    test('an edit of no note, of a file\'s note or of a chat\'s '
+        'message changes nothing', () async {
+      expect(await copy(await editFrame('n-none', 'x', 1)), isFalse);
+      final bytes = base64Encode(List.filled(100, 3));
+      expect(
+        await copy(_f({'u': 'n-f', 'm': 'cap', 'f': bytes, 'fn': 'a.bin'})),
+        isTrue,
+      );
+      expect(await copy(await editFrame('n-f', 'new cap', 2)), isFalse);
+      expect(
+        (await notes()).singleWhere((r) => r['msg_uid'] == 'n-f')['plaintext'],
+        'cap',
+      );
+      await s.insert('messages', {
+        'peer_id': 'someone',
+        'direction': 'out',
+        'plaintext': 'to them',
+        'msg_uid': 'c-1',
+        'sent_at': 1,
+      });
+      expect(await copy(await editFrame('c-1', 'changed', 3)), isFalse);
+      final r = await s.query(
+        'messages',
+        where: 'msg_uid = ?',
+        whereArgs: ['c-1'],
+      );
+      expect(r.single['plaintext'], 'to them');
+      expect(await copy(await editFrame('n-1', '   ', 4)), isFalse);
     }, skip: skip);
   });
 }
