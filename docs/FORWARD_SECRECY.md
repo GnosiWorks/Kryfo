@@ -7,7 +7,8 @@ THREAT_MODEL.md covers the rest.
 
 1:1 chats use the signal protocol (libsignal). from 0.6 a chat starts with
 pqxdh and runs the double ratchet together with spqr, signal's post-quantum
-ratchet, so recorded traffic stays closed to a future quantum computer too.
+ratchet, designed so that recorded traffic stays closed to a future quantum
+computer too.
 every message gets its own key and old keys are deleted as the conversation
 moves on. someone who records the traffic and later takes the phone can't
 open messages that were already received. after a compromise the ratchet

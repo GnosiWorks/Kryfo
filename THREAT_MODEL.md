@@ -33,7 +33,8 @@ put you in danger, read all of it.
   mailbox. while the first relay is down, fast mode also reaches public
   relays, through tor, never directly.
 - recorded traffic and a future quantum computer. chats between 0.6 phones
-  use post-quantum keys (pqxdh and spqr) from the first message, and older
+  use post-quantum keys (pqxdh and spqr, as signal ships them) from the first
+  message, designed to keep recorded traffic closed, and older
   chats move over once both phones run 0.6. docs/FORWARD_SECRECY.md says
   what that does not cover.
 - someone guessing a pair code. a pair code is eight digits: two find the

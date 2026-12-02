@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.6.4] - unreleased
+## [0.6.4] - 2026-12-02
 
 ### Added
 - Share Kryfo offline, from a phone or a computer: a Wi-Fi page with a QR code, a USB stick or SD card, or a message in a Kryfo chat. 4 words on both screens help you spot a mix-up. Both apps are offered: Kryfo and Kryfo for older phones.
