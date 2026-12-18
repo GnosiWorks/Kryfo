@@ -25,13 +25,14 @@ put you in danger, read all of it.
   roughly how big a message is, not how long. how many you send and when
   still shows. in private mode, the relays never learn your ip address
   or who you are. it writes to both our relays, each through its own onion,
-  and to a few public ones, so one of ours can stop without messages
-  stopping.
+  so one of ours can stop without messages stopping. two public relays are
+  the backup, through tor: used when our first relay stops answering or
+  misses a message, and read about once an hour for senders still on 0.5.
   in fast mode, our two relays see your ip address, never what you say. each
   of them sees which mailboxes one ip address reads and writes, and when both
   people in a chat use fast mode, it can see that two ip addresses share a
-  mailbox. while the first relay is down, fast mode also reaches public
-  relays, through tor, never directly.
+  mailbox. when the first relay stops answering or misses a message, fast
+  mode also reaches public relays, through tor, never directly.
 - recorded traffic and a future quantum computer. chats between 0.6 phones
   use post-quantum keys (pqxdh and spqr, as signal ships them) from the first
   message, designed to keep recorded traffic closed, and older

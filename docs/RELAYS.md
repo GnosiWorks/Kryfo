@@ -55,12 +55,10 @@ first store is down the fast route also reads the public relays, through tor
 only. a relay is ours by its name alone, and one that is not ours is never
 dialled in the clear on the fast route. the private route lists both stores
 too, each through its own onion (the first also through its clearnet name over
-tor), with its own anchor per store, writes every wrap to both and to the
-public relays, and queues nothing. a build with
-`--dart-define=KRYFO_PRIVATE_OWN=1` keeps private on our two stores and
-lists two of the public relays as backups, read and written through tor
-while the first store is down, as on fast, and a send the first store
-missed goes to them at once. while senders on 0.5.x matter, each address
+tor), with its own anchor per store, writes every wrap to both and queues
+nothing. it lists two of the public relays as backups, read and written
+through tor while the first store is down, as on fast, and a send the first
+store missed goes to them at once. while senders on 0.5.x matter, each address
 also reads the backups once an hour with the first store up, then lets
 them go: a copy an old sender left only there still arrives.
 
