@@ -43,4 +43,4 @@ Kryfo collects nothing about you and sends nothing about how you use it to us. i
 
 ## reporting
 
-a signed file that does not match a release, or anything else wrong with signing: [SECURITY.md](SECURITY.md) says how to tell me privately.
+a signed file that does not match a release, or anything else wrong with signing: [SECURITY.md](SECURITY.md) says how to tell us privately.

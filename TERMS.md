@@ -8,7 +8,7 @@ Kryfo is free and open source, and there is no account to make. Use it within th
 
 ## Who offers Kryfo
 
-Kryfo is made by Marios, an independent developer, not a company. His full details are in the [impressum](https://kryfo.app/impressum).
+Kryfo is built by a small team and run by Marios as a person, not a company. His full details are in the [impressum](https://kryfo.app/impressum).
 
 ## What Kryfo is
 

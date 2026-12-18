@@ -1,6 +1,6 @@
 # Contributing
 
-Kryfo is made by one developer and two volunteers, and help is welcome. Translations and good bug reports help the most.
+Kryfo is built by a small team, and help is welcome. Translations and good bug reports help the most.
 
 Security problems don't go in public issues. See SECURITY.md.
 
@@ -56,7 +56,7 @@ Some app tests need the engine and the shim built for your computer first: `sh m
 - comments are short and lowercase, and say why, not what. No stories, no dates
 - commit messages are one line, lowercase, imperative and under 60 characters, with no prefix and no body. For example: `fix pdf pages showing blank`
 - new source files start with `// SPDX-License-Identifier: GPL-3.0-or-later`
-- UI text is in sentence case and goes into `app_en.arb`, never into the code. Say in the pull request which languages you couldn't do, and I'll get them done before it merges
+- UI text is in sentence case and goes into `app_en.arb`, never into the code. Say in the pull request which languages you couldn't do, and we'll get them done before it merges
 - every `ALTER TABLE` in `mobile/lib/app/database.dart` is inside a try/catch
 
 ## Pull requests
@@ -65,7 +65,7 @@ Pull requests are welcome. Keep them small: one fix or one change per request, w
 
 For anything bigger, open an issue first and wait for a reply before you write the code. That covers new features, new dependencies, anything in the crypto, the storage or the network code, and UI redesigns. A feature goes into a release finished or not at all, so a half-done one waits.
 
-Work happens on a release branch, and `main` moves at each release. Open your pull request against `main`. I may pick your commits onto the release branch, and they keep you as the author.
+Work happens on a release branch, and `main` moves at each release. Open your pull request against `main`. We may pick your commits onto the release branch, and they keep you as the author.
 
 ## Privacy rules
 

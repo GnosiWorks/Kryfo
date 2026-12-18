@@ -329,6 +329,6 @@ a computer linked to your phone (linked devices):
 
 ## status
 
-alpha, unaudited, one person. do not rely on it where being wrong would
-hurt you. security issues: report privately, not in a public issue.
-SECURITY.md says how.
+alpha, unaudited, built by a small team. do not rely on it where being
+wrong would hurt you. security issues: report privately, not in a public
+issue. SECURITY.md says how.

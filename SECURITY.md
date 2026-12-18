@@ -1,16 +1,16 @@
 # Security
 
-If you found a way to read someone's messages, learn who talks to whom, unmask a Kryfo user, get past the app lock, or make the app or the servers do something they shouldn't, please tell me privately first.
+If you found a way to read someone's messages, learn who talks to whom, unmask a Kryfo user, get past the app lock, or make the app or the servers do something they shouldn't, please tell us privately first.
 
-Kryfo is built by one person and 2 volunteers, so these reports come straight to me.
+Kryfo is built by a small team, and these reports come straight to us.
 
 ## How to report
 
-Any of these reaches me:
+Any of these reaches us:
 
-- **GitHub:** a [private security advisory](https://github.com/GnosiWorks/Kryfo/security/advisories/new). Only you and I see it.
+- **GitHub:** a [private security advisory](https://github.com/GnosiWorks/Kryfo/security/advisories/new). It stays private.
 - **Email:** gnosiworks@proton.me
-- **In the app:** the "Marios · built Kryfo" chat at the top of the chat list (from Kryfo 0.5.0). You can write from your own identity, or anonymously from a throwaway one. Its key is built into the app, so nobody else can answer as me.
+- **In the app:** the "Marios · built Kryfo" chat at the top of the chat list (from Kryfo 0.5.0). You can write from your own identity, or anonymously from a throwaway one. Its key is built into the app, so nobody else can answer in it.
 
 The pinned developer identity:
 
@@ -32,20 +32,20 @@ Please don't open a public issue for a security problem.
 
 A short note is enough. No need for a polished write-up.
 
-Leave out other people's data. If you run into real user data while testing, stop, don't keep it, and tell me what you saw.
+Leave out other people's data. If you run into real user data while testing, stop, don't keep it, and tell us what you saw.
 
 ## What happens next
 
-- I reply within 7 days, usually much sooner.
-- Within 14 days I tell you whether I can reproduce it and how serious I think it is.
-- A fix for anything that exposes messages, contacts or identities comes before everything else. I tell you when it ships, and credit you in the changelog if you want.
-- Please give me 90 days, or until a fix is out, before you publish. If it is being exploited, we can move faster together.
+- We reply within 7 days, usually much sooner.
+- Within 14 days we tell you whether we can reproduce it and how serious we think it is.
+- A fix for anything that exposes messages, contacts or identities comes before everything else. We tell you when it ships, and credit you in the changelog if you want.
+- Please give us 90 days, or until a fix is out, before you publish. If it is being exploited, we can move faster together.
 
-I'm one person. If I'm away, a reply can take longer, but it won't get lost.
+If we're away, a reply can take longer, but it won't get lost.
 
 ## Bounty
 
-There is no bug bounty yet. I can credit you in the changelog and the release notes.
+There is no bug bounty yet. We can credit you in the changelog and the release notes.
 
 ## Thanks
 
@@ -55,14 +55,14 @@ Thank you to everyone who reported a problem responsibly:
 
 ## Safe harbour
 
-I won't take legal action against good faith research that keeps to this page:
+We won't take legal action against good faith research that keeps to this page:
 
 - test on your own identities, devices and installs
 - don't read, change or delete other people's data
 - don't degrade the servers for others: no floods, no load tests, no spam into the handle registry or people search
-- give me the time above before you publish
+- give us the time above before you publish
 
-If someone else takes action against you for research that kept to this page, I'll say publicly that it did.
+If someone else takes action against you for research that kept to this page, we'll say publicly that it did.
 
 For heavy testing of the relay, run your own: the code is in `relay-live/`, see docs/RELAYS.md.
 
@@ -81,9 +81,9 @@ For heavy testing of the relay, run your own: the code is in `relay-live/`, see 
 - a device that is already compromised (malware, root access)
 - denial of service by volume
 - public Nostr relays we don't run, and copies of Kryfo from sites other than F-Droid, GitHub, kryfo.app and Google Play
-- findings in Tor, libsignal, Flutter or other upstream projects: report those upstream, but tell me too if Kryfo uses them in a way that makes it worse
+- findings in Tor, libsignal, Flutter or other upstream projects: report those upstream, but tell us too if Kryfo uses them in a way that makes it worse
 - scanner output without a working attack, such as missing headers with no impact
-- social engineering and physical attacks on me or the servers
+- social engineering and physical attacks on us or the servers
 
 ## Audit
 

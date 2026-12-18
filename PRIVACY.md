@@ -60,7 +60,7 @@ on the private route all of it goes through tor, so our server sees a tor exit, 
 
 ## the developer chat
 
-the "Marios · built Kryfo" chat at the top of the list talks to the person who builds the app. its key is built into Kryfo, so nobody else can answer in it. nothing connects and nothing is sent until you write the first message: no hello, no lookup, no app version, no logs.
+the "Marios · built Kryfo" chat at the top of the list talks to Marios, who leads Kryfo. its key is built into Kryfo, so nobody else can answer in it. nothing connects and nothing is sent until you write the first message: no hello, no lookup, no app version, no logs.
 
 with your three words, Marios sees them and can write back like any contact. the face you picked, your onion address and any supporter badge are not sent. "Write anonymously" makes a new name and keys for that chat alone: they stay on your phone, are never used anywhere else and are left out of backups. either way Marios sees what you write and when, and delivery receipts tell each side when a message arrived. anonymous does not hide your writing style, the details you share, or your ip in fast mode. voice notes in an anonymous chat always go through the voice disguise.
 
@@ -108,7 +108,7 @@ Kryfo is not directed at children. you should be old enough to consent to using 
 
 ## who maintains Kryfo
 
-Kryfo is an open-source project maintained by an independent developer. the code is public, so anyone can check these claims against what the app does.
+Kryfo is an open-source project built by a small team. the code is public, so anyone can check these claims against what the app does.
 
 ## changes
 

@@ -6,7 +6,7 @@ Kryfo is founded and maintained by Marios (GnosiWorks, Berlin).
 Marios makes the final call on the roadmap, releases and what gets merged.
 
 ## Who helps
-Two volunteers help with testing, translations and UI feedback.
+Volunteers help with testing, translations and UI feedback.
 Anyone can contribute through issues and pull requests.
 
 ## Contributions

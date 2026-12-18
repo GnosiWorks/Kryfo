@@ -6,7 +6,7 @@
     "role": "owner",
     "name": "Marios (GnosiWorks)",
     "email": "gnosiworks@proton.me",
-    "description": "I'm a solo developer in Berlin and I build Kryfo, a free and open source messenger for people under censorship. I design, decide, test on real phones and own all of the work. Volunteers help with translations and testing.",
+    "description": "Kryfo is a free and open source messenger for people under censorship, built by a small team in Berlin and tested on real phones. Volunteers help with translations and testing.",
     "webpageUrl": {
       "url": "https://kryfo.app",
       "wellKnown": "https://kryfo.app/.well-known/funding-manifest-urls"
@@ -67,7 +67,7 @@
         "guid": "development",
         "status": "active",
         "name": "Full-time development",
-        "description": "One developer, full-time (40 hours a week): releases, security fixes, the field reports from censored networks, and the next versions (communities and iPhone, then calls and payments).",
+        "description": "Full-time development (40 hours a week): releases, security fixes, the field reports from censored networks, and the next versions (communities and iPhone, then calls and payments).",
         "amount": 4500,
         "currency": "EUR",
         "frequency": "monthly",
