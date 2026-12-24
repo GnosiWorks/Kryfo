@@ -80,6 +80,6 @@ MSVC step above is done.
 
 ## Signing
 
-Releases are meant to be signed through SignPath from this workflow's
-artifacts, so the signed files are exactly the ones built here. Until then
-the installer is unsigned and Windows SmartScreen warns before it runs.
+Releases are meant to be signed from this workflow's artifacts, so the
+signed files are exactly the ones built here. Until then the installer is
+unsigned and Windows SmartScreen warns before it runs.
